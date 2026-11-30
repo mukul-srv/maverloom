@@ -85,11 +85,11 @@ Taste is stored as **principles with confidence**, not artifacts. Learn from eac
 
 | Reaction | Wrong lesson (artifact) | Right lesson (principle) |
 |---|---|---|
-| Liked a direction built from draggable notes | "use sticky notes" | tactile manipulability; objects you can pick up |
-| A comic-panel direction: story strong, mascot too present | "comics are good" | sequential reveal carries story; character presence must be restrained |
-| A serif body suited an editorial direction | "use serif body" | the body face follows the project's voice |
-| Still backgrounds worked in two directions | "skip parallax" | a composed still is a complete answer when depth adds no meaning |
-| Loved one loud accent colour in one direction | "that colour is the brand" | bold palettes are situational; one continuous gesture can bind chapters |
+| Liked a direction where photographs could be dragged around a table | "use draggable photos" | things the visitor can handle; physical play |
+| A timeline direction: structure praised, illustrations called too much | "timelines are good" | a clear sequence carries the story; decoration must stay behind it |
+| A monospace body suited a developer tool | "use monospace" | the text face follows the project's voice |
+| A direction with no animation was the favourite | "never animate" | stillness is a complete answer when motion adds no meaning |
+| Loved a bright orange in one direction | "orange is the brand" | one saturated accent with a single job; the hue is situational |
 
 Record each learning in `<profile>/TASTE-MODEL.md` as `TM-<n> | principle | evidence (reaction, date) | confidence | scope (universal / situational / project-local)`. Situational is the default.
 
