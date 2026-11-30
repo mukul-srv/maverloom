@@ -1,0 +1,30 @@
+/* Maverloom motion kit styles. Nothing in this file hides content: hidden-until-animated states are set by maverloom-motion.js,
+   and only when the visitor has not asked for reduced motion (pipeline/MOTION-DIRECTION.md, hard rules 1 and 2). */
+
+/* marquee: without script it is one static, clipped line */
+[data-ml~="marquee"] { display: flex; overflow: clip; white-space: nowrap; }
+[data-ml~="marquee"] > * { flex: none; }
+
+/* cursor dot (created by script for fine pointers only) */
+.ml-cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--color-accent);
+  pointer-events: none; z-index: var(--p-z-cursor, 1300); mix-blend-mode: multiply; opacity: 0; visibility: hidden; }
+[data-temp="dusk"] .ml-cursor { mix-blend-mode: screen; }
+
+/* state transitions that need no library (Motion level 0 and 1). Hover only where hover exists. */
+.ml-press { transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out); }
+.ml-press:active { transform: translate(2px, 2px); }
+@media (hover: hover) and (pointer: fine) {
+  .ml-press:hover { transform: translate(-1px, -1px); }
+  .ml-wiggle:hover { animation: ml-wiggle 0.5s steps(4) 1; }   /* stepped on purpose: reads as hand-made */
+}
+@keyframes ml-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
+
+/* line boil: one element or plane, low frame rate. Add an SVG filter with id ml-boil to the page (the brand kit page shows one). */
+.ml-boil { filter: url(#ml-boil); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-press, .ml-press:hover, .ml-press:active { transition: none; }
+  .ml-wiggle:hover { animation: none; }
+  .ml-boil { filter: none; }
+  .ml-cursor { display: none; }
+}
