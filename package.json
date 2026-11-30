@@ -1,0 +1,15 @@
+{
+  "name": "maverloom",
+  "version": "0.1.0",
+  "description": "A trainable design system for Claude Code: direction questions, references, web research, five mockups, feedback rounds, final build and site-wide motion. Learns your taste from your own references.",
+  "type": "module",
+  "bin": { "maverloom": "bin/maverloom.mjs" },
+  "scripts": {
+    "doctor": "node bin/maverloom.mjs doctor",
+    "check": "node --check bin/maverloom.mjs && node --check scripts/qa-browser.mjs && node --check scripts/ref-shot.mjs && node --check scripts/lib/browser.mjs && node --check runtime/motion/maverloom-motion.js && python scripts/validate-tokens.py templates/profile/tokens/design-tokens.json && python scripts/check-contrast.py templates/profile/tokens/design-tokens.json"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["claude-code", "claude-skill", "agent-skills", "design-system", "design", "gsap", "motion", "mockups"],
+  "license": "MIT",
+  "files": ["SKILL.md", "bin", "pipeline", "scripts", "templates", "runtime", "agents", "library", "docs", "LICENSE", "README.md"]
+}
