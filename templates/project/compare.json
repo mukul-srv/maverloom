@@ -1,0 +1,7 @@
+{
+  "title": "<project>: five directions",
+  "intro": "Five directions for <project>. Each link opens a live mockup.",
+  "mockups": [
+    { "folder": "m1-<slug>", "title": "1. <name>", "premise": "<one sentence>", "axes": "<composition / type / palette / imagery / interaction / narrative / motion>", "tests": "<the principle this direction tests>", "cost": "<build cost: low / medium / high, and why>", "risk": "<main risk>", "label": "", "status": "NEW" }
+  ]
+}
