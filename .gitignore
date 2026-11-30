@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+# fetched at setup, never committed
+/vendor/
+/library/skills/
+# local test output
+/qa-screenshots/
+/examples/brand-kit/screenshots/
+/.tmp/
