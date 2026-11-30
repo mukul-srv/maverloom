@@ -27,7 +27,7 @@ const MOBILE_CHECKS = () => {
   const visible = e => { const c = getComputedStyle(e); return c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05; };
   const inScroller = e => { for (let p = e.parentElement; p; p = p.parentElement) { const c = getComputedStyle(p); if (/(auto|scroll)/.test(c.overflowX) && p.scrollWidth > p.clientWidth + 1) return true; } return false; };
   for (const e of document.querySelectorAll('body *')) {
-    if (!visible(e) || e.closest('[aria-hidden="true"],svg,[data-om~="marquee"],[data-qa-offscreen-ok]')) continue;  // marquees and authored horizontal strips travel off-screen on purpose
+    if (!visible(e) || e.closest('[aria-hidden="true"],svg,[data-ml~="marquee"],[data-qa-offscreen-ok]')) continue;  // marquees and authored horizontal strips travel off-screen on purpose
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
