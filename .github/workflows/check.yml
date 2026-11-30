@@ -1,0 +1,46 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Syntax
+        run: |
+          node --check bin/maverloom.mjs
+          node --check scripts/qa-browser.mjs
+          node --check scripts/ref-shot.mjs
+          node --check scripts/lib/browser.mjs
+          node --check runtime/motion/maverloom-motion.js
+          python -m compileall -q scripts
+      - name: Starter tokens validate and pass contrast
+        run: |
+          python scripts/validate-tokens.py templates/profile/tokens/design-tokens.json
+          python scripts/check-contrast.py templates/profile/tokens/design-tokens.json
+      - name: Install into a throwaway home and link the skill
+        shell: bash
+        run: |
+          export MAVERLOOM_HOME="$RUNNER_TEMP/ml-home" CLAUDE_CONFIG_DIR="$RUNNER_TEMP/ml-claude"
+          node bin/maverloom.mjs install
+          test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/SKILL.md"
+          test -f "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
+          node bin/maverloom.mjs profile
+      - name: No personal or bundled content
+        shell: bash
+        run: |
+          ! git ls-files | grep -Ei '\.(png|jpe?g|webp|gif|mp4|mov|woff2?|ttf|otf)$'
