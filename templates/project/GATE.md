@@ -1,6 +1,7 @@
 project: <name>
 status: draft | presented | approved | rejected | another-round
 round: 1            # later rounds: 2, 3 (three or one mockups, pipeline/FEEDBACK-LOOP.md)
+size: full | lean    # lean: round 1 is five first screens; later rounds may hold one, two or three mockups
 brief: DIRECTION.md
 concept: CONCEPT.md
 directions: DIRECTIONS.md

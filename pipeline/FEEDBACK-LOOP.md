@@ -30,6 +30,8 @@ Then, if a profile is active, update `<profile>/TASTE-MODEL.md` by principle (wh
 
 If the reaction fits two rows, take the smaller round and say which question it answers.
 
+**After a lean first gate** (`pipeline/MOCKUP-GATE.md`, "Round size") the owner has seen five first screens, not five pages. Whatever they pick is first **developed**: the one direction they name (two if they cannot choose between two) is built out to a full mockup, with their requested changes applied, one blind-critique pass and the bar pass, and shown again. Only a reaction to a developed mockup can route to final. Where the table says three, a lean project builds two.
+
 ## 3. What each round must be
 
 **Three (convergence round).** Each mockup is a different *composition* of the locked items, not a recolour. The three differ from each other on at least two of the open axes and are identical on the locked ones. Each states: what it keeps (with the round-1 source), what it drops and why, its one governing world, one accent, one type system, and the role each kept idea plays at which beat. At most one may introduce a move they have not seen; none may reintroduce a rejected item.
@@ -44,7 +46,7 @@ Round 1 lives in `mockups/m1..m5-<slug>/` with `compare.html`. Later rounds live
 
 ```
 node scripts/qa-browser.mjs --dir .maverloom/mockups --out .maverloom/screenshots
-python scripts/gate-check.py .maverloom --round <N>          # 1 or 3 mockups for rounds after the first
+python scripts/gate-check.py .maverloom --round <N>          # 1 or 3 mockups for rounds after the first (1, 2 or 3 when GATE.md says size: lean)
 python scripts/build-compare.py .maverloom --round <N>
 python scripts/gate-check.py .maverloom --implementing       # only passes when GATE.md says approved
 ```

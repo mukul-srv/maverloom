@@ -6,7 +6,7 @@ Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTI
 
 ## How to run it
 
-1. **Read the project before asking anything.** Flags in the invoking message (`--brand`, `--motion`, `--profile`; they are answers, not hints), the rest of the message, `.maverloom/STATE.md`, and everything the project already says about itself: the repo, README, product and UX documents, data and content files, the current design. Write `.maverloom/FACTS.md` from `templates/project/FACTS.md`: who and what, the content verbatim, the stated requirements verbatim, the current structure and look, constraints, assets, and gaps. Quote; do not paraphrase a requirement into something softer or stronger. Never record secrets. For a large repo give the reading to one worker and keep only its summary.
+1. **Read the project before asking anything.** Flags in the invoking message (`--brand`, `--motion`, `--profile`, `--lean` or `--full`; they are answers, not hints), the rest of the message, `.maverloom/STATE.md`, and everything the project already says about itself: the repo, README, product and UX documents, data and content files, the current design. Write `.maverloom/FACTS.md` from `templates/project/FACTS.md`: who and what, the content verbatim, the stated requirements verbatim, the current structure and look, constraints, assets, and gaps. Quote; do not paraphrase a requirement into something softer or stronger. Never record secrets. For a large repo give the reading to one worker and keep only its summary.
 2. **Interview the owner about the project.** The questions come from the fact sheet: its gaps (content a strong design needs that the project does not hold), its conflicts (the documents name three different primary users; two structures are described and only one can be designed), and its edges (what is out of scope for this round). Ask them before rounds A to D, in plain chat or with the structured tool, at most four at a time. Each question says what was found and where, and lists first the answer the evidence supports. A project with no repo and no documents gets the same interview in plain words: what it is, who it is for, what a visitor must be able to do, what exists already. Record the answers in `FACTS.md` under "From the owner", in their words.
 3. **Pre-fill rounds A to D from the fact sheet** and say in one line which answers you pre-filled. Ask only what is still open, with the structured question tool, one round per call (at most four questions), in order A, B, C, D. The option labels below are exact. Every question also accepts "Other".
 4. "Other", "Not sure" or "You decide": take the default for the project's mode from the mapping table and record it under Assumptions. Ask one plain follow-up only if the answer blocks the work.
@@ -69,7 +69,7 @@ Then, in plain chat: "Any references? Links, screenshots, a site you like, a 'fe
 | B1 | Calm and crafted: ease family `soft`, low texture. Playful and warm: ease family `snap` (overshoot allowed on expressive objects). Bold and loud: ease family `punch`, saturated accent at large scale. Quiet and technical: ease family `soft`, minimal texture. Two picks: the first sets ease and texture; the second sets palette temperament |
 | B2 | Spare: Density 2. Balanced: 3. Layered: 4. You decide: Operate 2, Read 3, Persuade 3, Experience 4. Tool screens never above 4 |
 | B3 | Theme light / dark / scroll-driven. You decide: scroll-driven only if the story has time passing, else the profile's default theme |
-| B4 | Ambition 1 / 2 / 3. Sets the surprise budget (`pipeline/CREATIVE-ENGINE.md` D): 1 = one OUTSIDE-ENVELOPE direction; 2 = one, plus every direction carries a move not found on the research board; 3 = two OUTSIDE-ENVELOPE directions and every direction names a set-piece. You decide: Operate 1, others 2 |
+| B4 | Ambition 1 / 2 / 3. Sets the surprise budget (`pipeline/CREATIVE-ENGINE.md` D): 1 = one OUTSIDE-ENVELOPE direction; 2 = one, plus every direction carries a move not found on the research board; 3 = two OUTSIDE-ENVELOPE directions and every direction names a set-piece. Ambition also sizes the research (`pipeline/RESEARCH.md` R3): the higher it is, the more award-level work is opened and studied first. You decide: Operate 1, others 2. A site that is the owner's own showpiece, or a request that uses words such as "impressive", "immersive" or "award", is 3: say so and let them lower it |
 | C1 | Brand `none` / `low` / `medium` / `high`. What each level reads, uses and writes back is the table in `pipeline/BRAND-DIAL.md`; follow it to the letter. Set by flag, project state or the saved default before it is ever asked, and never inferred from phrasing |
 | C2 | Motion 0 / 1 / 2 / 3 (`pipeline/MOTION-DIRECTION.md` section 2). Tool screens are capped at 1 whatever the answer. Ambition 3 raises Motion to at least 2 |
 | C3 | Play 0 / 1 / 2 / 3. Every interaction keeps a non-pointer path |
@@ -102,6 +102,7 @@ Project interview: <the questions asked from the fact sheet and the answers, or 
 ## Derived dials
 Mode: <>   Ambition: <1-3>   Theme: <>   Density: <1-5>
 Motion: <0-3>   Ease family: <soft/snap/punch>   Play: <0-3>   Character: <0-3 or n/a>
+Round size: <full/lean> (source: <flag/project/default>)   Research quota: <the column of pipeline/RESEARCH.md R3 that applies>
 Brand: <none/low/medium/high> (source: <flag/project/default/asked>; recommended: <level, reason>)   Principles fitted: <list, or none>   Signature chosen (medium): <which, or n/a>
 Proof rule: <yes/no>   Primary action: <>   Depth: decided in CONCEPT.md
 
@@ -115,5 +116,5 @@ A <B1> <mode> for <A2> that gets them to <A3>. <B2>, <B3>, motion <C2>. Not <D2>
 <list>   Open questions: <only blockers>
 
 ## Next
-References (R0), research board, CONCEPT.md, then the five-mockup gate.
+References (R0), research board with the bar, CONCEPT.md, then the five-mockup gate (lean: five first screens).
 ```
