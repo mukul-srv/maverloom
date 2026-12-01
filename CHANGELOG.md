@@ -17,6 +17,9 @@
 - `scripts/copy-lint.mjs` (placeholder residue, vague actions, unmarked proof, filler budgets), `scripts/pair-shots.py` (reference beside build, round beside round), `scripts/device-check.mjs` and `maverloom phone` (serve pages to a real phone by QR code and record frame times; `--emulate` for a throttled proxy).
 - Final-build rules: fact sheet before copy, nothing invented, first-screen contract, action discipline, stand-in ledger, bounded fix rounds, a fixed handover order.
 - `STATE.md`: feedback inbox with proof-to-close, decisions made without asking, calibration, critique passes, "Not checked".
+- **Project interview.** Intake reads what the project already says into `.maverloom/FACTS.md` and asks about its gaps and conflicts before the direction questions.
+- **Recommended Brand level.** When the level has to be asked, the question lists the recommended level first with its reason and describes each option in the project's own terms.
+- **Principles fitted to the job.** No fixed count: every profile principle is tested against the brief and kept only with a named job and place.
 - CLI: `brand`, `phone`, `update`, `profile link`; `install` run through `npx` keeps a durable copy in `~/.maverloom/app`.
 
 ### Tested

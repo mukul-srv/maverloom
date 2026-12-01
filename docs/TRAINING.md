@@ -53,7 +53,7 @@ Expect it to take a while on a large folder: it reads every file.
   inspiration/         inventory, sheets, frame grids, deep and motion passes, analysis
 ```
 
-Read `TASTE-PROFILE.md` and correct it. It is plain Markdown; your edits are the training. Look hardest at the section "At each brand level": it says which two favourites a `--brand low` design borrows, which single signature move a `--brand medium` design takes, and what a `--brand high` design must always include.
+Read `TASTE-PROFILE.md` and correct it. It is plain Markdown; your edits are the training. Look hardest at the section "At each brand level": it says which of your favourites tend to fit which kind of job at `--brand low` (the set is chosen per job, with no fixed number), which single signature move a `--brand medium` design takes, and what a `--brand high` design must always include.
 
 ## It keeps learning
 

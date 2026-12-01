@@ -31,7 +31,7 @@ In the project's folder, in Claude Code:
 
 The flags are optional. `--brand` says how much of your trained profile goes in (`none`, `low`, `medium`, `high`; see the README table). Without it, and without a default set by `maverloom brand <level>`, intake asks once.
 
-It asks up to four short rounds of questions. Answer with the options or in your own words; "you decide" is always fine. It then shows you a one-sentence summary of the feel and waits for your go.
+It first reads what the project already contains and asks you about the gaps and conflicts it found. Then it asks up to four short rounds of questions, skipping whatever the project already answered. Answer with the options or in your own words; "you decide" is always fine. It then shows you a one-sentence summary of the feel and waits for your go.
 
 ## 3. Give references, or do not
 
@@ -68,6 +68,7 @@ prints a QR code. With your phone on the same Wi-Fi, scan it, open a page, scrol
 ```
 .maverloom/
   STATE.md          the project's memory: locked, rejected, rounds
+  FACTS.md          what the project already says, quoted, and your interview answers
   DIRECTION.md      your answers and the dials they set
   RESEARCH.md       the reference board, principle cards, technique shortlist
   research/         reference screenshots (study material, never shipped)

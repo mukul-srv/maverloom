@@ -6,7 +6,7 @@ A trainable design system for [Claude Code](https://claude.com/claude-code). One
 /maverloom  design a portfolio for a ceramics studio
 ```
 
-1. **Asks** a short set of direction questions (what it is, who it is for, how it should feel, how much motion).
+1. **Reads the project and interviews you.** It reads what the repo and its documents already say into a fact sheet, asks you about the gaps and conflicts it found, then a short set of direction questions (how it should feel, how much motion).
 2. **Takes references** from you. Optional: "none" is a complete answer.
 3. **Researches** inspiration on the web: award galleries, image boards, technique demos, GitHub. Every reference is read for structure and intent, never copied.
 4. **Writes a concept** before choosing any colour, font or effect.
@@ -64,11 +64,11 @@ Once you have a profile, every project has a Brand level. You set it; it is neve
 | Level | What you get | It reads from your profile | It will not use |
 |---|---|---|---|
 | `none` | A design that owes your profile nothing. Right for client work | nothing, and writes nothing back | anything of yours |
-| `low` | A new identity for the project that thinks the way you do | only your "refuse" list and two of your "favourites that travel", restated in the project's own language | your colours, fonts, art, signature moves, character |
+| `low` | A new identity for the project that thinks the way you do | your "refuse" list and your principles: as many as the job can use, each given a named job and restated in the project's own language | your colours, fonts, art, signature moves, character |
 | `medium` | A sibling of your brand: same family, different person | your tokens, type and easing; exactly one signature move per page | your other signature moves; your character, unless you ask |
 | `high` | Your brand, extended to something it has not done before | everything, including your character and motion set-pieces | a replay of a past project: each design must carry one new move |
 
-The full contract, part by part (tokens, colour, type, imagery, motion, research, how the five mockups differ, what is checked, what is written back), is [`pipeline/BRAND-DIAL.md`](pipeline/BRAND-DIAL.md). Set a default with `maverloom brand medium`; without one, it asks once per project. `--motion 0|1|2|3` works the same way for motion.
+The full contract, part by part (tokens, colour, type, imagery, motion, research, how the five mockups differ, what is checked, what is written back), is [`pipeline/BRAND-DIAL.md`](pipeline/BRAND-DIAL.md). Set a default with `maverloom brand medium`; without one, it asks once per project, with the level it recommends for that project listed first and each option described in that project's terms. `--motion 0|1|2|3` works the same way for motion.
 
 ## It keeps itself current
 
