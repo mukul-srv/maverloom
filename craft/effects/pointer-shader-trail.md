@@ -12,7 +12,7 @@ Use at: step 8 (effects pass). Read the section you need, not the whole file. Th
 
 1. Inspect the framework, rendering mode, existing motion stack, layer order, reduced-motion rules, and package manager. Do not add another smooth-scroll engine or replace the section's content.
 2. Install `shaders` with the existing package manager. Import from the matching framework subpath: `shaders/react`, `shaders/vue`, `shaders/svelte`, or `shaders/solid`.
-3. Read references/implementation.md before implementation. Keep the six shader nodes, their order, both invisible drivers, and both ID linkages exact.
+3. Read the implementation contract below before implementation. Keep the six shader nodes, their order, both invisible drivers, and both ID linkages exact.
 4. For React or Next.js, copy and adapt the files in `assets/react/`. Keep the lightweight capability gate separate from the heavy shader module so ineligible visitors do not request the shader bundle.
 5. Place one full-bleed, `aria-hidden="true"` shader layer behind the section content. Keep links and controls above it. Do not set `pointer-events: none` on the canvas unless cursor tracking is verified to use global events.
 6. Gate loading on WebGPU, a fine hover pointer, normal motion/transparency preferences, document visibility, window focus, and section intersection. Unmount when the section leaves view so GPU work stops.
@@ -105,5 +105,7 @@ Plain JavaScript: follow the current Shaders plain-JS guide if available. Preser
 - SSR or hydration failure: isolate Shaders imports in a client-only dynamically loaded module.
 - Large initial bundle: move capability checks into a lightweight gate before importing the shader module.
 - GPU continues offscreen: use `IntersectionObserver` to unmount, and clean up visibility/focus listeners.
+
+> In Maverloom: the `assets/react/` templates (`CursorTrailGate.tsx`, `CursorTrailShader.tsx`) are the source's starter files and are not carried; build the same two-module split from this contract.
 
 *Source: add-shader-cursor-trail (MengTo/Skills)*

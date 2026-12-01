@@ -331,7 +331,7 @@ const cleanupDither = initDitherBackground(
 
 ## Interactive topography
 
-Saltmere uses contours in two ways. The history map locates years along a route. Field Access shows the landform in relief and sends a disturbance across the background on press. Build both from one reproducible height field. Switch views in the runnable atlas.
+Saltmere uses contours in two ways. The history map locates years along a route. Field Access shows the landform in relief and sends a disturbance across the background on press. Build both from one reproducible height field.
 
 ### Draw the land once
 
@@ -353,6 +353,6 @@ On a primary press, capture the origin in normalized section coordinates. Set th
 
 Test a press near a corner, selection by keyboard, an empty hover, resizing, and a second press during the wave. In reduced motion keep the map and year selection available with the pulse disabled. Contrast the lines at mobile and desktop sizes.
 
-> In Maverloom: minimum Motion dial none for static contour lines, M1 for hover highlights, M3 for the relief view and press wave; technique SVG or canvas 2D lines, or a WebGL shader; cost cheap when cached, heavy for the shaded relief.
+> In Maverloom: minimum Motion dial none for static contour lines, M1 for hover highlights, M3 for the relief view and press wave; technique SVG or canvas 2D lines, or a WebGL shader; cost cheap when cached, heavy for the shaded relief. Saltmere is the source's demo site.
 
 *Source: interactive-topography (MengTo/Skills)*

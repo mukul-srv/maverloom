@@ -54,8 +54,6 @@ Keep the component order and values below:
 
 Use this as the baseline before tuning `intensity`, `chromaticSplit`, or `edges`. Do not add `SolidColor`, `Blob`, `Form3D`, `GaborNoise`, `Glow`, or another generator unless the user explicitly requests the reference's generated artwork.
 
-For React, copy and adapt assets/react/cursor-ripple-shader.tsx and assets/react/cursor-ripple-media.css.
-
 ### Client and Fallback Pattern
 
 Mount the shader only after the browser confirms WebGPU and motion is allowed:
@@ -163,6 +161,6 @@ Run the project's lint, production build, rendered tests, and `git diff --check`
 - **Initial bundle becomes large:** confirm the Shaders import lives only inside the lazy module.
 - **Effect blocks buttons:** keep the canvas pointer-transparent and controls in a higher stacking layer.
 
-> In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream assets/react starter files are not carried here; the text states the same contract.
+> In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream React starter files are not carried; the text states the full contract.
 
 *Source: shaders-cursor-ripples (MengTo/Skills)*

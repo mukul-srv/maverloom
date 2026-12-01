@@ -68,11 +68,15 @@
             [
               " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
               ""
+            ],
+            [
+              " Switch views in the runnable atlas\\.",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial none for static contour lines, M1 for hover highlights, M3 for the relief view and press wave; technique SVG or canvas 2D lines, or a WebGL shader; cost cheap when cached, heavy for the shaded relief."
+      "note": "In Maverloom: minimum Motion dial none for static contour lines, M1 for hover highlights, M3 for the relief view and press wave; technique SVG or canvas 2D lines, or a WebGL shader; cost cheap when cached, heavy for the shaded relief. Saltmere is the source's demo site."
     }
   ]
 }

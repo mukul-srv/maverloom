@@ -11,7 +11,7 @@ Use at: step 5 (mockup motion signatures), step 8 (effects pass). Read the secti
 
 ## Gradient border flashlight
 
-Use one pointer as the light source for a whole group or page. In a gap, the two facing borders should catch the same light. The working example includes functional disclosures so you can check hit testing.
+Use one pointer as the light source for a whole group or page. In a gap, the two facing borders should catch the same light.
 
 ### Build the layers
 
@@ -47,7 +47,7 @@ Intersect a small repeating ink plate with a soft pointer-centred aperture. The 
 
 ### Make the plate
 
-Use a transparent tile with two scales of clustered dither and a sparse alphabet such as . : + / =. Preserve empty areas and vary mark density. The specimen includes its original ledger-screen.png. For a different identity, create a matching monochrome print texture.
+Use a transparent tile with two scales of clustered dither and a sparse alphabet such as . : + / =. Preserve empty areas and vary mark density. For a different identity, create a matching monochrome print texture.
 
 ### Separate the two masks
 
@@ -59,15 +59,15 @@ Read the pointer against the current bounding rect. Write x and y percentages on
 
 ### Give the scan an end
 
-Run one diagonal inspection pass on entry or explicit activation and settle to a steady ink reveal. Around 1.3–1.55 seconds fits this scale. Clear the hover state on exit or cancellation. Use a real toggle to expose a fixed comparison on touch or keyboard. Under reduced motion show the steady plate. For reflections that follow the surface angle, use Relight Painted Surfaces.
+Run one diagonal inspection pass on entry or explicit activation and settle to a steady ink reveal. Around 1.3–1.55 seconds fits this scale. Clear the hover state on exit or cancellation. Use a real toggle to expose a fixed comparison on touch or keyboard. Under reduced motion show the steady plate. For reflections that follow the surface angle, see ../THREE-SCENE-LIGHTING-PAINTED.md.
 
-> In Maverloom: minimum Motion dial M1; technique CSS intersecting masks; cost cheap. The plate texture and the sand and umber tints belong to the source project; make a matching monochrome tile for this one.
+> In Maverloom: minimum Motion dial M1; technique CSS intersecting masks plus one pointer script; cost cheap. The plate texture and the sand and umber tints belong to the source project (Folvra); make a matching monochrome tile for this one.
 
 *Source: dither-ascii-ink-hover (MengTo/Skills)*
 
 ## Hover particle dissolve
 
-In Saltmere, the pointer brushes material off the hero sculpture. The grains retain enough of its silhouette to tell where each piece came from. Use the torus knot demo as a small working example with a different shape. Open it locally and try brushing across an edge, then through a hole.
+In Saltmere, the pointer brushes material off the hero sculpture. The grains retain enough of its silhouette to tell where each piece came from.
 
 ### Build the handoff
 
@@ -83,6 +83,6 @@ The example uses a rigid, uniformly shaded mesh with 36,000 reusable samples. St
 
 Test a real hit, an empty hole, a long stationary hover, a fast exit, and re-entry from the opposite side. At rest there should be one solid surface. At full exposure the local grains should remain visible without a flickering hit target.
 
-> In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js); cost heavy.
+> In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js); cost heavy. Saltmere is the source's demo site; its torus knot demo is not carried.
 
 *Source: hover-particle-dissolve (MengTo/Skills)*

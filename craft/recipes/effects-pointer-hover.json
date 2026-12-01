@@ -20,6 +20,10 @@
             [
               " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
               ""
+            ],
+            [
+              " The working example includes functional disclosures so you can check hit testing\\.",
+              ""
             ]
           ]
         }
@@ -36,10 +40,20 @@
           "from": "Dither and ASCII Ink Hover",
           "drop": [
             "^Extracted from"
+          ],
+          "replace": [
+            [
+              " The specimen includes its original ledger-screen\\.png\\.",
+              ""
+            ],
+            [
+              "use Relight Painted Surfaces",
+              "see ../THREE-SCENE-LIGHTING-PAINTED.md"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M1; technique CSS intersecting masks; cost cheap. The plate texture and the sand and umber tints belong to the source project; make a matching monochrome tile for this one."
+      "note": "In Maverloom: minimum Motion dial M1; technique CSS intersecting masks plus one pointer script; cost cheap. The plate texture and the sand and umber tints belong to the source project (Folvra); make a matching monochrome tile for this one."
     },
     {
       "title": "Hover particle dissolve",
@@ -57,11 +71,15 @@
             [
               " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
               ""
+            ],
+            [
+              " Use the torus knot demo as a small working example with a different shape\\. Open it locally and try brushing across an edge, then through a hole\\.",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js); cost heavy."
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js); cost heavy. Saltmere is the source's demo site; its torus knot demo is not carried."
     }
   ]
 }

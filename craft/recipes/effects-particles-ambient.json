@@ -26,7 +26,13 @@
         {
           "skill": "falling-leaves",
           "source": "meng-to",
-          "from": "Falling Leaves"
+          "from": "Falling Leaves",
+          "replace": [
+            [
+              "`ambient-section-particles`",
+              "the Ambient section particles recipe above"
+            ]
+          ]
         }
       ],
       "note": "In Maverloom: minimum Motion dial M2 on 2D canvas, M3 for the instanced 3D variant; technique canvas 2D, or WebGL instanced quads; cost cheap in 2D, moderate in 3D. The oxblood to amber ramp is one example palette."

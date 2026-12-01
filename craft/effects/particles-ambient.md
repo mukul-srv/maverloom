@@ -91,7 +91,7 @@ Test entry and exit pausing, background-tab recovery, fast resize, 390/768/1440 
 
 ## Falling leaves
 
-Make the falling thing read as a leaf. Reach for `ambient-section-particles` when you want a bounded atmosphere of generic motes. Reach for this when the shape has to be recognisable.
+Make the falling thing read as a leaf. Reach for the Ambient section particles recipe above when you want a bounded atmosphere of generic motes. Reach for this when the shape has to be recognisable.
 
 ### Build the tumble first
 

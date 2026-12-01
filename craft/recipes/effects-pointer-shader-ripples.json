@@ -22,10 +22,13 @@
               " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
               ""
             ]
+          ],
+          "drop": [
+            "^For React, copy and adapt "
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream assets/react starter files are not carried here; the text states the same contract."
+      "note": "In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream React starter files are not carried; the text states the full contract."
     }
   ]
 }

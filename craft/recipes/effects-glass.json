@@ -54,7 +54,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader over a backdrop texture; cost heavy."
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader over a backdrop texture; cost heavy. The live loupe and shoreline in the last check are the source's demo, not carried; run the same drag test on your own panel."
     },
     {
       "title": "Glass button press wave",
@@ -76,7 +76,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader; cost moderate while a wave runs."
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader; cost moderate while a wave runs. The wave demo in the last check is the source's, not carried; run the same tests on your own button."
     }
   ]
 }

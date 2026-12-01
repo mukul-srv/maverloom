@@ -20,6 +20,10 @@
             [
               " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
               ""
+            ],
+            [
+              "Read references/implementation\\.md before implementation\\.",
+              "Read the implementation contract below before implementation."
             ]
           ]
         }
@@ -36,7 +40,8 @@
           "path": "references/implementation.md",
           "start": "^## Installation"
         }
-      ]
+      ],
+      "note": "In Maverloom: the `assets/react/` templates (`CursorTrailGate.tsx`, `CursorTrailShader.tsx`) are the source's starter files and are not carried; build the same two-module split from this contract."
     }
   ]
 }

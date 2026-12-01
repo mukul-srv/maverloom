@@ -13,9 +13,7 @@ Use at: step 5 (mockup motion signatures), step 8 (effects pass). Read the secti
 
 Build the emitter yourself when the trail's density has to respond to how fast the hand is moving.
 
-Reach for `add-shader-cursor-trail` or `shaders-cursor-ripples` when you want the packaged WebGPU looks from the Shaders library. Reach for `reveal-hover-effect` when the cursor exposes a second image through a mask. Reach for `ambient-section-particles` when motes fill a section and the pointer only disturbs them. Reach for this when the pointer *lays* them.
-
-The bundled demo keeps the stage intentionally neutral. A plain dark field makes spacing, scatter, and coast easy to judge without a background image competing with the trail. The wisps are dependency-free Vanilla JavaScript rendered through the Canvas 2D API; CSS styles the interface only. There are no shaders, WebGL, or Three.js. Keep the live canvas separate from the interface so the emitter stays testable rather than baked into a composition.
+Reach for pointer-shader-trail.md or pointer-shader-ripples.md when you want the packaged WebGPU looks from the Shaders library. Reach for ../HOVER-REVEAL.md when the cursor exposes a second image through a mask. Reach for particles-ambient.md when motes fill a section and the pointer only disturbs them. Reach for this when the pointer *lays* them.
 
 ### Emit by distance, not by time
 
@@ -168,7 +166,7 @@ Measure before reporting a regression. A frame-time comparison on this trail onc
 
 ## Interactive particle trail on a 3D surface
 
-Emit discrete motes per unit of pointer travel, spread them across the entire segment, and recycle a fixed GPU pool. Reach for `ambient-section-particles` when particles are primarily autonomous atmosphere; reach for `add-shader-cursor-trail` when the output should be a continuous fluid or shader ribbon. Use this Skill when individual grains must react to the gesture.
+Emit discrete motes per unit of pointer travel, spread them across the entire segment, and recycle a fixed GPU pool. Reach for particles-ambient.md when particles are primarily autonomous atmosphere; reach for pointer-shader-trail.md when the output should be a continuous fluid or shader ribbon. Use this recipe when individual grains must react to the gesture.
 
 ### Resolve the interaction plane
 
@@ -271,7 +269,7 @@ The per-particle flight math is not the main cost; additive point overdraw and a
 - Trigger the keyboard burst and confirm it reuses the same pool.
 - Test repeated bursts; pool length stays 620 and memory stays flat.
 - Test 390×844, 1440×900, touch/pen, and fast resize.
-- Test `?reduced=1`: composed still, no aging, live burst button.
+- Test reduced motion: composed still, no aging, live burst button.
 - Hide/show and leave/re-enter the viewport; confirm no time jump.
 - Tab through controls, confirm visible focus and live announcements.
 - Confirm a clean console at both sizes.

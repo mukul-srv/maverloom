@@ -64,7 +64,7 @@ In Maverloom: every palette, font and brand named inside a recipe is one example
 | Glass controls rim | `effects/glass.md` (Glass controls with a travelling rim) | a gradient travelling round a pill or card edge on hover or focus | M0 | CSS | cheap |
 | Segmented dock | `effects/glass.md` (Segmented navigation dock) | a compact icon-and-label nav dock with one pale selected segment | M0 | CSS | cheap |
 | Border flashlight | `effects/pointer-hover.md` (Gradient border flashlight) | one light that brightens cards and the nearest part of their borders, across gutters | M1 | CSS + pointer script | cheap |
-| Dither and ASCII ink hover | `effects/pointer-hover.md` (Dither and ASCII ink hover) | print dots and ASCII marks appearing under the pointer on an illustration | M1 | CSS | cheap |
+| Dither and ASCII ink hover | `effects/pointer-hover.md` (Dither and ASCII ink hover) | print dots and ASCII marks appearing under the pointer on an illustration | M1 | CSS masks + pointer script | cheap |
 | Beam glow states | `effects/state-beam.md` | a travelling or breathing edge glow for loading, selected and focus states | M1 | library (border-beam, React) | cheap to moderate |
 | Thinking orb | `effects/state-status-orb.md` | a small animated dot orb showing AI activity | M1 | library (thinking-orbs, React, canvas 2D) | cheap |
 | Ambient section particles | `effects/particles-ambient.md` (Ambient section particles) | petals, snow, sparks or fragments drifting inside one section | M2 | canvas 2D | cheap to moderate |
@@ -86,6 +86,7 @@ In Maverloom: every palette, font and brand named inside a recipe is one example
 | Liquid metal border | `effects/state-metal-border.md` | an animated metallic ring on one primary or selected control | M3 | library (metal-fx, React, WebGL) | moderate |
 | Refractive glass panel | `effects/glass.md` (Refractive liquid glass panel) | a draggable panel bending the scene through its rim | M3 | WebGL shader | heavy |
 | Glass press wave | `effects/glass.md` (Glass button press wave) | a glass button denting under the finger, then releasing a ripple | M3 | WebGL shader | moderate |
+| Lens raindrops | `effects/lens-raindrops.md` | pinned beads and running drops on the screen that bend the 3D scene behind them | M3 | WebGL 2 shader (two passes over a rendered scene) | moderate |
 | Globe particles | `effects/globe-particles.md` | a luminous particle sphere with a tilted orbital ring | M3 | WebGL shader (three.js) | moderate |
 | cobe globe | `effects/embed-libraries.md` (cobe globe) | a small dotted spinning globe with markers | M3 | library (cobe) | moderate |
 | Globe.GL | `effects/embed-libraries.md` (Globe.GL) | a data globe with points, arcs, polygons or labels | M3 | library (globe.gl) | heavy |

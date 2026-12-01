@@ -14,10 +14,24 @@
           "from": "Fire-Paper Loader",
           "drop": [
             "^Source: extracted from"
+          ],
+          "replace": [
+            [
+              "Nearest skills: `web-design-performance` covers general page speed; t",
+              "T"
+            ],
+            [
+              "use `thinking-orbs`",
+              "use state-status-orb.md"
+            ],
+            [
+              "Boundary of what this skill gives you",
+              "Boundary of what this recipe gives you"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader drawn by a Worker on an OffscreenCanvas; cost heavy shader, kept off the main thread. The fire palette, shape and label copy are staging (one example look); the mechanism is what carries over. The page under the loader stays complete without it."
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader drawn by a Worker on an OffscreenCanvas; cost heavy shader, kept off the main thread. The fire palette, shape and label copy are staging (one example look); the mechanism is what carries over. The page under the loader stays complete without it. The flame code itself (`kbFlame`) is not carried; the burn rules and constants are in this section and in the Paper cinder transition below."
     },
     {
       "title": "Paper cinder transition",
@@ -27,10 +41,28 @@
           "skill": "paper-cinder-transition",
           "source": "meng-to",
           "from": "Paper Cinder Transition",
-          "to": "Provenance"
+          "to": "Provenance",
+          "replace": [
+            [
+              "`fire-paper-loader`",
+              "the Fire-paper loader above"
+            ],
+            [
+              "`masked-reveal`",
+              "../TYPE-RECIPES-MASKED.md"
+            ],
+            [
+              "`scroll-scrubbed-visual-sequence`",
+              "../SCROLL-RECIPES-SCRUBBED.md"
+            ],
+            [
+              "goes in the skill",
+              "goes in the recipe"
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (one composite pass over a frozen frame and a scissored live scene); cost heavy but bounded. The ember palette is one example look; without WebGL or JavaScript the chapters remain ordinary readable sections."
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (one composite pass over a frozen frame and a scissored live scene); cost heavy but bounded. The ember palette is one example look; without WebGL or JavaScript the chapters remain ordinary readable sections. The `kb*` functions and uniforms named here (`kbAA`, `kbEdgeNLine`, `uKbN`, `uKbH`) are the source shader's own and are not carried; Kibori is the source's earlier scene."
     }
   ]
 }

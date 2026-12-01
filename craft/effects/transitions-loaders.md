@@ -12,7 +12,7 @@ Use at: step 8 (effects pass: load sequence and scene transitions). Read the sec
 
 A ring of burning paper opens on black while the page builds. **The mechanism: the fire is drawn by a Worker on an OffscreenCanvas that is started from `<head>`, so the ring keeps burning while the main thread is blocked for hundreds of milliseconds.** The flame look is staging; a loader that stops dead for 450 ms reads as a hang whatever it looks like.
 
-Nearest skills: `web-design-performance` covers general page speed; this one is specifically a loader that survives a blocked thread. For the burning-paper look on scroll transitions (not a loader), the flame GLSL is the same `kbFlame` but the page draws it. For a spinner or AI-status orb, use `thinking-orbs`.
+This one is specifically a loader that survives a blocked thread. For the burning-paper look on scroll transitions (not a loader), the flame GLSL is the same `kbFlame` but the page draws it. For a spinner or AI-status orb, use state-status-orb.md.
 
 Stack, verified in the source: Vanilla JavaScript, raw WebGL 1 (GLSL ES 1.00, no Three.js in the loader), Worker plus OffscreenCanvas, CSS for the label and fade.
 
@@ -79,21 +79,21 @@ Symptoms the owner named, in order: "too static", "the black part should be alph
 - After 12 s at under 40 percent, the label says "Still kindling": slow connections should be told rather than burnt at quietly forever.
 - Resize: post the new `view` (w, h, DPR) to the worker; the canvas resizes on the next frame.
 
-### Boundary of what this skill gives you
+### Boundary of what this recipe gives you
 
 Mechanism (keep): head-started worker, one source on two threads, parallel compile plus waited 1-px warm-up, S-space pacing, Hermite hand-off, stop-then-CSS-fade, no early terminate. Staging (replace freely): the fire's palette and shape, the label copy, the page it hands to. The demo stands in for the page's intro: after `done()` the loader's ring runs on along the intro curve for 1.8 s until it leaves the frame, where the real page draws its own rim from the hand-off progress.
 
-> In Maverloom: minimum Motion dial M3; technique WebGL shader drawn by a Worker on an OffscreenCanvas; cost heavy shader, kept off the main thread. The fire palette, shape and label copy are staging (one example look); the mechanism is what carries over. The page under the loader stays complete without it.
+> In Maverloom: minimum Motion dial M3; technique WebGL shader drawn by a Worker on an OffscreenCanvas; cost heavy shader, kept off the main thread. The fire palette, shape and label copy are staging (one example look); the mechanism is what carries over. The page under the loader stays complete without it. The flame code itself (`kbFlame`) is not carried; the burn rules and constants are in this section and in the Paper cinder transition below.
 
 *Source: fire-paper-loader (MengTo/Skills)*
 
 ## Paper cinder transition
 
 A page does not fade into the next one, it is eaten by a line of fire. Reach for
-`fire-paper-loader` when the burn is a ring on a loading screen that must survive a
+the Fire-paper loader above when the burn is a ring on a loading screen that must survive a
 blocked main thread; reach for this when the burn is the *change between two scenes*
-you own. For text that is written in by a mask rather than burned, use `masked-reveal`;
-for a scroll-scrubbed sequence with no burn, `scroll-scrubbed-visual-sequence`.
+you own. For text that is written in by a mask rather than burned, use ../TYPE-RECIPES-MASKED.md;
+for a scroll-scrubbed sequence with no burn, ../SCROLL-RECIPES-SCRUBBED.md.
 
 ### The mechanism
 
@@ -114,7 +114,7 @@ col += flame(xc) + charGlow(xc)        // additive: thread, ember zone, tight gl
 
 ### Staging split
 
-| goes in the skill | staging (yours to change) |
+| goes in the recipe | staging (yours to change) |
 | --- | --- |
 | the composite order, the distance field, the ember ramp, char rules, the noise bake | what the two scenes are, palette of the scenes, typography, page copy |
 | the two scene buffers (frozen from, live to) and the scissor | which side the line enters from (see below) |
@@ -262,6 +262,6 @@ Measured in the source page: per-pixel noise was the cost, not the flame. Baking
 returning the plain scene away from the line, is the lever. The 0.75 scale and the scissor
 come second. Do not chase MSAA on the composite: the edge is drawn to the pixel by `kbAA`.
 
-> In Maverloom: minimum Motion dial M3; technique WebGL shader (one composite pass over a frozen frame and a scissored live scene); cost heavy but bounded. The ember palette is one example look; without WebGL or JavaScript the chapters remain ordinary readable sections.
+> In Maverloom: minimum Motion dial M3; technique WebGL shader (one composite pass over a frozen frame and a scissored live scene); cost heavy but bounded. The ember palette is one example look; without WebGL or JavaScript the chapters remain ordinary readable sections. The `kb*` functions and uniforms named here (`kbAA`, `kbEdgeNLine`, `uKbN`, `uKbH`) are the source shader's own and are not carried; Kibori is the source's earlier scene.
 
 *Source: paper-cinder-transition (MengTo/Skills)*

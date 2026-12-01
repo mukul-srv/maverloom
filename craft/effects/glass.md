@@ -61,7 +61,7 @@ Give a title or grip pointer capture. Translate the panel with the pointer, then
 
 Open the live loupe. Drag it across the shoreline, reverse direction, and release. Check the text, rim, backdrop alignment and stationary end state at 1× and 2×.
 
-> In Maverloom: minimum Motion dial M3; technique WebGL shader over a backdrop texture; cost heavy.
+> In Maverloom: minimum Motion dial M3; technique WebGL shader over a backdrop texture; cost heavy. The live loupe and shoreline in the last check are the source's demo, not carried; run the same drag test on your own panel.
 
 *Source: refract-liquid-glass (MengTo/Skills)*
 
@@ -94,6 +94,6 @@ Use the same clock for the glass, icon, and lettering. A short displacement or s
 
 Try an off-center press in the wave demo. Test a long hold, a quick double-tap, keyboard activation and pointer cancellation. A release at the left edge should reach the right rim last.
 
-> In Maverloom: minimum Motion dial M3; technique WebGL shader; cost moderate while a wave runs.
+> In Maverloom: minimum Motion dial M3; technique WebGL shader; cost moderate while a wave runs. The wave demo in the last check is the source's, not carried; run the same tests on your own button.
 
 *Source: shade-glass-button-press (MengTo/Skills)*

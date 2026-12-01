@@ -11,7 +11,28 @@
         {
           "skill": "pointer-trail-emitter",
           "source": "meng-to",
-          "from": "Pointer Trail Emitter"
+          "from": "Pointer Trail Emitter",
+          "replace": [
+            [
+              "`add-shader-cursor-trail`",
+              "pointer-shader-trail.md"
+            ],
+            [
+              "`shaders-cursor-ripples`",
+              "pointer-shader-ripples.md"
+            ],
+            [
+              "`reveal-hover-effect`",
+              "../HOVER-REVEAL.md"
+            ],
+            [
+              "`ambient-section-particles`",
+              "particles-ambient.md"
+            ]
+          ],
+          "drop": [
+            "^The bundled demo keeps the stage"
+          ]
         }
       ],
       "note": "In Maverloom: minimum Motion dial M3 (custom cursor behaviour); technique canvas 2D, or WebGL points in a three.js scene; cost moderate."
@@ -27,6 +48,32 @@
           "drop": [
             "^Extracted from",
             "demo/index\\.html"
+          ],
+          "replace": [
+            [
+              "`add-shader-cursor-trail`",
+              "pointer-shader-trail.md"
+            ],
+            [
+              "`shaders-cursor-ripples`",
+              "pointer-shader-ripples.md"
+            ],
+            [
+              "`reveal-hover-effect`",
+              "../HOVER-REVEAL.md"
+            ],
+            [
+              "`ambient-section-particles`",
+              "particles-ambient.md"
+            ],
+            [
+              "Use this Skill when",
+              "Use this recipe when"
+            ],
+            [
+              "Test `\\?reduced=1`:",
+              "Test reduced motion:"
+            ]
           ]
         }
       ],
