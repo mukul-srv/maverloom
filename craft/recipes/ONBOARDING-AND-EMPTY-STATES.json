@@ -2,25 +2,68 @@
   "file": "ONBOARDING-AND-EMPTY-STATES.md",
   "title": "Onboarding and empty states",
   "useAt": "step 7 (final build: all states)",
-  "siblings": "Sibling: `UX-WRITING.md` covers the copy for empty, loading and error states.",
+  "siblings": "Siblings: `UX-WRITING.md` covers the copy for empty, loading and error states; `PRODUCT-UI-AND-MODES.md` covers product UI in general.",
   "sections": [
     {
-      "title": "Onboarding and empty states",
-      "when": "designing first-run flows, feature discovery, tours and empty states",
+      "title": "Assessing onboarding needs and principles",
+      "when": "deciding what a first-run experience must teach, who it is for, how success is measured, and the five principles (show, optional, time to value, context, respect)",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/onboard.md",
-          "whole": true,
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
-          ]
+          "start": "^Get users to first value",
+          "end": "^## Design Onboarding Experiences"
         }
       ]
+    },
+    {
+      "title": "Onboarding experiences",
+      "when": "designing the welcome and setup flow, first success, feature discovery (empty states, tooltips, announcements), guided tours, interactive tutorials, in-product help",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/onboard.md",
+          "from": "Design Onboarding Experiences"
+        }
+      ]
+    },
+    {
+      "title": "Empty state design",
+      "when": "designing an empty state: the five parts of a first-use state and the five empty-state types",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/onboard.md",
+          "from": "Empty State Design"
+        }
+      ]
+    },
+    {
+      "title": "Implementation patterns and verification",
+      "when": "building tooltips, tours and seen-state storage; what to avoid; checking that onboarding works",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/onboard.md",
+          "from": "Implementation Patterns",
+          "keepHeading": true
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/onboard.md",
+          "from": "Verify Onboarding Quality",
+          "keepHeading": true,
+          "drop": [
+            "hand off to `/impeccable"
+          ]
+        }
+      ],
+      "note": "In Maverloom: any tooltip or tour library is vendored locally, never loaded from a CDN, and adding one is the owner's decision."
     }
   ]
 }

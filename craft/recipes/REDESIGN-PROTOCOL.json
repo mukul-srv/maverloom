@@ -2,19 +2,26 @@
   "file": "REDESIGN-PROTOCOL.md",
   "title": "Redesign protocol",
   "useAt": "step 1 (direction) and step 7 (final build) when a site already exists",
-  "siblings": "Sibling: `BUILD-FROM-DESIGN.md` covers building from a Figma file or image.",
+  "siblings": "Siblings: `DESIGN-CALIBRATION.md` holds the Design Read and the dials this protocol refers to; `BUILD-FROM-DESIGN.md` covers building from a Figma file or image.",
   "sections": [
     {
       "title": "Existing UI and redesign protocol",
-      "when": "extending or redesigning an existing interface: classify the mode, audit, protect contracts, modernise in order",
+      "when": "extending or redesigning an existing interface: classify the mode (extension, preserve, overhaul), audit the visual system, content and technical contracts, the contracts never changed silently, the order of modernisation, dial guidance per mode, the before-and-after plan",
       "parts": [
         {
           "skill": "web-design-engineer",
           "source": "web-design-engineer",
           "path": "references/redesign-protocol.md",
-          "from": "Existing UI and Redesign Protocol"
+          "from": "Existing UI and Redesign Protocol",
+          "replace": [
+            [
+              "`browser-acceptance\\.md`",
+              "`AUDIT-AND-POLISH.md`"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "In Maverloom: verification in a real browser is a pipeline step (step 9) and is not waited on a request; the regression checks for preserved journeys are part of it."
     }
   ]
 }

@@ -5,9 +5,9 @@ Use at: step 7 (final build), step 9 (verify). Read the section you need, not th
 
 ## Contents
 
-- [UI polish rules](#ui-polish-rules): radius, optical alignment, shadows vs borders, image outlines, hover gating, scroll containment, icons
-- [Surface recipes](#surface-recipes): code for concentric radius, optical alignment, the shadow ring and image outlines
-- [Icon recipes](#icon-recipes): stroke weight, sizing, state colours, outline vs fill, RTL mirroring
+- [UI polish rules](#ui-polish-rules): the working rules: concentric radius, optical alignment, shadows against borders, image outlines, hover gating on touch, scroll containment in overlays, icon stroke and state, and the pattern-to-fix table to finish on
+- [Surface recipes](#surface-recipes): code for concentric radius, optical alignment of icon buttons and play triangles, the layered shadow ring in light and dark, and image outlines
+- [Icon recipes](#icon-recipes): icon stroke against text weight, sizing, state colours from currentColor, outline against fill, drawing at render size, which icons mirror in RTL
 
 ## UI polish rules
 
@@ -21,21 +21,21 @@ Text wrapping, font rendering, tabular numbers and text spacing belong to `TYPOG
 
 ### Outer radius equals inner radius plus padding
 
-Where nested surfaces share a visible, even inset, the outer radius is the inner radius plus the padding plus any border width. Past `24px` of padding, or where the padding is deliberately asymmetric, treat the layers as separate surfaces and keep each one's radius token. Recipes are in INTERFACE-DETAILS.md.
+Where nested surfaces share a visible, even inset, the outer radius is the inner radius plus the padding plus any border width. Past `24px` of padding, or where the padding is deliberately asymmetric, treat the layers as separate surfaces and keep each one's radius token. Recipes are in Surface recipes, below.
 
 ### Align optically where geometry looks off
 
-Where geometric centering looks off, nudge by eye. Give a button `2px` less padding on its icon side, shift a play triangle toward its point and fix asymmetric glyphs in the SVG itself. Recipes are in INTERFACE-DETAILS.md.
+Where geometric centering looks off, nudge by eye. Give a button `2px` less padding on its icon side, shift a play triangle toward its point and fix asymmetric glyphs in the SVG itself. Recipes are in Surface recipes, below.
 
 ### Shadows for elevation, borders for structure
 
 Where a border exists only to create depth, replace it with layered transparent `box-shadow` values. Keep borders on dividers, separators, table cells and selected states. Keep them on form inputs too, whose boundary needs 3:1 non-text contrast under `ACCESSIBILITY.md`. Focus rings belong to `ACCESSIBILITY.md` as well.
 
-Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in INTERFACE-DETAILS.md.
+Forced-colors mode removes every `box-shadow`. Keep `border: 1px solid transparent` under a shadow ring so that mode still draws an edge. Recipes are in Surface recipes, below.
 
 ### Outline images in pure black or white
 
-Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in light mode and `oklch(1 0 0 / 0.1)` in dark. Never use a palette near-black, a tinted neutral or the accent color, because the tint shows as a colored fringe on the image edge. Skip transparent artwork such as logos and illustrations. The recipe is in INTERFACE-DETAILS.md.
+Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in light mode and `oklch(1 0 0 / 0.1)` in dark. Never use a palette near-black, a tinted neutral or the accent color, because the tint shows as a colored fringe on the image edge. Skip transparent artwork such as logos and illustrations. The recipe is in Surface recipes, below.
 
 ### Hover effects only on hover-capable pointers
 
@@ -47,11 +47,11 @@ Give scrollable dialogs, drawers, menus and side panels `overscroll-behavior: co
 
 ### Match icon stroke to text weight
 
-An icon's rendered stroke tracks the weight of the text beside it, from `1.5px` at 400 to `2.5px` at 700. Use one icon library per surface. The table, sizing and grid rules are in INTERFACE-DETAILS.md.
+An icon's rendered stroke tracks the weight of the text beside it, from `1.5px` at 400 to `2.5px` at 700. Use one icon library per surface. The table, sizing and grid rules are in Icon recipes, below.
 
 ### One SVG, recolored per state
 
-Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See INTERFACE-DETAILS.md.
+Icons use `currentColor` and take hover, selected and disabled states from CSS color and opacity, never from separate assets. Outline is the default variant, and fill marks the active state. Under `dir="rtl"`, mirror only icons whose meaning follows reading direction. See Icon recipes, below.
 
 ### Before you finish
 

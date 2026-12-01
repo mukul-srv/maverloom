@@ -2,11 +2,11 @@
   "file": "REFINE-DIRECTION.md",
   "title": "Refine direction: bolder, quieter, distill, delight",
   "useAt": "step 6 (feedback loop), step 7 (final build)",
-  "siblings": "Siblings: `CRITIQUE.md` finds the problem; these passes change intensity once the direction is approved.",
+  "siblings": "Siblings: `CRITIQUE.md` finds the problem; these passes change intensity once the direction is approved; `AUDIT-AND-POLISH.md` holds the polish pass that follows.",
   "sections": [
     {
       "title": "Bolder",
-      "when": "a surface reads flat or safe",
+      "when": "one named section reads flat or safe: amplifying it in the system's own vocabulary without touching anything else",
       "parts": [
         {
           "skill": "impeccable",
@@ -16,8 +16,6 @@
           "drop": [
             "^> \\*\\*Additional context needed\\*\\*",
             "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^An open direction round owns the word first"
           ]
         }
@@ -25,7 +23,7 @@
     },
     {
       "title": "Quieter",
-      "when": "a surface is too loud or overstimulating",
+      "when": "a surface is too loud or overstimulating: reducing colour, weight, decoration, motion and scale jumps without going generic",
       "parts": [
         {
           "skill": "impeccable",
@@ -33,35 +31,33 @@
           "path": "reference/quieter.md",
           "whole": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "hand off to `/impeccable"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: Persuade, Experience, Operate and Read are the source's visitor modes: marketing and showpiece surfaces, versus tools and reading surfaces (see `PRODUCT-UI-AND-MODES.md`)."
     },
     {
       "title": "Distill",
-      "when": "a surface carries too much and needs stripping to its essence",
+      "when": "a surface carries too much: cutting information, visuals, layout, interaction, copy and code down to the one primary goal",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/distill.md",
           "whole": true,
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+          "replace": [
+            [
+              "When the cuts feel right, hand off to `/impeccable polish` for the final pass\\. ",
+              ""
+            ]
           ]
         }
       ]
     },
     {
       "title": "Delight",
-      "when": "adding one earned moment of personality",
+      "when": "adding one earned moment of personality: finding the moment, one delight thesis, building it per emotional moment, what delight must never do",
       "parts": [
         {
           "skill": "impeccable",
@@ -69,6 +65,10 @@
           "path": "reference/delight.md",
           "whole": true,
           "replace": [
+            [
+              "load \\[animate\\.md\\]\\(animate\\.md\\)",
+              "load MOTION-CRAFT.md"
+            ],
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
@@ -80,12 +80,11 @@
           ],
           "drop": [
             "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "hand off to `/impeccable"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the visitor modes are the source's names for marketing and showpiece surfaces (Persuade, Experience) and tools and reading surfaces (Operate, Read); see `PRODUCT-UI-AND-MODES.md`."
     }
   ]
 }

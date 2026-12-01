@@ -2,22 +2,93 @@
   "file": "UI-PERFORMANCE.md",
   "title": "UI performance",
   "useAt": "step 7 (final build), step 9 (verify)",
-  "siblings": "Sibling: `MOTION-PERFORMANCE.md` covers the frame budget for animation.",
+  "siblings": "Siblings: `MOTION-PERFORMANCE.md` covers the frame budget for animation; `HARDEN.md` covers slow connections and large datasets as resilience.",
   "sections": [
     {
-      "title": "Diagnosing and fixing UI performance",
-      "when": "loading, rendering, network and Core Web Vitals work",
+      "title": "Assessing performance issues",
+      "when": "measuring the current state and finding the actual bottleneck before changing anything",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/optimize.md",
-          "whole": true,
+          "start": "^Performance is a feature",
+          "end": "^## Optimization Strategy"
+        }
+      ]
+    },
+    {
+      "title": "Loading performance",
+      "when": "images, JavaScript bundle, CSS, fonts and loading order",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "Loading Performance"
+        }
+      ],
+      "note": "In Maverloom: \"CDN\" here and below means how the finished site's own files are served, which is the owner's hosting decision; libraries and fonts are still vendored locally, with no CDN script tags or remote fonts."
+    },
+    {
+      "title": "Rendering and animation performance",
+      "when": "layout thrashing, DOM size, paint and composite cost, GPU-friendly properties, 60fps, Intersection Observer",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "Rendering Performance",
+          "to": "React/Framework Optimization",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Framework and network optimisation",
+      "when": "React re-renders and memoisation, request count, API payloads, slow connections",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "React/Framework Optimization",
+          "to": "Core Web Vitals Optimization",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Core Web Vitals",
+      "when": "fixing LCP, INP or CLS against their thresholds",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "Core Web Vitals Optimization"
+        }
+      ]
+    },
+    {
+      "title": "Monitoring and verifying",
+      "when": "choosing tools and metrics, what to avoid, and confirming an optimisation worked",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "Performance Monitoring",
+          "keepHeading": true
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "from": "Verify Improvements",
+          "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "hand off to `/impeccable"
           ]
         }
       ]

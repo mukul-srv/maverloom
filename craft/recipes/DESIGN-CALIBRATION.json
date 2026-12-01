@@ -2,11 +2,11 @@
   "file": "DESIGN-CALIBRATION.md",
   "title": "Design calibration",
   "useAt": "step 1 (direction), step 4 (concept), step 5 (mockups)",
-  "siblings": "Siblings: `DESIGN-DIRECTIONS.md` offers differentiated directions; `PRODUCT-UI-AND-MODES.md` covers marketing vs product surfaces.",
+  "siblings": "Siblings: `DESIGN-DIRECTIONS.md` offers differentiated directions; `REDESIGN-PROTOCOL.md` covers the extension, preserve and overhaul modes; `PRODUCT-UI-AND-MODES.md` covers marketing vs product surfaces.",
   "sections": [
     {
       "title": "Design read and positioning questions",
-      "when": "summarising a brief before choosing tokens",
+      "when": "summarising a brief in one block before choosing tokens, and the four questions (narrative role, viewing distance, temperature, capacity) asked per artifact or screen",
       "parts": [
         {
           "skill": "web-design-engineer",
@@ -15,23 +15,11 @@
           "keepHeading": true,
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
-            ],
-            [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
-            ],
-            [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
-            ],
-            [
               "Step 2b: ",
               ""
             ],
             [
-              " Read `DESIGN-CALIBRATION\\.md` for inference bands, presets, conflicts, and the optional image-first branch\\.",
+              " Read `references/design-calibration\\.md` for inference bands, presets, conflicts, and the optional image-first branch\\.",
               " The inference bands, presets and conflicts follow below."
             ]
           ]
@@ -43,28 +31,17 @@
           "keepHeading": true,
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
-            ],
-            [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
-            ],
-            [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
-            ],
-            [
               "Step 3a: ",
               ""
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the read is written down and shown to the owner alongside the step 1 direction questions; it does not replace them."
     },
     {
       "title": "The five dials",
-      "when": "setting visual variance, motion intensity, information density, asset dependence and brand fidelity, and resolving conflicts between them",
+      "when": "setting visual variance, motion intensity, information density, asset dependence and brand fidelity from their bands; presets per kind of brief; resolving conflicts between dials; when to explore with generated images first; the completion test",
       "parts": [
         {
           "skill": "web-design-engineer",
@@ -73,7 +50,7 @@
           "from": "Design Calibration"
         }
       ],
-      "note": "In Maverloom: motion intensity maps onto the Motion dial M0 to M3 recorded in `DIRECTION.md`, and the owner decides direction at every gate."
+      "note": "In Maverloom: motion intensity maps onto the Motion dial M0 to M3 recorded in `DIRECTION.md`, and the owner decides direction at every gate. `gpt-image-2` is the source's image model; image generation costs money, so the owner is asked before any is run."
     }
   ]
 }

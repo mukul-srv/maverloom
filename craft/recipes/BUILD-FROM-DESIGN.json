@@ -2,11 +2,11 @@
   "file": "BUILD-FROM-DESIGN.md",
   "title": "Build from a design",
   "useAt": "step 7 (final build) when a Figma file or design image is the source",
-  "siblings": "Sibling: `REDESIGN-PROTOCOL.md` covers changing an existing interface.",
+  "siblings": "Siblings: `REDESIGN-PROTOCOL.md` covers changing an existing interface; `CHANGE-REVIEW.md` reviews the finished diff.",
   "sections": [
     {
       "title": "Building UI that matches a design",
-      "when": "turning a Figma frame or screenshot into code with the project's tokens and components",
+      "when": "turning a Figma frame or screenshot into code with the project's tokens and components: read the source, map values to tokens, build only what is drawn, compare, report",
       "parts": [
         {
           "skill": "build-design",
@@ -19,7 +19,7 @@
             ],
             [
               "(?<![\\w/-])figma\\.md",
-              "Reading a Figma file, below"
+              "The section Reading a Figma file below"
             ],
             [
               "`better-typography`",
@@ -63,11 +63,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: \"this skill\" is this document and \"the owning skill\" is the craft document named for that domain. The floor (AA contrast, visible focus, keyboard parity, 44px targets) is not waived by a design file: where the design breaks it, raise the conflict with the owner before building that part."
     },
     {
       "title": "Reading a Figma file",
-      "when": "getting exact values out of Figma through its MCP server",
+      "when": "getting exact values out of Figma through its MCP server: link to node, which call returns what, what to trust",
       "parts": [
         {
           "skill": "build-design",

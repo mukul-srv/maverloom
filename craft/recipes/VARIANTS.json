@@ -2,11 +2,11 @@
   "file": "VARIANTS.md",
   "title": "Variants",
   "useAt": "step 6 (feedback loop), step 7 (final build) when one piece of UI needs alternatives",
-  "siblings": "Sibling: `DESIGN-DIRECTIONS.md` covers whole-page directions.",
+  "siblings": "Siblings: `DESIGN-DIRECTIONS.md` covers whole-page directions; `INTERFACE-REVIEW.md` holds the review whose escalation triggers are the floor here.",
   "sections": [
     {
       "title": "Building variants of one piece",
-      "when": "three versions of a component that differ on one named axis, behind a picker",
+      "when": "three versions of one component that differ on one named axis, behind a picker: the axes, the floor every variant clears, scoping, building into the real page, presenting trade-offs, promoting one and deleting the rest",
       "parts": [
         {
           "skill": "variant",
@@ -19,7 +19,7 @@
             ],
             [
               "(?<![\\w/-])picker\\.md",
-              "the picker spec below"
+              "The picker section below"
             ],
             [
               "`better-typography`",
@@ -39,11 +39,11 @@
             ],
             [
               "`interface-review` and `better-interface`",
-              "`INTERFACE-REVIEW.md`"
+              "`CHANGE-REVIEW.md` and `INTERFACE-REVIEW.md`"
             ],
             [
-              "`better-interface`",
-              "the interface review in `INTERFACE-REVIEW.md`"
+              "`better-interface`'s escalation triggers",
+              "the escalation triggers of `INTERFACE-REVIEW.md`"
             ],
             [
               "`interface-review`",
@@ -60,7 +60,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: present trade-offs, never a ranking or a pick; the owner chooses."
+      "note": "In Maverloom: \"this skill\" is this document. Present trade-offs, never a ranking or a pick; the owner chooses."
     },
     {
       "title": "The picker",

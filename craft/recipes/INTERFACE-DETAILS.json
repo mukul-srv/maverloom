@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "UI polish rules",
-      "when": "radius, optical alignment, shadows vs borders, image outlines, hover gating, scroll containment, icons",
+      "when": "the working rules: concentric radius, optical alignment, shadows against borders, image outlines, hover gating on touch, scroll containment in overlays, icon stroke and state, and the pattern-to-fix table to finish on",
       "parts": [
         {
           "skill": "better-ui",
@@ -21,11 +21,11 @@
             ],
             [
               "(?<![\\w/-])surfaces\\.md",
-              "INTERFACE-DETAILS.md"
+              "Surface recipes, below"
             ],
             [
               "(?<![\\w/-])icons\\.md",
-              "INTERFACE-DETAILS.md"
+              "Icon recipes, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Surface recipes",
-      "when": "code for concentric radius, optical alignment, the shadow ring and image outlines",
+      "when": "code for concentric radius, optical alignment of icon buttons and play triangles, the layered shadow ring in light and dark, and image outlines",
       "parts": [
         {
           "skill": "better-ui",
@@ -69,7 +69,7 @@
     },
     {
       "title": "Icon recipes",
-      "when": "stroke weight, sizing, state colours, outline vs fill, RTL mirroring",
+      "when": "icon stroke against text weight, sizing, state colours from currentColor, outline against fill, drawing at render size, which icons mirror in RTL",
       "parts": [
         {
           "skill": "better-ui",

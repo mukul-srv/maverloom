@@ -1,40 +1,29 @@
 {
   "file": "DESIGN-FIRST-PROMPTING.md",
-  "title": "Design-first prompting",
+  "title": "Design-first prompting: the playbook",
   "useAt": "step 5 (mockups) and asset generation, when an image or UI model is prompted",
-  "siblings": "Sibling: `DESIGN-DIRECTIONS.md` holds image prompt templates per school.",
+  "siblings": "Siblings: `REFERENCE-BRIEFS.md` holds the prompt skeleton, the consistency rules and the questions to ask; `DESIGN-DIRECTIONS.md` holds image prompt templates per school.",
   "sections": [
     {
-      "title": "Prompt structure and rules",
-      "when": "writing a design spec prompt and iterating on it",
+      "title": "Working from references, one section at a time",
+      "when": "screenshots over descriptions, hero first, section by section, remixing a reference, guardrail lines, headline sources",
       "parts": [
-        {
-          "skill": "design-first-ui-prompting",
-          "source": "meng-to",
-          "from": "Design-First UI Prompting Skill"
-        }
-      ]
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 1\\) ", "end": "^## 3\\) ", "drop": ["^---$"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 4\\) ", "end": "^## 5\\) ", "drop": ["^---$"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 7\\) ", "end": "^## 10\\) ", "drop": ["^---$"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 13\\) ", "end": "^## 14\\) ", "drop": ["^---$"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "from": "Bottom line", "keepHeading": true }
+      ],
+      "note": "In Maverloom: Gemini 3, Superhero, Mobbin, Bento Grids, H1 Gallery and cta.gallery are the author's own tools and galleries; use the model and the research board the project has. A reference is evidence of a principle: \"remix\" and \"steal\" mean take the structure and the idea, never the pixels or the words."
     },
     {
-      "title": "Playbook",
-      "when": "the working habits behind the structure: screenshots, hero first, section by section, negative prompts, craft signals",
+      "title": "Slop tells, craft signals and patching weak images",
+      "when": "the usual generated-UI tells, icon and logo sets, replacing a bad image by hand, one type move, small details that read as craft",
       "parts": [
-        {
-          "skill": "design-first-ui-prompting",
-          "source": "meng-to",
-          "path": "ARTICLE.md",
-          "start": "^## 1\\) ",
-          "end": "^## 14\\) "
-        },
-        {
-          "skill": "design-first-ui-prompting",
-          "source": "meng-to",
-          "path": "ARTICLE.md",
-          "from": "Bottom line",
-          "keepHeading": true
-        }
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 5\\) ", "end": "^## 7\\) ", "drop": ["^---$"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "path": "ARTICLE.md", "start": "^## 10\\) ", "end": "^## 13\\) ", "drop": ["^---$"] }
       ],
-      "note": "In Maverloom: the named faces, palettes and looks above are examples. The look comes from the project's concept and the owner's profile. References are evidence of a principle; nothing is copied."
+      "note": "In Maverloom: the icon sets, image models, faces and Unicorn Studio named here are the author's picks, one option each. Icons, logos and fonts are saved into the project, never loaded from a remote API, CDN or Google Fonts link (logos: `TAILWIND-AND-LOGOS.md`); any animation follows the motion pass rules."
     }
   ]
 }
