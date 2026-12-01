@@ -2,7 +2,7 @@
   "file": "SECTIONS-LIBRARY-NAV-PROOF.md",
   "title": "Section library: assumptions, navigation, heroes, proof",
   "useAt": "step 5 (mockups), step 7 (final build): read only the recipes of the sections the plan uses",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit: class names and tokens in code type (`.wrap`, `span-5`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns); `starter.html`, `system.css`, `layout.css` and `system.js` are its page shell, stylesheets and script, and fragment names (`window`, `chat`, `doc`, `calendar`, `integrations`, `files`, `notify`, `cursor`) its ready-made interface pieces: in Maverloom these are the project's own files and hand-built pieces. Where a rule says \"dealt\" the choice is put to the owner at a gate; \"the report\" is the handover; the motion limits (one loop, nothing moved by scroll) are the source's house style and the project's motion score decides.",
   "sections": [
     {
       "title": "What every recipe assumes",
@@ -14,6 +14,34 @@
           "path": "references/sections-library.md",
           "from": "What every recipe assumes",
           "replace": [
+            [
+              "one card group's still grounds$",
+              "one card group's still grounds."
+            ],
+            [
+              "^  \\(`effects-usage\\.md`\\)\\. ",
+              "  "
+            ],
+            [
+              "becomes the client's \\(`data-ui-load` shows the kit's$",
+              "becomes the client's."
+            ],
+            [
+              "^  sample text: drafts only\\)\\. ",
+              "  "
+            ],
+            [
+              " Every timing: `motion\\.md`\\.",
+              ""
+            ],
+            [
+              "else picked with `photos\\.mjs` \\(",
+              "else picked ("
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -70,6 +98,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -87,6 +118,10 @@
           "end": "^## nav-mega",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -142,6 +177,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -158,6 +196,10 @@
           "from": "nav-mega",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -213,6 +255,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -228,6 +273,10 @@
           "from": "nav-cards",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -283,6 +332,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -298,6 +350,10 @@
           "from": "nav-centre",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -353,6 +409,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -368,6 +427,10 @@
           "from": "nav-split",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -423,6 +486,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -438,6 +504,18 @@
           "from": "Heroes",
           "replace": [
             [
+              "^section 3; paste the dealt one from `assets/layout/hero-<id>\\.html` and rewrite its words and$",
+              "section 3."
+            ],
+            [
+              "^pictures\\. What the recipes add:",
+              "What the recipes add:"
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -493,6 +571,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -509,6 +590,10 @@
           "end": "^## logo-row",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -564,6 +649,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -579,6 +667,18 @@
           "from": "logo-row",
           "replace": [
             [
+              "\\(rule 7, ",
+              "("
+            ],
+            [
+              " \\(MO-57\\)",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -634,9 +734,13 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
-      ]
+      ],
+      "note": "stylesheets never hide content: on a phone the row takes the 3-column grid, or the plan leaves it out at every width."
     },
     {
       "title": "quote-stat",
@@ -649,6 +753,10 @@
           "from": "quote-stat",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -704,6 +812,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -719,6 +830,10 @@
           "from": "customer-proof-row",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -774,6 +889,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]

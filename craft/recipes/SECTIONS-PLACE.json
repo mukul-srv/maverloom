@@ -2,7 +2,7 @@
   "file": "SECTIONS-PLACE.md",
   "title": "Sections for a place: cafes, shops, guesthouses, studios",
   "useAt": "step 4 (concept: the page plan), step 5 (mockups), step 7 (final build)",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning rules), `SECTIONS-PLANS.md` (other kinds), `SECTIONS-LAYOUT.md` (the place hero), `IMAGERY-ICONS-PERF.md` (photographs). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning rules, the parts menu), `SECTIONS-PLANS.md` (other kinds), `SECTIONS-LAYOUT.md` (the place hero, type sizes), `IMAGERY-ICONS-PERF.md` (photographs). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `.ground-brand`) are shorthand for the structure they describe (`span-N` is N of 12 columns); \"dealt\" means picked from the listed options (here chosen per direction and confirmed by the owner); a name in code type after \"fails\" or \"FAILs\" is the source checker's finding, kept as the reason for the rule; \"the report\" is the handover.",
   "sections": [
     {
       "title": "What a place page is",
@@ -15,6 +15,14 @@
           "start": "^Cafes, bars, bakeries",
           "end": "^### Plan and length",
           "replace": [
+            [
+              "^`<meta name=\"page-kind\" content=\"place\">`, place CSS under `html\\[data-type=\"place\"\\]`\\. ",
+              ""
+            ],
+            [
+              " `moments\\.mjs pick --page place` deals into its own section,",
+              " dealt into its own section,"
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -70,7 +78,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^`<html data-type=\"place\">`,$"
           ]
         }
       ],
@@ -87,6 +110,14 @@
           "from": "Plan and length",
           "replace": [
             [
+              "^- \\*\\*No client photographs \\(the draft path\\):\\*\\* `photos\\.mjs pick --trade <trade> --sections <words>$",
+              "- **No client photographs (the draft path):**"
+            ],
+            [
+              "^\\s+until it returns 8 or more \\(a cafe 8 to 12, a guesthouse 9\\)\\. ",
+              "  "
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -141,11 +172,28 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s+--draft-lead --pictures 12` lifts the 1-in-3 cap",
+            "^\\s+with photographs when it reaches 8 frames\\. `pick` deals one frame per word",
+            "^\\s+row or detail \\(`bar,bar,coffee,coffee,beans,beans`"
           ]
         }
       ],
-      "note": "stand-in frames are disclosed in the handover and recorded in the licence ledger; `photos.mjs` is the source's library tool."
+      "note": "stand-in frames are disclosed in the handover and recorded in the licence ledger. `pick`, `--place`, `photos.mjs search` and \"the library\" are the source's stand-in photograph tool: here frames come through asset sourcing (`IMAGERY-ICONS-PERF.md`), and the count of usable frames still decides the length."
     },
     {
       "title": "The parts chosen for a place",
@@ -158,6 +206,18 @@
           "from": "The deal",
           "replace": [
             [
+              "^node -e \"[^\"]*\" ",
+              ""
+            ],
+            [
+              "^```bash$",
+              "```"
+            ],
+            [
+              "\\(else the re-deal of section 2\\)",
+              "(else the re-deal in `SECTIONS-AND-CARDS.md`, The parts a template fixes)"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -212,11 +272,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
       ],
-      "note": "a menu, chosen with the owner, not dealt at random."
+      "note": "the quoted lists are the options for each part, in the order the next paragraph reads them; a menu, chosen with the owner, not dealt at random."
     },
     {
       "title": "Designed variety without effects",
@@ -229,6 +301,18 @@
           "from": "Designed variety without effects",
           "replace": [
             [
+              ", `action-repeat`\\)",
+              ")"
+            ],
+            [
+              "the nav words draw their underline$",
+              "the nav words draw their underline."
+            ],
+            [
+              "^(\\s+)\\(`motion\\.md`\\)\\. Each",
+              "$1Each"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -283,10 +367,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
-      ]
+      ],
+      "note": "the compositions are a menu: which one the offer and the place take, and the type moment, are chosen with the owner, not dealt."
     },
     {
       "title": "The sections of a place",
@@ -299,6 +396,10 @@
           "from": "The sections (1200 column, x 120 to 1320)",
           "replace": [
             [
+              " \\(`effects-creative\\.md`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -353,6 +454,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -370,6 +483,10 @@
           "from": "Order by trade",
           "replace": [
             [
+              "\\(section 4, The short page\\)",
+              "(The short page)"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -424,6 +541,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -440,6 +569,54 @@
           "from": "Look",
           "replace": [
             [
+              " `start\\.mjs deal --page place --trade <trade>` deals three palettes$",
+              " three palettes"
+            ],
+            [
+              "\\(`library/palettes\\.json`, `trades`: a cafe",
+              "(a cafe"
+            ],
+            [
+              " Take the first, then `start\\.mjs css --page place --palette <id> --type$",
+              " Take the first;"
+            ],
+            [
+              "^(\\s+)<pairing>`; the next only",
+              "$1the next only"
+            ],
+            [
+              " replace the deal: `start\\.mjs brand --bg .*$",
+              " replace the deal,"
+            ],
+            [
+              "^(\\s+)\"#\\.\\.\" --type <pairing>`, the ground from its walls, paper or shopfront \\(colours quoted: a bare `#`$",
+              "$1the ground from its walls, paper or shopfront."
+            ],
+            [
+              ", as `start\\.mjs` prints it \\(`--p-action` and its label\\)\\. A client's own colour through$",
+              ". A client's own colour:"
+            ],
+            [
+              "^(\\s+)`brand`: darken it",
+              "$1darken it"
+            ],
+            [
+              "^- \\*\\*Type:\\*\\* the first pairing `start\\.mjs deal --page place --trade <trade>` prints \\(it puts the$",
+              "- **Type:**"
+            ],
+            [
+              "^(\\s+)trade's group first\\), display 400",
+              "$1display 400"
+            ],
+            [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
+            [
+              " \\(`moments\\.md`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -494,11 +671,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s+starts a shell comment\\)\\.$"
           ]
         }
       ],
-      "note": "an example look; the palette and type come from the project's concept and the owner's profile, and motion from the Motion dial."
+      "note": "an example look; the palette and type come from the project's concept and the owner's profile, and motion from the Motion dial. What transfers: a ground and accent that answer something in the trade, the client's own colours first, one accent, one sentence of reason."
     },
     {
       "title": "The short page",
@@ -511,6 +703,42 @@
           "from": "The short page (under 8 photographs)",
           "replace": [
             [
+              "\\(`deal\\.mjs --hero statement`: the$",
+              "(the"
+            ],
+            [
+              "\\(the next frame after the hero's, its$",
+              "(the next frame after the hero's),"
+            ],
+            [
+              "^(\\s+)`<img>` as `photos\\.mjs fetch` prints it\\), its top level",
+              "$1its top level"
+            ],
+            [
+              "\\(section 1, One page\\)",
+              "(`SECTIONS-AND-CARDS.md`, One page)"
+            ],
+            [
+              "\\*\\*Re-dealt without pictures\\*\\* \\(section 2\\)",
+              "**Re-dealt without pictures** (`SECTIONS-AND-CARDS.md`, The parts a template fixes)"
+            ],
+            [
+              " \\(the gate holds `moment-none` on every page\\)",
+              ""
+            ],
+            [
+              ", dealt with `moments\\.mjs pick --page place --count 1 --fits section --photo`, and dealt$",
+              ", and never"
+            ],
+            [
+              "^(\\s+)again with `--exclude photo-chapters` when it gives `photo-chapters` \\(three",
+              "$1`photo-chapters` (three"
+            ],
+            [
+              " \\(`--fits statement`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -565,11 +793,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
       ],
-      "note": "the page CSS quoted here is written against the source's kit; keep the idea (one section holding offer and visit) and build it in the project's system."
+      "note": "the page CSS quoted here is written against the source's kit; keep the idea (one section holding offer and visit) and build it in the project's system. `picture-develops`, `word-highlight` and `photo-chapters` are the source's set-piece moments, read as the kind of moment; the one used is chosen with the owner."
     }
   ]
 }

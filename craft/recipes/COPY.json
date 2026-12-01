@@ -2,7 +2,7 @@
   "file": "COPY.md",
   "title": "Copy: the rules every page keeps, and the tells",
   "useAt": "step 4 (concept: what the page says), step 5 (mockups carry real copy), step 7 (final build), step 9 (verify: copy lint and read-aloud)",
-  "siblings": "Siblings: `COPY-VOICE.md` (fact sheet, voice card, device budget, registers), `COPY-MOVES.md` (the move for each part of the page), `COPY-INTERFACE.md` (labels, errors, empty states, confirmations). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `COPY-VOICE.md` (fact sheet, voice card, device budget, registers), `COPY-MOVES.md` (the move for each part of the page), `COPY-INTERFACE.md` (labels, errors, empty states, confirmations). Carried over from taste-skill: \"the checker\" is that skill's own page checker (read it as a check by eye; a FAIL is fixed, a WARN is fixed or kept with a reason), `copy-lint` is here `scripts/copy-lint.mjs`, which counts only part of these devices, \"the report\" is the handover, and class names in code type (`.muted`, `.socials`, `fx-map`) are that kit's names for the element they describe.",
   "sections": [
     {
       "title": "The standard",
@@ -70,6 +70,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         },
@@ -135,10 +139,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
-      ]
+      ],
+      "note": "\"where they differ\" compares this document with its siblings `COPY-VOICE.md` and `COPY-MOVES.md`."
     },
     {
       "title": "Five rules",
@@ -205,11 +214,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
       ],
-      "note": "rule 1 is the default for a client nobody knows; where the approved concept sets another headline form, the first screen still names the category and holds one hard fact."
+      "note": "rule 1 is the default for a client nobody knows; where the approved concept sets another headline form, the first screen still names the category and holds one hard fact. `system.js` in rule 5 is the source's kit script."
     },
     {
       "title": "Plain versions",
@@ -276,6 +289,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
@@ -346,6 +363,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
@@ -417,11 +438,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
       ],
-      "note": "an assumed fact is put to the owner at the next gate and every one is disclosed in the handover. The no-caption rule and the `data-assumed` markup are this source's house style and kit, kept as one option."
+      "note": "an assumed fact is put to the owner at the next gate and every one is disclosed in the handover. The no-caption rule and the `data-assumed` markup are this source's house style and kit, kept as one option. `photos.mjs credits` is the source's tool: here the credits line and list come from the licence ledger."
     },
     {
       "title": "Contacts the brief does not give",
@@ -488,11 +513,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
       ],
-      "note": "what the brief gives is printed as given; these rules cover what is missing, which is asked at the next gate and listed in the handover, never invented."
+      "note": "what the brief gives is printed as given; these rules cover what is missing, which is asked at the next gate and listed in the handover, never invented. The name search is recorded in the project notes, not in a `names.json` beside the page; the type moment `address` is described in `SECTIONS-PLACE.md`."
     },
     {
       "title": "Banned habits",
@@ -559,6 +588,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
@@ -630,6 +663,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
+            ],
+            [
+              "; its id is in brackets\\.",
+              "."
             ]
           ]
         }
@@ -700,7 +741,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "\"has\" would do$",
+              "\"has\" would do."
+            ],
+            [
+              "exclamation marks in body copy$",
+              "exclamation marks in body copy;"
+            ],
+            [
+              "^(\\s+)\\[copy-exclaim\\]; ",
+              "$1"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
+          ],
+          "drop": [
+            "^\\s+\\[copy-puffery\\]\\.$"
           ]
         }
       ]
@@ -770,6 +830,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
@@ -840,6 +904,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
             ]
           ]
         }
@@ -910,6 +978,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              " ?\\[(?:copy-[a-z-]+(?:, copy-[a-z-]+)*|action-repeat|run-on|assumed|open-now|map-link)\\]",
+              ""
+            ],
+            [
+              ": `gate\\.md`\\)",
+              ")"
             ]
           ]
         }

@@ -2,11 +2,11 @@
   "file": "CARDS.md",
   "title": "Cards: the card, its panel and the UI on it",
   "useAt": "step 5 (mockups), step 7 (final build), step 8 (card loops)",
-  "siblings": "Siblings: `SECTIONS-LIBRARY-FEATURES.md` (the sections that hold cards), `SECTIONS-AND-CARDS.md` (two boxes deep), `DIAGRAMS-AND-BACKGROUNDS.md`. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-LIBRARY-FEATURES.md` (the sections that hold cards), `SECTIONS-AND-CARDS.md` (two boxes deep, house rules), `DIAGRAMS-AND-BACKGROUNDS.md`. Carried over from taste-skill, which ships its own kit: names in code type are its classes and tokens (`.panel--inset`, `.at-corner`, `--p-h`), its UI fragments (`window`, `chat`, `diff-review`, `voice`) and its shader grounds (`grain-gradient`, `silk-folds`), kept as shorthand for the structure, the kind of UI and the kind of field they describe; `system.js`, `ui.js`, `cards.css` and `fx` are its runtime. Build the equivalent in the project's own system (`EFFECTS.md` for grounds).",
   "sections": [
     {
-      "title": "What the reference cards are",
-      "when": "first",
+      "title": "Why the reference cards look expensive",
+      "when": "what the measurements come from, and five reasons to check a card against",
       "parts": [
         {
           "skill": "taste-skill",
@@ -70,21 +70,31 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
-        }
-      ]
-    },
-    {
-      "title": "Why theirs look expensive",
-      "when": "five reasons to check a card against",
-      "parts": [
+        },
         {
           "skill": "taste-skill",
           "source": "taste-skill",
           "path": "references/cards.md",
           "from": "Why theirs look expensive",
           "replace": [
+            [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -140,6 +150,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -156,6 +178,14 @@
           "from": "The card",
           "replace": [
             [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
+            [
+              " Mark every$",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -210,7 +240,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s+frame that holds a visual or UI with `\\.frame`"
           ]
         }
       ]
@@ -280,6 +325,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -350,6 +407,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -365,6 +434,22 @@
           "path": "references/cards.md",
           "from": "The fragment on it",
           "replace": [
+            [
+              " from `assets/icons` \\(`icons\\.mjs fetch` or `scan`,$",
+              " ("
+            ],
+            [
+              " The kit's sample marks are local files in `assets/ui/icons`$",
+              ""
+            ],
+            [
+              "^\\s+`<img data-icon=\"<id>\" src=\"assets/icons/<id>\\.svg\" alt=\"\">`, and `icons\\.mjs scan --colour` fetches it; no page calls a CDN for an icon\\. ",
+              "  No page calls a CDN for an icon. "
+            ],
+            [
+              "; each `meta\\.json` has its own `place`",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -420,7 +505,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s+\\(`<img src=\"assets/ui/icons/x\\.svg\">`\\): after pasting"
           ]
         }
       ]
@@ -490,6 +590,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
@@ -506,6 +618,10 @@
           "from": "Grounds",
           "replace": [
             [
+              " \\(`effects-usage\\.md`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -560,11 +676,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
       ],
-      "note": "the sand, sky, sage and painting palettes are example dress, the violet ban is house style, and shader grounds being tech only follows the source's kinds; here the concept and the Motion dial decide."
+      "note": "the sand, sky, sage and painting palettes are example dress, the violet ban is house style, and shader grounds being tech only follows the source's kinds; here the concept and the Motion dial decide. `data-fx-seed`, `data-fx-palette` and the params are its effect library's settings."
     },
     {
       "title": "Light on a laptop GPU",
@@ -577,6 +705,22 @@
           "from": "Light on a laptop GPU",
           "replace": [
             [
+              " \\(`effects-usage\\.md`\\)",
+              ""
+            ],
+            [
+              " none after:$",
+              " none after)"
+            ],
+            [
+              "^(\\s+)`effects-creative\\.md`, Cost\\) and caps",
+              "$1and caps"
+            ],
+            [
+              " \\(`_lab/object-card\\.html`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -631,10 +775,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s+It leaves `fx\\.config\\.maxDpr` alone\\.$"
           ]
         }
-      ]
+      ],
+      "note": "the calls named are the source's runtime; what transfers: a still ground is drawn once, kept as a picture and its context freed; one live effect a page; a canvas mounts near the screen, stops off screen and in a hidden tab."
     },
     {
       "title": "Motion",
@@ -647,6 +807,26 @@
           "from": "Motion",
           "replace": [
             [
+              "; every number \\(cycle, restart, pause disc, life signs\\) is in$",
+              "."
+            ],
+            [
+              "^`motion\\.md`\\. The same rule as system\\.js, in one line: ",
+              ""
+            ],
+            [
+              "^(\\s+)same button: `ui\\.pausable\\(panel, ctrl\\)`, where `ctrl` has `pause\\(\\)` and `resume\\(\\)`\\.$",
+              "$1same button."
+            ],
+            [
+              "; every number is in `motion\\.md`, Loops inside a card's visual\\. A$",
+              ". A"
+            ],
+            [
+              "\\(house rule 5\\)",
+              "(house rule 5, `SECTIONS-AND-CARDS.md`)"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -701,11 +881,33 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ]
+          ],
+          "dropBetween": [
+            [
+              "^- With system\\.js nothing else is needed",
+              "^\\s+holds any `data-ui-loop`\\."
+            ],
+            [
+              "^- \\*\\*From the page\\*\\*:",
+              "^\\s+cycle starts, for a page that keeps a second piece in step\\."
             ]
           ]
         }
       ],
-      "note": "card loops are Motion level 1 and up; the rule that nothing moves because the page scrolled is house style. A loop still starts on its finished picture, so the card is complete with reduced motion or no script."
+      "note": "card loops are Motion level 1 and up; the rule that nothing moves because the page scrolled is house style. A loop still starts on its finished picture, so the card is complete with reduced motion or no script. The `data-ui-*` attributes are the source kit's switches for the behaviour described."
     },
     {
       "title": "Effects that are not backgrounds",
@@ -718,6 +920,14 @@
           "from": "Effects that are not backgrounds",
           "replace": [
             [
+              "centred because it is the subject;$",
+              "centred because it is the subject."
+            ],
+            [
+              "^(\\s+)how to mount, print and pause it is in `effects-objects\\.md`\\. ",
+              "$1"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -772,10 +982,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }
-      ]
+      ],
+      "note": "each bullet is an idea to build, named by the source kit's part (`slider`, `stat`, `voice`, `edge-glow`) and its options."
     },
     {
       "title": "Never",
@@ -842,6 +1065,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
           ]
         }

@@ -2,7 +2,7 @@
   "file": "SECTIONS-LAYOUT.md",
   "title": "Section layout: screens, heroes, edges, the type ladder",
   "useAt": "step 5 (mockups), step 7 (final build), step 9 (verify at 1440, 1024, 768, 390)",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-SYSTEM.md` (tokens, buttons, nav, forms), `TYPE-AND-COLOUR.md`, the `LAYOUT-*.md` archetypes. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning, house rules), `SECTIONS-PLANS.md` (plans by kind), `SECTIONS-SYSTEM.md` (tokens, buttons, nav, forms), `TYPOGRAPHY.md`, the `LAYOUT-*.md` archetypes. Siblings cite this document by the source's section numbers: 2 One section per screen, 3 The hero (with the hero table and the place hero), 4 Equal edges and the grid, 5 Type ladder and weights. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `--h`, `.g2`) are shorthand for the structure they describe (`span-N` is N of 12 columns); \"dealt\" means picked from the listed options (here chosen per direction and confirmed by the owner); \"the judges\" are the source's reviewers, who look at one screen-height screenshot (a \"tile\") at a time, and a name in code type after \"fails\" or \"FAIL\" is its checker's finding.",
   "sections": [
     {
       "title": "What the good sites do",
@@ -85,6 +85,18 @@
           "from": "2. One section per screen",
           "replace": [
             [
+              "^fails a section that is not one or two screens at the tablet too \\(the default runs 1440, 768 and 390; this adds 820\\)\\. ",
+              ""
+            ],
+            [
+              ", `moments\\.md`\\)",
+              ")"
+            ],
+            [
+              ", `scenes\\.md`, Its height\\)",
+              ")"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,6 +152,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^Run `consistency\\.mjs` with"
           ]
         }
       ],
@@ -214,10 +229,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "a hero of exactly one screen and what is tech only are the source's house style, one option; the rules on the fold, the first screen at tablet widths and the picture being the work transfer."
     },
     {
-      "title": "The eleven heroes",
+      "title": "The hero compositions",
       "when": "choosing a hero composition",
       "parts": [
         {
@@ -229,9 +245,33 @@
             [
               "^\\s*```bash",
               "^\\s*```\\s*$"
+            ],
+            [
+              "^`--type` is the page type",
+              "^full-width stage, its widest view"
+            ],
+            [
+              "^It prints the hero \\(its demo",
+              "^and credit line \\(which names"
             ]
           ],
           "replace": [
+            [
+              "^pages; a place never deals \\(the place hero below\\):$",
+              "pages; a place never deals (the place hero below)."
+            ],
+            [
+              "^Product\\)\\. A product page is dealt only",
+              "A product page is dealt only"
+            ],
+            [
+              "^`hero-place\\.html`'s latte close-up is a demo, never the place hero\\. ",
+              ""
+            ],
+            [
+              "^\\(`heroes\\.json`\\) and one motion",
+              "and one motion"
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -291,7 +331,7 @@
           ]
         }
       ],
-      "note": "the table is a menu of compositions; the direction picks one and the owner confirms it, nothing is dealt at random."
+      "note": "the table is a menu of compositions (ten, and the place hero in the next section makes eleven); the direction picks one and the owner confirms it, nothing is dealt at random. Which hero suits a game or a product with no photographs: `SECTIONS-PLANS.md`."
     },
     {
       "title": "The place hero",
@@ -303,6 +343,10 @@
           "path": "references/layout-v4.md",
           "from": "The place hero",
           "replace": [
+            [
+              " \\(`motion\\.md`, The hero's entrance\\)",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -361,7 +405,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "a photograph with nothing on it and the pixel positions on a 1200 column are the source's house style for a place, one option; `data-phone-fill` and `photos.mjs` are its kit's way of giving the phone crop the room the words leave."
     },
     {
       "title": "Equal edges and the grid",
@@ -445,6 +490,14 @@
           "from": "5. Type",
           "replace": [
             [
+              ", as start\\.mjs prints it",
+              ""
+            ],
+            [
+              "; each hero's own token in `heroes\\.json`\\)",
+              ")"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -500,10 +553,16 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "dropBetween": [
+            [
+              "^- \\*\\*Dealt, never picked:\\*\\*",
+              "^\\s+never loaded\\)\\.$"
+            ]
           ]
         }
       ],
-      "note": "the banned faces and the display weight cap are house style, and `start.mjs` and its dealt pairings are the source's kit: the faces come from the project's concept and the owner's profile. The ladder numbers, the 1.3x step and the 62-character line transfer."
+      "note": "the banned faces and the display weight cap are house style: the faces come from the project's concept and the owner's profile, vendored locally. The ladder numbers, the 1.3x step and the 62-character line transfer."
     }
   ]
 }

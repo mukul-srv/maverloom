@@ -2,7 +2,7 @@
   "file": "COPY-VOICE.md",
   "title": "Copy voice: fact sheet, voice card, device budget, registers",
   "useAt": "step 1 (intake: the facts to ask for), step 4 (concept: the voice card), step 5 and 7 (writing), step 9 (the checks)",
-  "siblings": "Siblings: `COPY.md` (the rules and the tells), `COPY-MOVES.md` (the move for each part), `COPY-INTERFACE.md` (interface strings). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `COPY.md` (the rules and the tells), `COPY-MOVES.md` (the move for each part), `COPY-INTERFACE.md` (interface strings). Carried over from taste-skill: `copy-lint` is here `scripts/copy-lint.mjs`, which counts only part of these devices (a FAIL is fixed, a WARN is fixed or kept with a reason), and \"the report\" is the handover.",
   "sections": [
     {
       "title": "Why model copy reads as model copy",
@@ -210,10 +210,19 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "copy-registers\\.md 2",
+              "register 2 below"
+            ],
+            [
+              "copy\\.md's rules",
+              "`COPY.md`'s rules"
             ]
           ]
         }
-      ]
+      ],
+      "note": "\"the plan (step 3)\" is the source's step: here the card is written into the concept at step 4."
     },
     {
       "title": "3. Shape from the reader's questions",
@@ -490,11 +499,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`node <skill>/scripts/copy-lint\\.mjs index\\.html --kind <kind>`",
+              "`node scripts/copy-lint.mjs <file or folder>`"
             ]
           ]
         }
       ],
-      "note": "`copy-lint.mjs` and the gate are the source's scripts; Maverloom runs its own copy lint at step 9 and the same six checks by reading."
+      "note": "the source's \"step 6, before the gate\" is step 9 here. Maverloom's lint counts only part of the device budget, so finish check 1 and do checks 2 to 6 by reading."
     },
     {
       "title": "Choosing a register",

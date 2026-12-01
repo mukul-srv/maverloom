@@ -2,7 +2,7 @@
   "file": "SECTIONS-LIBRARY-CONTENT.md",
   "title": "Section library: photographs, people, lists and content sections",
   "useAt": "step 5 (mockups), step 7 (final build): read only the recipes of the sections the plan uses",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit: class names and tokens in code type (`.wrap`, `span-5`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns); `starter.html`, `system.css`, `layout.css` and `system.js` are its page shell, stylesheets and script, and fragment names (`window`, `chat`, `doc`, `calendar`, `integrations`, `files`, `notify`, `cursor`) its ready-made interface pieces: in Maverloom these are the project's own files and hand-built pieces. Where a rule says \"dealt\" the choice is put to the owner at a gate; \"the report\" is the handover; the motion limits (one loop, nothing moved by scroll) are the source's house style and the project's motion score decides.",
   "sections": [
     {
       "title": "photo-band",
@@ -14,6 +14,10 @@
           "path": "references/sections-library.md",
           "from": "photo-band",
           "replace": [
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -69,7 +73,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -85,6 +96,10 @@
           "from": "photo-pair",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -139,7 +154,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -155,6 +177,10 @@
           "from": "line-up",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -209,7 +235,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -225,6 +258,10 @@
           "from": "rooms-list",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -279,7 +316,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -295,6 +339,10 @@
           "from": "services-list",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -349,7 +397,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -365,6 +420,10 @@
           "from": "peek-list",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -419,7 +478,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -435,6 +501,10 @@
           "from": "people-row",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -489,7 +559,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -505,6 +582,14 @@
           "from": "integrations-grid",
           "replace": [
             [
+              "Icons from `icons\\.mjs fetch` in",
+              "Icons in"
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -559,7 +644,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -575,6 +667,18 @@
           "from": "calendar-frame",
           "replace": [
             [
+              " rows, as$",
+              " rows;"
+            ],
+            [
+              "^the calendar's `meta\\.json` says; ",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -629,7 +733,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -645,6 +756,10 @@
           "from": "timeline-rail",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -699,7 +814,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -715,6 +837,10 @@
           "from": "menu-in-type",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -769,7 +895,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -785,6 +918,14 @@
           "from": "visit-map",
           "replace": [
             [
+              "^\\(`effects-creative\\.md`\\) ",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -839,7 +980,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -855,6 +1003,10 @@
           "from": "booking-form",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -909,7 +1061,14 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -925,6 +1084,38 @@
           "from": "client-slots",
           "replace": [
             [
+              "`photos\\.mjs search`, ",
+              ""
+            ],
+            [
+              "`make-posters\\.mjs --grounds dark`: ",
+              ""
+            ],
+            [
+              ": the `\\.frame` is a centring flex box, but system\\.css's rule .*$",
+              ";"
+            ],
+            [
+              "^to a corner; page CSS `\\.frame > \\.ly-play \\{ left: auto; bottom: auto \\}` centres it; ",
+              ""
+            ],
+            [
+              "button \\(`motion\\.md`\\),",
+              "button,"
+            ],
+            [
+              " When the brief asks for 3D, each frame instead holds one job scene of the$",
+              ""
+            ],
+            [
+              "^white\\), a still, never `data-product-fill` over 1 \\(in testing the frame drew empty\\)\\. ",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -979,7 +1170,18 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-AND-CARDS\\.md` section 1",
+              "`SECTIONS-AND-CARDS.md` (Plan in screens)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^control `position: relative`, so `\\.ly-play`'s",
+            "^world spec, the frame itself the",
+            "^`\\.frame\\.slot\\[data-product\\] \\{",
+            "^`layout\\.css` clears a `\\.frame\\[data-product\\]`'s ground"
           ]
         }
       ],

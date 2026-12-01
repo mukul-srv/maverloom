@@ -2,7 +2,7 @@
   "file": "IMAGERY-ICONS-PERF.md",
   "title": "Imagery, icons and performance",
   "useAt": "step 3 (research: what assets exist), step 5 (mockups), step 7 (final build), step 9 (verify: budgets, every visual renders)",
-  "siblings": "Siblings: `DIAGRAMS-AND-BACKGROUNDS.md`, `SECTIONS-PLACE.md` (photograph compositions), `SECTIONS-LIBRARY-CONTENT.md` (client slots). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `DIAGRAMS-AND-BACKGROUNDS.md`, `SECTIONS-PLACE.md` (photograph compositions), `SECTIONS-LIBRARY-CONTENT.md` (client slots). Carried over from taste-skill, which ships its own photograph and icon library and its own checker: \"the library\" is that vetted set (in Maverloom, the asset scout's licensed finds), \"dealt\" means chosen (here put to the owner at a gate), \"the report\" is the handover, and class names and `data-*` attributes in code type are the source's markup, kept as shorthand; \"Recipe 3\" is the place hero (`SECTIONS-LAYOUT.md`, The place hero).",
   "sections": [
     {
       "title": "What leads on which page",
@@ -16,6 +16,14 @@
           "end": "^## Where pictures come from",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -70,14 +78,29 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
     },
     {
       "title": "Picture sources and slot rules",
-      "when": "client photographs, library frames as detail slots, stand-ins, the shot list",
+      "when": "client photographs, library frames as detail slots, stand-ins, `data-source` labels, the shot list",
       "parts": [
         {
           "skill": "taste-skill",
@@ -86,6 +109,90 @@
           "from": "Where pictures come from (PH-01, PH-02, PH-05)",
           "replace": [
             [
+              "\\*\\*The library\\*\\* \\(`scripts/photos\\.mjs`\\):",
+              "**The library**:"
+            ],
+            [
+              " `pick` deals exactly that by default and prints the cap with the deal;$",
+              ""
+            ],
+            [
+              "^   workshop by its craft \\(smith 4, instrument 1, weaving 0, letterpress 0\\)\\. ",
+              "   "
+            ],
+            [
+              "\\(`photos\\.mjs search`, Live search below\\)",
+              "(Live search below)"
+            ],
+            [
+              "listed in the report; `fetch` prints$",
+              "listed in the report:"
+            ],
+            [
+              " \\(`effects-objects\\.md`,$",
+              "."
+            ],
+            [
+              "^   Product renders\\)\\. ",
+              "   "
+            ],
+            [
+              "\\*\\*The draft path \\(a place with no client photographs\\):\\*\\* `pick --trade <trade> --sections <words> --draft-lead$",
+              "**The draft path (a place with no client photographs)**"
+            ],
+            [
+              "^--pictures 12` lifts the 1-in-3 cap\\. `pick` deals one frame per word, so repeat a word for each row or detail$",
+              "lifts the 1-in-3 cap."
+            ],
+            [
+              "^reaches 8 to 12, a guesthouse 9 detail frames\\. ",
+              ""
+            ],
+            [
+              "leads with photographs \\(house$",
+              "leads with photographs,"
+            ],
+            [
+              "^rule 6\\), the compact page at 8 to 12 frames\\. The hero is the lead `pick` returns \\(a$",
+              "the compact page at 8 to 12 frames."
+            ],
+            [
+              "^cafe's bar\\)\\. A place whose trade",
+              "A place whose trade"
+            ],
+            [
+              "^names as `--place \"<region>\"` \\(or the brief itself, `--brief BRIEF\\.md`, which reads the region from it\\) and leads",
+              "names and leads"
+            ],
+            [
+              "a live search \\(`search --trade <trade>`, below\\)",
+              "a live search (below)"
+            ],
+            [
+              "\\(PH-07: ",
+              "("
+            ],
+            [
+              "\\*\\*A hero\\*\\* \\(`--draft-lead`\\):",
+              "**A hero**:"
+            ],
+            [
+              "\\*\\*The land around a place\\*\\* \\(`--place \"<region>\"`\\):",
+              "**The land around a place**:"
+            ],
+            [
+              " `--own-land` adds the land sections",
+              " Add the land sections"
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,11 +247,33 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^\\(`bar,bar,coffee,coffee,beans,beans`"
+          ],
+          "dropBetween": [
+            [
+              "^   the draft path below lifts both limits\\.$",
+              "^   frames as they hold: wine 0"
             ]
           ]
         }
       ],
-      "note": "stand-ins are always disclosed in the handover, and every asset goes through the licence ledger with its source, licence and attribution; `photos.mjs` and its library are the source's tool, not shipped here."
+      "note": "stand-ins are always disclosed in the handover, and every asset goes through the licence ledger with its source, licence and attribution; `pick` is the source's library picker, not shipped here: the asset scout's licensed finds stand in for the library."
     },
     {
       "title": "A product without photographs",
@@ -157,6 +286,34 @@
           "from": "A product without photographs (PH-04)",
           "replace": [
             [
+              " `pick --product-without-photos` \\(or a maker's, brand's or company's word: \"backpack$",
+              ""
+            ],
+            [
+              "^brand\", \"electric scooter\"\\) says so and prints the search\\. ",
+              ""
+            ],
+            [
+              " from `photos\\.mjs search \"<the thing in plain words>\"`:",
+              ":"
+            ],
+            [
+              "^\\(`effects-objects\\.md`, Product renders\\) ",
+              ""
+            ],
+            [
+              " \\(`--trade \"bike shop\"`\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -211,7 +368,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -228,6 +400,30 @@
           "from": "Live search (stand-ins for what the library lacks)",
           "replace": [
             [
+              "^`photos\\.mjs search` asks",
+              "A live search asks"
+            ],
+            [
+              "one file of a series\\) and keeps the$",
+              "one file of a series)."
+            ],
+            [
+              "^library ids\\. With `--trade` and no words it runs the trade's own search words:",
+              "The trade's own search words:"
+            ],
+            [
+              " `--count`, `--min 1200` for a row picture,$",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -282,7 +478,24 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^results in `\\.taste-skill/found\\.json` under `--out`",
+            "^`--orientation portrait`\\.$"
           ]
         }
       ],
@@ -299,6 +512,22 @@
           "from": "Place them",
           "replace": [
             [
+              " For product, service and software `pick` prints `words:` from the photograph's calm side; for a place it$",
+              ""
+            ],
+            [
+              "^  prints \"under it on the ground\"\\. ",
+              "  "
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -353,14 +582,29 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
     },
     {
       "title": "Show them",
-      "when": "srcset, sizes, lazy loading, hover, corners; `data-source` and `data-subject` metadata",
+      "when": "srcset and sizes, lazy loading, visible from the first paint, no effects on photographs, hover, corners",
       "parts": [
         {
           "skill": "taste-skill",
@@ -369,6 +613,42 @@
           "from": "Show them",
           "replace": [
             [
+              "^- A hero \\(`--hero id`\\):",
+              "- A hero:"
+            ],
+            [
+              "\\(needs `ffmpeg`; subject inside the middle 342 px via the frame's `focus`;$",
+              "(subject inside the middle 342 px)."
+            ],
+            [
+              "^  without `ffmpeg` the img's sizes get a phone term that covers the same 4:5 box\\)\\. ",
+              "  "
+            ],
+            [
+              " and FAILs `photo-upscale`",
+              ""
+            ],
+            [
+              " `--big id` adds the largest file to a full-bleed band only when it is within the 250 KB cap; `--lqip` puts the$",
+              ""
+            ],
+            [
+              " \\(PH-25, one wording with `motion\\.md`\\)",
+              ""
+            ],
+            [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -423,6 +703,28 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^  picture's 24px colours behind it\\.$"
+          ],
+          "dropBetween": [
+            [
+              "^- Paste the `<img>` fetch prints",
+              "^  retina desktop\\. Another reason to replace it with the client's own\\.$"
             ]
           ]
         }
@@ -440,6 +742,38 @@
           "from": "Credits and words (PH-38, CO-22)",
           "replace": [
             [
+              " `photos\\.mjs credits --out \\.`$",
+              ""
+            ],
+            [
+              "^prints the line, \"Photographs",
+              "The line: \"Photographs"
+            ],
+            [
+              ": `--write` makes `credits\\.html` in the site's legal-page shell, `--href <page>` points the line elsewhere\\.",
+              "."
+            ],
+            [
+              " \\(`--adapted id`\\)",
+              ""
+            ],
+            [
+              " `--text`$",
+              ""
+            ],
+            [
+              "^prints the same line and list as plain text for a report\\. ",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -494,7 +828,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -511,6 +860,14 @@
           "from": "Never",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -565,6 +922,27 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
+          ],
+          "dropBetween": [
+            [
+              "^- The library's frames repeated across builds",
+              "^  folders set `TASTE_SKILL_RECENT`"
             ]
           ]
         }
@@ -582,6 +960,14 @@
           "end": "^`scripts/icons\\.mjs`",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -636,7 +1022,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -652,6 +1053,22 @@
           "from": "Where they come from",
           "replace": [
             [
+              " \\(`apps --tag gaming`\\)",
+              ""
+            ],
+            [
+              " A press-kit download is not a path this skill takes\\. `brands:` ids now fail with a message that says so\\.",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -706,7 +1123,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -723,6 +1155,38 @@
           "from": "Which one",
           "replace": [
             [
+              "One-colour \\(`--mono`\\) is",
+              "One-colour is"
+            ],
+            [
+              "print it with `--tile`, which gives it a wide tile\\.",
+              "a wide tile."
+            ],
+            [
+              "`check` prints it; ",
+              ""
+            ],
+            [
+              ": `fetch` or `scan` it with `--colour` \\(without it the mark$",
+              " (without it the mark"
+            ],
+            [
+              "; `--mono` only for a row",
+              "; one colour only for a row"
+            ],
+            [
+              " `--mono` prints it in one colour\\.",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -777,11 +1241,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
-      "note": "the violet ban is house style and never recolours a third-party logo either way."
+      "note": "the violet ban is house style and never recolours a third-party logo either way; `ic-ink`, `ic-wide` and `[violet]` are the source's class names and flag."
     },
     {
       "title": "How icons sit",
@@ -794,6 +1273,18 @@
           "from": "How they sit",
           "replace": [
             [
+              "^`\\.ic-point` a glyph with a short text\\. (Sizes .* Nothing animates\\.) `assets/icons/demo\\.html`$",
+              "$1"
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -848,10 +1339,30 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^Link `assets/icons/icon\\.css` after system\\.css",
+            "^ground, so every colour reads\\); `\\.ic-row` a list row",
+            "^tiles; `\\.ic-grid--mosaic` with `\\.ic-cell`",
+            "^shows the mosaic, the file cards, all 458 tools by kind"
           ]
         }
-      ]
+      ],
+      "note": "`fetch` is the source's icon tool and the `ic-*` names its classes: crop and size marks by hand to the same proportions."
     },
     {
       "title": "Reading performance numbers",
@@ -865,6 +1376,14 @@
           "end": "^\\| Check",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -919,14 +1438,30 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
-      ]
+      ],
+      "note": "these lines describe the source's own headless performance check; they hold for any headless timing taken at step 9."
     },
     {
       "title": "The budget table",
-      "when": "the WARN and FAIL thresholds",
+      "when": "the budgets a page is held to",
       "parts": [
         {
           "skill": "taste-skill",
@@ -936,6 +1471,18 @@
           "end": "^## Every visual renders",
           "replace": [
             [
+              " \"Never mounted\" counts entry files only .*$",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -990,10 +1537,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
-      ]
+      ],
+      "note": "WARN and FAIL are the source checker's two levels: at step 9 read WARN as look again and FAIL as fix before the gate."
     },
     {
       "title": "Every visual renders",
@@ -1006,6 +1569,22 @@
           "from": "Every visual renders",
           "replace": [
             [
+              " \\(house rule 2\\)",
+              ""
+            ],
+            [
+              "; `consistency\\.mjs` `empty-visual` and `gl-fallback` find the rest, system\\.js outlines a failed visual in red, `shoot\\.mjs` names pictures still loading\\.",
+              "."
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -1060,7 +1639,22 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -1076,6 +1670,30 @@
           "from": "Usual fixes",
           "replace": [
             [
+              ": `motion\\.md`\\)",
+              ")"
+            ],
+            [
+              " \\(`effects-usage\\.md`\\)\\. After any shader change, `lint-glsl\\.mjs` in `assets/objects/_print-core` and `_scenes` must exit 0\\.",
+              "."
+            ],
+            [
+              "; perf\\.mjs warns above four\\)",
+              ")"
+            ],
+            [
+              " \\(the tech moments read the scroll as `motion\\.md` says\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
+              " \\(PH-[0-9]+(, PH-[0-9]+)*\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -1130,7 +1748,23 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^- \\*\\*Ready flag\\.\\*\\*"
           ]
         }
       ],

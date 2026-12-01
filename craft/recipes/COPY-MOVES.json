@@ -2,11 +2,11 @@
   "file": "COPY-MOVES.md",
   "title": "Copy moves: the move for each part of the page",
   "useAt": "step 5 (mockup copy), step 7 (final build copy)",
-  "siblings": "Siblings: `COPY.md` (the rules these moves stay inside), `COPY-VOICE.md` (voice and registers), `COPY-INTERFACE.md` (interface strings). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `COPY.md` (the rules these moves stay inside), `COPY-VOICE.md` (voice and registers), `COPY-INTERFACE.md` (interface strings). Carried over from taste-skill: \"a tasteskill page\" is a page built to the rules of `COPY.md`.",
   "sections": [
     {
       "title": "How to use the moves",
-      "when": "first",
+      "when": "before taking any move below",
       "parts": [
         {
           "skill": "taste-skill",

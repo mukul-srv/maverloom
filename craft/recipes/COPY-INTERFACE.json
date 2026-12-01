@@ -2,7 +2,7 @@
   "file": "COPY-INTERFACE.md",
   "title": "Interface copy: labels, errors, empty states, confirmations",
   "useAt": "step 7 (final build: every state has its words), step 9 (verify)",
-  "siblings": "Siblings: `COPY.md`, `COPY-VOICE.md` and `COPY-MOVES.md` cover marketing-page copy. Names such as `better-accessibility`, `better-typography`, `better-colors` and `/impeccable polish` are sibling upstream skills; their subjects are in the other craft documents.",
+  "siblings": "Siblings: `COPY.md`, `COPY-VOICE.md` and `COPY-MOVES.md` cover marketing-page copy.",
   "sections": [
     {
       "title": "Scope and brand voice",
@@ -13,7 +13,17 @@
           "source": "jakub-krehel",
           "path": "SKILL.md",
           "start": "^A deliberate brand voice",
-          "end": "^How copy renders"
+          "end": "^How copy renders",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -25,7 +35,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Inventory the existing strings first"
+          "from": "Inventory the existing strings first",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -61,7 +81,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "One voice, one vocabulary"
+          "from": "One voice, one vocabulary",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -73,7 +103,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Address the reader directly"
+          "from": "Address the reader directly",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -85,7 +125,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Plain words over clever ones"
+          "from": "Plain words over clever ones",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -97,21 +147,55 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Build strings whole"
+          "from": "Build strings whole",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              " Recipes are in patterns\\.md under \\[plurals\\]\\(patterns\\.md#plurals-and-placeholders\\) and \\[locale formatting\\]\\(patterns\\.md#locale-formatting\\)\\.",
+              ""
+            ]
+          ]
         },
         {
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "patterns.md",
           "from": "Plurals and placeholders",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         },
         {
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "patterns.md",
           "from": "Locale formatting",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -123,7 +207,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Verb-first buttons"
+          "from": "Verb-first buttons",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -135,7 +229,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Links describe their destination"
+          "from": "Links describe their destination",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -147,7 +251,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "One capitalization policy"
+          "from": "One capitalization policy",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -159,7 +273,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Settings describe the ON state"
+          "from": "Settings describe the ON state",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -178,7 +302,17 @@
           "source": "jakub-krehel",
           "path": "SKILL.md",
           "from": "Placeholders show an example",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -190,7 +324,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Errors say how to fix, next to where it broke"
+          "from": "Errors say how to fix, next to where it broke",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         },
         {
           "skill": "impeccable",
@@ -209,14 +353,38 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Undo beats confirmation"
+          "from": "Undo beats confirmation",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "\\[patterns\\.md\\]\\(patterns\\.md#destructive-flows\\)",
+              "the table below"
+            ]
+          ]
         },
         {
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "patterns.md",
           "from": "Destructive flows",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -228,7 +396,21 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Empty states point forward"
+          "from": "Empty states point forward",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "\\[patterns\\.md\\]\\(patterns\\.md#status-copy\\)",
+              "the status copy table below"
+            ]
+          ]
         },
         {
           "skill": "impeccable",
@@ -242,7 +424,17 @@
           "source": "jakub-krehel",
           "path": "patterns.md",
           "from": "Status copy",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ],
       "note": "the utility classes in the example are that source's dress, not a palette to reuse."
@@ -279,7 +471,17 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Before you finish"
+          "from": "Before you finish",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
       ]
     },
@@ -306,15 +508,39 @@
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "SKILL.md",
-          "from": "Reporting"
+          "from": "Reporting",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ],
+          "drop": [
+            "^A standalone review takes its severity ladder"
+          ]
         },
         {
           "skill": "better-writing",
           "source": "jakub-krehel",
           "path": "reporting.md",
-          "start": "^\\*\\*Severity"
+          "start": "^\\*\\*Severity",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "`Block` and `Approve` are the reviewer's recommendation; the owner decides at the gate."
     }
   ]
 }

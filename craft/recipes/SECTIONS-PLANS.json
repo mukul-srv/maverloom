@@ -2,7 +2,7 @@
   "file": "SECTIONS-PLANS.md",
   "title": "Section plans by kind of page",
   "useAt": "step 4 (concept: the page plan), step 5 (mockups), step 7 (final build)",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning rules and the parts menu), `SECTIONS-PLACE.md` (the place plan), `SECTIONS-LIBRARY-*.md` (each section's recipe). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning rules, house rules and the parts menu), `SECTIONS-PLACE.md` (the place plan and the five photograph compositions), `SECTIONS-LIBRARY-*.md` (each section's recipe). Carried over from taste-skill, which ships its own kit: section ids and class names in code type (`app-frame`, `features-2x2`, `.wrap`) are its section recipes and classes, shorthand for the structure they describe; each kind's `Nav ... · footer ... · close ... · rhythm ... · buttons ...` line lists the options for the parts in `SECTIONS-AND-CARDS.md`; \"dealt\" means picked from those options (here chosen per direction and confirmed by the owner); \"the report\" is the handover. `effects-objects.md` is a taste-skill file not carried here.",
   "sections": [
     {
       "title": "How to read the plans",
@@ -87,6 +87,10 @@
           "end": "^\\*\\*Gaming\\*\\*",
           "replace": [
             [
+              " The effect, moments and scene as `effects-usage\\.md` deals them\\.",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -158,6 +162,38 @@
           "end": "^\\*\\*Product\\.\\*\\*",
           "replace": [
             [
+              "\\(section 1,( |$)",
+              "(`SECTIONS-AND-CARDS.md`,$1"
+            ],
+            [
+              "`photos\\.mjs search (\"[^\"]*\")`",
+              "$1"
+            ],
+            [
+              " \\(`effects-objects\\.md`, Product renders\\)",
+              ""
+            ],
+            [
+              "^(\\s*)\\(`effects-objects\\.md`, Product renders\\) ",
+              "$1"
+            ],
+            [
+              " Deal the hero with$",
+              ""
+            ],
+            [
+              ", and deal `deal\\.mjs --type software --kind gaming --has$",
+              ":"
+            ],
+            [
+              "^(\\s+)setting`: it prints the `photo` hero,",
+              "$1the `photo` hero,"
+            ],
+            [
+              " \\(`icons\\.mjs apps --tag gaming`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -213,9 +249,13 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s+`deal\\.mjs --type software --kind gaming --has film,photo` when the art is supplied\\.$"
           ]
         }
-      ]
+      ],
+      "note": "that a game takes no UI fragments and that an effect never stands in for key art is the source's reading of the kind; stand-in photographs are disclosed in the handover and go through the licence ledger."
     },
     {
       "title": "Product",
@@ -228,6 +268,66 @@
           "start": "^\\*\\*Product\\.\\*\\*",
           "end": "^\\*\\*Service\\*\\*",
           "replace": [
+            [
+              " `photos\\.mjs pick --product-without-photos`$",
+              " a search for"
+            ],
+            [
+              "^(\\s+)prints the search, and `photos\\.mjs search \"<the thing in plain words>\"` \\(a cargo",
+              "$1the thing in plain words (a cargo"
+            ],
+            [
+              "\\(section 1,( |$)",
+              "(`SECTIONS-AND-CARDS.md`,$1"
+            ],
+            [
+              " \\(`effects-objects\\.md`, Product renders\\)",
+              ""
+            ],
+            [
+              "^(\\s*)\\(`effects-objects\\.md`, Product renders\\) ",
+              "$1"
+            ],
+            [
+              " \\(`layout\\.css` 3b\\)",
+              ""
+            ],
+            [
+              "from section 4's five",
+              "from `SECTIONS-PLACE.md`'s five"
+            ],
+            [
+              " The motion layer does it \\(`motion\\.md`,$",
+              ""
+            ],
+            [
+              "^(\\s+)Button\\); no page CSS sets a `\\.btn`'s `transform` or `transition`\\. ",
+              "$1"
+            ],
+            [
+              " Deal the$",
+              ""
+            ],
+            [
+              "^(\\s+)hero with `deal\\.mjs --type product --has photo` \\(hardware adds `--kind tech`\\)\\. ",
+              "$1"
+            ],
+            [
+              ", its posters made with `make-posters\\.mjs`, mounted on the `product` stage$",
+              ", mounted on the `product` stage,"
+            ],
+            [
+              "^(\\s+)\\(`deal\\.mjs --type product --has object`\\), each section a different view \\(`effects-objects\\.md`,$",
+              "$1each section a different view."
+            ],
+            [
+              "^(\\s+)Views\\)\\. Stills by default",
+              "$1Stills by default"
+            ],
+            [
+              "\\(house rule 1\\)",
+              "(house rule 1, `SECTIONS-AND-CARDS.md`)"
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -287,7 +387,7 @@
           ]
         }
       ],
-      "note": "stand-in photographs are always disclosed in the handover and go through the licence ledger; the render helper, `photos.mjs` and `deal.mjs` are the source's kit."
+      "note": "stand-in photographs are always disclosed in the handover and go through the licence ledger; `layout.css`, `auto.js`, `effects-objects.md` and the product-render helper are the source's kit. \"Rule 1\" to \"rule 7\" are the numbered points of this section."
     },
     {
       "title": "Service",
@@ -371,6 +471,46 @@
           "from": "Page plans",
           "replace": [
             [
+              "`photos\\.mjs search (\"[^\"]*\")`",
+              "Searches for $1"
+            ],
+            [
+              " \\(`effects-objects\\.md`, Product renders\\)",
+              ""
+            ],
+            [
+              "^(\\s*)\\(`effects-objects\\.md`, Product renders\\) ",
+              "$1"
+            ],
+            [
+              " Yours comes from the dealers, so the same kind looks different$",
+              ""
+            ],
+            [
+              "^every time\\. Neighbours",
+              "Neighbours"
+            ],
+            [
+              " \\(`deal\\.mjs --type product --has$",
+              ""
+            ],
+            [
+              "^photo`\\) holds the lamp whole",
+              "holds the lamp whole"
+            ],
+            [
+              "Dealt `deal\\.mjs --type software --kind gaming --has setting`: hero$",
+              "Dealt: hero"
+            ],
+            [
+              "Epic Games marks,$",
+              "Epic Games marks;"
+            ],
+            [
+              "^`icons\\.mjs apps --tag gaming`; ",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -429,7 +569,7 @@
           ]
         }
       ],
-      "note": "worked examples of the source's random deal, to show how the rules combine; the names, palettes and dealt parts are examples."
+      "note": "worked examples to show how the rules combine; the names, palettes and \"dealt\" parts are examples of one choice per part, made here with the owner."
     }
   ]
 }

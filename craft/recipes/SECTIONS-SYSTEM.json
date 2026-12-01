@@ -2,7 +2,7 @@
   "file": "SECTIONS-SYSTEM.md",
   "title": "One system per page: tokens, type, colour, buttons, nav, forms, access, head",
   "useAt": "step 5 (mockups), step 7 (final build: tokens and components), step 9 (verify)",
-  "siblings": "Siblings: `SECTIONS-LAYOUT.md` (section heights, grid, type sizes), `TYPE-AND-COLOUR.md`, `CARDS.md`. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-LAYOUT.md` (section heights, grid, type sizes), `TYPOGRAPHY.md`, `COLOUR.md`, `CARDS.md`. Carried over from taste-skill, which ships its own kit: class names and tokens in code type (`.wrap`, `span-5`, `--padt`) are shorthand for the structure they describe (`span-N` is N of 12 columns); `system.css`, `system.js` and `starter.html` are its stylesheet, script and page shell, standing for the project's own; where a rule says \"dealt\" the choice is put to the owner at a gate, and \"the report\" is the handover.",
   "sections": [
     {
       "title": "One strict system",
@@ -15,6 +15,14 @@
           "start": "^One system for the whole page",
           "end": "^## Base",
           "replace": [
+            [
+              " Every hover$",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -70,7 +78,27 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^and loop number: `motion\\.md`\\.$"
           ]
         }
       ]
@@ -86,6 +114,10 @@
           "from": "Base",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,7 +172,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -156,6 +207,10 @@
           "from": "Rhythm tokens",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -210,7 +265,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -227,6 +301,10 @@
           "from": "Type",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -281,7 +359,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -297,6 +394,18 @@
           "from": "Colour",
           "replace": [
             [
+              "from `icons\\.mjs` or the brand's press kit",
+              "from the brand's press kit"
+            ],
+            [
+              "; a deal that returns violet is dealt again\\.",
+              "."
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -351,7 +460,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -368,6 +496,14 @@
           "from": "Radius and buttons",
           "replace": [
             [
+              " Their hover and press: `motion\\.md`\\.",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -422,7 +558,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -438,6 +593,18 @@
           "from": "Nav",
           "replace": [
             [
+              "ST-09; ",
+              ""
+            ],
+            [
+              ", and add no script of your own\\.",
+              "."
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -492,7 +659,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -509,6 +695,10 @@
           "from": "Footer",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -563,7 +753,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -579,6 +788,10 @@
           "from": "Cards, lists and forms",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -633,6 +846,31 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
+            ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
+          ],
+          "dropBetween": [
+            [
+              "^- A `\\[bracketed placeholder\\]`",
+              "fails to draw: fix both\\.$"
             ]
           ]
         }
@@ -649,6 +887,18 @@
           "from": "Forms",
           "replace": [
             [
+              "; `starter\\.html` has it as$",
+              "."
+            ],
+            [
+              "^`booking-form`, system\\.js runs it\\. ",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -703,7 +953,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -719,6 +988,14 @@
           "from": "Access",
           "replace": [
             [
+              "; consistency\\.mjs FAILs each of these\\.",
+              "."
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -773,7 +1050,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -789,6 +1085,22 @@
           "from": "Head",
           "replace": [
             [
+              ": copy the hero's tile from$",
+              ": copy the hero's tile"
+            ],
+            [
+              "`shoot\\.mjs` \\(`tiles/desktop-sec-01-a\\.jpg`\\) beside",
+              "beside"
+            ],
+            [
+              ", `--p-bg` as `start\\.mjs` prints it\\.",
+              "."
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -843,7 +1155,26 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 3",
+              "`SECTIONS-LAYOUT.md` (The hero)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 4",
+              "`SECTIONS-LAYOUT.md` (Equal edges and the grid)"
+            ],
+            [
+              "`SECTIONS-LAYOUT\\.md` section 5",
+              "`SECTIONS-LAYOUT.md` (Type ladder and weights)"
+            ],
+            [
+              "^(\\s*) \\. Never a modal\\.",
+              "$1 Never a modal."
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]

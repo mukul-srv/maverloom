@@ -1,8 +1,8 @@
 {
   "file": "SECTIONS-AND-CARDS.md",
-  "title": "Sections and cards: planning the page",
+  "title": "Sections: planning the page (kinds, screens, parts, checklist)",
   "useAt": "step 4 (concept: the page plan), step 5 (mockups), step 7 (final build), step 9 (the checklist)",
-  "siblings": "Siblings: `SECTIONS-PLANS.md` (plans by kind, worked plans), `SECTIONS-PLACE.md` (cafes, shops, guesthouses), `SECTIONS-LIBRARY-NAV-PROOF.md`, `SECTIONS-LIBRARY-FEATURES.md`, `SECTIONS-LIBRARY-CONTENT.md`, `SECTIONS-LIBRARY-PRICE-CLOSE.md` (the recipe of each section), `CARDS.md`, `SECTIONS-LAYOUT.md` (screens, heroes, grid, type ladder), `SECTIONS-SYSTEM.md` (tokens, buttons, nav, forms). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-PLANS.md` (plans by kind, worked plans), `SECTIONS-PLACE.md` (cafes, shops, guesthouses), `SECTIONS-LIBRARY-NAV-PROOF.md`, `SECTIONS-LIBRARY-FEATURES.md`, `SECTIONS-LIBRARY-CONTENT.md`, `SECTIONS-LIBRARY-PRICE-CLOSE.md` (the recipe of each section), `CARDS.md`, `SECTIONS-LAYOUT.md` (screens, heroes, grid, type ladder), `SECTIONS-SYSTEM.md` (tokens, buttons, nav, forms). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `.ground-brand`) are shorthand for the structure they describe (`span-N` is N of 12 columns); \"dealt\" means picked from the listed options (here chosen per direction and confirmed by the owner); \"the checker\", \"FAILs\"/\"WARNs\" with a name in code type, and \"the judges\" are the source's own checks and reviewers; \"the report\" is the handover.",
   "sections": [
     {
       "title": "House rules of the source",
@@ -15,6 +15,14 @@
           "from": "House rules",
           "replace": [
             [
+              " The motion layer does it; never strip or override it\\.",
+              ""
+            ],
+            [
+              " \\(the gate holds both\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -69,11 +77,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
           ]
         }
       ],
-      "note": "these are this source's house style, kept as one coherent option, not law: fixed 100svh sections of one or two screens, splits never mirrored, the scroll-reveal ban, effects only on tech pages, the font and violet bans and the display weight cap. The concept, the owner's profile and the Motion dial decide; the Maverloom floor (AA contrast, visible focus, keyboard parity, 44px targets, no overflow at 320px) holds under any option."
+      "note": "these are this source's house style, kept as one coherent option, not law: fixed 100svh sections of one or two screens, splits never mirrored, the scroll-reveal ban, effects only on tech pages, the font and violet bans and the display weight cap. The concept, the owner's profile and the Motion dial decide; the Maverloom floor (AA contrast, visible focus, keyboard parity, 44px targets, no overflow at 320px) holds under any option. A \"dealt moment\" is one set-piece chosen with the owner."
     },
     {
       "title": "The kind of business decides",
@@ -86,6 +98,10 @@
           "from": "1. The kind of business decides everything",
           "replace": [
             [
+              ", `moments\\.md`\\)",
+              ")"
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,11 +156,21 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
+            ]
+          ],
+          "dropBetween": [
+            [
+              "^Write the kind on the plan's first line",
+              "^the metas\\."
             ]
           ]
         }
       ],
-      "note": "the kinds are a useful reading of the brief; that effects, scenes and dark pages are tech only is the source's house style, and the page-type metas are its kit."
+      "note": "the kinds are a useful reading of the brief; the page type and site-kind columns are the source's labels for them, and that effects, scenes and dark pages are tech only is its house style."
     },
     {
       "title": "The page plan by kind",
@@ -157,6 +183,26 @@
           "from": "2. The page plan by kind",
           "replace": [
             [
+              "`references/sections\\.md`",
+              "`SECTIONS-PLANS.md` and `SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md` section 1",
+              "Plan in screens"
+            ],
+            [
+              " from `photos\\.mjs search`",
+              ""
+            ],
+            [
+              "\\(`assets/objects/product-render`, stills\\)",
+              "(stills)"
+            ],
+            [
+              " \\(`effects-usage\\.md`\\)",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -211,6 +257,10 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
           ]
         }
@@ -228,6 +278,14 @@
           "from": "1. Plan in screens",
           "replace": [
             [
+              ", section 4\\)",
+              ", `SECTIONS-PLACE.md`)"
+            ],
+            [
+              ", and the checker WARNs a link that lands in the footer",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -282,11 +340,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
           ]
         }
       ],
-      "note": "counting sections in whole screens is the source's fixed-height rhythm, one option; the rules on one idea, a picture per section, repeats, proof and two boxes deep transfer to any rhythm."
+      "note": "counting sections in whole screens is the source's fixed-height rhythm, one option; the rules on one idea, a picture per section, repeats, proof and two boxes deep transfer to any rhythm. \"The deal\" on plan line 2 is the set of parts chosen with the owner (next section)."
     },
     {
       "title": "The parts a template fixes",
@@ -305,6 +367,10 @@
           ],
           "replace": [
             [
+              "^\"use\" does not fit\\. ",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -359,11 +425,21 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
+          ],
+          "drop": [
+            "^Deal the parts a template fixes from your kind's lists, never by taste:$",
+            "^The hero comes from `assets/layout/deal\\.mjs`",
+            "^never from this line; a place takes the place hero\\.",
+            "^comment at the top of `<body>`, and build exactly those"
           ]
         }
       ],
-      "note": "the source picks these at random so its pages differ; here they are a menu, chosen per direction and confirmed by the owner at the gate."
+      "note": "the source picks these at random so its pages differ; here they are a menu, chosen per direction and confirmed by the owner at the gate, and \"dealt again\" means choose again from the same list."
     },
     {
       "title": "Visuals by type",
@@ -376,6 +452,18 @@
           "from": "5. Visuals",
           "replace": [
             [
+              ": paste `assets/ui/<name>/fragment\\.html` into the slot its recipe gives and$",
+              ":"
+            ],
+            [
+              "^\\s+`icons\\.mjs scan --colour` fetches it\\. ",
+              "  "
+            ],
+            [
+              " `data-ui-load` shows the kit's sample text: drafts only\\.",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -430,10 +518,20 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s+rewrite every name, number, subject and logo, and a loop's arriving text",
+            "^\\s+`meta\\.json` `edit`\\)\\. A pasted",
+            "^\\s+each as the client's tool, `<img data-icon"
           ]
         }
-      ]
+      ],
+      "note": "`photos.mjs pick` is the source's stand-in photograph library: here stand-ins come through asset sourcing and the licence ledger (`IMAGERY-ICONS-PERF.md`), effects through `EFFECTS.md`."
     },
     {
       "title": "Checklist",
@@ -446,6 +544,82 @@
           "from": "5. Checklist",
           "replace": [
             [
+              "^`perf\\.mjs` rows\\. ",
+              ""
+            ],
+            [
+              " \\(copy-lint's ids: copy-residue, copy-slop-word, copy-stock-phrase,$",
+              " ("
+            ],
+            [
+              "^(\\s+)copy-two-fragment, copy-virtue, \\.\\.\\.; ",
+              "$1"
+            ],
+            [
+              "^(\\s+)\\[scroll-linked, scroll-reveal, pinned: expected only there\\]; ",
+              "$1"
+            ],
+            [
+              "^(\\s+)[a-z0-9-]+(, [a-z0-9-]+)*\\]; ",
+              "$1"
+            ],
+            [
+              "^(\\s+)\\[[a-z0-9-]+(, [a-z0-9-]+)*\\]; ",
+              "$1"
+            ],
+            [
+              "(credits in one footer line)$",
+              "$1;"
+            ],
+            [
+              "(the brief asked for\\))$",
+              "$1;"
+            ],
+            [
+              "(enters once on load)$",
+              "$1;"
+            ],
+            [
+              "(or the big scene \\(tech\\))$",
+              "$1;"
+            ],
+            [
+              "(at most two hero actions)$",
+              "$1;"
+            ],
+            [
+              "(one action twice a screen at most)$",
+              "$1;"
+            ],
+            [
+              "(one fact, one wording)$",
+              "$1;"
+            ],
+            [
+              "(each error under its own field)$",
+              "$1;"
+            ],
+            [
+              " \\[(copy-headline|product-shown|button-styles),$",
+              ";"
+            ],
+            [
+              " \\[[a-z0-9-]+(, [a-z0-9-]+)*,$",
+              "."
+            ],
+            [
+              " ?(?<![`/\\w])\\[(?!data-)[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]",
+              ""
+            ],
+            [
+              " ?\\{[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\}",
+              ""
+            ],
+            [
+              "(still fallback|share tags)$",
+              "$1."
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -500,11 +674,19 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
+          ],
+          "drop": [
+            "^Each line names its checks:",
+            "^(?=.*[\\[\\]{}])\\s*[\\[{]?[a-z0-9-]+(, [a-z0-9-]+)*,?[\\]}]?( \\{[a-z0-9-]+(, [a-z0-9-]+)*[,}])?[.;]?$"
           ]
         }
       ],
-      "note": "a reading list for step 9, not a gate; the bracketed names are the source checker's. Lines on one section per screen, no captions and scroll motion are house style."
+      "note": "a reading list for step 9, not a gate. Lines on one section per screen, no captions and scroll motion are house style; a \"dealt\" moment or composition is one chosen with the owner; `perf.mjs` is the source's performance script (see `IMAGERY-ICONS-PERF.md`), \"a FAIL\" its checker's verdict, and \"rule 5\" and \"rule 9\" are the house rules above."
     },
     {
       "title": "Never",
@@ -571,7 +753,15 @@
             [
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ],
+            [
+              "`effects-usage\\.md`",
+              "`EFFECTS.md`"
             ]
+          ],
+          "drop": [
+            "^- Deleting or editing the kit's own files",
+            "^\\s+flags a kit file is reported"
           ]
         }
       ],

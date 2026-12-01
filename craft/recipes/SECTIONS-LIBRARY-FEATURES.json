@@ -2,7 +2,7 @@
   "file": "SECTIONS-LIBRARY-FEATURES.md",
   "title": "Section library: feature sections",
   "useAt": "step 5 (mockups), step 7 (final build): read only the recipes of the sections the plan uses",
-  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit: class names and tokens in code type (`.wrap`, `span-5`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns); `starter.html`, `system.css`, `layout.css` and `system.js` are its page shell, stylesheets and script, and fragment names (`window`, `chat`, `doc`, `calendar`, `integrations`, `files`, `notify`, `cursor`) its ready-made interface pieces: in Maverloom these are the project's own files and hand-built pieces. Where a rule says \"dealt\" the choice is put to the owner at a gate; \"the report\" is the handover; the motion limits (one loop, nothing moved by scroll) are the source's house style and the project's motion score decides.",
   "sections": [
     {
       "title": "product-statement",
@@ -14,6 +14,14 @@
           "path": "references/sections-library.md",
           "from": "product-statement",
           "replace": [
+            [
+              " \\(`effects-objects\\.md`, Product renders\\)",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -70,6 +78,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -85,6 +96,10 @@
           "from": "features-2x2",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,6 +155,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -155,6 +173,14 @@
           "from": "bento",
           "replace": [
             [
+              " A `voice` call goes where its `meta\\.json`$",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -210,6 +236,10 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^says and is then the group's loop\\.$"
           ]
         }
       ]
@@ -225,6 +255,10 @@
           "from": "split-text-left",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -280,6 +314,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -295,6 +332,14 @@
           "from": "tabs-tour",
           "replace": [
             [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -350,6 +395,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -365,6 +413,10 @@
           "from": "chapter",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -420,6 +472,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -435,6 +490,14 @@
           "from": "app-frame",
           "replace": [
             [
+              "^`class=\"ui\"` gives the frame the kit's tokens, and tells the checks it is one drawn window\\. Page$",
+              "Page"
+            ],
+            [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -490,9 +553,13 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
-      ]
+      ],
+      "note": "the frame is one drawn picture of the product (`role=\"img\"`), so the pane it drops on a phone is part of that picture, not page content hidden by the stylesheet."
     },
     {
       "title": "steps",
@@ -505,6 +572,10 @@
           "from": "steps",
           "replace": [
             [
+              " ?\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -560,6 +631,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]

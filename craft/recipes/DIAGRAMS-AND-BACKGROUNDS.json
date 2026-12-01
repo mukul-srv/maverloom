@@ -2,7 +2,7 @@
   "file": "DIAGRAMS-AND-BACKGROUNDS.md",
   "title": "Diagrams and backgrounds",
   "useAt": "step 5 (mockups), step 7 (final build), step 8 (diagram pulses, moving grounds)",
-  "siblings": "Siblings: `IMAGERY-ICONS-PERF.md`, `CARDS.md` (grounds behind UI), `SURFACE-TREATMENTS.md`, `EFFECTS.md`. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "siblings": "Siblings: `IMAGERY-ICONS-PERF.md`, `CARDS.md` (grounds behind UI), `SURFACE-TREATMENTS.md`, `EFFECTS.md`. Carried over from taste-skill, which ships its own kit: class names and tokens in code type (`.wrap`, `--g-main`, `bg-halo`) and the preset names are the source's, kept as shorthand for what they describe; where a rule says \"dealt\" the choice is put to the owner at a gate.",
   "sections": [
     {
       "title": "When a diagram, when a UI fragment",
@@ -15,6 +15,14 @@
           "from": "When a diagram, when a UI fragment",
           "replace": [
             [
+              " \\(`assets/ui`\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -70,13 +78,16 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
     },
     {
       "title": "Diagram layouts",
-      "when": "hub, ring, tree, lanes, fan-in, sync, timeline, grid",
+      "when": "hub, ring, tree, lanes, fan-in, sync, timeline, grid, free",
       "parts": [
         {
           "skill": "taste-skill",
@@ -85,6 +96,14 @@
           "from": "Pick a layout and a preset",
           "replace": [
             [
+              "^Filter by kind: `dg\\.presets\\(\\)` gives the object; keep the ones whose `types` has the page's kind\\. ",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -140,10 +159,19 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
+          ],
+          "dropBetween": [
+            [
+              "^```html$",
+              "^A spec that does not parse logs"
+            ]
           ]
         }
       ],
-      "note": "the presets and `diagram.js` are the source's kit; the layout vocabulary is what carries over."
+      "note": "the preset names are the source kit's ready-made diagrams; the layout vocabulary is what carries over, drawn by hand as inline SVG."
     },
     {
       "title": "Diagram motion: one cycle of 2.5 to 4 s",
@@ -156,6 +184,22 @@
           "from": "Motion: one cycle of 2.5 to 4 s",
           "replace": [
             [
+              " \\(`motion\\.md`\\)",
+              ""
+            ],
+            [
+              " `data-ui-still` does not hold a$",
+              ""
+            ],
+            [
+              "^  diagram\\. A loop",
+              "  A loop"
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -211,10 +255,13 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
-      "note": "a pulsing diagram is Motion level 1 and up; with reduced motion or no script it holds its busiest still."
+      "note": "a pulsing diagram is Motion level 1 and up; with reduced motion or no script it holds its busiest still. The quoted keys and `data-dg-still` are the source diagram kit's settings, kept as names for the behaviours."
     },
     {
       "title": "Diagram labels",
@@ -227,6 +274,10 @@
           "from": "Labels plain",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -282,6 +333,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -298,6 +352,14 @@
           "end": "^## The three tokens",
           "replace": [
             [
+              " \\(house rule 6: \"nicer backgrounds\"\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -353,6 +415,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
@@ -368,6 +433,18 @@
           "from": "The three tokens (every kind)",
           "replace": [
             [
+              "shopfront \\(the palette$",
+              "shopfront (never one fixed off-white for"
+            ],
+            [
+              " \\(`check\\.mjs` and `consistency\\.mjs` ask 7:1 for text people read and 4\\.5:1 for labels, so 7:1 clears both\\)",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -423,6 +500,10 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^  `start\\.mjs deal --page place --trade <trade>` deals for its trade, never one fixed off-white for$"
           ]
         }
       ],
@@ -439,6 +520,18 @@
           "from": "Other kinds stay flat",
           "replace": [
             [
+              " Never run `pick\\.mjs` for them: its `index\\.json` still lists grounds for product,$",
+              ""
+            ],
+            [
+              "^service and place, and those are not used\\. ",
+              ""
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -494,6 +587,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ],
@@ -512,9 +608,45 @@
             [
               "^\\s*```bash",
               "^\\s*```\\s*$"
+            ],
+            [
+              "^- \\*\\*Deal:\\*\\*",
+              "^  Mark a section the rhythm already makes a band"
             ]
           ],
           "replace": [
+            [
+              " in `assets/backgrounds`\\. Link `backgrounds\\.css` after$",
+              "."
+            ],
+            [
+              "^`system\\.css` and `cards\\.css`; load `backgrounds\\.js` plain at the end of `<head>`\\. One class on a$",
+              "One class on a"
+            ],
+            [
+              " \\(`check\\.mjs` measures it\\)\\. `index\\.json` holds each$",
+              "."
+            ],
+            [
+              "^  Build what it prints, then hold the rules: at most two",
+              "- Hold the rules: at most two"
+            ],
+            [
+              ", never two that$",
+              "."
+            ],
+            [
+              " \\(`effects-usage\\.md`\\); with another effect dealt, deal$",
+              "."
+            ],
+            [
+              "^  again without them\\. ",
+              "  "
+            ],
+            [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
             [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
@@ -571,10 +703,15 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$",
+            "^ground's mood, roles, pairs, avoids and sections\\.$",
+            "^  list each other in `avoids`\\.$"
           ]
         }
       ],
-      "note": "the ground names are the source's catalogue; read them as recipes to build, used where the concept calls for them."
+      "note": "the ground names are the source's catalogue; read them as recipes to build, used where the concept calls for them; a \"dealt\" ground is one chosen with the owner."
     },
     {
       "title": "Code-drawn grounds, how they look",
@@ -587,6 +724,10 @@
           "from": "Tech: code-drawn grounds, how they look",
           "replace": [
             [
+              " ?(?<!`)\\[(?!data-)[a-z][a-z0-9-]+(, [a-z][a-z0-9-]+)*\\](?![(\\]])",
+              ""
+            ],
+            [
               "`sections\\.md` section 4",
               "`SECTIONS-PLACE.md`"
             ],
@@ -642,6 +783,9 @@
               "`(diagrams|backgrounds)\\.md`",
               "`DIAGRAMS-AND-BACKGROUNDS.md`"
             ]
+          ],
+          "drop": [
+            "^\\s*\\[[a-z][a-z0-9-]+(, [a-z0-9-]+)*\\]\\.?\\s*$"
           ]
         }
       ]
