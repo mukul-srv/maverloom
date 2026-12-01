@@ -38,7 +38,8 @@
           "source": "meng-to",
           "from": "Find the quiet part of the image"
         }
-      ]
+      ],
+      "note": "In Maverloom: Folvra is the source's demo page."
     },
     {
       "title": "Build a neutral panel surface",
@@ -84,19 +85,16 @@
           "path": "references/water.js",
           "start": "^  const fragment = ",
           "end": "^  function makeRenderer",
+          "fence": "js",
           "replace": [
             [
-              "^  const fragment = .*$",
-              "```js\n$&"
-            ],
-            [
-              "^    \\}`;$",
-              "$&\n```"
+              "^  ",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: this fragment shader is the core of the source's water module, which is not carried whole; it animates only the masked water of a still image (`photo` is the painting, `mask` the water mask). The painting stays in the markup as the fallback."
     }
   ]
 }

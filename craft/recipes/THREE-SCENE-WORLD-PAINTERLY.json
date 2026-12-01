@@ -53,7 +53,7 @@
           "from": "Run a visual review loop"
         }
       ],
-      "note": "In Maverloom: the owner judges each comparison at the gate; nothing iterates unattended."
+      "note": "In Maverloom: Dream Loop is the source's name for this capture, compare and score round. The owner judges each comparison at the gate; nothing iterates unattended."
     },
     {
       "title": "Choose the representation by viewing distance",
@@ -65,7 +65,8 @@
           "path": "references/scene-recipes.md",
           "from": "Choose the representation by viewing distance"
         }
-      ]
+      ],
+      "note": "In Maverloom: Higgsfield and Seedream are the generation services the source project used. Any generated image or image-to-3D asset is proposed to the owner first, since it costs, and is recorded in the asset ledger."
     },
     {
       "title": "Architecture that bears weight",

@@ -53,16 +53,7 @@
           "path": "demo/assets/wagtail.js",
           "start": "^/\\* Pass the project's existing THREE",
           "end": "^if\\(typeof module",
-          "replace": [
-            [
-              "^/\\* Pass the project's existing THREE.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ]
     },

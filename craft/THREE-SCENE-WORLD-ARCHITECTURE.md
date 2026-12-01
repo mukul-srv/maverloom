@@ -149,6 +149,8 @@ stages: [['準備','READY',0.00], ['石垣普請','STONEWORK',3.36],
 
 Fire a one-shot sound on each stage change and a bell on the last. Keep the whole build short — four to five seconds — and put a large percentage somewhere quiet in the frame. People will rebuild it repeatedly if it is fast.
 
+> In Maverloom: sound starts only on a user gesture and has a visible mute control.
+
 *Source: threejs-towers (MengTo/Skills)*
 
 ## Emissive light leaks

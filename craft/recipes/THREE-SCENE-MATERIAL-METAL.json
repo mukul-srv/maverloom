@@ -40,7 +40,8 @@
           "source": "meng-to",
           "from": "Constants"
         }
-      ]
+      ],
+      "note": "In Maverloom: Kibori is the source's earlier workshop scene; its values are quoted for comparison."
     },
     {
       "title": "Re-deriving the light cards for another scene",
@@ -70,16 +71,7 @@
           "path": "demo.html",
           "start": "^function buildEnvironment",
           "end": "^const scene = new THREE\\.Scene",
-          "replace": [
-            [
-              "^function buildEnvironment.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-metal-material",
@@ -87,19 +79,10 @@
           "path": "demo.html",
           "start": "^function metalMat",
           "end": "^function setEnv",
-          "replace": [
-            [
-              "^function metalMat.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: excerpts from the source's demo page, not the whole module. `steelMat`, `FINISH`, `cache`, `studioEnv`, `envRot`, `patCol` and the `fbm` and `gnoise` GLSL are defined elsewhere in that page."
     },
     {
       "title": "Metal gotchas, symptom first",

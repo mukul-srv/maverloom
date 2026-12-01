@@ -48,7 +48,8 @@
           "source": "meng-to",
           "from": "Rules, each with the failure it prevents"
         }
-      ]
+      ],
+      "note": "In Maverloom: the scorecard, `KiboriScore` and the in-app pane belong to the source's measuring harness, which is not carried; the metric names (`contactGap`, `shimmer`, `flatRun`, `p1`) are defined in THREE-SCENE-LIGHTING-RUBRIC.md. Kibori is the source's earlier workshop scene, quoted for comparison."
     },
     {
       "title": "Lighting constants",
@@ -71,16 +72,7 @@
           "path": "demo.html",
           "start": "^function shaftMaterial",
           "end": "^const shaftMat = ",
-          "replace": [
-            [
-              "^function shaftMaterial.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-wood-lighting-scorecard",
@@ -88,16 +80,7 @@
           "path": "demo.html",
           "start": "^const dustMat = new THREE\\.ShaderMaterial",
           "end": "^const dust = new THREE\\.Points",
-          "replace": [
-            [
-              "^const dustMat = new THREE\\.ShaderMaterial.*$",
-              "```js\n$&"
-            ],
-            [
-              "^  transparent:true, blending:THREE\\.AdditiveBlending, depthWrite:false, depthTest:true\\}\\);$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-wood-lighting-scorecard",
@@ -105,19 +88,10 @@
           "path": "demo.html",
           "start": "^const finalMat = ",
           "end": "^/\\* -+ layers",
-          "replace": [
-            [
-              "^const finalMat = .*$",
-              "```js\n$&"
-            ],
-            [
-              "^  depthTest:false, depthWrite:false\\}\\);$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: excerpts from the source's demo page, not the whole module. `NOISE` (the `hash1` and `fbm` GLSL), `QUAD_VS`, `shaftAxes` and `DOWN` are defined elsewhere in that page; supply your own."
     },
     {
       "title": "Lighting cost",
@@ -143,7 +117,8 @@
           "source": "meng-to",
           "from": "Accessibility and lifecycle"
         }
-      ]
+      ],
+      "note": "In Maverloom: the layer switches, the score readout and the panel are the source demo's controls."
     }
   ]
 }

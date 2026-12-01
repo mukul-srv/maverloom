@@ -16,7 +16,7 @@
           "to": "1. Materials and grain"
         }
       ],
-      "note": "In Maverloom: the metrics module and headless scorecard are not carried, only the anchors and the mapping function below; use the items as a review checklist, or measure them yourself."
+      "note": "In Maverloom: `metrics.js`, `KiboriScore.regions()` and the demo are the source's measuring harness and are not carried, only the anchors and the mapping function below; use the items as a review checklist, or measure them yourself."
     },
     {
       "title": "The eight rubric items and their anchors",
@@ -50,10 +50,16 @@
         {
           "skill": "3d-wood-lighting-scorecard",
           "source": "meng-to",
-          "from": "Scoring loop"
+          "from": "Scoring loop",
+          "replace": [
+            [
+              "`references/rubric\\.md`",
+              "the rubric above"
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: the owner sets the target and reviews each round at the gate; nothing iterates unattended."
+      "note": "In Maverloom: `references/scorecard.mjs` in step 1 is the source's headless scoring script and is not carried; capture at a fixed size and DPR and score against the rubric by eye or with your own measurement. The owner sets the target and reviews each round at the gate; nothing iterates unattended."
     },
     {
       "title": "Anchor mapping code",
@@ -65,18 +71,16 @@
           "path": "references/metrics.js",
           "start": "^  function anchor",
           "end": "^  const mean",
+          "fence": "js",
           "replace": [
             [
-              "^  function anchor.*$",
-              "```js\n$&"
-            ],
-            [
-              "^  \\}$",
-              "$&\n```"
+              "^  ",
+              ""
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: `clamp` is the usual min/max helper, defined elsewhere in the source file."
     }
   ]
 }

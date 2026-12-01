@@ -31,7 +31,7 @@ Verified stack: Three.js r170, WebGL2, GLSL `ShaderMaterial`s, one HalfFloat ren
 
 ## Reuse the working underwater light
 
-Copy assets/underwater-light.mjs. You pass in your own `THREE`, and the module does not import a second copy. The demo runs this same module inside Blue Hour's renderer. `demo/build.mjs` rebuilds it from the Blue Hour sources.
+Copy assets/underwater-light.mjs. You pass in your own `THREE`, and the module does not import a second copy.
 
 ```js
 import { createUnderwaterLight, LIGHT_GLSL, WATER_GLSL } from './underwater-light.mjs';
@@ -63,7 +63,7 @@ light.render(renderer);          // the march, into its own half-resolution targ
 // then the water, the fish, and one tone map at the end
 ```
 
-> In Maverloom: the module is not carried whole; its three GLSL chunks are in the reference code section below.
+> In Maverloom: `assets/underwater-light.mjs` is the source's module and is not carried whole; its three GLSL chunks are in the reference code section below.
 
 *Source: 3d-underwater-god-rays (MengTo/Skills)*
 
@@ -98,6 +98,8 @@ These came from A/B renders of the Blue Hour frame: the same camera, the same fr
 - **Judge the gain on the composed page, not the raw canvas.** Gain 2.2 looked right on the canvas. On the page, where the canvas sits at 82% opacity under a darkening CSS shade, the same frame showed almost nothing. 3.6 survives the page.
 - **Lift the sun above the top edge for full-frame beams.** At 21° the sun sits in frame: the convergence point is a glow and the beams are short. Between 30° and 44° it clears the top edge, and the beams fan down the whole frame. The demo's **Sun** slider sweeps it.
 - **Declare each uniform once per shader.** `LIGHT_GLSL` declares its own uniforms (`uSurfaceY`, `uShaftScale`, `uShaftFloor`, `uCompare`) and expects the host to declare `uSunDirection` before it. Declaring one twice is a compile error, and the material quietly draws nothing.
+
+> In Maverloom: Blue Hour is the source's aquarium scene. The Ridge web, Painted on screen and Sun controls are its demo's switches; the first two are `uCompare.x` and `uCompare.y` in the reference code.
 
 *Source: 3d-underwater-god-rays (MengTo/Skills)*
 
@@ -215,7 +217,7 @@ void main(){
 `;
 ```
 
-> In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module.
+> In Maverloom: the three GLSL exports of the source's module, each whole; its JavaScript wrapper (`createUnderwaterLight`, the render target and the full-screen vertex shader) is not carried.
 
 *Source: 3d-underwater-god-rays (MengTo/Skills)*
 
@@ -242,5 +244,7 @@ Under heavy machine load (load average about 60), headless Chrome on ANGLE Metal
 - [ ] Sweep the sun from 21° to 44°: the convergence point moves off the top edge, and the beams lengthen across the frame.
 - [ ] A fish crossing a beam brightens and dims again past it.
 - [ ] Reduced motion holds a composed still, the controls still re-render it, and the console is clean at 1440×900 and 390×844.
+
+> In Maverloom: Ridge web and Painted on screen are `uCompare.x` and `uCompare.y` set to 1 (see the reference code).
 
 *Source: 3d-underwater-god-rays (MengTo/Skills)*

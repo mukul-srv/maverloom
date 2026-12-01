@@ -32,16 +32,9 @@ Use matching crops, orientation and aspect ratios for all four textures. Their r
 | Normal | Linear tangent-space RGB, +Y up, neutral around (128,128,255) | Round the raised plates. Fine seams perturb the reflection without carving deep trenches. |
 | Roughness | Linear grayscale, white matte | Separate glass, polished metal, tarnish, skin and cloth. Bright paint alone cannot distinguish these materials. |
 
-Use existing authored maps when available. To bake a set from a painting, install Pillow, NumPy and OpenCV in the working Python environment. Give the helper an aligned relative-depth image and, when available, a painted roughness mask.
+Use existing authored maps when available.
 
-```sh
-python scripts/bake_maps.py palm.webp --depth palm-depth.png \
-  --roughness palm-roughness.png --material metal --out maps/
-```
-
-For a painting without depth, install ONNX Runtime and pass `--model path/to/model.onnx` in place of `--depth`. The helper accepts the dynamic-input [Depth Anything V2 Small ONNX model](https://huggingface.co/onnx-community/depth-anything-v2-small). Its output is an estimate from the image. Inspect fingers, overlapping parts and holes before using it. The helper writes three lossless WebPs with separate 8-bit channels and leaves the painting intact. Use a distinct output directory when the inputs share those filenames.
-
-> In Maverloom: the baking helper script is not carried; author the maps or derive normals from a depth image with your own tool.
+> In Maverloom: the source's Python baking helper is not carried, so its usage lines are left out; author the maps, or derive normals from a depth image with your own tool.
 
 *Source: relight-painted-surfaces (MengTo/Skills)*
 
@@ -69,7 +62,7 @@ Reference the fragment shader when porting to another renderer and the studio li
 - Composite the **signed colour difference** over the original painting. This can darken one side of a joint as the other side catches light. A low-resolution replacement blurs brushwork, and an additive-only pass makes the whole hand brighter.
 - Reuse one renderer for visible layers. The included controller redraws on input or resize, caps its buffer at 1.25× DPR and 1280 × 960 per layer, and releases GPU resources on disposal. Call `refresh()` if an external animation moves layers beneath a stationary light. Touch and reduced-motion views keep the painted composition, with an optional explicit direction control.
 
-> In Maverloom: the three modules are not carried whole; the studio light and the fragment shader follow in the next section.
+> In Maverloom: `paint-light.js` and its `createPaintLighting` controller are the source's modules and are not carried; the import shows the interface to build. The studio light and the fragment shader follow in the next section. Folvra is the source's demo.
 
 *Source: relight-painted-surfaces (MengTo/Skills)*
 

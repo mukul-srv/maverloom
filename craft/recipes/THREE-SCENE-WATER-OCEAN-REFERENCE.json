@@ -124,16 +124,7 @@
           "path": "assets/ocean.mjs",
           "start": "^// \\[wavelength m, amplitude m",
           "end": "^// -+$",
-          "replace": [
-            [
-              "^// \\[wavelength m, amplitude m.*$",
-              "```js\n$&"
-            ],
-            [
-              "^\\];$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-ultra-realistic-water",
@@ -141,16 +132,7 @@
           "path": "assets/ocean.mjs",
           "start": "^const gerstnerGLSL",
           "end": "^const hullGLSL",
-          "replace": [
-            [
-              "^const gerstnerGLSL.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-ultra-realistic-water",
@@ -171,14 +153,11 @@
           "drop": [
             "^    #endif$"
           ],
+          "fence": "js",
           "replace": [
             [
-              "^  const fragmentShader = GERSTNER.*$",
-              "```js\n$&"
-            ],
-            [
-              "^    \\}`;$",
-              "$&\n```"
+              "^  ",
+              ""
             ]
           ]
         }

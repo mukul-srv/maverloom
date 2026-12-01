@@ -31,7 +31,7 @@ Use the ocean module for an open sea seen by a moving camera, with a horizon and
 
 ## Reuse the working ocean effect
 
-Copy assets/ocean.mjs. You pass in the project's own `THREE`, and the module does not import a second copy. Before you integrate it, read references/ocean.md, which covers the full constants, render order, buoyancy and post. The demo runs this same module inside the original scene. `demo/build.mjs` rebuilds it from the reference page.
+Copy assets/ocean.mjs. You pass in the project's own `THREE`, and the module does not import a second copy. Before you integrate it, read THREE-SCENE-WATER-OCEAN-REFERENCE.md, which covers the full constants, render order, buoyancy and post.
 
 ```js
 import { createWaves, bakeOceanDetail, createOcean, createWake, createPlanarReflection } from './ocean.mjs';
@@ -59,7 +59,7 @@ reflection.render(scene, camera);                  // before the main pass
 renderer.render(scene, camera);                    // into a HalfFloat target, then bloom + ACES
 ```
 
-> In Maverloom: the module is not carried whole; its API, frame order and core shader excerpts are in THREE-SCENE-WATER-OCEAN-REFERENCE.md.
+> In Maverloom: `assets/ocean.mjs` is the source's module and is not carried whole; its API, frame order and core shader excerpts are in THREE-SCENE-WATER-OCEAN-REFERENCE.md.
 
 *Source: 3d-ultra-realistic-water (MengTo/Skills)*
 
@@ -113,7 +113,7 @@ The ocean mesh is 167,600 triangles. Its fragment shader runs the 8-wave loop on
 ### Lifecycle and accessibility
 
 - Clamp `dt` to 1/20 s. The reference also rebases the world every 1200 m, shifting the ship, wake, particles, camera and `waves.offX/offZ` together.
-- Under reduced motion, stop simulation time and keep rendering until the intro fade finishes, then hold the frame. Re-render only when a control changes. The demo's `__OD.hold()` implements this.
+- Under reduced motion, stop simulation time and keep rendering until the intro fade finishes, then hold the frame. Re-render only when a control changes.
 - Pause with the tab: `setAnimationLoop` stops when the page is hidden, and the `dt` clamp absorbs the gap when it resumes.
 
 *Source: 3d-ultra-realistic-water (MengTo/Skills)*

@@ -90,7 +90,8 @@
           "source": "meng-to",
           "from": "Stages carry the timeline"
         }
-      ]
+      ],
+      "note": "In Maverloom: sound starts only on a user gesture and has a visible mute control."
     },
     {
       "title": "Emissive light leaks",

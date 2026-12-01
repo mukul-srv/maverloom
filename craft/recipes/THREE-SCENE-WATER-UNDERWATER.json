@@ -51,11 +51,15 @@
             [
               "\\[([^\\]]+)\\]\\((?!https?:)[^)]*\\)",
               "$1"
+            ],
+            [
+              " The demo runs this same module inside Blue Hour's renderer\\. `demo/build\\.mjs` rebuilds it from the Blue Hour sources\\.",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: the module is not carried whole; its three GLSL chunks are in the reference code section below."
+      "note": "In Maverloom: `assets/underwater-light.mjs` is the source's module and is not carried whole; its three GLSL chunks are in the reference code section below."
     },
     {
       "title": "Underwater numbers that shipped",
@@ -77,7 +81,8 @@
           "source": "meng-to",
           "from": "Rules, each with the failure it prevents"
         }
-      ]
+      ],
+      "note": "In Maverloom: Blue Hour is the source's aquarium scene. The Ridge web, Painted on screen and Sun controls are its demo's switches; the first two are `uCompare.x` and `uCompare.y` in the reference code."
     },
     {
       "title": "Underwater reference code: light model, surface underside and the march",
@@ -89,16 +94,7 @@
           "path": "assets/underwater-light.mjs",
           "start": "^export const LIGHT_GLSL",
           "end": "^// Surface underside and the composite",
-          "replace": [
-            [
-              "^export const LIGHT_GLSL.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-underwater-god-rays",
@@ -106,16 +102,7 @@
           "path": "assets/underwater-light.mjs",
           "start": "^export const WATER_GLSL",
           "end": "^export const FULLSCREEN_VERTEX",
-          "replace": [
-            [
-              "^export const WATER_GLSL.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-underwater-god-rays",
@@ -123,19 +110,10 @@
           "path": "assets/underwater-light.mjs",
           "start": "^export const SHAFT_FRAGMENT",
           "end": "^const REQUIRED",
-          "replace": [
-            [
-              "^export const SHAFT_FRAGMENT.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: the three GLSL exports of the source's module, each whole; its JavaScript wrapper (`createUnderwaterLight`, the render target and the full-screen vertex shader) is not carried."
     },
     {
       "title": "Underwater cost, lifecycle and accessibility",
@@ -164,7 +142,8 @@
           "source": "meng-to",
           "from": "Verify"
         }
-      ]
+      ],
+      "note": "In Maverloom: Ridge web and Painted on screen are `uCompare.x` and `uCompare.y` set to 1 (see the reference code)."
     }
   ]
 }

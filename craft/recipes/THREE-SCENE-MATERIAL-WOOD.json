@@ -68,16 +68,7 @@
           "path": "demo.html",
           "start": "^const WOOD_GLSL",
           "end": "^function woodMat",
-          "replace": [
-            [
-              "^const WOOD_GLSL.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-wood-material",
@@ -85,16 +76,7 @@
           "path": "demo.html",
           "start": "^function woodMat",
           "end": "^function buildEnvironment",
-          "replace": [
-            [
-              "^function woodMat.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
       "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."

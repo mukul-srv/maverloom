@@ -70,33 +70,15 @@
           "path": "demo.html",
           "start": "^function bakeWeave",
           "end": "^/\\* =+ \\*$",
-          "replace": [
-            [
-              "^function bakeWeave.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-cloth-material",
           "source": "meng-to",
           "path": "demo.html",
           "start": "^function updateCloth",
-          "end": "^  /\\* normals: dP/dj",
-          "replace": [
-            [
-              "^function updateCloth.*$",
-              "```js\n$&"
-            ],
-            [
-              "^  \\}$",
-              "$&\n```"
-            ]
-          ]
+          "end": "^/\\* -+ fabric tabs",
+          "fence": "js"
         },
         {
           "skill": "3d-cloth-material",
@@ -104,19 +86,10 @@
           "path": "demo.html",
           "start": "^      \\.replace\\('#include <emissivemap_fragment>'",
           "end": "^  \\};$",
-          "replace": [
-            [
-              "^      \\.replace\\('#include <emissivemap_fragment>'.*$",
-              "```js\n$&"
-            ],
-            [
-              "^      `\\);$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: excerpts from the source's demo page, not the whole module: the weave bake, the whole per-frame cloth update, and one link of the `fragmentShader.replace` chain inside `onBeforeCompile` (the light through the gaps)."
     },
     {
       "title": "Cloth gotchas, symptom first",

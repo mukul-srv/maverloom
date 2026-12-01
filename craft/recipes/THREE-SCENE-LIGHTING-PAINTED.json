@@ -37,10 +37,25 @@
         {
           "skill": "relight-painted-surfaces",
           "source": "meng-to",
-          "from": "Prepare the surface"
+          "from": "Prepare the surface",
+          "dropBetween": [
+            [
+              "^```sh",
+              "^```$"
+            ]
+          ],
+          "drop": [
+            "^For a painting without depth"
+          ],
+          "replace": [
+            [
+              " To bake a set from a painting, install.*$",
+              ""
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: the baking helper script is not carried; author the maps or derive normals from a depth image with your own tool."
+      "note": "In Maverloom: the source's Python baking helper is not carried, so its usage lines are left out; author the maps, or derive normals from a depth image with your own tool."
     },
     {
       "title": "Wire the light",
@@ -58,7 +73,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: the three modules are not carried whole; the studio light and the fragment shader follow in the next section."
+      "note": "In Maverloom: `paint-light.js` and its `createPaintLighting` controller are the source's modules and are not carried; the import shows the interface to build. The studio light and the fragment shader follow in the next section. Folvra is the source's demo."
     },
     {
       "title": "Relight reference code: studio light and fragment shader",
@@ -69,16 +84,7 @@
           "source": "meng-to",
           "path": "assets/paint-shader.js",
           "start": "^export const paintLighting",
-          "replace": [
-            [
-              "^export const paintLighting.*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "relight-painted-surfaces",
@@ -86,16 +92,7 @@
           "path": "assets/paint-renderer.js",
           "start": "^const fragmentShader = ",
           "end": "^export function makePaintRenderer",
-          "replace": [
-            [
-              "^const fragmentShader = .*$",
-              "```js\n$&"
-            ],
-            [
-              "^`;$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ]
     },

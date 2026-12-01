@@ -47,11 +47,19 @@
             [
               "\\[([^\\]]+)\\]\\((?!https?:)[^)]*\\)",
               "$1"
+            ],
+            [
+              "read references/ocean\\.md",
+              "read THREE-SCENE-WATER-OCEAN-REFERENCE.md"
+            ],
+            [
+              " The demo runs this same module inside the original scene\\. `demo/build\\.mjs` rebuilds it from the reference page\\.",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: the module is not carried whole; its API, frame order and core shader excerpts are in THREE-SCENE-WATER-OCEAN-REFERENCE.md."
+      "note": "In Maverloom: `assets/ocean.mjs` is the source's module and is not carried whole; its API, frame order and core shader excerpts are in THREE-SCENE-WATER-OCEAN-REFERENCE.md."
     },
     {
       "title": "The ocean stack, with the numbers that shipped",
@@ -100,7 +108,13 @@
           "skill": "3d-ultra-realistic-water",
           "source": "meng-to",
           "from": "Lifecycle and accessibility",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              " The demo's `__OD\\.hold\\(\\)` implements this\\.",
+              ""
+            ]
+          ]
         }
       ]
     },

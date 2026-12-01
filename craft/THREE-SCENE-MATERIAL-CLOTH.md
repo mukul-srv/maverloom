@@ -153,10 +153,62 @@ function updateCloth(t, wind, full){
       zf[j*nu1 + i] = f;
     }
   }
+  /* normals: dP/dj × dP/di */
+  for (let j = 0; j <= NV; j++){
+    const j0 = Math.max(0, j - 1), j1 = Math.min(NV, j + 1);
+    for (let i = 0; i <= NU; i++){
+      const i0 = Math.max(0, i - 1), i1 = Math.min(NU, i + 1);
+      const a = (j*nu1 + i0)*3, b = (j*nu1 + i1)*3, c = (j0*nu1 + i)*3, d = (j1*nu1 + i)*3;
+      const ux = pos[b] - pos[a], uy = pos[b+1] - pos[a+1], uz = pos[b+2] - pos[a+2];
+      const vx = pos[d] - pos[c], vy = pos[d+1] - pos[c+1], vz = pos[d+2] - pos[c+2];
+      let nx = vy*uz - vz*uy, ny = vz*ux - vx*uz, nz = vx*uy - vy*ux;
+      const l = Math.hypot(nx, ny, nz) || 1; const o = (j*nu1 + i)*3;
+      nrm[o] = nx/l; nrm[o+1] = ny/l; nrm[o+2] = nz/l;
+      /* fold AO: valleys (behind the mean) hold darkness, crests stay open; hem gathers a little */
+      CL.ao[j*nu1 + i] = 0.62 + 0.38*smooth(-0.075, 0.035, zf[j*nu1 + i])*(1 - 0.15*Math.min(1, vn_(j)));
+    }
+  }
+  /* turned-under edges and the hem's return strip */
+  const f = FAB[curFab], rc = f.rc;
+  const S = CL.strips;
+  const edge = (s, k, m, pi, oi, ni) => {         /* pi: edge vertex, oi: inward neighbour */
+    const phi = m/M*0.94*Math.PI, sn = Math.sin(phi), cs = Math.cos(phi);
+    let ox = pos[pi*3] - pos[oi*3], oy = pos[pi*3+1] - pos[oi*3+1], oz = pos[pi*3+2] - pos[oi*3+2];
+    const ol = Math.hypot(ox, oy, oz) || 1; ox /= ol; oy /= ol; oz /= ol;
+    const nx = nrm[ni*3], ny = nrm[ni*3+1], nz = nrm[ni*3+2];
+    const i = (s.base + k*s.n2 + m)*3, r = rc*sn, dn = rc*(1 - cs);
+    pos[i] = pos[pi*3] + ox*r - nx*dn; pos[i+1] = pos[pi*3+1] + oy*r - ny*dn; pos[i+2] = pos[pi*3+2] + oz*r - nz*dn;
+    nrm[i] = nx*cs + ox*sn; nrm[i+1] = ny*cs + oy*sn; nrm[i+2] = nz*cs + oz*sn;
+  };
+  for (const s of S){
+    if (s.kind === 'left') for (let k = 0; k <= NV; k++) for (let m = 0; m <= M; m++) edge(s, k, m, k*nu1, k*nu1 + 1, k*nu1);
+    else if (s.kind === 'right') for (let k = 0; k <= NV; k++) for (let m = 0; m <= M; m++) edge(s, k, m, k*nu1 + NU, k*nu1 + NU - 1, k*nu1 + NU);
+    else if (s.kind === 'bottom') for (let k = 0; k <= NU; k++) for (let m = 0; m <= M; m++) edge(s, k, m, NV*nu1 + k, (NV - 1)*nu1 + k, NV*nu1 + k);
+    else if (s.kind === 'ret') for (let k = 0; k <= NU; k++) for (let m = 0; m <= CL.cfg.RR; m++){
+      const src = (NV - m)*nu1 + k, i = (s.base + k*s.n2 + m)*3, off = 2*rc + 0.0002;
+      pos[i] = pos[src*3] - nrm[src*3]*off; pos[i+1] = pos[src*3+1] - nrm[src*3+1]*off; pos[i+2] = pos[src*3+2] - nrm[src*3+2]*off;
+      nrm[i] = -nrm[src*3]; nrm[i+1] = -nrm[src*3+1]; nrm[i+2] = -nrm[src*3+2];
+    }
+  }
+  /* ao for the strips: copy from their edge row */
+  for (const s of S){
+    if (s.kind === 'plain') continue;
+    for (let kk = 0; kk < s.n1; kk++) for (let m = 0; m < s.n2; m++){
+      let src;
+      if (s.kind === 'left') src = kk*nu1; else if (s.kind === 'right') src = kk*nu1 + NU;
+      else src = NV*nu1 + kk;
+      CL.ao[s.base + kk*s.n2 + m] = s.kind === 'ret' ? 0.55*CL.ao[src] : CL.ao[src];
+    }
+  }
+  CL.geo.attributes.position.needsUpdate = true; CL.geo.attributes.normal.needsUpdate = true;
+  CL.geo.attributes.aAO.needsUpdate = true;
+  if (!CL.idxBuilt) buildIndex();
+}
+const vn_ = j => Math.min(1, j*CL.cfg.dv/H);
 ```
 
 ```js
-      .replace('#include <emissivemap_fragment>', `
+.replace('#include <emissivemap_fragment>', `
         #include <emissivemap_fragment>
         {
           /* light through the cloth: a fold turned away from the window glows, the gaps
@@ -171,7 +223,7 @@ function updateCloth(t, wind, full){
       `);
 ```
 
-> In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module.
+> In Maverloom: excerpts from the source's demo page, not the whole module: the weave bake, the whole per-frame cloth update, and one link of the `fragmentShader.replace` chain inside `onBeforeCompile` (the light through the gaps).
 
 *Source: 3d-cloth-material (MengTo/Skills)*
 

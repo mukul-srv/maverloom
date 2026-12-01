@@ -69,6 +69,8 @@ Intensities fall as roughness rises because a rough finish spreads the same wind
 
 Bloom: threshold 5.0 in linear, clamp 1.0, gain 0.22, quarter resolution. Lower thresholds turn one hot lamp glint into an orange halo above the object.
 
+> In Maverloom: Kibori is the source's earlier workshop scene; its values are quoted for comparison.
+
 *Source: 3d-metal-material (MengTo/Skills)*
 
 ## Re-deriving the light cards for another scene
@@ -185,7 +187,7 @@ function metalMat(kind, opts){
 }
 ```
 
-> In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module.
+> In Maverloom: excerpts from the source's demo page, not the whole module. `steelMat`, `FINISH`, `cache`, `studioEnv`, `envRot`, `patCol` and the `fbm` and `gnoise` GLSL are defined elsewhere in that page.
 
 *Source: 3d-metal-material (MengTo/Skills)*
 

@@ -82,14 +82,15 @@
           "path": "demo/assets/harbour-water.js",
           "start": "^    // x,y hold wave slopes",
           "end": "^  // Integer frequencies",
+          "fence": "glsl",
           "replace": [
             [
-              "^    // x,y hold wave slopes.*$",
-              "```glsl\n$&"
+              "^    ",
+              ""
             ],
             [
-              "^    \\}`;$",
-              "$&\n```"
+              "\\}`;$",
+              "}"
             ]
           ]
         },
@@ -99,19 +100,16 @@
           "path": "demo/assets/harbour-water.js",
           "start": "^    function heightAt",
           "end": "^    function dispose",
+          "fence": "js",
           "replace": [
             [
-              "^    function heightAt.*$",
-              "```js\n$&"
-            ],
-            [
-              "^    function setTime.*$",
-              "$&\n```"
+              "^    ",
+              ""
             ]
           ]
         }
       ],
-      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+      "note": "In Maverloom: excerpts from the source's `harbour-water.js`, not the whole module. The GLSL sits inside a JavaScript template: `${historySize}` and `${maxLights}` are the wake trail length and the lamp limit (eight), and `swell()` and `drops()` are defined earlier in that file."
     },
     {
       "title": "Moving water in a shallow creek",
@@ -133,10 +131,15 @@
             [
               "\\[([^\\]]+)\\]\\((?!https?:)[^)]*\\)",
               "$1"
+            ],
+            [
+              "The ocean module in this skill",
+              "The ocean module in THREE-SCENE-WATER-OCEAN.md"
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: creek-optics.mjs is carried whole in the next section."
     },
     {
       "title": "Creek optics helpers",
@@ -147,20 +150,7 @@
           "source": "meng-to",
           "path": "assets/creek-optics.mjs",
           "whole": true,
-          "replace": [
-            [
-              "^// (Local XZ.*)$",
-              "$1"
-            ],
-            [
-              "^export function.*$",
-              "```js\n$&"
-            ],
-            [
-              "^\\}$",
-              "}\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ]
     }

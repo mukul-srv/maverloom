@@ -20,6 +20,10 @@
             [
               "^Reach for .paper-cinder-transition.*?unburnt sheet\\. ",
               ""
+            ],
+            [
+              "a bend rig this skill does not provide",
+              "a bend rig this recipe does not provide"
             ]
           ]
         }
@@ -69,16 +73,7 @@
           "path": "demo.html",
           "start": "^function tearLine",
           "end": "^/\\* One torn edge as data",
-          "replace": [
-            [
-              "^function tearLine.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         },
         {
           "skill": "3d-paper-material",
@@ -86,16 +81,7 @@
           "path": "demo.html",
           "start": "^function paperMat",
           "end": "^const matFront",
-          "replace": [
-            [
-              "^function paperMat.*$",
-              "```js\n$&"
-            ],
-            [
-              "^}$",
-              "$&\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ],
       "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."

@@ -64,6 +64,8 @@ Verified stack: Three.js r169 (unpkg), WebGL2, GLSL patched into `MeshPhysicalMa
 
 **The metric moves when the camera does.** Freeze the sway and time (`KiboriScore.freeze(true)`), render and read the canvas in the same task (no `preserveDrawingBuffer`), capture at a fixed size and DPR, and use headless Chromium; the in-app pane backgrounds itself and shares the GPU.
 
+> In Maverloom: the scorecard, `KiboriScore` and the in-app pane belong to the source's measuring harness, which is not carried; the metric names (`contactGap`, `shimmer`, `flatRun`, `p1`) are defined in THREE-SCENE-LIGHTING-RUBRIC.md. Kibori is the source's earlier workshop scene, quoted for comparison.
+
 *Source: 3d-wood-lighting-scorecard (MengTo/Skills)*
 
 ## Lighting constants
@@ -163,7 +165,7 @@ const finalMat = new THREE.ShaderMaterial({
   depthTest:false, depthWrite:false});
 ```
 
-> In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module.
+> In Maverloom: excerpts from the source's demo page, not the whole module. `NOISE` (the `hash1` and `fbm` GLSL), `QUAD_VS`, `shaftAxes` and `DOWN` are defined elsewhere in that page; supply your own.
 
 *Source: 3d-wood-lighting-scorecard (MengTo/Skills)*
 
@@ -180,5 +182,7 @@ Full pipeline, one frame plus a 1 px readback: 7.4-7.9 ms at 1440x900 x1, 16.5 m
 - Size from a `ResizeObserver`; DPR capped at 2; target and dust point size follow it.
 - Layer switches are real checkboxes with visible focus; the score is an `aria-live` region.
 - Below 820 px the panel moves under the canvas and a score chip sits on it.
+
+> In Maverloom: the layer switches, the score readout and the panel are the source demo's controls.
 
 *Source: 3d-wood-lighting-scorecard (MengTo/Skills)*
