@@ -1,0 +1,124 @@
+{
+  "file": "THREE-ASSET-PIPELINE.md",
+  "title": "Three.js asset pipeline",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-MATERIALS.md (material types, PBR parameters, blending, stencil); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-LOADERS-FORMATS.md (texture loading, HDR environment files, OBJ, FBX, STL, PLY, USD); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-INTERACTION.md (raycasting, controls, selection); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-TSL.md (WebGPURenderer, node materials and TSL); THREE-WEBGPU-SCENE.md (WebGPU differences for lights, textures, loaders, post-processing, performance). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md.",
+  "sections": [
+    {
+      "title": "Quick Start",
+      "when": "the shortest compress-then-load path",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Quick Start"
+        }
+      ]
+    },
+    {
+      "title": "Inspect and Validate",
+      "when": "finding where the bytes are before optimising",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Inspect and Validate"
+        }
+      ]
+    },
+    {
+      "title": "The optimize Command",
+      "when": "one-command optimisation and its flags",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "The optimize Command"
+        }
+      ]
+    },
+    {
+      "title": "Geometry Compression",
+      "when": "choosing Draco, meshopt or quantize",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Geometry Compression"
+        }
+      ]
+    },
+    {
+      "title": "Texture Compression",
+      "when": "KTX2 versus WebP and AVIF",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Texture Compression"
+        }
+      ]
+    },
+    {
+      "title": "Scene Optimization Commands",
+      "when": "cutting draw calls and vertices inside the file",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Scene Optimization Commands"
+        }
+      ]
+    },
+    {
+      "title": "Loader Setup for Each Output",
+      "when": "what loader wiring each output needs",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Loader Setup for Each Output"
+        }
+      ]
+    },
+    {
+      "title": "Scripted Pipelines",
+      "when": "running the transforms from a script",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Scripted Pipelines"
+        }
+      ]
+    },
+    {
+      "title": "React Output with gltfjsx",
+      "when": "turning a model into a JSX component",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "React Output with gltfjsx",
+          "replace": [
+            [
+              "(?:the )?`?threejs-react-three-fiber`?(?: skill)?",
+              "THREE-R3F.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Common Mistakes",
+      "when": "pipeline commands in the wrong order or with the wrong flag",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "Common Mistakes"
+        }
+      ]
+    }
+  ]
+}

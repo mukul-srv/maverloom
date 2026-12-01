@@ -1,0 +1,162 @@
+{
+  "file": "THREE-MATERIALS.md",
+  "title": "Three.js materials",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-LOADERS-FORMATS.md (texture loading, HDR environment files, OBJ, FBX, STL, PLY, USD); THREE-ASSET-PIPELINE.md (gltf-transform compression and loader wiring); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-INTERACTION.md (raycasting, controls, selection); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-TSL.md (WebGPURenderer, node materials and TSL); THREE-WEBGPU-SCENE.md (WebGPU differences for lights, textures, loaders, post-processing, performance). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md.",
+  "sections": [
+    {
+      "title": "Material Types Overview",
+      "when": "choosing a material and which textures need sRGB",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Material Types Overview"
+        }
+      ]
+    },
+    {
+      "title": "MeshBasicMaterial",
+      "when": "unlit surfaces",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshBasicMaterial"
+        }
+      ]
+    },
+    {
+      "title": "MeshLambertMaterial and MeshPhongMaterial",
+      "when": "cheap lit surfaces",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshLambertMaterial and MeshPhongMaterial"
+        }
+      ]
+    },
+    {
+      "title": "MeshStandardMaterial (PBR)",
+      "when": "PBR parameters, ORM maps, UV channels",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshStandardMaterial (PBR)"
+        }
+      ]
+    },
+    {
+      "title": "MeshPhysicalMaterial (Advanced PBR)",
+      "when": "clearcoat, transmission, sheen, iridescence, glass",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshPhysicalMaterial (Advanced PBR)"
+        }
+      ]
+    },
+    {
+      "title": "MeshToonMaterial",
+      "when": "cel shading",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshToonMaterial"
+        }
+      ]
+    },
+    {
+      "title": "MeshNormalMaterial and MeshDepthMaterial",
+      "when": "debug and depth looks",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "MeshNormalMaterial and MeshDepthMaterial"
+        }
+      ]
+    },
+    {
+      "title": "PointsMaterial",
+      "when": "point cloud material",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "PointsMaterial"
+        }
+      ]
+    },
+    {
+      "title": "LineBasicMaterial and LineDashedMaterial",
+      "when": "line materials and why linewidth does nothing",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "LineBasicMaterial and LineDashedMaterial"
+        }
+      ]
+    },
+    {
+      "title": "Common Properties",
+      "when": "transparency, blending, depth, polygon offset, stencil",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Common Properties"
+        }
+      ]
+    },
+    {
+      "title": "Multiple Materials per Mesh",
+      "when": "material arrays and geometry groups",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Multiple Materials per Mesh"
+        }
+      ]
+    },
+    {
+      "title": "Environment Maps",
+      "when": "environment response on materials",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Environment Maps"
+        }
+      ]
+    },
+    {
+      "title": "Runtime Changes, Cloning, Disposal",
+      "when": "what needs needsUpdate, cloning, disposal, cost order",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Runtime Changes, Cloning, Disposal"
+        }
+      ]
+    },
+    {
+      "title": "Common Mistakes",
+      "when": "material code that silently does nothing",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "Common Mistakes"
+        }
+      ]
+    }
+  ]
+}

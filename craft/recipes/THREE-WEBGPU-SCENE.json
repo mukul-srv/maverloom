@@ -1,0 +1,85 @@
+{
+  "file": "THREE-WEBGPU-SCENE.md",
+  "title": "Three.js on WebGPU: lights, textures, loaders, post-processing, performance",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-MATERIALS.md (material types, PBR parameters, blending, stencil); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-LOADERS-FORMATS.md (texture loading, HDR environment files, OBJ, FBX, STL, PLY, USD); THREE-ASSET-PIPELINE.md (gltf-transform compression and loader wiring); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-INTERACTION.md (raycasting, controls, selection); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-TSL.md (WebGPURenderer, node materials and TSL). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md. Each section here is the WebGPU part of one topic; \"above\" in its text refers to that topic's WebGL sections in the sibling file named for it.",
+  "sections": [
+    {
+      "title": "Lighting under WebGPU",
+      "when": "area lights, SunLight, clustered lighting, per-material lights",
+      "parts": [
+        {
+          "skill": "threejs-lighting",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Textures under WebGPU",
+      "when": "TSL sampling, anisotropy, cube render targets",
+      "parts": [
+        {
+          "skill": "threejs-textures",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Loaders under WebGPU",
+      "when": "loader ordering after init, Gaussian splats",
+      "parts": [
+        {
+          "skill": "threejs-loaders",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Asset pipeline under WebGPU",
+      "when": "KTX2 detection ordering",
+      "parts": [
+        {
+          "skill": "threejs-asset-pipeline",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Post-processing under WebGPU",
+      "when": "RenderPipeline and TSL effect nodes instead of EffectComposer",
+      "parts": [
+        {
+          "skill": "threejs-postprocessing",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Interaction under WebGPU",
+      "when": "picking and controls under WebGPU",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Performance and compute under WebGPU",
+      "when": "WebGPU counters and compute-driven particles",
+      "parts": [
+        {
+          "skill": "threejs-performance",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    }
+  ]
+}

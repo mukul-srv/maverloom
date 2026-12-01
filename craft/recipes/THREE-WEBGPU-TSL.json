@@ -1,0 +1,70 @@
+{
+  "file": "THREE-WEBGPU-TSL.md",
+  "title": "Three.js on WebGPU: renderer, node materials, TSL",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-MATERIALS.md (material types, PBR parameters, blending, stencil); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-LOADERS-FORMATS.md (texture loading, HDR environment files, OBJ, FBX, STL, PLY, USD); THREE-ASSET-PIPELINE.md (gltf-transform compression and loader wiring); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-INTERACTION.md (raycasting, controls, selection); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-SCENE.md (WebGPU differences for lights, textures, loaders, post-processing, performance). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md. Each section here is the WebGPU part of one topic; \"above\" in its text refers to that topic's WebGL sections in the sibling file named for it.",
+  "sections": [
+    {
+      "title": "WebGPU renderer setup",
+      "when": "creating a WebGPURenderer and what changes",
+      "parts": [
+        {
+          "skill": "threejs-fundamentals",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL",
+          "replace": [
+            [
+              "(?:the )?`?threejs-shaders`?(?: skill)?",
+              "THREE-SHADERS.md"
+            ]
+          ]
+        }
+      ],
+      "note": "three.js is vendored locally. Point the import map keys at the local copies of the same files; no CDN URLs."
+    },
+    {
+      "title": "Shaders as TSL node materials",
+      "when": "node materials, uniforms, textures, displacement, porting GLSL",
+      "parts": [
+        {
+          "skill": "threejs-shaders",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Materials under WebGPU",
+      "when": "built-in materials and node material classes under WebGPU",
+      "parts": [
+        {
+          "skill": "threejs-materials",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Geometry under WebGPU",
+      "when": "points, lines and per-instance data under WebGPU",
+      "parts": [
+        {
+          "skill": "threejs-geometry",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    },
+    {
+      "title": "Animation with TSL",
+      "when": "GPU-side animation with time nodes and oscillators",
+      "parts": [
+        {
+          "skill": "threejs-animation",
+          "source": "threejs-skills",
+          "from": "WebGPU and TSL"
+        }
+      ]
+    }
+  ]
+}

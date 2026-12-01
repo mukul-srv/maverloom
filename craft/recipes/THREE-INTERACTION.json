@@ -1,0 +1,97 @@
+{
+  "file": "THREE-INTERACTION.md",
+  "title": "Three.js interaction",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-MATERIALS.md (material types, PBR parameters, blending, stencil); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-LOADERS-FORMATS.md (texture loading, HDR environment files, OBJ, FBX, STL, PLY, USD); THREE-ASSET-PIPELINE.md (gltf-transform compression and loader wiring); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-TSL.md (WebGPURenderer, node materials and TSL); THREE-WEBGPU-SCENE.md (WebGPU differences for lights, textures, loaders, post-processing, performance). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md.",
+  "sections": [
+    {
+      "title": "Quick Start",
+      "when": "orbit controls plus click picking, pointer to NDC",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Quick Start"
+        }
+      ]
+    },
+    {
+      "title": "Raycasting",
+      "when": "what a hit contains, configuration, dragging on a plane",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Raycasting"
+        }
+      ]
+    },
+    {
+      "title": "Camera Controls",
+      "when": "the shared controls API, OrbitControls and MapControls",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Camera Controls",
+          "to": "FlyControls"
+        }
+      ]
+    },
+    {
+      "title": "TransformControls",
+      "when": "move, rotate, scale gizmo",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "TransformControls"
+        }
+      ]
+    },
+    {
+      "title": "DragControls",
+      "when": "dragging objects directly",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "DragControls"
+        }
+      ]
+    },
+    {
+      "title": "Selection",
+      "when": "click and hover selection, box selection",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Selection"
+        }
+      ]
+    },
+    {
+      "title": "Screen and World Coordinates",
+      "when": "placing HTML at a 3D point and the reverse",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Screen and World Coordinates"
+        }
+      ]
+    },
+    {
+      "title": "Common Mistakes",
+      "when": "controls and picking code that fails",
+      "parts": [
+        {
+          "skill": "threejs-interaction",
+          "source": "threejs-skills",
+          "from": "Common Mistakes"
+        }
+      ]
+    }
+  ]
+}

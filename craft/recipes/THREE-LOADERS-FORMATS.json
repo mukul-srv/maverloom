@@ -1,0 +1,41 @@
+{
+  "file": "THREE-LOADERS-FORMATS.md",
+  "title": "Three.js loaders: textures, HDR environments, other model formats",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SETUP.md (renderer, scene, cameras, objects, cleanup); THREE-GEOMETRY.md (built-in shapes, buffers, lines and points, utilities); THREE-INSTANCING.md (InstancedMesh, instanced attributes, BatchedMesh); THREE-MATERIALS.md (material types, PBR parameters, blending, stencil); THREE-LIGHTING.md (light types and units, shadows, environment lighting); THREE-TEXTURES.md (colour space, filtering, texture types, KTX2, render targets); THREE-LOADERS.md (glTF loading, progress, async patterns, cloning); THREE-ASSET-PIPELINE.md (gltf-transform compression and loader wiring); THREE-ANIMATION.md (clips, mixer, actions, glTF playback, procedural motion); THREE-ANIMATION-RIGS.md (skeletons, morph targets, blending, clip utilities); THREE-SHADERS.md (ShaderMaterial, uniforms, output colour, debugging); THREE-SHADER-PATTERNS.md (GLSL patterns, custom attributes, onBeforeCompile, shader chunks); THREE-POST.md (EffectComposer pass order, setup, selective bloom, custom passes); THREE-POST-EFFECTS.md (depth of field, ambient occlusion, outline, film, vignette, pixelation); THREE-INTERACTION.md (raycasting, controls, selection); THREE-PERFORMANCE.md (measuring, draw calls, memory, fill rate); THREE-R3F.md (React Three Fiber core); THREE-R3F-DREI.md (drei helpers and React performance); THREE-WEBGPU-TSL.md (WebGPURenderer, node materials and TSL); THREE-WEBGPU-SCENE.md (WebGPU differences for lights, textures, loaders, post-processing, performance). For 3D inside a designed page (hero objects, scroll cameras, scans, tours) start at THREE-IN-PAGES.md. The text targets three.js r186. Examples use WebGLRenderer; WebGPU differences are in THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md.",
+  "sections": [
+    {
+      "title": "Texture Loading",
+      "when": "TextureLoader behaviour and texture configuration",
+      "parts": [
+        {
+          "skill": "threejs-loaders",
+          "source": "threejs-skills",
+          "from": "Texture Loading"
+        }
+      ]
+    },
+    {
+      "title": "HDR Environments",
+      "when": "HDR, EXR and gain-map environment files",
+      "parts": [
+        {
+          "skill": "threejs-loaders",
+          "source": "threejs-skills",
+          "from": "HDR Environments"
+        }
+      ]
+    },
+    {
+      "title": "Other Model Formats",
+      "when": "OBJ, FBX, STL, PLY, USD",
+      "parts": [
+        {
+          "skill": "threejs-loaders",
+          "source": "threejs-skills",
+          "from": "Other Model Formats"
+        }
+      ]
+    }
+  ]
+}
