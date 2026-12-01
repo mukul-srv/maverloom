@@ -80,7 +80,7 @@ Rules of the pipeline:
 
 `craft/` holds the working knowledge for each discipline: typography, colour, layout, interface detail, copy, GSAP, scroll recipes, motion craft and review, three.js, effects, illustration, reference study, critique. It is consolidated from tried and tested open-source skills (credits and licences: `craft/NOTICE.md`), so nothing else needs to be installed or loaded.
 
-**How to use it:** open `craft/INDEX.md`, find the row for the job in hand, read that one file's relevant section. Do not read craft files ahead of need, and do not write GSAP, three.js, shader or accessibility-pattern code from memory when a craft section covers it. Where a craft section and this pipeline disagree, the "In Maverloom:" note in the section says which applies; if there is none, the pipeline wins. The look always comes from the concept and, as far as the Brand level admits, the profile: a palette or font shown in a craft document is an example, never a default.
+**How to use it:** open `craft/INDEX.md`, find the row for the job in hand, read that one file's relevant section. Do not read craft files ahead of need, and do not write GSAP, three.js, shader or accessibility-pattern code from memory when a craft section covers it. Where a craft section and this pipeline disagree, the "In Maverloom:" note in the section says which applies; if there is none, the pipeline wins. Where two craft documents disagree with each other (their authors do not always agree), `craft/CONFLICTS.md` has the ruling. The look always comes from the concept and, as far as the Brand level admits, the profile: a palette or font shown in a craft document is an example, never a default.
 
 ## Workers
 

@@ -1,17 +1,138 @@
 {
-  "intro": "Find the row for the job in hand, open that one file, and read the section its Contents list points to. Do not read craft files ahead of need. The text in them is carried over from tested open-source skills (credits: `NOTICE.md`); a palette, font or look shown in one is an example, never a default. Where a section and the pipeline disagree, the section's \"In Maverloom:\" note says which applies; with no note, the pipeline wins.",
+  "intro": "Find the row for the job in hand, open that one file, and read the section its Contents list points to. Do not read craft files ahead of need. The text in them is carried over from tested open-source skills (credits: `NOTICE.md`); a palette, font or look shown in one is an example, never a default. Where a section and the pipeline disagree, the section's \"In Maverloom:\" note says which applies; with no note, the pipeline wins. Where two craft documents disagree with each other, `CONFLICTS.md` rules.",
   "groups": [
-    { "title": "Research, references and direction", "steps": "1 to 4, 6", "match": ["^REFERENCE-", "^TASTE-MEMORY", "^DESIGN-", "^REDESIGN-", "^ORIGINALITY-", "^BRAND-WORLDS", "^REFINE-DIRECTION", "^VARIANTS"] },
-    { "title": "Page structure and layout", "steps": "4, 5, 7", "match": ["^PAGE-", "^LAYOUT-", "^SECTIONS-", "^CARDS", "^RESPONSIVE-", "^PRODUCT-UI-", "^PLATFORM-"] },
-    { "title": "Type, colour and surface", "steps": "5, 7", "match": ["^TYPOGRAPHY", "^COLOUR", "^SURFACE", "^TAILWIND"] },
-    { "title": "Copy", "steps": "5, 7", "match": ["^COPY", "^UX-WRITING"] },
-    { "title": "Imagery, illustration and assets", "steps": "4, 5, 7", "match": ["^ILLUSTRATION-", "^GENERATIVE-ART", "^ASSET-", "^IMAGERY-", "^DIAGRAMS-"] },
-    { "title": "Review, critique and hardening", "steps": "5, 6, 9", "match": ["^CRITIQUE", "^FAILURE-", "^SLOP-", "^AUDIT-", "^INTERFACE-REVIEW", "^CHANGE-REVIEW", "^HARDEN", "^BREAK-", "^WORST-CASE", "^ACCESSIBILITY", "^VERIFY-", "^ITERATION-"] },
-    { "title": "Interface, states and build", "steps": "7", "match": ["^INTERFACE-", "^ONBOARDING", "^BUILD-FROM", "^UI-PERFORMANCE", "^HTML-"] },
-    { "title": "Motion craft", "steps": "5, 8, 9", "match": ["^MOTION-"] },
-    { "title": "GSAP, scroll, type and pointer recipes", "steps": "5, 8", "match": ["^GSAP-", "^SCROLL-", "^TYPE-RECIPES", "^REVEAL-", "^POINTER-", "^HOVER-"] },
-    { "title": "Effects", "steps": "5, 7, 8", "match": ["^EFFECTS", "^effects/"] },
-    { "title": "three.js scenes: materials, light, sky, water, worlds", "steps": "8 (Motion 3)", "match": ["^THREE-SCENE-"] },
-    { "title": "three.js", "steps": "8 (Motion 3)", "match": ["^THREE-"] }
+    {
+      "title": "Read when two documents disagree",
+      "steps": "any",
+      "match": [
+        "^CONFLICTS"
+      ]
+    },
+    {
+      "title": "Research, references and direction",
+      "steps": "1 to 4, 6",
+      "match": [
+        "^REFERENCE-",
+        "^TASTE-MEMORY",
+        "^DESIGN-",
+        "^REDESIGN-",
+        "^ORIGINALITY-",
+        "^BRAND-WORLDS",
+        "^REFINE-DIRECTION",
+        "^VARIANTS"
+      ]
+    },
+    {
+      "title": "Page structure and layout",
+      "steps": "4, 5, 7",
+      "match": [
+        "^PAGE-",
+        "^LAYOUT-",
+        "^SECTIONS-",
+        "^CARDS",
+        "^RESPONSIVE-",
+        "^PRODUCT-UI-",
+        "^PLATFORM-"
+      ]
+    },
+    {
+      "title": "Type, colour and surface",
+      "steps": "5, 7",
+      "match": [
+        "^TYPOGRAPHY",
+        "^COLOUR",
+        "^SURFACE",
+        "^TAILWIND"
+      ]
+    },
+    {
+      "title": "Copy",
+      "steps": "5, 7",
+      "match": [
+        "^COPY",
+        "^UX-WRITING"
+      ]
+    },
+    {
+      "title": "Imagery, illustration and assets",
+      "steps": "4, 5, 7",
+      "match": [
+        "^ILLUSTRATION-",
+        "^GENERATIVE-ART",
+        "^ASSET-",
+        "^IMAGERY-",
+        "^DIAGRAMS-"
+      ]
+    },
+    {
+      "title": "Review, critique and hardening",
+      "steps": "5, 6, 9",
+      "match": [
+        "^CRITIQUE",
+        "^FAILURE-",
+        "^SLOP-",
+        "^AUDIT-",
+        "^INTERFACE-REVIEW",
+        "^CHANGE-REVIEW",
+        "^HARDEN",
+        "^BREAK-",
+        "^WORST-CASE",
+        "^ACCESSIBILITY",
+        "^VERIFY-",
+        "^ITERATION-"
+      ]
+    },
+    {
+      "title": "Interface, states and build",
+      "steps": "7",
+      "match": [
+        "^INTERFACE-",
+        "^ONBOARDING",
+        "^BUILD-FROM",
+        "^UI-PERFORMANCE",
+        "^HTML-"
+      ]
+    },
+    {
+      "title": "Motion craft",
+      "steps": "5, 8, 9",
+      "match": [
+        "^MOTION-"
+      ]
+    },
+    {
+      "title": "GSAP, scroll, type and pointer recipes",
+      "steps": "5, 8",
+      "match": [
+        "^GSAP-",
+        "^SCROLL-",
+        "^TYPE-RECIPES",
+        "^REVEAL-",
+        "^POINTER-",
+        "^HOVER-"
+      ]
+    },
+    {
+      "title": "Effects",
+      "steps": "5, 7, 8",
+      "match": [
+        "^EFFECTS",
+        "^effects/"
+      ]
+    },
+    {
+      "title": "three.js scenes: materials, light, sky, water, worlds",
+      "steps": "8 (Motion 3)",
+      "match": [
+        "^THREE-SCENE-"
+      ]
+    },
+    {
+      "title": "three.js",
+      "steps": "8 (Motion 3)",
+      "match": [
+        "^THREE-"
+      ]
+    }
   ]
 }
