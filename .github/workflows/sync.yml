@@ -51,6 +51,10 @@ jobs:
           git add craft library/sources.json
           git commit -m "Sync upstream skills (needs review): ${{ steps.sync.outputs.sources }}" || echo "nothing to commit"
           git push -f origin "$branch"
-          gh pr create --base main --head "$branch" --title "Upstream sync needs review" --body-file "$RUNNER_TEMP/summary.md" \
-            || gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md" \
-            || gh issue create --title "Upstream sync needs review ($branch)" --body-file "$RUNNER_TEMP/summary.md"
+          # A repository can forbid Actions from opening pull requests (Settings, Actions, General, Workflow permissions).
+          # Then the branch is still pushed, and an issue is opened with a one-click link to open the pull request by hand.
+          if ! gh pr create --base main --head "$branch" --title "Upstream sync needs review" --body-file "$RUNNER_TEMP/summary.md" \
+            && ! gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md"; then
+            printf '\n\nThe rebuilt files are on the branch `%s`. Open the pull request: https://github.com/%s/compare/main...%s?expand=1\n' "$branch" "$GITHUB_REPOSITORY" "$branch" >> "$RUNNER_TEMP/summary.md"
+            gh issue create --title "Upstream sync needs review ($branch)" --body-file "$RUNNER_TEMP/summary.md"
+          fi
