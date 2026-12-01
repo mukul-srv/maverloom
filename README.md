@@ -1,6 +1,6 @@
 # Maverloom
 
-A trainable design system for [Claude Code](https://claude.com/claude-code). One conductor skill runs a full design pipeline, calls specialist skills and worker agents at the right step, and learns your taste from your own references.
+A trainable design system for [Claude Code](https://claude.com/claude-code). One skill runs a full design pipeline, carries its own craft reference for every discipline it needs, and learns your taste from your own references.
 
 ```
 /maverloom  design a portfolio for a ceramics studio
@@ -10,88 +10,111 @@ A trainable design system for [Claude Code](https://claude.com/claude-code). One
 2. **Takes references** from you. Optional: "none" is a complete answer.
 3. **Researches** inspiration on the web: award galleries, image boards, technique demos, GitHub. Every reference is read for structure and intent, never copied.
 4. **Writes a concept** before choosing any colour, font or effect.
-5. **Builds five mockups** you can open in a browser, each a genuinely different direction with its motion working. Shows them side by side, unranked.
+5. **Builds five mockups** you can open in a browser, each a genuinely different direction with its motion working. Each is checked by machine and read by a blind critic before you see it. Shown side by side, unranked.
 6. **Listens.** From your reaction it builds three more, one more, or goes to the final. What you lock stays; what you reject never comes back.
-7. **Builds the final**, static first, every state, mobile recomposed rather than shrunk.
+7. **Builds the final**, static first, every state, mobile recomposed rather than shrunk, copy written only from facts you gave.
 8. **Adds motion site-wide** as one score across seven layers: load, travel, scroll, type, touch, ambient and a set-piece (GSAP, ScrollTrigger, Lenis, three.js).
-9. **Verifies in a real browser**, including that the page is complete under reduced motion and with JavaScript off, and tells you what it did not test.
+9. **Verifies** in a real browser (including reduced motion, no JavaScript and no WebGL) and on your real phone, and tells you what it did not test.
+
+## Install
+
+Needs Node 18+ and git. Python 3 is needed for the token, gate and training scripts.
+
+```
+npx --yes github:mukul-srv/maverloom install
+```
+
+or, to keep a checkout you can update with `git pull`:
+
+```
+git clone https://github.com/mukul-srv/maverloom.git
+cd maverloom
+node bin/maverloom.mjs install
+```
+
+Either way it links one skill and copies ten worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
+
+```
+maverloom doctor                      # what is installed and what is missing
+maverloom vendor                      # GSAP and Lenis from npm, for mockups
+pip install pillow vtracer            # training, brand kit, vectoriser
+npm i -g playwright axe-core && npx playwright install chromium     # browser QA and reference capture
+```
+
+(`maverloom` is `node bin/maverloom.mjs` until you add `bin/` to your PATH or run `npm link`.) Restart Claude Code after installing.
 
 ## Train it on your taste
 
-Point Maverloom at a folder of things you like (saved pins, screenshots, past work, screen recordings):
+Point it at a folder of things you like (saved pins, screenshots, past work, screen recordings):
 
 ```
 maverloom train ~/Pictures/inspiration --name me
 ```
 
-then tell Claude Code: *"Use maverloom to train my profile."* It inventories every reference, studies each one (videos frame by frame), clusters what recurs, asks you what it got wrong and what you dislike, and writes a profile: a one-page taste summary, principles, colour, type and motion notes, and a token file.
+then tell Claude Code: *"Use maverloom to train my profile."* It inventories every reference, studies each one (videos frame by frame), clusters what recurs, asks you what it got wrong and what you dislike, and writes a profile: a one-page taste summary, principles, colour, type and motion notes, and a token file. The profile lives in `~/.maverloom/profiles/` on your machine and is never written into this repository.
 
-After that it designs in two voices:
+## How much of you goes into a design: `--brand`
 
-- **Mine**: your identity, understood rather than replayed. It should surprise you, not hand your references back.
-- **General**: a fresh identity for the project, built from references and research, with one or two of your favourite principles lent to it.
-
-Your profile lives in `~/.maverloom/profiles/` on your machine. It is never written into this repository.
-
-## Install
-
-Needs Node 18+, Python 3 and git. Clone it somewhere permanent; the skill is linked from that folder, so updating is `git pull`.
+Once you have a profile, every project has a Brand level. You set it; it is never guessed from how you phrase a request.
 
 ```
-git clone https://github.com/mukul-srv/maverloom.git
-cd maverloom
-node bin/maverloom.mjs install        # links the skill, copies nine worker agents into ~/.claude
-node bin/maverloom.mjs doctor         # shows what is installed and what is missing
+/maverloom --brand medium  a landing page for my friend's bike shop
 ```
 
-Recommended extras:
+| Level | What you get | It reads from your profile | It will not use |
+|---|---|---|---|
+| `none` | A design that owes your profile nothing. Right for client work | nothing, and writes nothing back | anything of yours |
+| `low` | A new identity for the project that thinks the way you do | only your "refuse" list and two of your "favourites that travel", restated in the project's own language | your colours, fonts, art, signature moves, character |
+| `medium` | A sibling of your brand: same family, different person | your tokens, type and easing; exactly one signature move per page | your other signature moves; your character, unless you ask |
+| `high` | Your brand, extended to something it has not done before | everything, including your character and motion set-pieces | a replay of a past project: each design must carry one new move |
 
-```
-node bin/maverloom.mjs vendor         # GSAP and Lenis, fetched from npm into ~/.maverloom/vendor
-node bin/maverloom.mjs library        # about 230 open-source specialist skills, fetched at pinned commits and linked
-pip install pillow vtracer            # training, brand kit, vectoriser
-npm i -g playwright axe-core && npx playwright install chromium     # browser QA and reference capture
-```
+The full contract, part by part (tokens, colour, type, imagery, motion, research, how the five mockups differ, what is checked, what is written back), is [`pipeline/BRAND-DIAL.md`](pipeline/BRAND-DIAL.md). Set a default with `maverloom brand medium`; without one, it asks once per project. `--motion 0|1|2|3` works the same way for motion.
 
-`install --project` installs into the current repository's `.claude/` instead of your home folder. `uninstall` removes only what this tool linked. Add `bin/` to your PATH, or `npm link`, to type `maverloom` instead of `node bin/maverloom.mjs`.
+## It keeps itself current
+
+The craft reference is built from open-source skills by other authors (credits below), with their text carried over as written. A scheduled job checks those repositories every day. When one changes, it rebuilds the affected craft files from recipes and commits the result here. An update that adds something a person should read first (a new upstream skill, a restructured file, a line that tells an agent to act without asking) is opened as a pull request instead of being merged.
+
+To get the latest: `maverloom update` in a git checkout, or run the `npx` line again.
 
 ## What is in the box
 
 | Folder | What |
 |---|---|
-| `SKILL.md` | the conductor: pipeline, two voices, which skill plays when |
-| `pipeline/` | one document per step: intake, research, creative engine, mockup gate, feedback loop, final build, motion direction; plus mobile recomposition, assets, anti-patterns and taste training |
-| `agents/` | nine workers: inspiration scout, brand strategist, visual systems designer, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer |
-| `scripts/` | browser QA, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser |
-| `runtime/motion/` | an attribute-driven GSAP motion kit: masked type reveals, staggered rises, marquee, draw-on strokes, magnetic targets, pinned scenes, optional smooth scroll and cursor |
-| `templates/` | project dossier and profile templates, and neutral starter tokens (light and dark, five tested accent sets, a motion scale) |
-| `library/` | the list of upstream skill sources with pinned commits, and the rules that bind them |
+| `SKILL.md` | the conductor: pipeline, flags, rules, workers |
+| `pipeline/` | one document per step: intake, research, creative engine, mockup gate, critique loop, feedback loop, final build, motion direction; plus the Brand dial, mobile recomposition, assets, anti-patterns and taste training |
+| `craft/` | the working reference, about 200 documents, opened one section at a time: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from |
+| `agents/` | ten workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer |
+| `scripts/` | browser QA, copy lint, real-device check, shot pairing, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser, and the craft builder and upstream sync |
+| `runtime/motion/` | an attribute-driven GSAP motion kit |
+| `templates/` | project dossier and profile templates, and neutral starter tokens |
 | `bin/maverloom.mjs` | the installer and helper CLI, no dependencies |
 
 ## Principles it holds to
 
 - **You decide the direction.** It presents trade-offs, never a ranking.
 - **Concept before aesthetics.** Premise, tension and metaphor come first.
-- **Never generic, never overwhelming.** Two tests run before anything is shown: swap in an unrelated brand (if nothing breaks, it is a template), and squint (if there is no single focal point, it is clutter). Complexity is welcome when the eye can read it in order.
+- **Never generic, never overwhelming.** Two tests run before anything is shown: swap in an unrelated brand (if nothing breaks, it is a template), and squint (if there is no single focal point, it is clutter).
+- **It corrects itself, within a limit.** At most two passes of blind critique between your decisions. Critics list gaps; they never score or rank.
+- **Nothing invented.** No fabricated reviews, numbers or logos. Assumed facts are marked and listed.
 - **Motion needs a reason.** Every moving thing names the beat it serves, or it is cut.
-- **A floor that does not bend:** AA contrast, visible focus, keyboard parity, and a complete page under reduced motion and without JavaScript. `scripts/qa-browser.mjs` fails a page that hides text in either state.
-- **Honest reports.** It says what it opened, built, ran and looked at, and what it did not.
+- **A floor that does not bend:** AA contrast, visible focus, keyboard parity, 44px touch targets, and a complete page under reduced motion and without JavaScript.
+- **Honest reports.** It says what it opened, built, ran and looked at, and what it did not. Until your phone has sent a report, it says motion was not run on a real device.
 
 ## Documentation
 
 - [Getting started](docs/GETTING-STARTED.md): a first project, step by step
 - [Training a profile](docs/TRAINING.md)
-- [How it is put together](docs/ARCHITECTURE.md)
-- [Skill library and its rules](library/INDEX.md)
+- [How it is put together](docs/ARCHITECTURE.md), including how the upstream sync works
+- [The Brand dial](pipeline/BRAND-DIAL.md)
 
 ## Status
 
-Version 0.1.0. Built and tested on Windows with Claude Code; the installer and scripts are written to be cross-platform, but macOS and Linux have not been run yet. Motion is verified in headless Chromium, not on real devices. See [CHANGELOG.md](CHANGELOG.md) for what is known to be untested.
+Version 0.2.0. Built and tested on Windows with Claude Code; CI runs the installer and checks on Linux, macOS and Windows. See [CHANGELOG.md](CHANGELOG.md) for what is known to be untested.
 
 ## Credits
 
-Maverloom conducts other people's work. The specialist skills it can fetch belong to their authors and keep their own licences: GreenSock (`gsap-skills`), CloudAI-X (`threejs-skills`), Emil Kowalski, Paul Bakaus (`impeccable`), Meng To, Jakub Krehel, ConardLi (`web-design-engineer`), codeswithroh (`tastemaker`) and Anthropic (`algorithmic-art`). None of their files are stored here. GSAP and Lenis are fetched from npm under their own licences.
+The craft reference carries text from these projects, under their licences (full notices: [`craft/NOTICE.md`](craft/NOTICE.md)): GreenSock `gsap-skills`, CloudAI-X `threejs-skills`, Emil Kowalski's skills, Paul Bakaus's `impeccable`, Meng To's `Skills`, Jakub Krehel's `skills`, ConardLi's `web-design-engineer`, codeswithroh's `tastemaker`, Leonxlnx's `taste-skill` and `cook`, and Anthropic's `algorithmic-art`. GSAP and Lenis are fetched from npm under their own licences.
 
 ## Licence
 
-MIT, for this repository.
+MIT for Maverloom's own files. Text in `craft/` remains under the licence of the project it came from.
