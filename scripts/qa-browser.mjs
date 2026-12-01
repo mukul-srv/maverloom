@@ -354,6 +354,7 @@ for (const { file, url, name, out, mockup } of pages) {
         row.depth = dp;
       }
     }
+    if (!reduced && vp === 'desktop' && !axePath) row.warnings.push('axe-core not found: WCAG rules were NOT run (npm i -g axe-core)');
     if (!reduced && vp === 'desktop' && axePath) {
       try {
         const n0 = errs.length;  // axe re-fetches css over XHR, which file:// blocks; those console errors are not page errors
