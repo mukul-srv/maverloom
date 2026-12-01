@@ -1,0 +1,82 @@
+{
+  "file": "effects/glass.md",
+  "title": "Effects: glass controls, refraction and docks",
+  "useAt": "step 5 (mockups), step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers a hover rim on glass controls, a segmented navigation dock, refractive glass panels and a glass press wave. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Glass controls with a travelling rim",
+      "when": "an action pill or card whose edge gradient travels on hover or focus",
+      "parts": [
+        {
+          "skill": "moss-glass-controls",
+          "source": "meng-to",
+          "from": "Moss Glass Controls",
+          "drop": [
+            "interactive study"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M0; technique CSS masks; cost cheap. The olive and ivory woodland look is one example; keep the structure (face, one-pixel rim, icon, rim motion only on hover or focus)."
+    },
+    {
+      "title": "Segmented navigation dock",
+      "when": "a compact icon-and-label dock with one selected segment",
+      "parts": [
+        {
+          "skill": "segmented-field-menu",
+          "source": "meng-to",
+          "from": "Segmented Field Menu",
+          "drop": [
+            "interactive study"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M0; technique CSS; cost cheap. Placement, icon family and the pale plate are one example look."
+    },
+    {
+      "title": "Refractive liquid glass panel",
+      "when": "a draggable panel that bends a live backdrop through a rounded lip",
+      "parts": [
+        {
+          "skill": "refract-liquid-glass",
+          "source": "meng-to",
+          "from": "Refract liquid glass",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader over a backdrop texture; cost heavy."
+    },
+    {
+      "title": "Glass button press wave",
+      "when": "fingertip-local press deformation and a refractive release wave",
+      "parts": [
+        {
+          "skill": "shade-glass-button-press",
+          "source": "meng-to",
+          "from": "Shade a glass button press",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader; cost moderate while a wave runs."
+    }
+  ]
+}

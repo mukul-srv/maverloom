@@ -1,0 +1,23 @@
+{
+  "file": "effects/state-beam.md",
+  "title": "Effects: beam glow states (border-beam)",
+  "useAt": "step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers an animated edge glow for loading, selected, current, focus and pressed states. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Beam glow states",
+      "when": "the whole recipe: install and import, choosing the effect, wiring loading, selected and focus states, reduced motion, the API table, wrapper rules, restraint and verification",
+      "parts": [
+        {
+          "skill": "beam-glow-states",
+          "source": "meng-to",
+          "from": "Beam Glow States",
+          "drop": [
+            "REFERENCES\\.md"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M1; technique library (border-beam, React); cost cheap to moderate. This is a React 18+ package: use it only in a React build, vendored with the project (no CDN tag); in any other stack keep the static border or CSS fallback the text describes."
+    }
+  ]
+}

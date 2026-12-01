@@ -1,0 +1,46 @@
+{
+  "file": "effects/css-surface.md",
+  "title": "Effects: CSS masks, shadows and guide lines",
+  "useAt": "step 5 (mockups), step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers edge fades, layered shadows and container guide lines; progressive blur is in progressive-blur.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Edge fade with an alpha mask",
+      "when": "a strip, scroller or image should fade out at its edges",
+      "parts": [
+        {
+          "skill": "css-alpha-masking",
+          "source": "meng-to",
+          "from": "Usage checklist",
+          "to": "Questions to ask when specs are missing",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none; technique CSS; cost cheap."
+    },
+    {
+      "title": "Layered shadows",
+      "when": "polished neutral elevation in three strengths",
+      "parts": [
+        {
+          "skill": "beautiful-shadows",
+          "source": "meng-to",
+          "from": "Beautiful Shadows"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none; technique CSS box-shadow; cost cheap. Outside Tailwind, lift the same comma-separated layers into box-shadow (underscores are spaces)."
+    },
+    {
+      "title": "Container guide lines and corner squares",
+      "when": "visible vertical layout guides with small corner squares",
+      "parts": [
+        {
+          "skill": "container-lines",
+          "source": "meng-to",
+          "from": "Container Lines"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none; technique CSS pseudo-elements; cost cheap. The colours shown are one example look; take colour from the project tokens."
+    }
+  ]
+}

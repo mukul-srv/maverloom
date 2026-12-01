@@ -1,0 +1,21 @@
+{
+  "file": "effects/state-status-orb.md",
+  "title": "Effects: AI status orb (thinking-orbs)",
+  "useAt": "step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers an animated indicator for indeterminate AI or agent activity. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Thinking orbs",
+      "when": "the whole recipe: core contract, choosing state and size, usage, lifecycle mapping, announcing status once, theme, speed and pause, client rendering, built-in runtime behaviour, the raw canvas API, verification and pitfalls",
+      "parts": [
+        {
+          "skill": "thinking-orbs",
+          "source": "meng-to",
+          "from": "Thinking Orbs",
+          "to": "Handoff"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M1; technique library (thinking-orbs, React, canvas 2D); cost cheap. This is a React 18+ package: use it only in a React build, vendored with the project (no CDN tag); in any other stack keep the static border or CSS fallback the text describes."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "file": "effects/progressive-blur.md",
+  "title": "Effects: progressive blur",
+  "useAt": "step 5 (mockups), step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers a layered backdrop blur that grows toward the top or bottom edge of the viewport. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Progressive blur",
+      "when": "content should melt into blur under a top bar or above the bottom edge; subsections give the top and bottom versions, knobs and pitfalls",
+      "parts": [
+        {
+          "skill": "progressive-blur",
+          "source": "meng-to",
+          "from": "Usage checklist",
+          "to": "Questions to ask when specs are missing",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none (static layer); technique CSS backdrop-filter plus masks; cost moderate to heavy. Write the rules in the project stylesheet rather than an inline style element, and add -webkit-backdrop-filter and -webkit-mask twins for Safari."
+    }
+  ]
+}

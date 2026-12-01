@@ -1,0 +1,34 @@
+{
+  "file": "effects/state-metal-border.md",
+  "title": "Effects: liquid metal border (metal-fx)",
+  "useAt": "step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers an animated liquid-metal WebGL ring around one control or card. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Liquid metal border",
+      "when": "the whole recipe: core contract, import, baseline button, active-state pattern, cards, the full prop table, tuning defaults, sizing, reflections, accessibility, performance and failure diagnosis",
+      "parts": [
+        {
+          "skill": "liquid-metal-border",
+          "source": "meng-to",
+          "from": "Core Contract",
+          "keepHeading": true
+        },
+        {
+          "skill": "liquid-metal-border",
+          "source": "meng-to",
+          "from": "Install and Import",
+          "to": "Verification",
+          "keepHeading": true
+        },
+        {
+          "skill": "liquid-metal-border",
+          "source": "meng-to",
+          "from": "Failure Diagnosis",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3 (WebGL); technique library (metal-fx, React, WebGL); cost moderate. This is a React 18+ package: use it only in a React build, vendored with the project (no CDN tag); in any other stack keep the static border or CSS fallback the text describes."
+    }
+  ]
+}

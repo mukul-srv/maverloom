@@ -1,0 +1,32 @@
+{
+  "file": "effects/css-borders.md",
+  "title": "Effects: CSS borders and cut corners",
+  "useAt": "step 5 (mockups), step 7 (build), step 8 (effects pass)",
+  "siblings": "This file covers gradient borders and diagonal-cut corners. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Gradient border",
+      "when": "a card, panel, nav bar or button needs a refined lit edge instead of a flat border",
+      "parts": [
+        {
+          "skill": "css-border-gradient",
+          "source": "meng-to",
+          "from": "Border Gradients"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none (hover and focus variants M0); technique CSS; cost cheap. The colours shown are one example look; take colour from the project tokens. The Tailwind shortcut applies only when the project uses Tailwind."
+    },
+    {
+      "title": "Diagonal-cut corners",
+      "when": "buttons, cards and shells need chamfered, clipped corners",
+      "parts": [
+        {
+          "skill": "corner-diagonals",
+          "source": "meng-to",
+          "from": "Corner Diagonals"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none (hover M0); technique CSS clip-path; cost cheap. The colours shown are one example look; take colour from the project tokens. clip-path also clips the outline of the element, so confirm the focus ring in a browser and, if it is cut, draw it on an unclipped wrapper."
+    }
+  ]
+}
