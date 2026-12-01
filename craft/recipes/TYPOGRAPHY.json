@@ -1,0 +1,188 @@
+{
+  "file": "TYPOGRAPHY.md",
+  "title": "Typography",
+  "useAt": "step 5 (mockup type systems), step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `TYPOGRAPHY-REFERENCE.md` holds the recipes these rules point at (scale, measure, fonts, OpenType, underlines, input zoom); `COLOUR.md` covers contrast.",
+  "sections": [
+    {
+      "title": "Typography rules",
+      "when": "the working rules for any text: scale, leading, tracking, measure, wrapping, numerals, truncation, size floors, and the detection table",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "from": "Measured, not preferred",
+          "to": "Reporting",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])choosing-fonts\\.md",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "(?<![\\w/-])variable-fonts-and-opentype\\.md",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "(?<![\\w/-])wrapping-and-punctuation\\.md",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "(?<![\\w/-])details-and-accessibility\\.md",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "(?<![\\w/-])spacing-and-sizing\\.md",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ],
+            [
+              "The cheat sheet gives",
+              "The Tailwind table in TYPOGRAPHY-REFERENCE.md gives"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Setting a type system",
+      "when": "assessing existing typography and deciding roles, families and line breaks before editing",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/typeset.md",
+          "from": "Visitor mode",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "new-work\\.md"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/typeset.md",
+          "from": "Two isolated assessments",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^When a sub-agent tool"
+          ],
+          "dropBetween": [
+            [
+              "^2\\. \\*\\*Mechanical scan",
+              "A clean scan is a floor"
+            ]
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/typeset.md",
+          "from": "Set the system",
+          "to": "Live-mode signature params",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "mechanical scan",
+            "rerun the scan"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              " The detector's `straggler` and `unbalanced-heading` findings are advisory for this reason; say",
+              " Say"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Optical sizing, tracking and leading",
+      "when": "tuning display against body type, and respecting user text size",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "from": "15. Typography — optical sizing, tracking, leading"
+        }
+      ]
+    },
+    {
+      "title": "Minimum sizes by context",
+      "when": "choosing a size floor for slides, mobile, print or web",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Appropriate Scale",
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

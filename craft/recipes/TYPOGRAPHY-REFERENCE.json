@@ -1,0 +1,105 @@
+{
+  "file": "TYPOGRAPHY-REFERENCE.md",
+  "title": "Typography reference",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Sibling: `TYPOGRAPHY.md` holds the rules; this file holds the recipes and tables behind them.",
+  "sections": [
+    {
+      "title": "Type scale, heading mapping, wrapping leading and text trimming",
+      "when": "defining a role scale or using text-box trim",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "spacing-and-sizing.md",
+          "from": "Spacing and sizing"
+        }
+      ]
+    },
+    {
+      "title": "Measure, punctuation and internationalisation",
+      "when": "capping line length, typographic characters, mixed-direction text",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "wrapping-and-punctuation.md",
+          "from": "Wrapping and punctuation"
+        }
+      ]
+    },
+    {
+      "title": "Choosing fonts and formats",
+      "when": "Display vs Text cuts, fallback stacks, file formats",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "choosing-fonts.md",
+          "from": "Choosing fonts"
+        }
+      ]
+    },
+    {
+      "title": "Variable fonts and OpenType",
+      "when": "axes, features, synthesis, small caps, stylistic sets",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "variable-fonts-and-opentype.md",
+          "from": "Variable fonts and OpenType"
+        }
+      ]
+    },
+    {
+      "title": "Underlines, selection, form text and decorative text",
+      "when": "link underlines, the iOS input zoom recipes, drop caps and outlined text",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "details-and-accessibility.md",
+          "from": "Details and accessibility"
+        }
+      ]
+    },
+    {
+      "title": "Tailwind equivalents",
+      "when": "writing any of the above as Tailwind 4 utilities",
+      "parts": [
+        {
+          "skill": "better-typography",
+          "source": "jakub-krehel",
+          "path": "css-cheat-sheet.md",
+          "from": "CSS cheat sheet"
+        }
+      ]
+    },
+    {
+      "title": "Font and pairing suggestions",
+      "when": "there is no brand or design context at all and a starting pair is needed",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/advanced-patterns.md",
+          "from": "Font Recommendations (Non-default Choices)",
+          "dropBetween": [
+            [
+              "^```html",
+              "^```\\s*$"
+            ]
+          ]
+        },
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/advanced-patterns.md",
+          "from": "Color × Font Pairing Reference"
+        }
+      ],
+      "note": "In Maverloom: the named faces, palettes and looks above are examples. The look comes from the project's concept and the owner's profile. Fonts are self-hosted, not loaded from a font CDN."
+    }
+  ]
+}

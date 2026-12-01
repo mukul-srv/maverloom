@@ -1,0 +1,250 @@
+{
+  "file": "COLOUR.md",
+  "title": "Colour",
+  "useAt": "step 5 (mockup palettes), step 7 (final build), step 9 (verify contrast)",
+  "siblings": "Siblings: `COLOUR-PALETTES.md` covers ramp structure, generation, dark mode and formats; `COLOUR-USAGE-AND-TOKENS.md` covers deploying colour, gradients and token naming.",
+  "sections": [
+    {
+      "title": "Colour system rules",
+      "when": "the working rules for any colour decision, and the detection table",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "start": "^Never report a contrast value",
+          "end": "^Whether a pair is required",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])color-formats\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-structure\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])color-usage\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])token-naming\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])contrast\\.md",
+              "COLOUR.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ]
+          ]
+        },
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "from": "Match the project's color system",
+          "to": "Reporting",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])color-formats\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-structure\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])color-usage\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])token-naming\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])contrast\\.md",
+              "COLOUR.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ]
+          ]
+        },
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "start": "^\\*\\*Verification\\.\\*\\*",
+          "end": "^A standalone review",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])color-formats\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-structure\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])color-usage\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])token-naming\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])contrast\\.md",
+              "COLOUR.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Contrast",
+      "when": "measuring a pair, WCAG 2 and APCA thresholds, fixing a failing pair",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "contrast.md",
+          "from": "Contrast",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])color-formats\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: WCAG AA is a floor that never bends, so a failing body or control pair is fixed, not only reported."
+    },
+    {
+      "title": "Colour strategy",
+      "when": "introducing or rebalancing colour on a surface",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/colorize.md",
+          "start": "^Introduce color as hierarchy",
+          "end": "^---",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/colorize.md",
+          "from": "Visitor mode",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/colorize.md",
+          "from": "Choose a strategy",
+          "to": "Live-mode signature params",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

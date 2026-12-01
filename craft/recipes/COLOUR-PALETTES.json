@@ -1,0 +1,90 @@
+{
+  "file": "COLOUR-PALETTES.md",
+  "title": "Colour palettes",
+  "useAt": "step 5 (mockup palettes), step 7 (final build tokens)",
+  "siblings": "Siblings: `COLOUR.md` holds the rules and contrast thresholds; `COLOUR-USAGE-AND-TOKENS.md` covers usage, gradients and naming.",
+  "sections": [
+    {
+      "title": "Palette structure",
+      "when": "deciding which ramps exist, what each step is for, neutrals, status colours, auditing a palette",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "palette-structure.md",
+          "from": "Palette structure",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])color-usage\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])token-naming\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Palette generation",
+      "when": "computing ramp values from a brand colour, matching several hues, deriving dark mode",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "palette-generation.md",
+          "from": "Palette generation",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])palette-structure\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])color-usage\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])contrast\\.md",
+              "COLOUR.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Colour formats and gamut",
+      "when": "choosing a notation, converting, P3, color-mix and relative colour",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "color-formats.md",
+          "from": "Color formats",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

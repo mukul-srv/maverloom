@@ -1,0 +1,73 @@
+{
+  "file": "COLOUR-USAGE-AND-TOKENS.md",
+  "title": "Colour usage and tokens",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `COLOUR.md` holds the rules and contrast thresholds; `COLOUR-PALETTES.md` covers ramp structure and generation.",
+  "sections": [
+    {
+      "title": "Colour usage",
+      "when": "meaning, emphasis, gradients, locale, light, dark and increased contrast",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "color-usage.md",
+          "from": "Color usage",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])palette-generation\\.md",
+              "COLOUR-PALETTES.md"
+            ],
+            [
+              "(?<![\\w/-])token-naming\\.md",
+              "COLOUR-USAGE-AND-TOKENS.md"
+            ],
+            [
+              "(?<![\\w/-])contrast\\.md",
+              "COLOUR.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Token naming",
+      "when": "naming primitives and semantic tokens, the role inventory, Tailwind theme setup",
+      "parts": [
+        {
+          "skill": "better-colors",
+          "source": "jakub-krehel",
+          "path": "token-naming.md",
+          "from": "Token naming",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])palette-structure\\.md",
+              "COLOUR-PALETTES.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "An oklch starting system",
+      "when": "a quick tinted-neutral ramp is needed as a starting point",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/advanced-patterns.md",
+          "from": "Color System Best Practices"
+        }
+      ],
+      "note": "In Maverloom: the hue and values are an example; check any ramp against the properties in `COLOUR-PALETTES.md`."
+    }
+  ]
+}
