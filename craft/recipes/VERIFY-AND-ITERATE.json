@@ -1,0 +1,175 @@
+{
+  "file": "VERIFY-AND-ITERATE.md",
+  "title": "Verify and iterate: the verification loop, scoring to a target, progress screenshots, plain explanation",
+  "useAt": "step 7 (build), step 8 (motion pass), step 9 (verify in a real browser), and step 6 when routing feedback into another round",
+  "siblings": "Sibling files: VERIFY-TEMPLATES.md (critic prompt, scorecard, capture settings, explanation standards); REFERENCE-CAPTURE.md (capturing references).",
+  "sections": [
+    {
+      "title": "Lock the task and convert ambition into gates",
+      "when": "before any loop: the task contract and the acceptance matrix",
+      "parts": [
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "1. Lock the original task",
+          "keepHeading": true
+        },
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "2. Convert ambition into gates",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: gates are pass/fail checks on one build (contrast, focus, keyboard, 320px, console clean, matches the approved direction). They are never used to choose between design directions; the owner does that."
+    },
+    {
+      "title": "Separate making from judging, and match proof to the work",
+      "when": "who verifies, with what, and which evidence counts",
+      "parts": [
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "3. Decompose and assign",
+          "keepHeading": true
+        },
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "4. Separate making from judging",
+          "keepHeading": true
+        },
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "5. Match proof to the work",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Run the loop and stop honestly",
+      "when": "the seven-step loop and the conditions for finishing or stopping as blocked",
+      "parts": [
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "6. Run the loop",
+          "keepHeading": true
+        },
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "7. Stop honestly",
+          "keepHeading": true
+        },
+        {
+          "skill": "iterate-until-verified",
+          "source": "meng-to",
+          "from": "Completion checks",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the loop is bounded to two passes between owner gates. After the second pass, stop, report every gate as pass, fail or blocked with its evidence, and let the owner decide what happens next. Nothing runs unattended for hours."
+    },
+    {
+      "title": "Score to a target",
+      "when": "the owner names a bar out of 10 for one piece of work",
+      "parts": [
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "start": "^The user sets quality bars as numbers",
+          "end": "^## 1\\. Pin down"
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "1. Pin down the target and the items",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "2. Anchor the rubric before scoring",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "3. Score honestly from real evidence",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "4. Improve in rounds",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "5. Lock it in",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "from": "Report",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: scores never rank design directions and never pick between mockups; they measure execution of a direction the owner already chose, against a bar the owner named. At most two improvement rounds between owner gates, then the scorecard and pictures go to the owner, who decides."
+    },
+    {
+      "title": "Progress screenshots",
+      "when": "any task with a visible result, and before any report that claims a visual change works",
+      "parts": [
+        {
+          "skill": "workflow-progress-screenshots",
+          "source": "meng-to",
+          "start": "^Describing a change is not showing it",
+          "end": "^## Rules"
+        },
+        {
+          "skill": "workflow-progress-screenshots",
+          "source": "meng-to",
+          "from": "Rules",
+          "keepHeading": true
+        },
+        {
+          "skill": "workflow-progress-screenshots",
+          "source": "meng-to",
+          "from": "In the final report",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: screenshots come from a real browser and, at step 9, a real phone; a 390x844 viewport is labelled as a browser check. A picture per pass lets the owner redirect early; it does not replace the owner gate."
+    },
+    {
+      "title": "Audit, verify, explain simply",
+      "when": "reporting a result to the owner in plain language",
+      "parts": [
+        {
+          "skill": "audit-verify-explain-grade-5",
+          "source": "meng-to",
+          "from": "Core Rule",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-verify-explain-grade-5",
+          "source": "meng-to",
+          "from": "Workflow",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-verify-explain-grade-5",
+          "source": "meng-to",
+          "from": "Output Rules",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: use the four-part shape (what changed, why it matters, how it was verified, what is still not proven) for every gate report to the owner."
+    }
+  ]
+}

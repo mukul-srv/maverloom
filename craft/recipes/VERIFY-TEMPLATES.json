@@ -1,0 +1,72 @@
+{
+  "file": "VERIFY-TEMPLATES.md",
+  "title": "Verify templates: critic prompt, scorecard, capture settings, plain-language terms",
+  "useAt": "step 9 (verify) and any scoring or screenshot pass at steps 7 and 8",
+  "siblings": "Sibling files: VERIFY-AND-ITERATE.md (the methods these templates serve).",
+  "sections": [
+    {
+      "title": "Independent critic prompt",
+      "when": "handing captures to a judge that did not do the work",
+      "parts": [
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "path": "templates/critic-prompt.md",
+          "whole": true,
+          "drop": [
+            "^# Independent critic prompt"
+          ]
+        }
+      ],
+      "note": "In Maverloom: a critic judges one build against its rubric. It is never asked to rank directions."
+    },
+    {
+      "title": "Scorecard",
+      "when": "recording before and after scores with evidence",
+      "parts": [
+        {
+          "skill": "workflow-score-to-target",
+          "source": "meng-to",
+          "path": "templates/scorecard.md",
+          "whole": true,
+          "drop": [
+            "^# <Area> scorecard"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the Rounds table has at most two rows between owner gates."
+    },
+    {
+      "title": "How to capture",
+      "when": "headless capture settings, side-by-side comparison, motion",
+      "parts": [
+        {
+          "skill": "workflow-progress-screenshots",
+          "source": "meng-to",
+          "from": "How to capture"
+        }
+      ],
+      "note": "In Maverloom: the capture and compare scripts named are the upstream skill's own; the settings (1600x900 desktop, 390x844 phone viewport, 3000 to 5000 ms settle for WebGL, one capture at a time, same framing for before and after) are what carries over."
+    },
+    {
+      "title": "Explanation standards",
+      "when": "translating technical terms for the owner",
+      "parts": [
+        {
+          "skill": "audit-verify-explain-grade-5",
+          "source": "meng-to",
+          "from": "Explanation Standards"
+        },
+        {
+          "skill": "audit-verify-explain-grade-5",
+          "source": "meng-to",
+          "path": "demo/expected-output.md",
+          "whole": true,
+          "drop": [
+            "^# Verification result"
+          ]
+        }
+      ]
+    }
+  ]
+}

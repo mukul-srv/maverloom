@@ -1,0 +1,414 @@
+{
+  "file": "ITERATION-AND-CRITIQUE.md",
+  "title": "Iteration and critique against references",
+  "useAt": "step 5 (mockups: the critique loop), step 6 (feedback loop), step 7 and 8 (build and motion review), step 9 (verify)",
+  "siblings": "Carried over from cook, which runs unattended for hours against similarity scores. Only the parts that work in a human-gated pipeline are here; its `cook/` state paths, time floors, usage pacing and shipping steps are not used: there are no time floors and no similarity targets, at most two passes run between gates, and the owner is asked at every gate.",
+  "sections": [
+    {
+      "title": "References are the minimum bar",
+      "when": "before building against references",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "References are the minimum bar",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Kinds of references",
+      "when": "what counts as a reference for 3D, UI and motion",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "Kinds of references",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Per-reference table: take from it, watch for",
+      "when": "writing one row per reference and fixing its shot preset",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "The shot list",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The motion inventory",
+      "when": "analysing reference videos frame by frame",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "Motion references, frame by frame",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "the inventory feeds the motion score at step 8; take from many references and never copy one element."
+    },
+    {
+      "title": "The rubric and the UI mapping",
+      "when": "the dimensions to judge and their typical failures",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "The rubric",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "the dimensions and failures are used to name gaps; no 0 to 100 similarity score is a target, and no number is shown to the owner as a verdict."
+    },
+    {
+      "title": "Calibration from the user",
+      "when": "the owner's estimate differs from the critics'",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "Calibration",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "the owner's read at a gate always overrides critic output."
+    },
+    {
+      "title": "Measured versus eyeballed",
+      "when": "labelling any number in a round",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/target-and-bar.md",
+          "from": "Measured and eyeballed",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The harness: fixed shots and side by side",
+      "when": "before the first comparison",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "The harness, before round 1",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "for a site, a shot is one page state at a fixed viewport; the side-by-side image puts the reference left and the build right at the same height."
+    },
+    {
+      "title": "The round",
+      "when": "the order of work in one pass",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "SKILL.md",
+          "from": "6. Loop",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "at most two passes between gates; steps 8 and 9 are replaced by the gate: present the work, stop and wait for the owner."
+    },
+    {
+      "title": "Focus order",
+      "when": "choosing what to fix next",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "Choosing the focus",
+          "drop": [
+            "/unlazy",
+            "sensible round length"
+          ],
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Fresh-context critics",
+      "when": "what a critic gets and returns",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "Critics",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "critics list gaps and never rank directions against each other; their scores are eyeballed working notes."
+    },
+    {
+      "title": "User feedback",
+      "when": "logging and closing the owner's feedback",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "User feedback",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Progress note",
+      "when": "the note that goes with each round",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "Progress note",
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "the note is sent at the gate, then the work waits; drop the time-floor wording."
+    },
+    {
+      "title": "Regression control",
+      "when": "a round made something worse; handing the work on",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "references/loop-and-critics.md",
+          "from": "Long runs",
+          "drop": [
+            "^- Goal, loop and long-run",
+            "^- When the user writes"
+          ],
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The rounds ledger",
+      "when": "the format for logging each round",
+      "parts": [
+        {
+          "skill": "cook",
+          "source": "cook",
+          "path": "templates/ROUNDS.md",
+          "whole": true,
+          "replace": [
+            [
+              "Never stop when it first works\\. ",
+              ""
+            ],
+            [
+              " Then keep working in the same turn\\.",
+              ""
+            ],
+            [
+              "Send the stills to the user \\(Gate\\) and keep going\\.",
+              "Send the stills to the owner and wait for their reply (the gate)."
+            ]
+          ]
+        }
+      ],
+      "note": "leave out the Time, Usage and Stop check lines and replace the stop line with the gate status in the owner's words; paths are the project's own."
+    }
+  ]
+}
