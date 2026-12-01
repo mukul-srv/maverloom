@@ -70,6 +70,8 @@ function findSkill(name, source) {
 
 // ---- text helpers ---------------------------------------------------------------------------------------------------------------
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{2B00}-\u{2BFF}]/gu;
+// Do and don't marks carry meaning, so they become words before the remaining emoji are removed.
+const marks = t => t.replace(/[\u2705\u2714\u2611]\uFE0F?/gu, 'Yes:').replace(/[\u274C\u2716\u2717\u{1F6AB}]\uFE0F?/gu, 'No:').replace(/\u26A0\uFE0F?/gu, 'Warning:');
 const stripFrontmatter = t => t.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
 function headings(lines) {            // [{ i, level, text }] ignoring fenced code
   const out = []; let fence = null;
@@ -115,7 +117,7 @@ function select(text, part) {
   // re-level: the shallowest heading in the selection becomes ### (the recipe's section title is ##)
   const hs = part.fence ? [] : headings(lines);
   if (hs.length) { const shift = 3 - Math.min(...hs.map(h => h.level)); if (shift) for (const h of hs) lines[h.i] = '#'.repeat(Math.max(3, Math.min(6, h.level + shift))) + ' ' + h.text; }
-  const body = lines.join('\n').replace(EMOJI, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+  const body = marks(lines.join('\n')).replace(EMOJI, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
   if (!body) throw new Error('selection is empty after edits');
   return part.fence ? '```' + part.fence + '\n' + body + '\n```' : body;
 }
