@@ -14,5 +14,5 @@
   "homepage": "https://github.com/mukul-srv/maverloom#readme",
   "bugs": { "url": "https://github.com/mukul-srv/maverloom/issues" },
   "license": "MIT",
-  "files": ["SKILL.md", "bin", "pipeline", "craft", "scripts", "templates", "runtime", "agents", "library", "docs", "LICENSE", "README.md"]
+  "files": ["SKILL.md", "bin", "pipeline", "craft", "scripts", "templates", "runtime", "agents", "library", "docs", "LICENSE", "README.md", "!**/__pycache__", "!**/*.pyc", "!scripts/dev"]
 }
