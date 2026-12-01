@@ -1,0 +1,568 @@
+{
+  "file": "SECTIONS-LIBRARY-FEATURES.md",
+  "title": "Section library: feature sections",
+  "useAt": "step 5 (mockups), step 7 (final build): read only the recipes of the sections the plan uses",
+  "siblings": "Siblings: `SECTIONS-AND-CARDS.md` (planning), `SECTIONS-PLANS.md`, `SECTIONS-PLACE.md`, the other `SECTIONS-LIBRARY-*.md` files, `CARDS.md`, `SECTIONS-LAYOUT.md`. Each recipe gives the job, the numbers at 1440 and 390, the copy, the visual, the motion and the usual mistakes. Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "sections": [
+    {
+      "title": "product-statement",
+      "when": "one paragraph, the product in one wide picture, three facts",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "product-statement",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "features-2x2",
+      "when": "four features of equal weight",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "features-2x2",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "bento",
+      "when": "one lead feature and four small",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "bento",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "split-text-left",
+      "when": "one thing the product does, beside its picture",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "split-text-left",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tabs-tour",
+      "when": "software: three to six jobs, one at a time, click only",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "tabs-tour",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "chapter",
+      "when": "one feature area in depth",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "chapter",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "app-frame",
+      "when": "the software product itself, big, in one window",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "app-frame",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "steps",
+      "when": "three real steps in order",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections-library.md",
+          "from": "steps",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

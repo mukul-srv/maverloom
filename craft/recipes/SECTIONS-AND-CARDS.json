@@ -1,0 +1,581 @@
+{
+  "file": "SECTIONS-AND-CARDS.md",
+  "title": "Sections and cards: planning the page",
+  "useAt": "step 4 (concept: the page plan), step 5 (mockups), step 7 (final build), step 9 (the checklist)",
+  "siblings": "Siblings: `SECTIONS-PLANS.md` (plans by kind, worked plans), `SECTIONS-PLACE.md` (cafes, shops, guesthouses), `SECTIONS-LIBRARY-NAV-PROOF.md`, `SECTIONS-LIBRARY-FEATURES.md`, `SECTIONS-LIBRARY-CONTENT.md`, `SECTIONS-LIBRARY-PRICE-CLOSE.md` (the recipe of each section), `CARDS.md`, `SECTIONS-LAYOUT.md` (screens, heroes, grid, type ladder), `SECTIONS-SYSTEM.md` (tokens, buttons, nav, forms). Carried over from taste-skill, which ships its own kit and checker: class names and tokens in code type (`.wrap`, `span-5`, `--padt`, `window`, `.at-corner`) are shorthand for the structure they describe (`span-N` is N of 12 columns), ids in square brackets or braces are that checker's check names, and \"the checker\", \"the judges\", \"dealt\", `*.mjs` commands and \"the report\" refer to the source's own scripts and runs: in Maverloom the choice is put to the owner at a gate and the report is the handover. `motion.md`, `moments.md`, `scenes.md` and `effects-*.md` are taste-skill files not carried here; see the `MOTION-*.md` craft documents.",
+  "sections": [
+    {
+      "title": "House rules of the source",
+      "when": "to know what the other sections mean by a house rule",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "SKILL.md",
+          "from": "House rules",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "these are this source's house style, kept as one coherent option, not law: fixed 100svh sections of one or two screens, splits never mirrored, the scroll-reveal ban, effects only on tech pages, the font and violet bans and the display weight cap. The concept, the owner's profile and the Motion dial decide; the Maverloom floor (AA contrast, visible focus, keyboard parity, 44px targets, no overflow at 320px) holds under any option."
+    },
+    {
+      "title": "The kind of business decides",
+      "when": "classifying the brief before planning",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "SKILL.md",
+          "from": "1. The kind of business decides everything",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "the kinds are a useful reading of the brief; that effects, scenes and dark pages are tech only is the source's house style, and the page-type metas are its kit."
+    },
+    {
+      "title": "The page plan by kind",
+      "when": "what leads each kind of page; one object never carries the page; client asset slots",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "SKILL.md",
+          "from": "2. The page plan by kind",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "photograph counts, stand-in searches and renders are the source's defaults; stand-ins are always disclosed in the handover and assets go through the licence ledger."
+    },
+    {
+      "title": "Plan in screens",
+      "when": "writing the section-by-section plan: one idea, one picture, merges, repeats, proof, nesting depth, links",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections.md",
+          "from": "1. Plan in screens",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "counting sections in whole screens is the source's fixed-height rhythm, one option; the rules on one idea, a picture per section, repeats, proof and two boxes deep transfer to any rhythm."
+    },
+    {
+      "title": "The parts a template fixes",
+      "when": "choosing nav, footer, close, rhythm, buttons and mark",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections.md",
+          "from": "2. The deal",
+          "dropBetween": [
+            [
+              "^\\s*```bash",
+              "^\\s*```\\s*$"
+            ]
+          ],
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "the source picks these at random so its pages differ; here they are a menu, chosen per direction and confirmed by the owner at the gate."
+    },
+    {
+      "title": "Visuals by type",
+      "when": "which kind of visual a section takes",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "references/sections.md",
+          "from": "5. Visuals",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Checklist",
+      "when": "reading screenshots of a built page",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "SKILL.md",
+          "from": "5. Checklist",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "a reading list for step 9, not a gate; the bracketed names are the source checker's. Lines on one section per screen, no captions and scroll motion are house style."
+    },
+    {
+      "title": "Never",
+      "when": "a last check on honesty and copying",
+      "parts": [
+        {
+          "skill": "taste-skill",
+          "source": "taste-skill",
+          "path": "SKILL.md",
+          "from": "6. Never",
+          "replace": [
+            [
+              "`sections\\.md` section 4",
+              "`SECTIONS-PLACE.md`"
+            ],
+            [
+              "`sections\\.md`, (Product|Gaming)",
+              "`SECTIONS-PLANS.md`, $1"
+            ],
+            [
+              "`sections\\.md`",
+              "`SECTIONS-AND-CARDS.md`"
+            ],
+            [
+              "`sections-library\\.md`",
+              "`SECTIONS-LIBRARY-*.md`"
+            ],
+            [
+              "`copy-tells\\.md`",
+              "`COPY.md` (the tells)"
+            ],
+            [
+              "`copy-registers\\.md`",
+              "`COPY-VOICE.md` (the registers)"
+            ],
+            [
+              "`copy-voice\\.md`",
+              "`COPY-VOICE.md`"
+            ],
+            [
+              "`copy-moves\\.md`",
+              "`COPY-MOVES.md`"
+            ],
+            [
+              "`copy\\.md`",
+              "`COPY.md`"
+            ],
+            [
+              "`cards\\.md`",
+              "`CARDS.md`"
+            ],
+            [
+              "`layout-v4\\.md`",
+              "`SECTIONS-LAYOUT.md`"
+            ],
+            [
+              "`system\\.md`",
+              "`SECTIONS-SYSTEM.md`"
+            ],
+            [
+              "`(references/)?(photos|icons|perf)\\.md`",
+              "`IMAGERY-ICONS-PERF.md`"
+            ],
+            [
+              "`(diagrams|backgrounds)\\.md`",
+              "`DIAGRAMS-AND-BACKGROUNDS.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "the scroll fade-in and violet lines are house style (reveals are Motion level 1 here, set by script inside `prefers-reduced-motion: no-preference`); the lines on stock passed off as the client's, invented proof and copied references hold everywhere."
+    }
+  ]
+}
