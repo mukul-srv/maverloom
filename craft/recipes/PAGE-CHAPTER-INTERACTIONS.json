@@ -1,0 +1,31 @@
+{
+  "file": "PAGE-CHAPTER-INTERACTIONS.md",
+  "title": "Page patterns: chapter interaction briefs for editorial portfolios",
+  "useAt": "step 4 (concept, choosing chapter devices), step 5 (mockup motion signatures), step 8 (motion)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-EDITORIAL.md` holds the portfolio page these briefs belong to; `GSAP-SCROLLTRIGGER.md` and `GSAP-PLUGINS.md` hold the scroll and SplitText API reference.",
+  "sections": [
+    {
+      "title": "Chapter interaction briefs",
+      "when": "twelve briefs (loader into decoded hero, split-door handoff, pinned word illumination, archive marquee with scrubbed player, chapter wipe with ledger, counter index, sticky stack, inspection light, paper-to-black dissolve, dark-room resolve, field log, footer bloom with magnetic CTA) and the shared build guardrails",
+      "parts": [
+        {
+          "skill": "editorial-portfolio-chapters",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^!\\["
+          ],
+          "dropBetween": [
+            [
+              "^## Source Notes",
+              "^- The page already has"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the reference portfolio's name, copy and look. SplitText is free in GSAP 3.13+ and vendored, so the \"already licensed\" condition does not apply; pins, wipes, sticky stacks and the custom cursor are M3, and hidden start states are set by script inside `prefers-reduced-motion: no-preference`."
+    }
+  ]
+}

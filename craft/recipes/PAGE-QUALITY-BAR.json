@@ -1,0 +1,23 @@
+{
+  "file": "PAGE-QUALITY-BAR.md",
+  "title": "Page patterns: the award-quality acceptance bar",
+  "useAt": "step 4 (concept, the written direction), step 7 (final build), step 8 (motion system), step 9 (validation before handoff)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PATTERNS.md` covers the landing page; `PAGE-PRODUCT.md` product-proof SaaS and operational enterprise pages; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
+  "sections": [
+    {
+      "title": "Award-quality sites",
+      "when": "art direction, honest assets, hero, motion system, Three.js with purpose, the quality bar, validation before handoff",
+      "parts": [
+        {
+          "skill": "build-awwwards-quality-sites",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Build Awwwards"
+          ]
+        }
+      ],
+      "note": "The look comes from the project's concept and the owner's profile, not from an installed web-design skill or an outside asset gallery, and the named icon and logo services are examples (everything is vendored locally, no CDN). The smooth-scroll engine is Lenis and only at M3, as are pinned or scrubbed sequences and a Three.js canvas; split-text start states are set by script inside `prefers-reduced-motion: no-preference`."
+    }
+  ]
+}

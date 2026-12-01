@@ -1,0 +1,39 @@
+{
+  "file": "PAGE-PRICING.md",
+  "title": "Page patterns: pricing page",
+  "useAt": "step 4 (concept, section order), step 5 (mockups), step 7 (final build content and states)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PATTERNS.md` covers the landing page; `PAGE-PRODUCT.md` product-proof SaaS and operational enterprise pages; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
+  "sections": [
+    {
+      "title": "Pricing page",
+      "when": "structure, the four layout types, conversion rules, copy templates, table checklist, SEO and AEO, pitfalls",
+      "parts": [
+        {
+          "skill": "pricing-page",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Pricing Page"
+          ],
+          "replace": [
+            [
+              "❌ ?",
+              "No: "
+            ],
+            [
+              "✅ ?",
+              "Yes: "
+            ]
+          ]
+        },
+        {
+          "skill": "pricing-page",
+          "source": "meng-to",
+          "path": "REFERENCES.md",
+          "whole": true
+        }
+      ],
+      "note": "Plan names, prices, limits, savings percentages and compliance claims come from the owner; none are invented. On a phone the stacked plan cards must not overflow at 320px and every plan action is a 44px target."
+    }
+  ]
+}
