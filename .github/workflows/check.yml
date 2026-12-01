@@ -47,7 +47,16 @@ jobs:
           test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/SKILL.md"
           test -f "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
           test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/craft/INDEX.md"
+          MAVERLOOM_UI=frames node bin/maverloom.mjs install > "$RUNNER_TEMP/frames.txt" && grep -q -- "---frame---" "$RUNNER_TEMP/frames.txt" && grep -q "/maverloom" "$RUNNER_TEMP/frames.txt"
           node bin/maverloom.mjs brand medium
+          node bin/maverloom.mjs ambition 3 | grep -q "default Ambition: 3"
+          node bin/maverloom.mjs ambition ask | grep -q "default Ambition: ask"
+          node bin/maverloom.mjs mcp add demo https://mcp.example.com/mcp --header "X-Test: one"
+          grep -q "mcp__demo__" "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
+          grep -q "mcpServers:" "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
+          ! grep -q "mcpServers:" "$CLAUDE_CONFIG_DIR/agents/visual-systems-designer.md"
+          node bin/maverloom.mjs mcp remove demo
+          ! grep -q "mcpServers:" "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
           node bin/maverloom.mjs lean on | grep -q "default round size: lean"
           node bin/maverloom.mjs lean off | grep -q "default round size: full"
           node bin/maverloom.mjs models think=sonnet
