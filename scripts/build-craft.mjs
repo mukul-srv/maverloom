@@ -8,8 +8,14 @@
 //
 //   <root>        a folder that contains the upstream checkouts, one sub-folder per source id (as in library/sources.json)
 //   <id>=<root>   a folder that is the checkout of one source (for local copies that are laid out differently)
-//   --only NAME   build one recipe (craft/recipes/NAME.json)
-//   --check       build in memory and report; write nothing. Exit 1 if any recipe part cannot be resolved.
+//   --only NAME   build one recipe (craft/recipes/NAME.json); the runtime file copies (see below) are skipped
+//   --check       build in memory and report; write nothing. Exit 1 if any recipe part or runtime file cannot be resolved.
+//
+// Runtime files (craft/recipes/_files.json): a source may ship files the craft documents rely on (an engine, a template, scripts).
+// They are carried byte for byte, never edited, and kept current by the same build and the same daily sync:
+//   [ { "source": "scroll-craft", "skill": "scroll-craft", "from": "engine/scrollcraft.js", "to": "runtime/scroll-craft/engine/scrollcraft.js" },
+//     { "source": "scroll-craft", "repo": true, "from": "LICENSE", "to": "runtime/scroll-craft/LICENSE" } ]
+//   "from" is relative to the skill folder, or to the source's root when "repo" is true. "to" must be under runtime/.
 //
 // Recipe format (craft/recipes/<NAME>.json):
 //   { "file": "GSAP-CORE.md", "title": "GSAP core", "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
@@ -36,6 +42,7 @@ const argv = process.argv.slice(2);
 const flag = f => argv.includes('--' + f);
 const opt = f => { const i = argv.indexOf('--' + f); return i < 0 ? null : argv[i + 1]; };
 const upIdx = argv.indexOf('--upstream');
+const sourceRoots = new Map();        // source id -> checkout folder (for runtime files that sit outside a skill folder)
 const roots = upIdx < 0 ? [] : argv.slice(upIdx + 1).filter((a, i, all) => !all.slice(0, i + 1).some(x => x.startsWith('--')));
 if (!roots.length) { console.error('build-craft: --upstream <root> [<id>=<root> ...] is required'); process.exit(2); }
 
@@ -56,8 +63,8 @@ function walk(dir, source, depth) {
 }
 for (const r of roots) {
   const m = /^([a-z0-9-]+)=(.+)$/i.exec(r);
-  if (m) walk(resolve(m[2]), m[1], 0);
-  else for (const e of readdirSync(resolve(r), { withFileTypes: true })) if (e.isDirectory() || e.isSymbolicLink()) walk(join(resolve(r), e.name), e.name, 0);
+  if (m) { sourceRoots.set(m[1], resolve(m[2])); walk(resolve(m[2]), m[1], 0); }
+  else for (const e of readdirSync(resolve(r), { withFileTypes: true })) if (e.isDirectory() || e.isSymbolicLink()) { sourceRoots.set(e.name, join(resolve(r), e.name)); walk(join(resolve(r), e.name), e.name, 0); }
 }
 function findSkill(name, source) {
   const c = (skills.get(name) || []).filter(x => !source || x.source === source);
@@ -127,7 +134,7 @@ const anchor = t => t.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+
 const recipeDir = join(HOME, 'craft', 'recipes');
 const only = opt('only');
 const recipes = readdirSync(recipeDir).filter(f => f.endsWith('.json') && !f.startsWith('_') && (!only || f === only + '.json')).sort();
-const report = { built: [], failed: [], used: {}, unrouted: [] };
+const report = { built: [], failed: [], used: {}, unrouted: [], files: [] };
 for (const rf of recipes) {
   let r; try { r = JSON.parse(readFileSync(join(recipeDir, rf), 'utf8')); } catch (e) { report.failed.push({ recipe: rf, errors: ['invalid JSON: ' + e.message] }); continue; }
   const errors = [], out = [];
@@ -156,6 +163,25 @@ for (const rf of recipes) {
   report.built.push({ file: r.file, lines: text.split('\n').length, changed });
 }
 
+// runtime files carried byte for byte (recipes/_files.json). Skipped with --only.
+const filesList = join(recipeDir, '_files.json');
+if (!only && existsSync(filesList)) {
+  let list = []; try { list = JSON.parse(readFileSync(filesList, 'utf8')); } catch (e) { report.failed.push({ recipe: '_files.json', errors: ['invalid JSON: ' + e.message] }); }
+  for (const f of list) {
+    try {
+      const to = String(f.to || '').split('\\').join('/');
+      if (!/^runtime\/[^.]/.test(to) || to.split('/').includes('..')) throw new Error('"to" must be a path under runtime/: ' + f.to);
+      const base = f.repo ? sourceRoots.get(f.source) : findSkill(f.skill, f.source).dir;
+      if (!base) throw new Error('source not found upstream: ' + f.source);
+      const from = join(base, f.from || ''), dest = join(HOME, to);
+      if (!existsSync(from)) throw new Error('file not found upstream: ' + f.from);
+      const bytes = readFileSync(from), changed = !existsSync(dest) || !bytes.equals(readFileSync(dest));
+      if (!flag('check') && changed) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, bytes); }
+      report.files.push({ file: to, bytes: bytes.length, changed });
+    } catch (e) { report.failed.push({ recipe: '_files.json', errors: [`${f.to || '?'}: ${e.message}`] }); }
+  }
+}
+
 // upstream skills that no recipe uses and that are not listed as deliberately left out
 if (!only) {
   const ignoredFile = join(recipeDir, '_ignored.json');
@@ -180,6 +206,7 @@ if (!only && existsSync(join(recipeDir, '_index.json'))) {
 }
 
 for (const b of report.built) console.log(`${b.changed ? (flag('check') ? 'would write' : 'wrote      ') : 'unchanged  '} craft/${b.file}  (${b.lines} lines)`);
+for (const f of report.files) if (f.changed) console.log(`${flag('check') ? 'would write' : 'wrote      '} ${f.file}  (${f.bytes} bytes, copied unchanged)`);
 for (const f of report.failed) { console.log(`FAILED      ${f.recipe}`); for (const e of f.errors) console.log('    - ' + e); }
 if (report.unrouted.length) console.log(`\n${report.unrouted.length} upstream skills are in no recipe and not in recipes/_ignored.json:\n  ` + report.unrouted.join(', '));
 console.log(`\n${report.built.length} built, ${report.built.filter(b => b.changed).length} changed, ${report.failed.length} failed.`);
