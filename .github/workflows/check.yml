@@ -69,4 +69,5 @@ jobs:
       - name: No personal or bundled content
         shell: bash
         run: |
-          ! git ls-files | grep -Ei '\.(png|jpe?g|webp|gif|mp4|mov|woff2?|ttf|otf)$'
+          # No images, video or fonts anywhere in the repository, except the README's own generated art in media/ (a fixed list).
+          ! git ls-files | grep -Ei '\.(png|jpe?g|webp|gif|mp4|mov|woff2?|ttf|otf)$' | grep -vxE 'media/(banner\.gif|banner\.png|installer\.gif|colourways\.png)'
