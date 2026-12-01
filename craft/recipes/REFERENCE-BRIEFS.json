@@ -1,0 +1,36 @@
+{
+  "file": "REFERENCE-BRIEFS.md",
+  "title": "Reference briefs: UI prompts and comps",
+  "useAt": "step 4 (concept: briefs for each direction), step 5 (mockups: comp and image briefs)",
+  "siblings": "Sibling files: ILLUSTRATION-CONCEPT.md (concept to metaphor to scene, illustration prompt and QA); BRAND-WORLDS.md (brand campaign images from a visual reference); REFERENCE-TASTE.md (design read and board).",
+  "sections": [
+    {
+      "title": "Questions to ask when the request is vague",
+      "when": "four questions before any brief",
+      "parts": [
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "start": "^## Questions to ask", "drop": ["^## Questions to ask"] }
+      ]
+    },
+    {
+      "title": "A design-first prompt",
+      "when": "the skeleton for a UI or image prompt, and the rules that keep outputs consistent",
+      "parts": [
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "from": "Core principle" },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "start": "^## Prompt Structure", "end": "^## Rules that improve consistency", "drop": ["^## Prompt Structure"] },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "from": "Rules that improve consistency", "keepHeading": true },
+        { "skill": "design-first-ui-prompting", "source": "meng-to", "start": "^## Fast iteration checklist", "end": "^## Questions to ask" }
+      ],
+      "note": "In Maverloom: the fonts, colours, style lanes and 'one accent only' in the skeleton are examples of a tight spec, not a house look; the values come from the project's concept and the owner's profile."
+    },
+    {
+      "title": "A comp brief",
+      "when": "a structured brief per comp for an image generator, before any code",
+      "parts": [
+        { "skill": "tastemaker", "source": "tastemaker", "path": "references/verbs/comps.md", "start": "^The user wants", "end": "^## Why the mechanism" },
+        { "skill": "tastemaker", "source": "tastemaker", "path": "references/verbs/comps.md", "start": "^## When this runs", "end": "^## The handoff artifact" },
+        { "skill": "tastemaker", "source": "tastemaker", "path": "references/verbs/comps.md", "from": "Limits to state every time", "keepHeading": true }
+      ],
+      "note": "In Maverloom: the palette, structure and mood in a comp brief come from the direction's concept (the scripts, step numbers and five moods named here are the upstream skill's own); the hex values are an example. A comp is a direction to look at with the owner, never an asset to ship."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "file": "TASTE-MEMORY.md",
+  "title": "Taste memory: keep and reject decisions",
+  "useAt": "step 6 (feedback: logging what the owner kept and rejected), step 1 (reading earlier preferences before asking direction questions), taste training",
+  "siblings": "Sibling files: REFERENCE-TASTE.md (design read, reference board, studying a reference).",
+  "sections": [
+    {
+      "title": "Layers, log format, capture, promotion and reuse",
+      "when": "writing or reading any stored preference",
+      "parts": [
+        { "skill": "tastemaker", "source": "tastemaker", "path": "references/taste-memory.md", "whole": true, "drop": ["^# Taste memory"], "dropBetween": [["^Examples:", "^```$"]] }
+      ],
+      "note": "In Maverloom: the project layer is the project's state and research files and the personal layer is the owner's profile; the file names here are the upstream skill's own. Only the owner's verdict at a gate is logged as kept or rejected, and nothing is promoted to the profile without the owner saying so."
+    },
+    {
+      "title": "Closing the loop after a design pass",
+      "when": "the question to ask, and what to do when nobody can answer",
+      "parts": [
+        { "skill": "tastemaker", "source": "tastemaker", "start": "^### Step 5 ", "end": "^## Reference files", "drop": ["^### Step 5 ", "structure-history", "^At handoff"] }
+      ],
+      "note": "In Maverloom: nothing runs unattended, so a pending-review entry is the exception; the owner decides at every gate."
+    }
+  ]
+}

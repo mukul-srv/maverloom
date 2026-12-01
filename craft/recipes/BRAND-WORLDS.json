@@ -1,0 +1,127 @@
+{
+  "file": "BRAND-WORLDS.md",
+  "title": "Brand worlds inspired by a reference, without copying it",
+  "useAt": "step 4 (concept: brand world per direction), step 5 (mockups: campaign and key-visual images), step 7 (build: generated brand imagery)",
+  "siblings": "Sibling files: ORIGINALITY-AND-SLOP.md (the audit that checks the result); REFERENCE-BRIEFS.md (comp briefs); ILLUSTRATION-CONCEPT.md.",
+  "sections": [
+    {
+      "title": "Start correctly",
+      "when": "loading and labelling the reference images",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "start": "^Create brand concepts that feel",
+          "end": "^## Start correctly"
+        },
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Start correctly",
+          "drop": [
+            "imagegen"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Set the similarity dial",
+      "when": "30, 50, 70 or 85 percent: what each keeps and changes",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Set the similarity dial"
+        }
+      ],
+      "note": "In Maverloom: the owner sets the dial; default to the more distant setting when unsure, and never use 85% against a live commercial identity."
+    },
+    {
+      "title": "Extract visual DNA",
+      "when": "the reusable grammar list and the protected signature list",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Extract visual DNA"
+        }
+      ]
+    },
+    {
+      "title": "Build a distinct-brand matrix",
+      "when": "several brands or directions in one visual family",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Build a distinct-brand matrix"
+        }
+      ]
+    },
+    {
+      "title": "Write one prompt per brand",
+      "when": "the prompt spine",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Write one prompt per brand"
+        }
+      ]
+    },
+    {
+      "title": "Revise without losing the concept",
+      "when": "a closer or more distant second version",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Revise without losing the concept"
+        }
+      ]
+    },
+    {
+      "title": "Validate every output",
+      "when": "the checks on each generated image",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "from": "Validate every output"
+        }
+      ],
+      "note": "In Maverloom: one targeted change and one re-inspection per image, then show the owner; at most two passes between owner gates."
+    },
+    {
+      "title": "Worked example",
+      "when": "the shared visual spine, one brand prompt and the closer-V2 instruction",
+      "parts": [
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "path": "references/example-prompts.md",
+          "from": "Shared visual spine",
+          "keepHeading": true
+        },
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "path": "references/example-prompts.md",
+          "from": "MOSSWEFT",
+          "keepHeading": true,
+          "drop": [
+            "^!\\["
+          ]
+        },
+        {
+          "skill": "generate-reference-inspired-brand-worlds",
+          "source": "meng-to",
+          "path": "references/example-prompts.md",
+          "from": "Closer-V2 iteration",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the tapestry medium, palette and wordmark style in this example belong to that example; the look comes from the project concept."
+    }
+  ]
+}

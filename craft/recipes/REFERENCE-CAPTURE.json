@@ -1,0 +1,190 @@
+{
+  "file": "REFERENCE-CAPTURE.md",
+  "title": "Reference capture: full-page stills, section crops and recordings",
+  "useAt": "step 2 (owner references), step 3 (research: capturing each reference for the board), step 9 (evidence of the built site)",
+  "siblings": "Sibling files: REFERENCE-STUDY.md (what to read off a captured site or video); REFERENCE-TASTE.md (the reference board); VERIFY-AND-ITERATE.md and VERIFY-TEMPLATES.md (progress screenshots of your own work).",
+  "sections": [
+    {
+      "title": "Choose what to capture",
+      "when": "which references are worth a capture",
+      "parts": [
+        {
+          "skill": "daily-ui-inspiration-capture",
+          "source": "meng-to",
+          "from": "Selection",
+          "drop": [
+            "^Load previous"
+          ]
+        }
+      ],
+      "note": "In Maverloom: capture runs when the owner starts a research step, never on a schedule. Open the real page URL, not a marketplace thumbnail or cover image."
+    },
+    {
+      "title": "What to capture for each reference",
+      "when": "the still, the video, the full page, the crops, the motion frames",
+      "parts": [
+        {
+          "skill": "daily-ui-inspiration-capture",
+          "source": "meng-to",
+          "from": "Capture"
+        }
+      ],
+      "note": "In Maverloom: 'the dated article folder' is the project's private reference folder. Captured third-party media is never committed to a public repository or shipped."
+    },
+    {
+      "title": "Stitched full-page capture",
+      "when": "a one-shot full-page screenshot is blank, grey, sparse or disagrees with the scroll video",
+      "parts": [
+        {
+          "skill": "stitched-full-page-capture",
+          "source": "meng-to",
+          "from": "Overview"
+        },
+        {
+          "skill": "stitched-full-page-capture",
+          "source": "meng-to",
+          "from": "Core Workflow",
+          "keepHeading": true
+        },
+        {
+          "skill": "stitched-full-page-capture",
+          "source": "meng-to",
+          "start": "^The script:",
+          "end": "^## Validation",
+          "drop": [
+            "manifest"
+          ]
+        },
+        {
+          "skill": "stitched-full-page-capture",
+          "source": "meng-to",
+          "from": "Notes",
+          "keepHeading": true,
+          "drop": [
+            "daily UI articles"
+          ]
+        }
+      ],
+      "note": "In Maverloom: 'the script' is the upstream helper; the steps it lists are the method, and the options are the settings that worked (viewport 1440x1100, step 950, wait 2000 ms)."
+    },
+    {
+      "title": "Evidence for each interaction, section crops and scroll video",
+      "when": "screenshots per interaction, cutting the full page into sections, recording a live page",
+      "parts": [
+        {
+          "skill": "html-to-interaction-prompts",
+          "source": "meng-to",
+          "start": "^4\\. Capture screenshots",
+          "end": "^6\\. Create or update the article",
+          "drop": [
+            "Codex in-app browser",
+            "daily UI inspiration article",
+            "Full-Page And Section Evidence"
+          ]
+        }
+      ],
+      "note": "In Maverloom: 'the article' is the study write-up for the research board; keep every image and video in the project's private reference folder."
+    },
+    {
+      "title": "The capture record",
+      "when": "the fields to keep for each reference",
+      "parts": [
+        {
+          "skill": "daily-ui-inspiration-capture",
+          "source": "meng-to",
+          "from": "Manifest Shape",
+          "drop": [
+            "dedupeAgainst",
+            "^- `prompt`"
+          ]
+        }
+      ],
+      "note": "In Maverloom: these fields become the columns of a research board row."
+    },
+    {
+      "title": "Recording a browser session as a video",
+      "when": "a 60 fps recording-style clip from real screenshots, a cursor path and a calm camera",
+      "parts": [
+        {
+          "skill": "browser-video-recording",
+          "source": "meng-to",
+          "from": "Dependency Model",
+          "keepHeading": true
+        },
+        {
+          "skill": "browser-video-recording",
+          "source": "meng-to",
+          "from": "Capture Workflow",
+          "keepHeading": true
+        },
+        {
+          "skill": "browser-video-recording",
+          "source": "meng-to",
+          "from": "Motion Rules",
+          "keepHeading": true
+        },
+        {
+          "skill": "browser-video-recording",
+          "source": "meng-to",
+          "from": "Render Script",
+          "keepHeading": true
+        },
+        {
+          "skill": "browser-video-recording",
+          "source": "meng-to",
+          "from": "Verification",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the in-app browser and the render script named here are the upstream author's tools; use the browser automation available in the session for the screenshots, and treat the config fields as the specification of what a renderer needs. Use this for a case-study clip at step 9, on the owner's request. For a live HTML window that only looks recorded, see HTML-MOTION-PIECES.md."
+    },
+    {
+      "title": "Verify a capture",
+      "when": "before a capture counts as evidence",
+      "parts": [
+        {
+          "skill": "stitched-full-page-capture",
+          "source": "meng-to",
+          "from": "Validation",
+          "dropBetween": [
+            [
+              "^```bash",
+              "^```$"
+            ]
+          ],
+          "drop": [
+            "Run the project",
+            "sips"
+          ]
+        },
+        {
+          "skill": "daily-ui-inspiration-capture",
+          "source": "meng-to",
+          "from": "Verification",
+          "dropBetween": [
+            [
+              "^```bash",
+              "^```$"
+            ]
+          ],
+          "drop": [
+            "duplicate",
+            "exactly 5 items",
+            "at least 5",
+            "README",
+            "ARTICLES_INDEX",
+            "git add",
+            "content\\.md",
+            "^Verify:"
+          ]
+        },
+        {
+          "skill": "html-to-interaction-prompts",
+          "source": "meng-to",
+          "start": "^   - Use `ffprobe` to confirm MP4",
+          "end": "^   - If the Content app"
+        }
+      ]
+    }
+  ]
+}
