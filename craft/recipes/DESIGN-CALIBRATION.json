@@ -1,0 +1,79 @@
+{
+  "file": "DESIGN-CALIBRATION.md",
+  "title": "Design calibration",
+  "useAt": "step 1 (direction), step 4 (concept), step 5 (mockups)",
+  "siblings": "Siblings: `DESIGN-DIRECTIONS.md` offers differentiated directions; `PRODUCT-UI-AND-MODES.md` covers marketing vs product surfaces.",
+  "sections": [
+    {
+      "title": "Design read and positioning questions",
+      "when": "summarising a brief before choosing tokens",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Step 2b: Produce a Design Read and Calibrate Five Dials",
+          "keepHeading": true,
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ],
+            [
+              "Step 2b: ",
+              ""
+            ],
+            [
+              " Read `DESIGN-CALIBRATION\\.md` for inference bands, presets, conflicts, and the optional image-first branch\\.",
+              " The inference bands, presets and conflicts follow below."
+            ]
+          ]
+        },
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Step 3a: Position Four Questions Before Picking a System",
+          "keepHeading": true,
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ],
+            [
+              "Step 3a: ",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The five dials",
+      "when": "setting visual variance, motion intensity, information density, asset dependence and brand fidelity, and resolving conflicts between them",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/design-calibration.md",
+          "from": "Design Calibration"
+        }
+      ],
+      "note": "In Maverloom: motion intensity maps onto the Motion dial M0 to M3 recorded in `DIRECTION.md`, and the owner decides direction at every gate."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "file": "DESIGN-FIRST-PROMPTING.md",
+  "title": "Design-first prompting",
+  "useAt": "step 5 (mockups) and asset generation, when an image or UI model is prompted",
+  "siblings": "Sibling: `DESIGN-DIRECTIONS.md` holds image prompt templates per school.",
+  "sections": [
+    {
+      "title": "Prompt structure and rules",
+      "when": "writing a design spec prompt and iterating on it",
+      "parts": [
+        {
+          "skill": "design-first-ui-prompting",
+          "source": "meng-to",
+          "from": "Design-First UI Prompting Skill"
+        }
+      ]
+    },
+    {
+      "title": "Playbook",
+      "when": "the working habits behind the structure: screenshots, hero first, section by section, negative prompts, craft signals",
+      "parts": [
+        {
+          "skill": "design-first-ui-prompting",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "start": "^## 1\\) ",
+          "end": "^## 14\\) "
+        },
+        {
+          "skill": "design-first-ui-prompting",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "Bottom line",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the named faces, palettes and looks above are examples. The look comes from the project's concept and the owner's profile. References are evidence of a principle; nothing is copied."
+    }
+  ]
+}

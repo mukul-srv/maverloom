@@ -1,0 +1,20 @@
+{
+  "file": "REDESIGN-PROTOCOL.md",
+  "title": "Redesign protocol",
+  "useAt": "step 1 (direction) and step 7 (final build) when a site already exists",
+  "siblings": "Sibling: `BUILD-FROM-DESIGN.md` covers building from a Figma file or image.",
+  "sections": [
+    {
+      "title": "Existing UI and redesign protocol",
+      "when": "extending or redesigning an existing interface: classify the mode, audit, protect contracts, modernise in order",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/redesign-protocol.md",
+          "from": "Existing UI and Redesign Protocol"
+        }
+      ]
+    }
+  ]
+}

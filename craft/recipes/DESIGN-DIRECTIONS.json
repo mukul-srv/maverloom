@@ -1,0 +1,94 @@
+{
+  "file": "DESIGN-DIRECTIONS.md",
+  "title": "Design directions",
+  "useAt": "step 4 (concept and the five briefs), step 6 (new rounds)",
+  "siblings": "Siblings: `DESIGN-CALIBRATION.md` holds the dials; `VARIANTS.md` covers variants of one component.",
+  "sections": [
+    {
+      "title": "Proposing differentiated directions",
+      "when": "the request is ambiguous and contrasting directions are needed",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Fallback: Design Direction Advisor",
+          "drop": [
+            "style-recipes",
+            "brand-spec",
+            "^### After the user picks"
+          ],
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The six schools",
+      "when": "the extended description of each school, what to do after a pick, image prompt templates, and anti-patterns in recommending directions",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/design-directions.md",
+          "from": "Design Direction Advisor — Extended Reference",
+          "drop": [
+            "style-recipes/",
+            "^Read this when the request is vague"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "write it into `brand-spec\\.md` and proceed",
+              "record it in the project notes and proceed"
+            ],
+            [
+              "Write it into `brand-spec\\.md`\\. Proceed to Step 2 with this as design context\\.",
+              "Record it in the project notes and proceed with this as design context."
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the schools and named anchors are examples of how far apart directions should sit. Concept comes first, references are evidence of a principle and nothing is copied; the pipeline presents five mockups unranked."
+    },
+    {
+      "title": "Variant exploration",
+      "when": "deciding what dimensions a set of variants should span",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Variant Exploration Philosophy",
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
