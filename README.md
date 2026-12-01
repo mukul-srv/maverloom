@@ -50,22 +50,11 @@ cd maverloom
 node bin/maverloom.mjs install
 ```
 
-The installer has a character of its own. Maverloom is maverick plus loom, so it is the one thread that will not follow the pattern: it arrives late, weaves the first row by the book, then goes its own way through every row after, and the diagonal it leaves is the pattern. It has a few dry things to say about what it found, different each run.
+The installer weaves you a tapestry. The Jacquard loom ran on punch cards and was the first programmable machine, so this one strings its warp across your terminal, reads the cards, and weaves the name into true-colour cloth, row by row. One thread, the maverick, refuses the pattern, cuts across it, and leaves the cloth to underline what to do next. Every install gets its own colourway, border and cloth number.
 
-```
-  m a v e r l o o m
-  a trainable design system for Claude Code
+![The Maverloom installer weaving its tapestry](docs/installer.gif)
 
-  ━│━│━│━│━│━│━│━│━│━│━│━│━│━│  ✓  skill linked     ~/.claude/skills/maverloom
-  │━│━│━│━│━│━│━│━╋━│━│━│━│━│━  ✓  11 agents copied ~/.claude/agents
-  ━│━│━│━│━│━│━│━╋━│━│━│━│━│━│  ✓  craft reference  220 documents
-  │━│━│━│━│━│━│╋│━│━│━│━│━│━│━◆ ✓  profile          none yet
-        five directions next. none of them the obvious one.
-
-  next  /maverloom in Claude Code
-```
-
-Plain lines when piped, in CI, or with `NO_COLOR` or `--plain`. `MAVERLOOM_CALM=1` keeps the weave and drops the voice.
+It plays in full the first time and briefly after that; `maverloom weave` replays it. Terminals without true colour get 256 colours, narrow ones a small woven band, and pipes, CI, `NO_COLOR` and `--plain` get plain lines. `MAVERLOOM_CALM=1` keeps the cloth and drops the show.
 
 Either way it links one skill and copies eleven worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
 

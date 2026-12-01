@@ -1,23 +1,36 @@
 // Terminal experience for the Maverloom installer. Zero dependencies, no network, no telemetry.
 //
-// The install is a band of cloth: each real step is one row, a shuttle weaves it, and the finished cloth is also the legend.
-// The character is the maverick thread (Mav in the code, never named on screen): the one thread that does not follow the pattern.
-//   1. One warp thread, at a column that changes per run, arrives late and stays accent-coloured; accent is reserved for the stray.
-//   2. Row one is woven by the book. On every later row the weft goes the other way where it meets the stray, drawn as a distinct
-//      mark that shifts one or two columns per row, so the finished cloth carries a diagonal through an otherwise regular weave.
-//   3. At most one small act per row (overshoot the selvedge, back up to look, double speed), each under 350 ms, chosen per run.
-//   4. Dry lower-case asides tied to what really happened replace themselves with the legend; it ends parked outside the cloth.
-//   5. Never delays real work (each step finishes first), never speaks in plain mode, never makes a claim the software cannot back.
-//   6. MAVERLOOM_CALM=1 keeps the weave and the stray but drops the asides, acts, herd arrival and parking: cloth without voice.
+// Maverloom = maverick + loom. The Jacquard loom, driven by punch cards, was the first programmable machine, so the installer
+// weaves a real picture: a full-width tapestry in true colour, drawn with half blocks (two square pixels per character cell),
+// in which the wordmark emerges as woven pattern and through which one thread, the maverick, refuses the pattern and leaves.
+// The renderer (weave shading, pattern, font, colourways, timeline) lives in cloth.mjs; this file is the terminal side:
+// output modes, the legend, the cards row, the escaped thread, the voice, and cursor safety.
+//
+// The show (about 6 s the first time): 1. warping, threads fall in a wave and one arrives late in an accent colour; 2. the cards,
+// the bit pattern of the next row scrolls past; 3. weaving, a shuttle crosses row by row while the four real install steps are
+// reported in the legend as their work completes; 4. the maverick comes loose, crosses the pattern and leaves the cloth as a single
+// line that underlines the `next` block, leaving a fine dark line where it was; 5. wind, one ripple through the finished cloth.
+// Later runs (config "woven": true) play a 2 second version. `maverloom weave [--seed n]` replays the full show.
+// Never delays real work (each step finishes first), never speaks in plain mode, never makes a claim the software cannot back.
 //
 // Output modes, chosen once:
 //   plain   not a TTY, CI, NO_COLOR, TERM=dumb or --plain: no escape codes, no animation, the exact legacy lines.
-//   fancy   a colour TTY: animated, 24-bit / 256 / bold-dim by what the terminal says it supports.
-//   frames  MAVERLOOM_UI=frames: renders as an 80-column truecolor TTY and writes each frame followed by `---frame---`, never
-//           moving the cursor or sleeping. MAVERLOOM_SEED=<n> fixes the random choices (otherwise seeded from the clock).
-// Other switches: MAVERLOOM_ASCII=1 (ASCII glyphs; also automatic on a bare Windows console), MAVERLOOM_COLUMNS=<n> (width override).
+//   tapestry  a colour TTY at least 60 columns wide with unicode and enough rows: the cloth above, 24-bit or (nearest cube colour) 256.
+//   band    anything smaller, MAVERLOOM_ASCII=1, no unicode, 16 colours: the small 28 column band of box drawing characters.
+//   frames  MAVERLOOM_UI=frames: renders as an 80 column truecolor TTY and writes each frame followed by `---frame--- <ms>`, never
+//           moving the cursor or sleeping (scripts/dev/render-frames.py turns a dump into PNGs, a contact sheet and a GIF).
+// Environment:
+//   MAVERLOOM_UI=frames     the frames dump above.
+//   MAVERLOOM_SEED=<n>      fixes every random choice, and so the cloth (otherwise seeded from the clock). `weave --seed n` too.
+//   MAVERLOOM_CALM=1        the tapestry appears woven in about a second: no acts, no asides, no maverick exit. (Band: cloth without voice.)
+//   MAVERLOOM_COLUMNS=<n>   terminal width override.   MAVERLOOM_ROWS=<n>   terminal height override (frames mode assumes 40).
+//   MAVERLOOM_ASCII=1       force the small ASCII band (also automatic on a bare Windows console).
+//   MAVERLOOM_COLORS=256    force 256 colours (frames mode too); truecolor is detected from COLORTERM / WT_SESSION.
 // The cursor is hidden only while drawing and is always restored: normal exit, thrown error, SIGINT. No alternate screen.
+// Legacy band notes: the stray is one accent warp column; its weft goes the other way on every later row, drawn as a diagonal; at most
+// one small act per row; asides are replaced by the legend; it ends parked outside the cloth.
 import { homedir } from 'node:os';
+import { Cloth, PLANS, to256 } from './cloth.mjs';
 
 const env = process.env;
 const FRAMES = env.MAVERLOOM_UI === 'frames';
@@ -25,11 +38,14 @@ const flag = v => !!v && v !== '0' && v !== 'false';
 const PLAIN = process.argv.includes('--plain') || (!FRAMES && (!process.stdout.isTTY || flag(env.CI) || !!env.NO_COLOR || env.TERM === 'dumb'));
 const CALM = flag(env.MAVERLOOM_CALM);
 const COLS = Math.max(20, parseInt(env.MAVERLOOM_COLUMNS, 10) || (FRAMES ? 80 : process.stdout.columns || 80));
-const ASCII = env.MAVERLOOM_ASCII === '1' || (process.platform === 'win32' && !env.WT_SESSION && !env.TERM_PROGRAM && !env.TERM);
-const DEPTH = FRAMES || /truecolor|24bit/i.test(env.COLORTERM || '') || env.WT_SESSION ? 24
+const ASCII = env.MAVERLOOM_ASCII === '1' || (!FRAMES && process.platform === 'win32' && !env.WT_SESSION && !env.TERM_PROGRAM && !env.TERM);
+const ROWS = parseInt(env.MAVERLOOM_ROWS, 10) || (FRAMES ? 40 : process.stdout.rows || 24);
+const LOCALE = env.LC_ALL || env.LC_CTYPE || env.LANG || '';
+const UNICODE = process.platform === 'win32' || !LOCALE || /utf-?8/i.test(LOCALE);
+const DEPTH = env.MAVERLOOM_COLORS === '256' ? 8 : FRAMES || /truecolor|24bit/i.test(env.COLORTERM || '') || env.WT_SESSION ? 24
   : /256color/.test(env.TERM || '') || env.TERM_PROGRAM || process.platform === 'win32' ? 8 : 0;
 
-let seed = (parseInt(env.MAVERLOOM_SEED, 10) || Date.now()) >>> 0;
+let seed = (parseInt(env.MAVERLOOM_SEED, 10) || Date.now()) >>> 0, SEED0 = seed;
 const rng = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const pick = a => a[Math.floor(rng() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -71,6 +87,8 @@ const SAY = {
   profile: () => ['it knows your taste. it will still argue with it.', 'a profile is on file. the stray is unimpressed.', 'your profile is here. it will be consulted, not obeyed.', 'taste on file. the thread goes its own way anyway.'],
   npx: () => ['settled in. nothing left in a cache.', 'moved out of the cache. it stays.', 'a durable copy now. the cache can do as it likes.', 'no longer a guest in the cache.'],
   snag: () => ['snagged.', 'a snag.', 'caught on something.'],
+  stray: () => ['one thread did not read the cards.', 'one thread read nothing. it left anyway.', 'the stray ignored its card.', 'not every thread takes instructions.'],
+  replay: () => ['nothing was installed. it only wanted an audience.', 'no files touched. the loom needed the practice.', 'the stray still does not care.'],
   close: () => ['five directions next. none of them the obvious one.', 'bring a brief. it will bring five.', 'your move. the brief is the hard part.', 'now give it something to design.'],
 };
 const say = (kind, ctx = {}) => (PLAIN || CALM ? null : pick(SAY[kind](ctx)));
@@ -101,7 +119,7 @@ const LABEL = 17, TAG = 'a trainable design system for Claude Code';
 const ACTS = ['overshoot', 'backup', 'double'];
 const LETTERS = 'maverloom'.split('');
 
-async function loom(count, { intro = false } = {}) {
+async function bandLoom(count, { intro = false } = {}) {
   const side = COLS >= 76;                                                         // legend beside the cloth, else under it
   const W = side ? Math.max(24, Math.min(44, COLS - 52)) : Math.max(12, Math.min(44, COLS - 4));
   const legendW = side ? COLS - 2 - 4 - W : COLS - 3;                             // 2 columns of margin each side of the band
@@ -224,13 +242,197 @@ async function loom(count, { intro = false } = {}) {
   };
 }
 
+// ---- the tapestry ------------------------------------------------------------------------------------------------------------
+const vlen = s => s.replace(/\x1b\[[0-9;]*m/g, '').length;
+const TAPESTRY_DEPTH = DEPTH >= 24 ? 24 : 8;
+const rgbFg = c => (TAPESTRY_DEPTH === 24 ? `38;2;${c.map(Math.round).join(';')}` : `38;5;${to256(...c.map(Math.round))}`);
+const legendLine = (label, detail, bad, room) => {
+  const mark = bad ? paint('err', G.no) : paint('ok', G.ok);
+  const lab = fit(label, Math.max(4, room - 3 - 1));
+  const pad = Math.max(lab.length + 1, LABEL);
+  const det = fit(tilde(detail || ''), room - 3 - pad);
+  return mark + ' '.repeat(Math.max(1, 3 - G.ok.length)) + lab + ' '.repeat(pad - lab.length) + (det ? paint('faint', det) : '');
+};
+const tapestryRoom = count => {
+  const H = ROWS >= 30 ? 22 : 16;
+  return { H, lines: 1 + H / 2 + 1 + count + 6 };
+};
+const canTapestry = count => !PLAIN && DEPTH >= 8 && COLS >= 60 && !ASCII && UNICODE && tapestryRoom(count).lines + 5 <= ROWS;
+
+async function tapestry(count, { woven = false, replay = false, settled = null } = {}) {
+  const kind = CALM ? 'calm' : woven && !replay ? 'short' : 'full';
+  const plan = PLANS[kind];
+  const W = Math.min(96, COLS - 4), { H } = tapestryRoom(count);
+  const cloth = new Cloth({ W, H, seed: SEED0, kind, depth: TAPESTRY_DEPTH });
+  const xe = 2 + W;                                                               // the column where the escaped thread runs
+  const hasThread = !!plan.mav;
+  // layout: one line each
+  const L = {}; let n = 0;
+  L.cards = n++; L.cloth = n; n += H / 2; L.gap = n++; L.leg = n; n += count;
+  if (settled) L.settled = n++;
+  L.blank = n++; L.next = n++;
+  if (!CALM) L.aside = n++;
+  if (hasThread) L.under = n++;
+  L.no = n++;
+  const N = n;
+  // the escaped thread, outside the cloth: a cell route with a length in pixel equivalents (a cell is one pixel wide, two high)
+  const route = [];
+  if (hasThread) {
+    const r0 = L.cloth + cloth.exitRow;
+    route.push({ r: r0, c: xe, ch: '╮', cost: 1 });
+    for (let r = r0 + 1; r < L.under; r++) route.push({ r, c: xe, ch: '│', cost: 2 });
+    route.push({ r: L.under, c: xe, ch: '╯', cost: 2 });
+    for (let c = xe - 1; c >= 2; c--) route.push({ r: L.under, c, ch: '─', cost: 1 });
+    cloth.Lout = route.reduce((a, b) => a + b.cost, 0);
+  }
+  const strayAside = say('stray'), closing = say('close'), replayAside = replay ? say('replay') : null;
+  const closeFit = closing ? '        ' + paint('faint', fitHead(closing, W - 6)) : '';
+  const nextLine = replay ? '  ' + paint('faint', 'a replay.') + ' ' + paint('faint', 'nothing was installed.')
+    : (['(restart the session if it was open)', '(restart if open)'].map(p => '  ' + paint('faint', 'next') + '  ' + paint('bold', '/maverloom') + ' in Claude Code ' + paint('faint', p)).find(s => vlen(s) <= W + 2));
+  const asideLine = replay ? (replayAside ? '        ' + paint('faint', fitHead(replayAside, W - 6)) : '') : closeFit;
+  const noLine = '  ' + paint('faint', `cloth no. ${cloth.no}. no two installs weave the same one.`);
+  const ASIDE = kind === 'full' ? 800 : 0;
+  const sched = k => plan.weave.start + plan.weave.dur * (kind === 'calm' ? 0.95 : (k + 1) / (count + 1));
+  const tNext = hasThread ? plan.mav.start - 100 : plan.total - 100;
+  const rows = Array.from({ length: count }, () => null);                          // { res, done }
+  const st = { failed: null };
+  const ease3 = x => 1 - Math.pow(1 - x, 3);
+
+  const compose = t => {
+    const lines = new Array(N).fill('');
+    cloth.render(t, { stop: !!st.failed });
+    const crow = cloth.rows(2);
+    for (let i = 0; i < crow.length; i++) lines[L.cloth + i] = crow[i];
+    const ms = cloth.mavState(t);
+    // the cards: the weave draft of the row about to be woven, scrolling in from the right
+    if (!st.failed && ms && !CALM && strayAside && ms.T > 0.03) lines[L.cards] = '  ' + paint('faint', fitHead(strayAside, W));
+    else if (!st.failed && plan.cards && t >= plan.cards.start) {
+      const y = cloth.nextRow(t);
+      if (y >= 0) {
+        const bits = cloth.bits(y), sh = Math.round((1 - ease3(Math.min(1, (t - plan.cards.start) / plan.cards.dur))) * W);
+        let s = '  ' + paint('faint', 'reading the cards') + '  ';
+        let d = '';
+        for (let x = 19; x < W; x++) d += x - sh >= 0 && x - sh < W ? (bits[x - sh] ? '●' : '·') : ' ';
+        lines[L.cards] = s + paint('faint', d);
+      }
+    }
+    // the legend: each real step shows up as its work completes, spread across the weave; an aside first, then the checked row
+    for (let k = 0; k < count; k++) {
+      const r = rows[k], f = st.failed && st.failed.k === k ? st.failed : null;
+      if (f) { lines[L.leg + k] = '  ' + legendLine(f.pending, f.detail, true, W); continue; }
+      if (!r) continue;
+      const R = Math.max(r.done, sched(k));
+      if (t < R) continue;
+      if (r.res.aside && ASIDE && t < R + ASIDE && !st.failed) lines[L.leg + k] = '  ' + paint('faint', fitHead(r.res.aside, W));
+      else lines[L.leg + k] = '  ' + legendLine(r.res.label, r.res.detail, false, W);
+    }
+    // the closing block
+    if (t >= tNext && !st.failed) {
+      if (settled) lines[L.settled] = '  ' + paint('faint', 'settled in ' + tilde(settled));
+      lines[L.next] = nextLine;
+      if (L.aside != null && t >= tNext + 250) lines[L.aside] = asideLine;
+    }
+    if (t >= plan.total - 100 && !st.failed) lines[L.no] = noLine;
+    // the thread, once it has left the cloth
+    if (ms && ms.out > 0) {
+      const byRow = new Map(); let acc = 0, head = -1;
+      for (let i = 0; i < route.length; i++) { acc += route[i].cost; if (acc <= ms.out || i === 0) head = i; else break; }
+      for (let i = 0; i <= head; i++) { const c = route[i]; if (!byRow.has(c.r)) byRow.set(c.r, []); byRow.get(c.r).push({ ...c, head: i === head && !ms.done }); }
+      const col = cloth.cw.accent, hot = col.map(v => v + (255 - v) * 0.45);
+      for (const [r, cells] of byRow) {
+        cells.sort((a, b) => a.c - b.c);
+        let s = lines[r], cur = vlen(s);
+        for (const c of cells) { s += ' '.repeat(Math.max(0, c.c - cur)) + `\x1b[1;${rgbFg(c.head ? hot : col)}m${c.ch}\x1b[0m`; cur = Math.max(cur, c.c) + 1; }
+        lines[r] = s;
+      }
+    }
+    return lines;
+  };
+
+  // ---- drawing: one write per frame, rows that did not change are skipped ----------------------------------------------------------
+  let prev = null;
+  const draw = (lines, ms) => {
+    if (FRAMES) { out(lines.join('\n') + `\n---frame--- ${ms}\n`); return; }
+    let s = prev ? `\x1b[${prev.length}A\r` : '';
+    for (let i = 0; i < lines.length; i++) s += prev && prev[i] === lines[i] ? '\n' : lines[i] + '\x1b[K\n';
+    if (prev && lines.length < prev.length) s += '\x1b[J';
+    prev = lines;
+    out(s);
+  };
+
+  if (!FRAMES) { out('\n'); hideCursor(); }
+  let tv = 0, last = performance.now(), closed = false, ctl = { limit: Infinity, speed: 1 }, loop = null;
+  const nowT = () => (FRAMES ? 0 : tv + (performance.now() - last) * ctl.speed);
+  const STEP = 33;
+  const failFrame = () => {                                                        // the weave has stopped: bare warp stays, the legend ends at the failed row
+    const t = Math.min(ctl.limit, plan.total), lines = compose(t).slice(0, L.leg + st.failed.k + 1);
+    lines[L.cards] = '';
+    draw(lines, 1500);
+  };
+  if (!FRAMES) {
+    draw(compose(0), STEP);
+    loop = (async () => {
+      for (;;) {
+        const now = performance.now(); tv += (now - last) * ctl.speed; last = now;
+        const t = Math.min(tv, ctl.limit, plan.total);
+        if (!st.failed) draw(compose(t), STEP);
+        if (t >= ctl.limit || (t >= plan.total && closed)) return;
+        await sleep(Math.max(1, STEP - (performance.now() - now)));
+      }
+    })();
+  }
+  const playFrames = limit => { for (let t = 0; ; t += STEP) { const tt = Math.min(t, limit); if (!st.failed) draw(compose(tt), tt >= limit ? 1500 : STEP); if (tt >= limit) return; } };
+
+  let nextK = 0;
+  return {
+    // Run one real step, then report it in the legend. `run` returns { label, detail, plain, aside } (plain: the legacy line or null).
+    async row(pending, run) {
+      const k = nextK++;
+      let res, err = null;
+      try { res = run(); } catch (e) { err = e; }
+      if (!err) { if (k === 0 && !CALM) res = { ...res, aside: say('book') }; rows[k] = { res, done: nowT() }; return; }
+      ctl.limit = sched(k); ctl.speed = 3;                                         // the weave runs on to where this step would have been reported, then stops
+      if (FRAMES) playFrames(ctl.limit); else await loop;
+      st.failed = { k, pending, detail: say('snag') || 'failed' };
+      failFrame();
+      restore();
+      throw err;
+    },
+    async end() {
+      closed = true;
+      if (FRAMES) playFrames(plan.total); else await loop;
+      restore();
+      tapestryDone = true;
+      return kind;
+    },
+  };
+}
+let tapestryDone = false;
+
+
 const check = { open: 0, required: 0 };
 const ui = {
   plain: PLAIN,
   say,
-  loom: async (count, o) => (PLAIN ? { row: async (p, run) => { const res = run(); if (res && res.plain) console.log(res.plain); }, end: async () => {} } : loom(count, o)),
+  // count: real steps. { intro: true } is an install (the tapestry where the terminal allows it); { woven } plays the short show;
+  // { settled } is where a durable copy was made. The returned end() resolves to the kind of show played ('full' | 'short' | 'calm') or undefined.
+  loom: async (count, o = {}) => (PLAIN ? { row: async (p, run) => { const res = run(); if (res && res.plain) console.log(res.plain); }, end: async () => {} }
+    : o.intro && canTapestry(count) ? tapestry(count, o) : bandLoom(count, o)),
+  // `maverloom weave`: the full show, nothing installed.
+  async weave(seedArg) {
+    const n = parseInt(seedArg, 10);
+    if (n) { SEED0 = n >>> 0; seed = SEED0; }
+    if (!canTapestry(0)) { console.log('weave needs a colour terminal at least 60 columns wide with unicode and room to draw (about 30 rows).'); return; }
+    const l = await tapestry(0, { replay: true });
+    await l.end();
+  },
   // The closing block of an install: the one thing to do next, the last thing the shuttle says, then three quiet follow-ups.
   next({ settled } = {}) {
+    if (tapestryDone) {                                                           // the tapestry already printed settled, next, the aside and the thread
+      out('\n');
+      for (const f of ['maverloom doctor', 'maverloom vendor', 'maverloom train <folder> --name <you>']) out('        ' + paint('faint', f) + '\n');
+      return;
+    }
     if (settled) out('  ' + paint('faint', 'settled in ' + tilde(settled)) + '\n');
     const last = say('close');
     out('\n  ' + paint('faint', 'next') + '  ' + paint('bold', '/maverloom') + ' in Claude Code ' + paint('faint', '(restart the session if it was open)') + '\n');

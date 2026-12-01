@@ -8,6 +8,7 @@
 - **Imagery without paying**: the assets step lists the routes in order (the owner's own, free stock with a licence, rendered in the page, generated locally, and only then a paid service with approval).
 - An animated installer (a shuttle weaving a band of cloth as each step completes), with a plain fallback for pipes, CI and `NO_COLOR`.
 - The installer's character: the maverick thread. One warp thread arrives late, the weave goes the other way wherever it meets that thread, and the diagonal it leaves is the pattern. The shuttle overshoots, pauses or hurries, differently each run, and comments drily on what it really found. `MAVERLOOM_CALM=1` turns the voice off; `MAVERLOOM_SEED` fixes a run.
+- **The installer weaves a Jacquard tapestry**: a full-width true-colour cloth drawn with half-block pixels, with punch cards, a shuttle, the wordmark as raised jacquard, a seeded colourway and border per install, the maverick thread leaving the cloth, and a ripple of wind. `maverloom weave` replays it. Falls back to 256 colours, then the small band, then plain lines. `scripts/dev/render-frames.py` renders the frames to images and a GIF.
 - npm publishing workflow, issue templates, README flags table.
 
 

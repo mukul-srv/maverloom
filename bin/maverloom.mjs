@@ -12,6 +12,7 @@
 //   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
 //   maverloom phone <folder> [--emulate]    serve pages to a real phone by QR code and record how the motion runs there
 //   maverloom library [--link]              maintainers: fetch the upstream skills craft/ was consolidated from (--link also installs them)
+//   maverloom weave [--seed n]              replay the installer's tapestry show; installs nothing
 //   maverloom update                        get the latest Maverloom (and with it the latest craft reference built from upstream)
 //   maverloom doctor                        check what is installed and what is missing
 //   maverloom uninstall                     remove the links and agents this tool created (profiles are kept)
@@ -95,7 +96,7 @@ async function install() {
   if (transient && !has('project')) return settle();
   const dirs = claudeDirs();
   const craftDocs = () => { try { return readdirSync(join(HOME, 'craft'), { recursive: true }).filter(f => String(f).endsWith('.md')).length; } catch { return 0; } };
-  const loom = await ui.loom(dirs.length * 2 + 2, { intro: true });
+  const loom = await ui.loom(dirs.length * 2 + 2, { intro: true, woven: !!readConfig().woven, settled: process.env.MAVERLOOM_SETTLED });
   writeConfig({});
   for (const c of dirs) {
     const skill = join(c, 'skills', 'maverloom'), agents = join(c, 'agents');
@@ -105,7 +106,8 @@ async function install() {
   }
   await loom.row('craft reference', () => ({ label: 'craft reference', detail: `${craftDocs()} documents`, aside: process.env.MAVERLOOM_SETTLED ? ui.say('npx') : null, plain: null }));
   await loom.row('profile', () => { const p = readConfig().activeProfile; return { label: 'profile', detail: p || 'none yet', aside: ui.say(p ? 'profile' : 'noprofile'), plain: null }; });
-  await loom.end();
+  const shown = await loom.end();
+  if (shown === 'full' && !readConfig().woven) writeConfig({ woven: true });       // the first full show has been seen: later runs play the short one
   if (has('all')) vendor();
   if (ui.plain) log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
   else ui.next({ settled: process.env.MAVERLOOM_SETTLED });
@@ -351,6 +353,8 @@ async function update() {
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
 }
 
-const commands = { ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+async function weave() { await ui.weave(opt('seed')); }
+
+const commands = { weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
 if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => all.slice(0, i + 1).every(x => x.startsWith('//'))).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { await commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
