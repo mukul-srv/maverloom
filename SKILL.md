@@ -1,7 +1,7 @@
 ---
 name: maverloom
-description: Conduct a full design pipeline for any website, product, app, brand or experiment. Asks direction questions, takes optional references, researches inspiration on the web (award galleries, image boards, GitHub, technique demos), writes a concept, builds five distinct browsable mockups, routes the feedback into three more, one more, or the final build, then adds a site-wide motion and effects pass (GSAP, ScrollTrigger, Lenis, three.js) and verifies in a real browser and on a real phone. Trainable on a folder of your own references. Flags --brand none|low|medium|high (how much of your trained profile a design uses), --motion 0|1|2|3 and --lean (a lighter first round for small plans). Use for any design, redesign, mockup, brand, motion or taste-training work.
-argument-hint: "[--brand none|low|medium|high] [--motion 0-3] [--lean] [--profile name] <what to design>"
+description: Conduct a full design pipeline for any website, product, app, brand or experiment. Asks direction questions, takes optional references, researches inspiration on the web (award galleries, image boards, GitHub, technique demos), writes a concept, builds five distinct browsable mockups, routes the feedback into three more, one more, or the final build, then adds a site-wide motion and effects pass (GSAP, ScrollTrigger, Lenis, three.js) and verifies in a real browser and on a real phone. Trainable on a folder of your own references. Flags --brand none|low|medium|high (how much of your trained profile a design uses), --motion 0|1|2|3, --ambition 1|2|3 (how far the design reaches, and how much research it gets) and --lean (a lighter first round for small plans). Use for any design, redesign, mockup, brand, motion or taste-training work.
+argument-hint: "[--brand none|low|medium|high] [--motion 0-3] [--ambition 1-3] [--lean] [--profile name] <what to design>"
 ---
 
 # Maverloom
@@ -30,6 +30,7 @@ Flags in the request are answers, not hints. Read them before anything else and 
 |---|---|---|
 | `--brand` | `none` `low` `medium` `high` | how much of the active profile goes into the design |
 | `--motion` | `0` `1` `2` `3` | still / polished / expressive / showpiece (`pipeline/MOTION-DIRECTION.md` section 2) |
+| `--ambition` | `1` `2` `3` | solid / distinct / showpiece: the research quota, the surprise budget and how hard a build is measured against the best current work (`pipeline/INTAKE.md`, "The Ambition question") |
 | `--profile` | a profile name | which profile, for this project |
 | `--lean` / `--full` | | the round size: lean shows the five directions as first screens and develops only what the owner picks (`pipeline/MOCKUP-GATE.md`, "Round size"). Full is the default |
 
@@ -41,6 +42,8 @@ Flags in the request are answers, not hints. Read them before anything else and 
 - **high:** the owner's brand, extended. The whole profile, including its character and motion set-pieces; every design carries one move the familiarity ledger has not recorded.
 
 Order of precedence: the flag, then `brand:` in the project's `STATE.md`, then `defaultBrand` in `~/.maverloom/config.json`, then ask once at intake (C1): one question, four options, the recommended level first with its reason, each option described for this project. **Never infer the level from wording** such as "my style" or "for a client". No profile: `none`, not asked.
+
+**Ambition** precedence: the flag, then `ambition:` in the project's `STATE.md`, then `defaultAmbition` in `~/.maverloom/config.json` (`maverloom ambition 3`), then ask at intake (B4) with the recommended level first. Like Brand, it is **never inferred from wording**: "make it impressive" is a reason to recommend 3 in the question, not a setting.
 
 **Round size** precedence: the flag, then `size:` in the project's `STATE.md`, then `defaultSize` in `~/.maverloom/config.json` (`maverloom lean on`), then full. It is not asked; say in one line at intake which size is running and that `--lean` exists. Lean changes how much is built before the owner chooses. It never changes that five directions are seen, that the owner chooses, or the floor.
 
@@ -103,6 +106,10 @@ Three tiers, so the largest model is spent only where it changes the outcome. Th
 - Workers are spawned with their own agent type, never as a general agent that inherits this session's model.
 - The owner can change the tiers: `maverloom models think=<model> build=<model> small=<model>` (stored in `~/.maverloom/config.json`, applied to the installed agents), or `maverloom models reset`. On a small plan, `maverloom models think=sonnet` runs the whole pipeline without the largest model. Follow whatever is configured; do not upgrade a worker's model on your own.
 
+## Connectors (MCP), only while a worker needs them
+
+A connector registered for the whole session costs context in every session, design work or not. So Maverloom never asks for one to be installed globally. `maverloom mcp add <name> <url> [--header "Key: value"]` attaches a remote connector to the research scout alone (`inspiration-scout`): it connects when the scout starts and disconnects when it finishes, and its tools never appear in the main session. `maverloom mcp list`, `maverloom mcp remove <name>`. If the owner asks to use a connector for research, set it up this way; do not add it to the session.
+
 ## Workers
 
 `agents/`, installed by `maverloom install`; at most three at once. Give each worker the path of the one craft file it needs.
@@ -124,7 +131,7 @@ Three tiers, so the largest model is spent only where it changes the outcome. Th
 ## Scripts (run from the project, by absolute path into the skill home)
 
 ```
-node   scripts/ref-shot.mjs <url or local .html> --out .maverloom/research --name R-01 [--mobile]   # top shot, scroll strip, fonts and libraries: a reference, or your own build for the motion critique
+node   scripts/ref-shot.mjs <url or local .html> --out .maverloom/research --name R-01 [--mobile] [--text]   # --text also saves the page's rendered text; top shot, scroll strip, fonts and libraries: a reference, or your own build for the motion critique
 node   scripts/qa-browser.mjs --dir .maverloom/mockups --out .maverloom/screenshots [--shots f.json --label r1-c1] [--waivers f.json]   # or --url
 node   scripts/copy-lint.mjs <file or folder>                               # placeholder residue, vague actions, invented proof, filler budgets
 node   scripts/device-check.mjs <folder> [--emulate]                        # real phone by QR code; --emulate is a throttled proxy
