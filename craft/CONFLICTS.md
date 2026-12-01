@@ -16,6 +16,9 @@ Found by reading every craft document end to end. A new disagreement found durin
 | Hold-to-confirm | stated four ways in four documents | Use `MOTION-GESTURE-RULES.md` ("Hold gestures are asymmetric"): slow, linear fill on hold; fast ease-out on release. Always with a keyboard path and a visible label |
 | Scroll-driven reveals | one source bans them outright; the motion sources build them | **Allowed from Motion 1**, under the pipeline's contract: the stylesheet never hides content, reveals are set by script inside `prefers-reduced-motion: no-preference`, and QA fails a reveal that never fires |
 | Smooth scrolling | one source bans it; others wire Lenis | **Motion 3 only**, Lenis only, off under reduced motion and on coarse pointers |
+| The smoothed playhead in the carried scroll engine | `SCROLLCRAFT-DEVICES.md` eases a scrubbed video toward the scroll position; the row above keeps smooth scrolling to Motion 3 | **Allowed from Motion 2.** It smooths a clip's playhead, not the page's scroll: the page still scrolls natively. Page-level smooth scrolling stays at Motion 3 |
+| Reduced motion | `SCROLLCRAFT-TASTE.md`: "fewer and gentler, not zero"; the pipeline: a complete page with no pinning, scrub, parallax or smooth scroll | **The pipeline's floor.** Opacity fades may stay; pinned, scrubbed and parallax acts become ordinary sections in reading order |
+| Scroll cues, section counters, an eyebrow over every heading | `SCROLLCRAFT.md` bans them as marks of a generated page; other sources use them | **Banned on a page built with the scroll-craft method.** Elsewhere an option, decided per direction and never the default |
 | Stagger | 30 to 80 ms in product sources; 100 to 150 ms in marketing sources | Both, by mode: **30 to 80 ms in Operate and Read**, up to 150 ms in Experience and Persuade, total sequence under about 800 ms |
 
 ## Type, colour and layout
@@ -37,6 +40,8 @@ Found by reading every craft document end to end. A new disagreement found durin
 | Real company logos | one document allows them from official sources; a sentence in another forbade press-kit downloads | **Real logos only for real relationships the owner has stated**, taken from the owner or the company's official brand resources, used unmodified, logged in the asset ledger with source and terms, with a trademark line where the brand asks for one. Never drawn look-alikes |
 | Stand-in photographs | one source hides that they are stand-ins | Always marked `data-source`, listed in the handover for replacement, never presented as the real subject |
 | Generating images | one source said not to add an approval step | **The owner approves before any credit or paid service is used.** |
+| The default visual world | `SCROLLCRAFT-WORLDS.md`: photographic unless the brand is illustrated, and never a clay or low-poly diorama by default; the pipeline: the look comes from the concept | **The concept names the world.** The photographic default applies only when it names none. The ban on reaching for a diorama by default stands everywhere |
+| Paid generation scripts | `SCROLLCRAFT-ASSETS.md` and `runtime/scroll-craft/scripts/kie.mjs` call a paid service | Covered by the row above: never run without the owner's approval and their own key. Their own photos and footage come first |
 
 ## three.js
 
@@ -53,6 +58,8 @@ Found by reading every craft document end to end. A new disagreement found durin
 | How many directions to propose | three in one source; the pipeline builds five | Five at the first gate, then three or one (`pipeline/FEEDBACK-LOOP.md`) |
 | Scores and rankings | several sources score a design or pick a winner | Scores may be used inside one design to find its weakest part. They are never used to rank directions, and never shown to the owner as a verdict |
 | How long to iterate, and whether to ask | some sources say keep going and do not ask | Two critique passes between owner decisions, then stop and show the owner (`pipeline/CRITIQUE-LOOP.md`) |
+| A brief written without the owner | `SCROLLCRAFT.md` allows a self-authored brief under delegation, or when the owner cannot be reached | It may fill the method's own eight questions. It **never replaces** the owner's go on the feel sentence, the five-direction gate, or their approval before the final build |
+| How builds are kept from repeating | `SCROLLCRAFT-STRUCTURE.md`: a fingerprint gate, four of six dimensions against every earlier build; the pipeline: five directions that differ on four of seven axes, and a familiarity ledger | **All three.** The axes keep the five apart, the ledger keeps the owner's motifs from wearing out, and the fingerprint gate keeps a scroll-driven page from sharing a skeleton with an earlier one |
 
 ## Upstream slips left as written
 

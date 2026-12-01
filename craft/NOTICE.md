@@ -17,6 +17,7 @@ The commit each source was built at is recorded in `library/sources.json`.
 | tastemaker | https://github.com/codeswithroh/tastemaker | MIT | Copyright (c) 2026 codeswithroh |
 | taste-skill | https://github.com/Leonxlnx/taste-skill | MIT | Copyright (c) 2026 Leonxlnx |
 | cook | https://github.com/Leonxlnx/cook | MIT | Copyright (c) 2026 Leon Lin |
+| scroll-craft | https://github.com/nateherkai/scroll-craft | MIT | Copyright (c) 2026 Nate Herk |
 | algorithmic-art | https://github.com/anthropics/skills | Apache-2.0 | Copyright 2026 Anthropic, PBC |
 
 ## Changes made to the carried text
@@ -28,6 +29,10 @@ For the Apache-2.0 sources (impeccable, algorithmic-art), and as a courtesy for 
 - Links between source files were repointed to the corresponding craft documents.
 - Emoji were removed.
 - "In Maverloom:" notes were added below some sections. They are Maverloom's, not the source's.
+
+## Files carried unchanged
+
+scroll-craft's documents rely on its engine, page template, diagnostic page and scripts. Those files are carried byte for byte, with the source's licence file, in `runtime/scroll-craft/` (the list is `craft/recipes/_files.json`). They are not edited; an upstream change to any of them reaches this repository only through a reviewed pull request. Its twelve documents are carried in the `SCROLLCRAFT*.md` craft files, changed only as described above.
 
 ## Third-party material inside a source
 
