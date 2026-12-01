@@ -23,7 +23,9 @@ Two passes is the ceiling at every step. The loop does not run on the owner's ti
 
 ## The rubric the critic gets
 
-Seven things, each judged from the shots alone:
+First, before the rubric, the critic answers one question per screen: **"Without being told, what is this screen for, and what would you press first?"** If it cannot answer, or answers wrongly, that is the first gap, ahead of everything else. A screen can be tidy and still not be understood.
+
+Then seven things, each judged from the shots alone:
 
 1. **Focal point.** Is there one, in each viewport? What competes with it?
 2. **Hierarchy.** Can the three most important things be read in order in three seconds?
@@ -33,6 +35,8 @@ Seven things, each judged from the shots alone:
 6. **Finish.** Anything that looks unfinished, stock, default or generated: placeholder-like imagery, a control with no styling, a detail that stops halfway.
 7. **Phone.** At 390: anything shrunk instead of recomposed, clipped, or too small to tap.
 
+At Ambition 3 (a showpiece), add: **"What is the one moment here you would describe to someone else?"** "Nothing" is a gap, and the most important one: clean and pleasant is not the bar for a showpiece.
+
 For motion (step 8) the critic gets frame strips instead of stills and three more questions: does anything move without a reason, does anything hide content the visitor is waiting for, does anything feel slow on the second viewing.
 
 ## What the critic must not be given, or asked
@@ -40,6 +44,10 @@ For motion (step 8) the critic gets frame strips instead of stills and three mor
 - Not the other mockups. Each direction is read alone, so nothing is ranked.
 - Not your own assessment. It anchors the reader.
 - Not "is this good?" or "score this". Ask only for gaps.
+
+## What the loop cannot tell you
+
+A blind critic judges clarity, hierarchy and finish from stills. It does not feel awe, and it cannot tell whether an unfamiliar interaction will be understood in use. A design that passes the loop can still be "nice, but not impressive", or tidy and confusing. The two questions above narrow that gap; only the owner closes it. Never report a pass of this loop as evidence that a design is good.
 
 ## Calibration
 
