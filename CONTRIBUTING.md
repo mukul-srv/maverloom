@@ -34,3 +34,7 @@ If you changed a script, run it. If you changed the motion kit or the brand kit 
 ## The floor
 
 Changes may not weaken the accessibility floor or the checks that enforce it: AA contrast, visible focus, keyboard parity, a complete page under reduced motion and without JavaScript.
+
+## The craft reference
+
+Files in `craft/` are generated. To change one, edit its recipe in `craft/recipes/` and rebuild (`library/INDEX.md` has the commands). Do not edit generated files by hand: the next sync overwrites them. To leave an upstream skill out, add it to `craft/recipes/_ignored.json` with the reason. The carried text stays as its authors wrote it; what Maverloom needs to say differently goes in a recipe's `note`.

@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.2.0
+
+### Changed
+
+- **Nothing else is installed.** The pipeline no longer loads about 230 third-party skills. Their working text is carried in `craft/` (about 200 documents, read a section at a time) under their authors' licences (`craft/NOTICE.md`). An install is one skill and ten agents.
+- **Brand level replaces the two voices.** `--brand none|low|medium|high` sets how much of a trained profile a design uses. It is never inferred from wording; without a flag, a project setting or a saved default, intake asks once. The contract for each level, part by part, is `pipeline/BRAND-DIAL.md`. `maverloom kit` uses profile tokens only at medium or high.
+- `maverloom library` now only fetches the upstream sources for maintainers; `--link` restores the old behaviour.
+
+### Added
+
+- **Craft built from recipes.** `craft/recipes/*.json` select upstream sections by heading; `scripts/build-craft.mjs` builds the documents and `craft/INDEX.md`; `scripts/check-craft.mjs` checks consistency in CI.
+- **Automatic upstream sync.** `.github/workflows/sync.yml` runs daily: fetch the head of every source, rebuild, scan the added lines, commit a clean update to `main`, or open a pull request when a recipe breaks, a new upstream skill appears, or an added line needs a human read.
+- **Critique loop** (`pipeline/CRITIQUE-LOOP.md`) and the `blind-critic` agent: fresh-context readers that see only screenshots and list gaps; at most two passes between owner decisions; no scores, no ranking.
+- **QA:** reveals that never fire, blank visuals, a no-WebGL pass, 44px touch targets, text covered on phones, a one-system census, page weight and loading budgets, headless-sniffing detection, waivers with reasons, fixed shots per round.
+- `scripts/copy-lint.mjs` (placeholder residue, vague actions, unmarked proof, filler budgets), `scripts/pair-shots.py` (reference beside build, round beside round), `scripts/device-check.mjs` and `maverloom phone` (serve pages to a real phone by QR code and record frame times; `--emulate` for a throttled proxy).
+- Final-build rules: fact sheet before copy, nothing invented, first-screen contract, action discipline, stand-in ledger, bounded fix rounds, a fixed handover order.
+- `STATE.md`: feedback inbox with proof-to-close, decisions made without asking, calibration, critique passes, "Not checked".
+- CLI: `brand`, `phone`, `update`, `profile link`; `install` run through `npx` keeps a durable copy in `~/.maverloom/app`.
+
+### Tested
+
+On Windows 11, Node 24, Python 3.12: all 198 recipes build with no failures against the upstream repositories fetched from GitHub at their current heads; `check-craft` passes; a full `sync-upstream` run (one source had moved, four recipes had drifted and were repaired); an `npx`-style install into a sandboxed home; each new QA check against a purpose-built failing page and three real pages; the copy lint against failing and clean fixtures; the QR encoder against a reference encoder for five inputs; the device check in emulation.
+
+### Not yet tested
+
+- The scheduled workflow on GitHub itself (it has run locally, not yet on a runner), including its pull-request path.
+- `device-check` with a real phone.
+- A complete project through all nine steps on this version.
+- Every craft document was assembled by an agent and checked by build and by scan; they have not all been read end to end by a person. Some carried sections still mention their source's own kit names or scripts; the section notes say so.
+- Three upstream skills added after the craft documents were written are listed as candidates in `craft/recipes/_ignored.json`.
+- macOS and Linux beyond what CI runs; Safari and Firefox.
+
 ## 0.1.0
 
 First public version.
