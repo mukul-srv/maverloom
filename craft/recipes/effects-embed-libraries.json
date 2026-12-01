@@ -1,0 +1,68 @@
+{
+  "file": "effects/embed-libraries.md",
+  "title": "Effects: embedded libraries (Vanta, Unicorn Studio, cobe, globe.gl, Matter.js)",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers packaged WebGL backgrounds, embedded no-code scenes, library globes and 2D physics. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Vanta.js backgrounds",
+      "when": "a decorative animated WebGL background behind a hero",
+      "parts": [
+        {
+          "skill": "vantajs",
+          "source": "meng-to",
+          "start": "^## When to use"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (Vanta plus three.js, WebGL); cost heavy. Libraries are vendored locally: read each CDN script tag as \"load the vendored copy\". The question lists are for the owner at the gate."
+    },
+    {
+      "title": "Unicorn Studio scenes",
+      "when": "embedding a designer-authored WebGL scene",
+      "parts": [
+        {
+          "skill": "unicorn-studio",
+          "source": "meng-to",
+          "start": "^## When to use"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (Unicorn Studio SDK, WebGL); cost heavy. Libraries are vendored locally: read each CDN script tag as \"load the vendored copy\". The question lists are for the owner at the gate."
+    },
+    {
+      "title": "cobe globe",
+      "when": "a lightweight spinning globe with location markers",
+      "parts": [
+        {
+          "skill": "cobejs",
+          "source": "meng-to",
+          "start": "^## When to use"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (cobe, WebGL); cost moderate. Check the installed cobe version before relying on the onRender callback shown here; under reduced motion render one frame and do not spin."
+    },
+    {
+      "title": "Globe.GL",
+      "when": "a 3D data globe with points, arcs, polygons or labels",
+      "parts": [
+        {
+          "skill": "globe-gl",
+          "source": "meng-to",
+          "from": "Globe.GL Skill"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (globe.gl on three.js); cost heavy. Libraries are vendored locally: read each CDN script tag as \"load the vendored copy\". The question lists are for the owner at the gate."
+    },
+    {
+      "title": "Matter.js physics",
+      "when": "2D bodies that fall, collide and can be dragged",
+      "parts": [
+        {
+          "skill": "matterjs",
+          "source": "meng-to",
+          "from": "Matter.js Skill"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (Matter.js, canvas 2D); cost moderate. Pause the runner while the scene is off-screen or the tab is hidden, and under reduced motion show the settled arrangement as a still."
+    }
+  ]
+}

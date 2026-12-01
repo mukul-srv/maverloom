@@ -1,0 +1,51 @@
+{
+  "file": "effects/pointer-trails.md",
+  "title": "Effects: pointer particle trails",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers hand-built cursor trails that emit motes per unit of distance. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Pointer trail emitter",
+      "when": "a cursor trail whose spacing stays constant at any hand speed (canvas 2D, or camera-anchored in 3D), with the tuned numbers",
+      "parts": [
+        {
+          "skill": "pointer-trail-emitter",
+          "source": "meng-to",
+          "from": "Pointer Trail Emitter"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3 (custom cursor behaviour); technique canvas 2D, or WebGL points in a three.js scene; cost moderate."
+    },
+    {
+      "title": "Interactive particle trail on a 3D surface",
+      "when": "grains lifted off a surface into a recycled GPU point pool, with keyboard bursts",
+      "parts": [
+        {
+          "skill": "build-interactive-particle-trail",
+          "source": "meng-to",
+          "from": "Build an Interactive Particle Trail",
+          "drop": [
+            "^Extracted from",
+            "demo/index\\.html"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js GPU point pool); cost moderate."
+    },
+    {
+      "title": "Sparse pollen trail",
+      "when": "a short-lived, sparse airborne trail over a scene",
+      "parts": [
+        {
+          "skill": "pollen-pointer-trail",
+          "source": "meng-to",
+          "from": "Pollen Pointer Trail",
+          "drop": [
+            "interactive study"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique canvas 2D or WebGL points; cost cheap."
+    }
+  ]
+}

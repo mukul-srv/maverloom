@@ -1,0 +1,36 @@
+{
+  "file": "effects/transitions-loaders.md",
+  "title": "Effects: transitions and loaders",
+  "useAt": "step 8 (effects pass: load sequence and scene transitions)",
+  "siblings": "This file covers a burning-paper ring loader drawn by a Worker and a paper-burn transition between scenes; in-page activity indicators are in state-status-orb.md and state-beam.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Fire-paper loader",
+      "when": "a loader that keeps moving while heavy JavaScript, three.js or shader builds hold the main thread; subsections cover the head start, parallel compile and warm-up, pacing, hand-off, the burn look, cost and lifecycle",
+      "parts": [
+        {
+          "skill": "fire-paper-loader",
+          "source": "meng-to",
+          "from": "Fire-Paper Loader",
+          "drop": [
+            "^Source: extracted from"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader drawn by a Worker on an OffscreenCanvas; cost heavy shader, kept off the main thread. The fire palette, shape and label copy are staging (one example look); the mechanism is what carries over. The page under the loader stays complete without it."
+    },
+    {
+      "title": "Paper cinder transition",
+      "when": "a ragged ember line that chars the old scene and reveals the next one live; subsections cover the mechanism, the rules with their failures, constants, gotchas, accessibility and cost",
+      "parts": [
+        {
+          "skill": "paper-cinder-transition",
+          "source": "meng-to",
+          "from": "Paper Cinder Transition",
+          "to": "Provenance"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (one composite pass over a frozen frame and a scissored live scene); cost heavy but bounded. The ember palette is one example look; without WebGL or JavaScript the chapters remain ordinary readable sections."
+    }
+  ]
+}

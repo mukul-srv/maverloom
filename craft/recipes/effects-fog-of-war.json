@@ -1,0 +1,102 @@
+{
+  "file": "effects/fog-of-war.md",
+  "title": "Effects: fog of war (part 1: architecture, perception, lookup, overlay, calibration)",
+  "useAt": "step 8 (effects pass), only for a three.js action or exploration scene that needs a player-centred visibility mask",
+  "siblings": "This file covers the fog-of-war architecture; part 2 (lifecycle, gameplay, lighting, telemetry, failure modes, tests) is fog-of-war-2.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Implement fog of war",
+      "when": "the architecture to preserve, the implementation order and the tuning order",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "from": "Preserve the architecture",
+          "keepHeading": true,
+          "drop": [
+            "^Read \\[mechanics"
+          ]
+        },
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "from": "Implement in dependency order",
+          "keepHeading": true
+        },
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "from": "Tune in the right order",
+          "keepHeading": true
+        },
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "from": "Protect the proven qualities",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (one full-screen overlay fed by a CPU angular lookup texture); cost moderate. The source is written for one game; its calibration is a proven baseline, not a prescribed look."
+    },
+    {
+      "title": "System contract",
+      "when": "the single source of truth",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "System contract"
+        }
+      ]
+    },
+    {
+      "title": "Obstacle and perception model",
+      "when": "sight blockers and the point-to-point perception API",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Obstacle and perception model"
+        }
+      ]
+    },
+    {
+      "title": "Angular visibility lookup",
+      "when": "the one-row distance texture",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Angular visibility lookup"
+        }
+      ]
+    },
+    {
+      "title": "Full-screen overlay",
+      "when": "ground reconstruction, radial and obstacle fog, composition",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Full-screen overlay"
+        }
+      ]
+    },
+    {
+      "title": "Proven calibration",
+      "when": "the baseline numbers and the relationships to keep",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Proven calibration"
+        }
+      ]
+    }
+  ]
+}

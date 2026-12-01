@@ -1,0 +1,80 @@
+{
+  "file": "effects/particles-ambient.md",
+  "title": "Effects: ambient particles and scene life",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers a bounded particle atmosphere, falling leaves in 2D and 3D, windborne particles under 3D clouds, an endless riding landscape and a perching butterfly. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Ambient section particles",
+      "when": "petals, snow, sparks, dots or brand fragments as a restrained atmosphere inside one section",
+      "parts": [
+        {
+          "skill": "ambient-section-particles",
+          "source": "meng-to",
+          "from": "Ambient Section Particles",
+          "drop": [
+            "demo/index\\.html"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M2; technique canvas 2D (DOM or SVG for a few fragments, WebGL for thousands); cost cheap to moderate."
+    },
+    {
+      "title": "Falling leaves",
+      "when": "the falling thing has to read as a leaf (2D canvas and instanced 3D)",
+      "parts": [
+        {
+          "skill": "falling-leaves",
+          "source": "meng-to",
+          "from": "Falling Leaves"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M2 on 2D canvas, M3 for the instanced 3D variant; technique canvas 2D, or WebGL instanced quads; cost cheap in 2D, moderate in 3D. The oxblood to amber ramp is one example palette."
+    },
+    {
+      "title": "Windborne particles under a 3D sky",
+      "when": "forward motion through pollen, seeds or rain below moving 3D cloud layers",
+      "parts": [
+        {
+          "skill": "ride-particles-and-clouds",
+          "source": "meng-to",
+          "from": "Light windborne particles under a 3D sky",
+          "drop": [
+            "examples/check\\.mjs"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (instanced quads plus a ray-marched cloud pass); cost heavy."
+    },
+    {
+      "title": "Endless riding landscape",
+      "when": "nearby ground passes quickly while a distant landmark moves slowly, looping seamlessly",
+      "parts": [
+        {
+          "skill": "endless-riding-parallax",
+          "source": "meng-to",
+          "from": "Build an endless riding landscape",
+          "drop": [
+            "examples/check\\.mjs"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL (three.js); cost moderate to heavy, set by the scene."
+    },
+    {
+      "title": "Perching butterfly",
+      "when": "a small 3D butterfly that flies, settles on a real surface and takes off when disturbed",
+      "parts": [
+        {
+          "skill": "perching-butterfly",
+          "source": "meng-to",
+          "from": "Perching Butterfly",
+          "drop": [
+            "interactive study"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL (three.js); cost cheap inside an existing scene."
+    }
+  ]
+}

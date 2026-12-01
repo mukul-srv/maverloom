@@ -1,0 +1,32 @@
+{
+  "file": "effects/backgrounds-lasers.md",
+  "title": "Effects: laser backgrounds",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers a full-screen vertical laser beam (complete raw WebGL shader and initializer) and a corner-anchored laser composition. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "WebGL laser",
+      "when": "a thin white-hot vertical core, a restrained accent halo and smoky fog; subsections give layering, accent colour, the shaders, the initializer and tuning",
+      "parts": [
+        {
+          "skill": "webgl-laser",
+          "source": "meng-to",
+          "from": "WebGL Laser"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (raw WebGL, full-screen quad); cost heavy (per-pixel noise at full screen). The source loop runs for as long as the page is open; also start and stop it from an IntersectionObserver and on document.hidden."
+    },
+    {
+      "title": "Corner lasers",
+      "when": "two or three thin beams meeting at a bright emitter in a corner, with bloom and haze",
+      "parts": [
+        {
+          "skill": "corner-lasers",
+          "source": "meng-to",
+          "start": "^## Scope"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader; cost heavy. The source gives direction only; the beam, glow and fog shaping in the WebGL laser section above is the nearest working code."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "file": "effects/fog-of-war-2.md",
+  "title": "Effects: fog of war (part 2: lifecycle, gameplay, failure modes, tests)",
+  "useAt": "step 8 (effects pass), after fog-of-war.md",
+  "siblings": "This file covers what surrounds the fog shader; part 1 (architecture, perception model, lookup texture, overlay shader, calibration) is fog-of-war.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Frame update and lifecycle",
+      "when": "what updates every frame, the state gate and teardown",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Frame update and lifecycle"
+        }
+      ]
+    },
+    {
+      "title": "Gameplay mechanics",
+      "when": "player and enemy asymmetry, presentation versus simulation, targeting, caching",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Gameplay mechanics"
+        }
+      ]
+    },
+    {
+      "title": "Lighting and atmosphere",
+      "when": "keeping a second visual system from competing with the fog",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Lighting and atmosphere"
+        }
+      ]
+    },
+    {
+      "title": "Telemetry",
+      "when": "DOM-readable diagnostics",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Telemetry"
+        }
+      ]
+    },
+    {
+      "title": "Failure modes",
+      "when": "spokes, seams, sliding fog, elevation, gates, vanishing enemies, low props, menu leaks, performance",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/mechanics.md",
+          "from": "Failure modes"
+        }
+      ]
+    },
+    {
+      "title": "Pure perception tests",
+      "when": "the synthetic cases to cover",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/validation.md",
+          "from": "Pure perception tests"
+        }
+      ]
+    },
+    {
+      "title": "Fog math tests",
+      "when": "radial, wall boundary and opacity assertions",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/validation.md",
+          "from": "Fog math tests"
+        }
+      ]
+    },
+    {
+      "title": "Structural contracts",
+      "when": "the bounded renderer architecture to protect",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/validation.md",
+          "from": "Structural contracts"
+        }
+      ]
+    },
+    {
+      "title": "Performance verification",
+      "when": "what to confirm while moving near obstacles",
+      "parts": [
+        {
+          "skill": "implement-fog-of-war",
+          "source": "meng-to",
+          "path": "references/validation.md",
+          "from": "Performance verification"
+        }
+      ]
+    }
+  ]
+}

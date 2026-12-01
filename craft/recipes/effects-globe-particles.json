@@ -1,0 +1,20 @@
+{
+  "file": "effects/globe-particles.md",
+  "title": "Effects: globe particles",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers a globe-like 3D particle visualization with a dense core and an orbital ring (complete shader and three.js recipe); library globes are in embed-libraries.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Globe particles",
+      "when": "the whole recipe: scope, visual target, markup, the particle shader, the three.js recipe, tuning knobs, taste rules and quick checks",
+      "parts": [
+        {
+          "skill": "globe-particles",
+          "source": "meng-to",
+          "from": "Globe Particles"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js points); cost moderate. The pointer listener and render loop run for as long as the page is open; also start and stop them from an IntersectionObserver and on document.hidden. The purple accent is an example; take the accent from the project tokens."
+    }
+  ]
+}

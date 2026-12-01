@@ -1,0 +1,67 @@
+{
+  "file": "effects/pointer-hover.md",
+  "title": "Effects: pointer hover reveals",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers a border flashlight, a dither and ASCII hover reveal, and a 3D hover dissolve. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Gradient border flashlight",
+      "when": "one pointer lights card surfaces and the nearest segment of each gradient border",
+      "parts": [
+        {
+          "skill": "gradient-border-flashlight",
+          "source": "meng-to",
+          "from": "Gradient border flashlight",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M1; technique CSS radial gradients and masks plus one pointer script; cost cheap. The pale blue centre is an example tint; take it from the project tokens."
+    },
+    {
+      "title": "Dither and ASCII ink hover",
+      "when": "print marks appear beneath the pointer on an illustration",
+      "parts": [
+        {
+          "skill": "dither-ascii-ink-hover",
+          "source": "meng-to",
+          "from": "Dither and ASCII Ink Hover",
+          "drop": [
+            "^Extracted from"
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M1; technique CSS intersecting masks; cost cheap. The plate texture and the sand and umber tints belong to the source project; make a matching monochrome tile for this one."
+    },
+    {
+      "title": "Hover particle dissolve",
+      "when": "a 3D surface breaks into grains around the pointer hit and reassembles",
+      "parts": [
+        {
+          "skill": "hover-particle-dissolve",
+          "source": "meng-to",
+          "from": "Hover particle dissolve",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL shader (three.js); cost heavy."
+    }
+  ]
+}

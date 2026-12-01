@@ -1,0 +1,31 @@
+{
+  "file": "effects/pointer-shader-ripples.md",
+  "title": "Effects: image cursor ripples (Shaders library, WebGPU)",
+  "useAt": "step 8 (effects pass)",
+  "siblings": "This file covers cursor-following fluid distortion over an existing image. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Shaders cursor ripples",
+      "when": "the whole recipe: core contract, inspection, install, the required composition, the client and fallback pattern, layering, removing an old spotlight, performance, verification and failure diagnosis",
+      "parts": [
+        {
+          "skill": "shaders-cursor-ripples",
+          "source": "meng-to",
+          "from": "Shaders Cursor Ripples",
+          "to": "Handoff",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream assets/react starter files are not carried here; the text states the same contract."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "file": "effects/backgrounds-fields.md",
+  "title": "Effects: background fields",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers light-fold atmosphere, a perspective WebGL grid, an ordered-dither field, gooey blobs and interactive topography. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Atmosphere background",
+      "when": "drifting vertical light folds with a concentrated corner or lower-edge bloom",
+      "parts": [
+        {
+          "skill": "atmosphere-background",
+          "source": "meng-to",
+          "start": "^## Scope"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M2 on canvas 2D, M3 as a shader; technique canvas 2D or WebGL shader; cost moderate. The dark navy base is one example look; the glow tint comes from the project accent."
+    },
+    {
+      "title": "Background grid, WebGL",
+      "when": "a perspective grid receding into space with particle haze and gentle parallax",
+      "parts": [
+        {
+          "skill": "background-grid-webgl",
+          "source": "meng-to",
+          "start": "^## Scope"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL (three.js); cost moderate."
+    },
+    {
+      "title": "Dither background",
+      "when": "enlarged square pixels with visible Bayer ordered dithering over organic masses (full canvas recipe)",
+      "parts": [
+        {
+          "skill": "dither-background",
+          "source": "meng-to",
+          "from": "Dither Background"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M2; technique canvas 2D; cost moderate (one fillRect and one noise sample per cell per frame). The source loop runs for as long as the page is open; also start and stop it from an IntersectionObserver and on document.hidden. The grey palette is one example look."
+    },
+    {
+      "title": "Gooey blob system",
+      "when": "shapes that merge into one fluid form through an SVG filter",
+      "parts": [
+        {
+          "skill": "gooey-blob-system",
+          "source": "meng-to",
+          "from": "Gooey Blob System Skill"
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M2; technique SVG filter; cost moderate to heavy over large areas."
+    },
+    {
+      "title": "Interactive topography",
+      "when": "thin elevation contours, a history map, a raised relief and a press-triggered particle wave",
+      "parts": [
+        {
+          "skill": "interactive-topography",
+          "source": "meng-to",
+          "from": "Interactive topography",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial none for static contour lines, M1 for hover highlights, M3 for the relief view and press wave; technique SVG or canvas 2D lines, or a WebGL shader; cost cheap when cached, heavy for the shaded relief."
+    }
+  ]
+}

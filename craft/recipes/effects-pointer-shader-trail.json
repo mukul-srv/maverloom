@@ -1,0 +1,42 @@
+{
+  "file": "effects/pointer-shader-trail.md",
+  "title": "Effects: shader cursor trail (Shaders library, WebGPU)",
+  "useAt": "step 8 (effects pass)",
+  "siblings": "This file covers a white twinkling halftone cursor trail behind the content of a section. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Workflow",
+      "when": "the order of work and what must be preserved",
+      "parts": [
+        {
+          "skill": "add-shader-cursor-trail",
+          "source": "meng-to",
+          "from": "Workflow",
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?:demo|references|assets|REFERENCES)[^)]*\\)",
+              "$1"
+            ],
+            [
+              " ?\\[[^\\]]*\\]\\(https://threeui\\.com[^)]*\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique library (shaders, WebGPU); cost heavy while mounted, zero when gated out. The Shaders library needs WebGPU and a framework build (React, Vue, Svelte or Solid); vendor it, verify its licence before a commercial release, and on a plain HTML page use the hand-built trail in pointer-trails.md. The upstream assets/react starter files are not carried here; the text states the same contract."
+    },
+    {
+      "title": "Cursor trail implementation contract",
+      "when": "the exact shader graph, layering, capability gates, framework adaptation, checklist and common failures",
+      "parts": [
+        {
+          "skill": "add-shader-cursor-trail",
+          "source": "meng-to",
+          "path": "references/implementation.md",
+          "start": "^## Installation"
+        }
+      ]
+    }
+  ]
+}
