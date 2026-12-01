@@ -2,6 +2,8 @@
 
 Persistent element: <what travels through the page, or none>
 Set-piece: <one or two sentences: what happens, why only this project could have it>
+Feeling curve (Motion 2 or 3): <one line per section: the feeling, then what on screen causes it>
+Peak: <the one moment, as the sentence a visitor would say to someone else; which section>
 Stack: <pipeline/MOTION-DIRECTION.md section 4 choice, and why>
 
 ## Tokens

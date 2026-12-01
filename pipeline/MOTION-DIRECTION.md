@@ -32,12 +32,14 @@ Raising the level adds layers. It never means "animate more things at once": one
 
 ## 3. The motion score: `.maverloom/MOTION-SCORE.md`
 
-Written by the conductor (Opus) after the static structure of the final is approved in the browser, before any motion code. A mockup carries a short version (hero plus its set-piece).
+Written by the think tier (the conductor, or one `brand-strategist` call given the static build's screenshots and `CONCEPT.md`) after the static structure of the final is approved in the browser, before any motion code. Built by `motion-specialist` (build tier) from the score; the score is not edited by the builder. A mockup carries a short version (hero plus its set-piece).
 
 ```
 # Motion score: <project>      Motion level: <0-3>      Ease family: <soft/snap/punch>
 Persistent element: <what travels through the page, or none>
 Set-piece: <L7, one or two sentences: what happens, why only this project>
+Feeling curve (Motion 2 or 3): <one line per section: the feeling, then what on screen causes it; no two neighbours the same>
+Peak: <the one moment, as the sentence a visitor would say to someone else; which section; it gets the most scroll room>   (method: craft/SCROLLCRAFT-FEEL.md)
 Stack: <section 4 choice and why>
 
 ## Tokens (from <profile>/tokens/tokens.css, overrides listed)
@@ -64,7 +66,7 @@ A row with no beat gets no motion. That is the beat rule applied to time.
 | States, simple reveals | CSS transitions, `@starting-style`, IntersectionObserver | Level 0 and 1 need nothing else |
 | Scroll-linked progress without a library | CSS scroll-driven animations (`animation-timeline: view()` / `scroll()`) | Check browser support for the audience; keep a static fallback |
 | Page and shared-element transitions | View Transitions API | Same-document and cross-document; falls back to an instant swap |
-| Timelines, stagger, reference and scrub, split text, FLIP, SVG draw and morph, drag with inertia | **GSAP** with ScrollTrigger, SplitText, Flip, DrawSVG, MorphSVG, Draggable, Inertia, Observer, CustomEase | Every plugin is free, including commercial use. Load the `gsap-*` skills before writing GSAP code; do not write it from memory |
+| Timelines, stagger, reference and scrub, split text, FLIP, SVG draw and morph, drag with inertia | **GSAP** with ScrollTrigger, SplitText, Flip, DrawSVG, MorphSVG, Draggable, Inertia, Observer, CustomEase | Every plugin is free, including commercial use. Read the `craft/GSAP-*` file for the job before writing GSAP code; do not write it from memory |
 | Smooth scroll | **Lenis**, driven from the GSAP ticker with ScrollTrigger updated on its scroll event | Level 3 only, or level 2 when a pinned scene needs it. Native scroll stays the fallback and the reduced-motion state |
 | React components | `gsap-react` (`useGSAP`), or Motion for layout and gesture animation already in the repo | Do not add a second animation library to a repo that has one |
 | 3D, shaders, particles, post-processing | three.js (plain or React Three Fiber) | One canvas, one context, lazy-loaded, paused offscreen. Read the `craft/THREE-*` file for the topic |
@@ -85,6 +87,9 @@ Read the one craft file the effect needs, when you need it, and only the section
 | Reveal on scroll, scrub, pin, snap, horizontal sections | L3 | ScrollTrigger | `GSAP-SCROLLTRIGGER.md`, `SCROLL-RECIPES.md`, `REVEAL-RECIPES.md` |
 | Smooth scroll wired to pinned scenes | L3 | Lenis + GSAP | `GSAP-SMOOTH-SCROLL.md` |
 | Scroll-told story with chapters, a world you travel through | L3, L7 | GSAP, optional three.js | `SCROLL-WORLD.md`, `THREE-SCROLL-WORLDS.md`, `THREE-SCROLL-CONDUCTOR.md` |
+| A scroll-driven page as a whole: page grammar, device per beat, signature move, feeling curve and peak | L3, L7 | the carried scroll engine (`runtime/scroll-craft/`), or GSAP | `SCROLLCRAFT.md`, `SCROLLCRAFT-STRUCTURE.md`, `SCROLLCRAFT-FEEL.md`, `SCROLLCRAFT-DEVICES.md` |
+| Layered hero: background, subject, foreground and atmosphere as separate planes | L1, L3 | CSS transforms, cut-out assets | `SCROLLCRAFT-HERO-DEPTH.md` |
+| One continuous world the scroll flies through; video scrubbed by scroll | L3, L7 | video, the carried scroll engine | `SCROLLCRAFT-WORLDFLIGHT.md`, `SCROLLCRAFT-ASSETS.md` (encoding for scrubbing) |
 | Multi-plane parallax (only after the depth test) | L3 | transforms from one scroll value | `pipeline/CREATIVE-ENGINE.md` G, `SCROLL-RECIPES.md` |
 | Split-text line, word and character reveals; scramble | L4 | SplitText, ScrambleText | `GSAP-PLUGINS.md`, `TYPE-RECIPES.md`, `TYPE-RECIPES-MASKED.md` |
 | Word-by-word reveal tied to scroll; scrubbed image or frame sequence; one object handed between sections | L3, L4, L7 | ScrollTrigger scrub, canvas, Flip | `SCROLL-RECIPES-SCRUBBED.md` |
@@ -133,6 +138,6 @@ Read the one craft file the effect needs, when you need it, and only the section
 2. Write the score (section 3). Read the craft files the score names (section 5).
 3. Build the first viewport and the set-piece. Look at it in the browser at desktop and 390 px, and under reduced motion.
 4. Roll out section by section in page order; after each, check the frame rate in the heaviest moment.
-5. Review: `craft/MOTION-REVIEW.md` on the whole page, one blind-critic pass on frame strips (`pipeline/CRITIQUE-LOOP.md`), then cut what earned no beat.
+5. Review: `craft/MOTION-REVIEW.md` on the whole page; capture a scroll strip of each page at both widths (`node scripts/ref-shot.mjs <page.html> --out .maverloom/final/screenshots/strips --name <page> [--mobile]`) and give the strips to one blind critic (`pipeline/CRITIQUE-LOOP.md`); for a scroll-driven page also do the feel check (`craft/SCROLLCRAFT-FEEL.md`): one word per section for what was felt, compared with the score's feeling curve. Then cut what earned no beat. A strip shows order and state, not easing or timing: say so in the handover.
 6. QA: `node scripts/qa-browser.mjs` (desktop, mobile, reduced motion, no JavaScript, no WebGL, stuck reveals, focus, overflow, axe), `node scripts/device-check.mjs <folder> --emulate`, then the real phone: `node scripts/device-check.mjs <folder>` prints a QR code; the owner scrolls each page and sends the report.
 7. Show the owner the result. Motion feedback is recorded in `STATE.md` like any other reaction; "calmer" or "more" moves the dial one step and the score is re-derived, not patched.
