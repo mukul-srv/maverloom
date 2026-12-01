@@ -19,6 +19,13 @@ resolution: need wins | taste wins (owner: "<quote>", date)
 effect:
 ```
 
+## 2b. Principles fitted from the profile (above Brand none)
+
+Every candidate from the profile's "What they reach for" and "Favourites that travel". No fixed number: keep what the job can use.
+
+| Principle | Serves (action / audience / content / stated requirement) | Conflicts with | Job and place in this design | Restated in this project's language | Kept / left out (reason) |
+|---|---|---|---|---|---|
+
 ## 3. Principle cards
 
 ```
@@ -86,6 +93,6 @@ Per direction: what leads, what moves, what is dropped, what re-stacks, hero fit
 | Accessibility floor | yes | always |
 | Character (level 0-3, if the profile has one) | | |
 | Palette / type / depth / texture | | |
-| Favourites lent (Brand low) or signature chosen (Brand medium) | | |
+| Signature chosen (Brand medium) | | |
 
 Must NOT carry:

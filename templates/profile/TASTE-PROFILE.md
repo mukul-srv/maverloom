@@ -28,7 +28,7 @@ Observed absences (weaker): <...>
 
 ## Favourites that travel
 
-One or two of these may be lent to a design that is not their identity, restated in that project's own language.
+Any of these may be fitted to a design that is not their identity, when the job can use it, restated in that project's own language (`pipeline/BRAND-DIAL.md`, "Fitting principles to the job").
 
 | Favourite | How it travels | Must NOT travel (surface) |
 |---|---|---|
@@ -39,7 +39,7 @@ The general contract is `pipeline/BRAND-DIAL.md`. This makes it concrete for thi
 
 | Level | What goes in | What stays out |
 |---|---|---|
-| low | <the two favourites lent by default> | <all surface: palette, faces, art, character> |
+| low | <which favourites tend to fit which kind of job; the set is chosen per job> | <all surface: palette, faces, art, character> |
 | medium | <tokens and type, and the one signature move it usually takes> | <the rest of the signature moves, the character> |
 | high | <what must always be present> | <what even a full expression should not repeat> |
 

@@ -116,7 +116,7 @@ Record each learning in `<profile>/TASTE-MODEL.md` as `TM-<n> | principle | evid
 
 ## F. Project identity
 
-Each project gets its own visual identity. How much the profile contributes is fixed by the Brand level (`pipeline/BRAND-DIAL.md`): nothing at none, two favourites at low, tokens, type and one signature at medium, the whole identity at high. Even at high it contributes only what the project can justify.
+Each project gets its own visual identity. How much the profile contributes is fixed by the Brand level (`pipeline/BRAND-DIAL.md`): nothing at none, the principles fitted to the job at low (as many as the brief can use, each with a named job; `pipeline/BRAND-DIAL.md`, "Fitting principles to the job"), tokens, type and one signature at medium, the whole identity at high. Even at high it contributes only what the project can justify.
 
 ```
 | From the profile | Carry? | Why (beat / principle card) |
