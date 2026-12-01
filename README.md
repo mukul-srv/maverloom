@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/mukul-srv/maverloom/actions/workflows/check.yml"><img src="https://github.com/mukul-srv/maverloom/actions/workflows/check.yml/badge.svg" alt="check workflow status"></a>
   <a href="https://github.com/mukul-srv/maverloom/actions/workflows/sync.yml"><img src="https://github.com/mukul-srv/maverloom/actions/workflows/sync.yml/badge.svg" alt="upstream sync workflow status"></a>
+  <a href="https://www.npmjs.com/package/maverloom"><img src="https://img.shields.io/npm/v/maverloom.svg" alt="maverloom on npm"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="licence: MIT"></a>
 </p>
 
@@ -21,11 +22,12 @@
 Needs Node 18+ and git. Python 3 is needed for the token, gate and training scripts.
 
 ```
-npx --yes github:mukul-srv/maverloom install
-# npx maverloom install        (once the package is on npm)
+npx maverloom install
 ```
 
-or, to keep a checkout you can update with `git pull`:
+or install the command once and keep it: `npm install -g maverloom`, then `maverloom install`. The newest commit, ahead of the npm release: `npx --yes github:mukul-srv/maverloom install`.
+
+Or, to keep a checkout you can update with `git pull`:
 
 ```
 git clone https://github.com/mukul-srv/maverloom.git

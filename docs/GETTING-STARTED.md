@@ -3,7 +3,7 @@
 ## 1. Install
 
 ```
-npx --yes github:mukul-srv/maverloom install
+npx maverloom install
 ```
 
 or `git clone https://github.com/mukul-srv/maverloom.git`, then `node bin/maverloom.mjs install` inside it. Then `node bin/maverloom.mjs doctor` (from the checkout, or from `~/.maverloom/app` after an `npx` install).
