@@ -1,5 +1,7 @@
 # Step 4. Creative engine: concept before aesthetics
 
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `DESIGN-DIRECTIONS.md` (directions from different schools), `ORIGINALITY-AND-SLOP.md` (the originality audit), `BRAND-WORLDS.md`, `LAYOUT-ARCHETYPES.md` and `PAGE-PATTERNS.md` (skeletons and section order), `ILLUSTRATION-CONCEPT.md`, `MOTION-SYSTEM.md`.
+
 Runs before every five-mockup gate. Output: `.maverloom/CONCEPT.md` (template `templates/project/CONCEPT.md`) and five briefs in `.maverloom/DIRECTIONS.md`.
 
 **Aim:** learn from the owner's taste without being trapped by it; make something they would appreciate but would not have thought of themselves.
@@ -10,7 +12,7 @@ Runs before every five-mockup gate. Output: `.maverloom/CONCEPT.md` (template `t
 
 1. Story brief: facts, assumptions, questions (below).
 2. Taste versus need (section C).
-3. Principle cards from the research board and, in a "mine" voice, from the profile (section A).
+3. Principle cards from the research board and, at Brand medium or high, from the profile (section A).
 4. Premise, tension, metaphors, arc (section B).
 5. Deviation plan and familiarity check (sections D, E).
 6. Carry-over justification (section F), depth test (section G), mobile intent (`pipeline/MOBILE-RECOMPOSITION.md`).
@@ -114,7 +116,7 @@ Record each learning in `<profile>/TASTE-MODEL.md` as `TM-<n> | principle | evid
 
 ## F. Project identity
 
-Each project gets its own visual identity. In a "mine" voice the profile contributes only what the project can justify; in a general voice it contributes at most the favourites named in `DIRECTION.md`.
+Each project gets its own visual identity. How much the profile contributes is fixed by the Brand level (`pipeline/BRAND-DIAL.md`): nothing at none, two favourites at low, tokens, type and one signature at medium, the whole identity at high. Even at high it contributes only what the project can justify.
 
 ```
 | From the profile | Carry? | Why (beat / principle card) |

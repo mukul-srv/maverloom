@@ -1,6 +1,8 @@
 # Anti-patterns: what Maverloom never ships
 
-Checked before anything is shown to the owner, in either voice. The active profile's own "What they refuse" list (`<profile>/TASTE-PROFILE.md`) is added on top and outranks this page.
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `SLOP-AUDIT.md`, `SLOP-PATTERN-LIBRARY.md` (the full list of tells), `FAILURE-PATTERNS.md`.
+
+Checked before anything is shown to the owner, at every Brand level. Above Brand none, the active profile's own "What they refuse" list (`<profile>/TASTE-PROFILE.md`) is added on top and outranks this page.
 
 ## 1. Generic generated design
 

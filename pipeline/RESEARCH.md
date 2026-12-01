@@ -1,5 +1,7 @@
 # Steps 2 and 3. References and inspiration research
 
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `REFERENCE-STUDY.md` (reading a site or video for structure and intent), `REFERENCE-CAPTURE.md` (stills and recordings), `REFERENCE-TASTE.md` (the design read and the reference board), `MOTION-VOCABULARY.md` (naming an effect you saw).
+
 
 **Why it exists:** a trained profile describes the owner's taste; it does not describe this project's category, its competitors, or what current craft looks like. Five mockups built from the profile alone are five recombinations of it. Research widens the pool, and the creative engine (`pipeline/CREATIVE-ENGINE.md`) then turns what was found into principles. References are evidence of a principle, never a visual instruction.
 
@@ -35,7 +37,7 @@ Open primary pages. Many galleries block automated fetches: when a page does not
 | Motion technique with source | tympanus.net/codrops, gsap.com/showcase, codepen.io, threejs.org/examples, shadertoy.com, lenis.darkroom.engineering, motion.dev/examples |
 | Code and licences | GitHub: `gh search repos "<technique>" --sort stars`, topic pages, awesome lists. Read the LICENSE before taking any code |
 | Type | typewolf.com, fontsinuse.com, fonts.google.com, fontshare.com (record the licence) |
-| The owner's own taste (a "mine" voice, or favourites) | `<profile>/TASTE-PROFILE.md`, `<profile>/TASTE-MODEL.md`, `<profile>/inspiration/` |
+| The owner's own taste (Brand medium or high; at low only the favourites table) | `<profile>/TASTE-PROFILE.md`, `<profile>/TASTE-MODEL.md`, `<profile>/inspiration/` |
 
 ## R3. Sweep and capture
 

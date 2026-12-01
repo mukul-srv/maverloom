@@ -1,5 +1,7 @@
 # Mobile recomposition
 
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `RESPONSIVE-AND-COMPOSITION.md`, `PLATFORM-CONVENTIONS.md`.
+
 
 Mobile is **recomposed, not scaled or cropped**. Applies to every mockup and build.
 
