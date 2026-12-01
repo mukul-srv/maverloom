@@ -1,0 +1,29 @@
+name: publish
+# Publishes the package to npm when a GitHub release is published, so that `npx maverloom install` works.
+# It needs a repository secret named NPM_TOKEN (an npm automation token). Without the secret it stops with a note and does nothing.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+      - name: Check
+        run: |
+          node --check bin/maverloom.mjs
+          node scripts/check-craft.mjs
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "No NPM_TOKEN secret: nothing published. Add one in Settings, Secrets and variables, Actions." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if npm view "maverloom@$(node -p "require('./package.json').version")" version >/dev/null 2>&1; then echo "This version is already on npm." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          npm publish --access public

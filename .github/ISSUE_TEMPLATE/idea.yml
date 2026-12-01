@@ -1,0 +1,9 @@
+name: An idea
+description: Something the pipeline should do, a source worth carrying, or a check worth adding
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: The idea, description: "What it would do, and at which step of the pipeline." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Why, description: "What goes wrong, or is missing, without it." }

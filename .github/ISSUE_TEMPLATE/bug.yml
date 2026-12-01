@@ -1,0 +1,13 @@
+name: Something went wrong
+description: An install problem, a script failure, or a step of the pipeline that misbehaved
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you ran or asked for, and what you got. Paste the output of the failing command." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What you expected }
+  - type: textarea
+    attributes: { label: maverloom doctor, description: "Paste the output of `maverloom doctor`. Remove anything private (profile names, paths) first.", render: text }
+  - type: input
+    attributes: { label: System, description: "Operating system, Node version, Claude Code version" }
