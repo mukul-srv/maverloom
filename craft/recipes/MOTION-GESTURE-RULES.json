@@ -2,10 +2,135 @@
   "file": "MOTION-GESTURE-RULES.md",
   "title": "Gesture-driven UI: track, release, interrupt",
   "useAt": "step 8 (motion: any drag, swipe, sheet, pull or hold interaction), step 5 when a mockup's signature interaction is a gesture",
-  "siblings": "Gesture patterns and drag code: MOTION-GESTURES.md. Draggable and Inertia in GSAP: GSAP-PLUGINS-MORE.md.",
+  "siblings": "Gesture principles, velocity formulas and snapping rows: MOTION-GESTURES.md. Drag-to-dismiss and hold-to-confirm recipes: MOTION-PATTERNS.md. Draggable and Inertia in GSAP: GSAP-PLUGINS-MORE.md.",
   "sections": [
-    { "title": "Gesture rules", "when": "building or reviewing anything the visitor drags, swipes, pulls or holds",
-      "parts": [ { "skill": "gestures", "source": "emil-kowalski", "from": "Gesture-Driven UI" } ],
-      "note": "In Maverloom: every gesture keeps a keyboard and non-pointer path, and touch targets stay at 44px or more." }
+    {
+      "title": "Build it or use a library, and the two phases",
+      "when": "starting any gesture: whether to hand-roll it, then the track-phase and release-phase rules",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "start": "^How to build gestures",
+          "end": "^## "
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "First decision: build it, or use a solution that exists?",
+          "keepHeading": true,
+          "replace": [
+            [
+              " When unsure, read `\\.\\./pick-ui-library/SKILL\\.md`\\.",
+              ""
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ]
+          ]
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "The two phases of every gesture",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: Base UI and Vaul are the React drawer libraries the source prefers, one option among others; whatever is used is vendored locally."
+    },
+    {
+      "title": "Interruptibility and linked values",
+      "when": "anything that can be caught mid-flight; overlays and backgrounds tied to drag progress",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Interruptibility is non-negotiable",
+          "keepHeading": true
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Linked values",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Motion drag props",
+      "when": "wiring a drag with Motion in a React project",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Motion drag props"
+        }
+      ]
+    },
+    {
+      "title": "Sheets in CSS: the iOS sheet curve",
+      "when": "a bottom sheet or drawer animated with CSS transitions (Base UI Drawer, Vaul)",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Sheets without springs: the iOS sheet curve"
+        }
+      ]
+    },
+    {
+      "title": "Dismiss direction and hold gestures",
+      "when": "choosing the dismiss axis; timing a hold-to-confirm and its cancel",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Spatial consistency",
+          "keepHeading": true
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Hold gestures are asymmetric",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Touch checklist, reduced motion and diagnosis",
+      "when": "before shipping a gesture, and when one still feels wrong",
+      "parts": [
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Touch checklist",
+          "keepHeading": true
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "Reduced motion",
+          "keepHeading": true
+        },
+        {
+          "skill": "gestures",
+          "source": "emil-kowalski",
+          "from": "When it still feels wrong",
+          "keepHeading": true,
+          "replace": [
+            [
+              " When unsure, read `\\.\\./pick-ui-library/SKILL\\.md`\\.",
+              ""
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: every gesture keeps a keyboard and non-pointer path, and touch targets stay at 44px or more."
+    }
   ]
 }

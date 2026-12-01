@@ -1,0 +1,129 @@
+{
+  "file": "MOTION-CHOREOGRAPH-RECIPES.md",
+  "title": "Motion choreography recipes",
+  "useAt": "step 5 (mockup motion signatures), step 8 (motion: building a stagger, a view swap, stepped navigation or a multi-element sequence)",
+  "siblings": "Rules and decisions these recipes implement: MOTION-CHOREOGRAPH.md. The Motion (React) recipes are for React projects that already use Motion; elsewhere build the same relationship as a GSAP timeline (GSAP-TIMELINE.md).",
+  "sections": [
+    {
+      "title": "Stagger in CSS with a delay variable",
+      "when": "a one-shot entrance (hero, intro) without a library",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "start": "^Copy-ready patterns",
+          "end": "^## ",
+          "replace": [
+            [
+              "\\[SKILL\\.md\\]\\(SKILL\\.md\\)",
+              "MOTION-CHOREOGRAPH.md"
+            ]
+          ]
+        },
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Overlap: CSS stagger with a delay variable"
+        }
+      ]
+    },
+    {
+      "title": "Stagger in Motion with non-uniform delays",
+      "when": "a group that enters with React state, each role with its own variant",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Overlap: Motion variants with a non-uniform stagger"
+        }
+      ]
+    },
+    {
+      "title": "Remove the exiting element from the flow",
+      "when": "siblings should close the gap while an item fades out",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Together: remove the exiting element from the flow"
+        }
+      ]
+    },
+    {
+      "title": "Crossfade views in a resizing container",
+      "when": "a view swap inside a container whose height changes",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Together: crossfade views in a resizing container"
+        }
+      ]
+    },
+    {
+      "title": "Direction-aware steps",
+      "when": "next and back in a stepper, wizard or carousel",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Direction-aware steps"
+        }
+      ]
+    },
+    {
+      "title": "Sequence: one draw after another",
+      "when": "SVG strokes where one drawing causes the next",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Sequence: one draw after another"
+        }
+      ]
+    },
+    {
+      "title": "Sequence: morph between two rich states",
+      "when": "a container changing width and height between dense views",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Sequence: morph between two rich states with a crossfade"
+        }
+      ]
+    },
+    {
+      "title": "Carry: steer a shared layout animation through its parent",
+      "when": "a layoutId animation whose path cannot be tuned directly",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Carry: steer a shared layout animation through its parent"
+        }
+      ]
+    },
+    {
+      "title": "Imperative orchestration with useAnimate",
+      "when": "several elements coordinated across hover, click and an idle timer",
+      "parts": [
+        {
+          "skill": "choreograph",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Imperative orchestration (useAnimate)"
+        }
+      ]
+    }
+  ]
+}

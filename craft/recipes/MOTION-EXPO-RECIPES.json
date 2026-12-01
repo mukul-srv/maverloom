@@ -2,7 +2,7 @@
   "file": "MOTION-EXPO-RECIPES.md",
   "title": "Motion recipes for React Native and Expo",
   "useAt": "any build step for a React Native or Expo app",
-  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files. Setup, shared imports and the `EASE_*` constants are in MOTION-EXPO.md under \"Setup the recipes assume\".",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-CHOREOGRAPH.md (several elements moving together: roles, stagger, sequence) with MOTION-CHOREOGRAPH-RECIPES.md (its code), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag principles, velocity, momentum, snapping rows), MOTION-GESTURE-RULES.md (track and release phases, sheets, hold gestures, touch checklist), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files. Setup, shared imports and the `EASE_*` constants are in MOTION-EXPO.md under \"Setup the recipes assume\".",
   "sections": [
     {
       "title": "Two worklets you'll need everywhere",
@@ -20,6 +20,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -41,6 +69,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -62,6 +118,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -83,6 +167,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -104,6 +216,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -125,6 +265,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -146,6 +314,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -167,6 +363,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -188,6 +412,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -209,6 +461,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -230,6 +510,34 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }

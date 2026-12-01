@@ -2,7 +2,7 @@
   "file": "MOTION-OFFSCREEN.md",
   "title": "Motion offscreen work and leaks",
   "useAt": "step 8 (any looping, canvas or WebGL effect, dial M2 and M3), step 9 (long-session and leak checks)",
-  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-CHOREOGRAPH.md (several elements moving together: roles, stagger, sequence) with MOTION-CHOREOGRAPH-RECIPES.md (its code), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag principles, velocity, momentum, snapping rows), MOTION-GESTURE-RULES.md (track and release phases, sheets, hold gestures, touch checklist), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
   "sections": [
     {
       "title": "Core rule",
@@ -15,6 +15,36 @@
           "from": "Core Rule",
           "drop": [
             "^Use Codex Browser"
+          ],
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
           ]
         }
       ]
@@ -30,7 +60,39 @@
           "start": "^1\\. Inspect repo context",
           "end": "^6\\. Commit narrowly",
           "drop": [
-            "reusable Codex Browser evaluator"
+            "reusable Codex Browser evaluator",
+            "If the worktree is dirty, plan narrow staging",
+            "Run `git status --short` early"
+          ],
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
           ]
         },
         {
@@ -38,10 +100,44 @@
           "source": "meng-to",
           "path": "SKILL.md",
           "start": "^7\\. Report with evidence",
-          "end": "^## Good Fix Patterns"
+          "end": "^## Good Fix Patterns",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "^7\\. Report with evidence",
+              "6. Report with evidence"
+            ]
+          ]
         }
       ],
-      "note": "use the pipeline's own browser tool for the measurements. The source's step 6 (committing) is left out; commits are the owner's call."
+      "note": "\"the Browser\" is the source's browser tool; use the pipeline's own for the measurements. The source's commit step is left out; commits are the owner's call."
     },
     {
       "title": "Good fix patterns",
@@ -51,7 +147,37 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "SKILL.md",
-          "from": "Good Fix Patterns"
+          "from": "Good Fix Patterns",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
       ]
     },
@@ -63,7 +189,40 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "SKILL.md",
-          "from": "Avoid"
+          "from": "Avoid",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ],
+          "drop": [
+            "Letting unrelated local hunks ride along in the commit"
+          ]
         }
       ]
     },
@@ -75,7 +234,37 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "references/browser-profiling.md",
-          "from": "CSS Animation Profiler"
+          "from": "CSS Animation Profiler",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
       ],
       "note": "`tab.playwright.evaluate` is the source's browser wrapper; pass the same function to whatever page-evaluate call the pipeline's browser tool offers."
@@ -88,9 +277,40 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "references/browser-profiling.md",
-          "from": "Suggested Measurement Pass"
+          "from": "Suggested Measurement Pass",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "`tab.playwright.*`, `tab.goto` and `browser.capabilities` are the source's browser wrapper; use the equivalent calls of the pipeline's browser tool."
     },
     {
       "title": "Memory and leak audit sampler",
@@ -100,9 +320,40 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "references/browser-profiling.md",
-          "from": "Memory And Leak Audit Sampler"
+          "from": "Memory And Leak Audit Sampler",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "`tab.playwright.*`, `tab.goto` and `browser.capabilities` are the source's browser wrapper; use the equivalent calls of the pipeline's browser tool."
     },
     {
       "title": "Idle and route-cycle checks",
@@ -112,9 +363,40 @@
           "skill": "optimize-web-animations",
           "source": "meng-to",
           "path": "references/browser-profiling.md",
-          "from": "Idle And Route-Cycle Checks"
+          "from": "Idle And Route-Cycle Checks",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "`tab.playwright.*`, `tab.goto` and `browser.capabilities` are the source's browser wrapper; use the equivalent calls of the pipeline's browser tool."
     }
   ]
 }

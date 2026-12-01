@@ -2,7 +2,7 @@
   "file": "MOTION-EXPO.md",
   "title": "Motion in React Native and Expo",
   "useAt": "any build step for a React Native or Expo app; not used for web projects",
-  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-CHOREOGRAPH.md (several elements moving together: roles, stagger, sequence) with MOTION-CHOREOGRAPH-RECIPES.md (its code), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag principles, velocity, momentum, snapping rows), MOTION-GESTURE-RULES.md (track and release phases, sheets, hold gestures, touch checklist), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
   "sections": [
     {
       "title": "What mobile changes, and the hard rules",
@@ -13,14 +13,98 @@
           "source": "emil-kowalski",
           "path": "SKILL.md",
           "start": "^Mobile changes three things",
-          "end": "^## Operating Posture"
+          "end": "^## Operating Posture",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         },
         {
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
           "from": "Hard Rules",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -34,7 +118,49 @@
           "path": "SKILL.md",
           "from": "1. Should this animate at all?",
           "to": "3. Pick the tool — cheapest that works",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -46,7 +172,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "3. Pick the tool — cheapest that works"
+          "from": "3. Pick the tool — cheapest that works",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -58,7 +226,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "4. Pick the properties"
+          "from": "4. Pick the properties",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -70,7 +280,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "5. Timing or spring"
+          "from": "5. Timing or spring",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -82,7 +334,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "6. Keep it off the JS thread"
+          "from": "6. Keep it off the JS thread",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -94,7 +388,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "7. Press, not hover"
+          "from": "7. Press, not hover",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -106,7 +442,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "8. Haptics"
+          "from": "8. Haptics",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -118,7 +496,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "9. Reduced motion and accessibility"
+          "from": "9. Reduced motion and accessibility",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -130,7 +550,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "Setup that silently breaks motion"
+          "from": "Setup that silently breaks motion",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -142,7 +604,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "120fps"
+          "from": "120fps",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     },
@@ -162,6 +666,46 @@
             [
               "in SKILL\\.md",
               "in MOTION-EXPO.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
             ]
           ]
         }
@@ -175,7 +719,49 @@
           "skill": "animate-expo",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "Never Ship"
+          "from": "Never Ship",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "\\(see the threshold recipe\\)",
+              "(see the threshold recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "see the keyboard recipe\\)",
+              "see the keyboard recipe in MOTION-EXPO-RECIPES.md)"
+            ],
+            [
+              "every recipe below shares",
+              "every recipe in MOTION-EXPO-RECIPES.md shares"
+            ]
+          ]
         }
       ]
     }

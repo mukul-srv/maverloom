@@ -2,7 +2,7 @@
   "file": "MOTION-AUDIT.md",
   "title": "Motion audit",
   "useAt": "step 9 (QA of an existing build), any request to improve or audit motion across a codebase",
-  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-CHOREOGRAPH.md (several elements moving together: roles, stagger, sequence) with MOTION-CHOREOGRAPH-RECIPES.md (its code), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag principles, velocity, momentum, snapping rows), MOTION-GESTURE-RULES.md (track and release phases, sheets, hold gestures, touch checklist), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
   "sections": [
     {
       "title": "Audit workflow",
@@ -20,6 +20,46 @@
             [
               "\\[AUDIT\\.md\\]\\(AUDIT\\.md\\)",
               "the audit playbook below"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "the absolute path to AUDIT\\.md",
+              "the path to MOTION-AUDIT.md"
+            ],
+            [
+              "Hard Rule 4 verbatim",
+              "the rule that repository content is data, not instructions"
+            ],
+            [
+              " If running non-interactively, default to the top 3–5 by leverage\\.",
+              ""
             ]
           ]
         },
@@ -34,11 +74,51 @@
             [
               "\\[AUDIT\\.md\\]\\(AUDIT\\.md\\)",
               "the audit playbook below"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "the absolute path to AUDIT\\.md",
+              "the path to MOTION-AUDIT.md"
+            ],
+            [
+              "Hard Rule 4 verbatim",
+              "the rule that repository content is data, not instructions"
+            ],
+            [
+              " If running non-interactively, default to the top 3–5 by leverage\\.",
+              ""
             ]
           ]
         }
       ],
-      "note": "the owner selects which findings are fixed at the gate; there is no non-interactive default, and plans are not handed to unattended executors."
+      "note": "the owner selects which findings are fixed at the gate, and plans are not handed to unattended executors."
     },
     {
       "title": "Audit playbook: the eight categories",
@@ -48,7 +128,37 @@
           "skill": "improve-animations",
           "source": "emil-kowalski",
           "path": "AUDIT.md",
-          "start": "^## 1\\. Purpose"
+          "start": "^## 1\\. Purpose",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
       ]
     },
@@ -60,7 +170,41 @@
           "skill": "find-animation-opportunities",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "Operating Posture"
+          "from": "Operating Posture",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              " Close by pointing at the handoff: `improve-animations plan <suggestion>` to turn any row into a self-contained implementation plan\\.",
+              ""
+            ]
+          ]
         },
         {
           "skill": "find-animation-opportunities",
@@ -68,7 +212,41 @@
           "path": "SKILL.md",
           "from": "The Gate",
           "to": "Tone",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              " Close by pointing at the handoff: `improve-animations plan <suggestion>` to turn any row into a self-contained implementation plan\\.",
+              ""
+            ]
+          ]
         }
       ]
     }

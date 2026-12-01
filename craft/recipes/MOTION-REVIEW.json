@@ -2,7 +2,7 @@
   "file": "MOTION-REVIEW.md",
   "title": "Motion review",
   "useAt": "step 8 (motion pass self-check), step 9 (browser verification and QA)",
-  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-CHOREOGRAPH.md (several elements moving together: roles, stagger, sequence) with MOTION-CHOREOGRAPH-RECIPES.md (its code), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag principles, velocity, momentum, snapping rows), MOTION-GESTURE-RULES.md (track and release phases, sheets, hold gestures, touch checklist), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
   "sections": [
     {
       "title": "The ten non-negotiable standards",
@@ -17,6 +17,34 @@
             [
               "\\[STANDARDS\\.md\\]\\(STANDARDS\\.md\\)",
               "MOTION-CRAFT.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         },
@@ -29,6 +57,34 @@
             [
               "\\[STANDARDS\\.md\\]\\(STANDARDS\\.md\\)",
               "MOTION-CRAFT.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -47,6 +103,34 @@
             [
               "\\[STANDARDS\\.md\\]\\(STANDARDS\\.md\\)",
               "MOTION-CRAFT.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -65,6 +149,34 @@
             [
               "\\[STANDARDS\\.md\\]\\(STANDARDS\\.md\\)",
               "MOTION-CRAFT.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -83,6 +195,34 @@
             [
               "\\[STANDARDS\\.md\\]\\(STANDARDS\\.md\\)",
               "MOTION-CRAFT.md"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         }
@@ -161,6 +301,38 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "replay it slowed as MOTION-REVIEW\\.md describes",
+              "replay it slowed as the Slow motion section describes"
             ]
           ]
         },
@@ -234,7 +406,42 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "replay it slowed as MOTION-REVIEW\\.md describes",
+              "replay it slowed as the Slow motion section describes"
             ]
+          ],
+          "drop": [
+            "^A standalone review takes"
           ]
         },
         {
@@ -306,6 +513,38 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "replay it slowed as MOTION-REVIEW\\.md describes",
+              "replay it slowed as the Slow motion section describes"
             ]
           ]
         }
@@ -384,6 +623,38 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              " The flaws to look for and the ways to slow each kind of animation are in MOTION-REVIEW\\.md\\.",
+              ""
             ]
           ]
         },
@@ -456,6 +727,38 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              " The flaws to look for and the ways to slow each kind of animation are in MOTION-REVIEW\\.md\\.",
+              ""
             ]
           ]
         }
@@ -469,7 +772,37 @@
           "skill": "emil-design-eng",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "Debugging Animations"
+          "from": "Debugging Animations",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         }
       ]
     },
@@ -481,7 +814,37 @@
           "skill": "emil-design-eng",
           "source": "emil-kowalski",
           "path": "SKILL.md",
-          "from": "Accessibility"
+          "from": "Accessibility",
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         },
         {
           "skill": "apple-design",
@@ -489,7 +852,37 @@
           "path": "SKILL.md",
           "from": "13. Multimodal feedback — motion + sound + haptics",
           "to": "15. Typography — optical sizing, tracking, leading",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ]
         },
         {
           "skill": "better-motion",
@@ -561,6 +954,34 @@
             [
               "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
               "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
             ]
           ]
         },
@@ -572,7 +993,38 @@
           "drop": [
             "^When motion earns its place",
             "^---$"
-          ]
+          ],
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
+          ],
+          "end": "^## Verify"
         },
         {
           "skill": "animation-systems",
@@ -584,10 +1036,56 @@
             "^Ask the user:",
             "reduced-motion mode that disables",
             "^---$"
+          ],
+          "replace": [
+            [
+              "`\\.\\./choreograph/SKILL\\.md`",
+              "MOTION-CHOREOGRAPH.md"
+            ],
+            [
+              "`\\.\\./animation-performance/SKILL\\.md`",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "the `animation-performance` skill",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "`better-accessibility`",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "`better-ui`",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "`better-layout`",
+              "LAYOUT-AND-SPACING.md"
+            ],
+            [
+              "`better-interface`",
+              "INTERFACE-REVIEW.md"
+            ]
           ]
         }
       ],
       "note": "reduced motion support is required on every project, not an option to ask about; hidden-until-animated states are set by script inside `prefers-reduced-motion: no-preference`."
+    },
+    {
+      "title": "Final check of a motion pass",
+      "when": "the last look before calling a motion pass done: seven statements that must hold",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/animate.md",
+          "start": "^- The focal motion is specific",
+          "drop": [
+            "^When motion earns its place",
+            "^---$"
+          ]
+        }
+      ]
     }
   ]
 }
