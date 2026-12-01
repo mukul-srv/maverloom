@@ -1,0 +1,130 @@
+{
+  "file": "BREAK-AND-EDGE-CASES.md",
+  "title": "Break and edge cases",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `WORST-CASE-CATALOG.md` lists the realistic worst-case values; `HARDEN.md` covers errors, i18n and network conditions.",
+  "sections": [
+    {
+      "title": "Stress testing one component",
+      "when": "rendering a component under every scenario that can reach it",
+      "parts": [
+        {
+          "skill": "break",
+          "source": "jakub-krehel",
+          "from": "Break",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])scenarios\\.md",
+              "the scenario axes below"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`interface-review` and `better-interface`",
+              "`INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`better-interface`",
+              "the interface review in `INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`interface-review`",
+              "the change review in `CHANGE-REVIEW.md`"
+            ],
+            [
+              "`variant`",
+              "`VARIANTS.md`"
+            ],
+            [
+              "; working through a component's product states one at a time is `state-machine`",
+              ""
+            ],
+            [
+              "the scenario axes below holds",
+              "The scenario axes below hold"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scenario axes",
+      "when": "choosing which scenarios apply to a component",
+      "parts": [
+        {
+          "skill": "break",
+          "source": "jakub-krehel",
+          "path": "scenarios.md",
+          "from": "Scenario axes",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              " in SKILL\\.md selects from",
+              " selects from"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Breaking UI with worst-case data",
+      "when": "feeding a screen realistic worst-case data, the failure signatures and their fixes, truncate vs wrap vs clamp",
+      "parts": [
+        {
+          "skill": "break-ui",
+          "source": "emil-kowalski",
+          "from": "Operating Posture",
+          "to": "Invocation Variants",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])CATALOG\\.md",
+              "WORST-CASE-CATALOG.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

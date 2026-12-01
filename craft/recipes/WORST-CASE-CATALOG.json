@@ -1,0 +1,20 @@
+{
+  "file": "WORST-CASE-CATALOG.md",
+  "title": "Worst-case catalog",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Sibling: `BREAK-AND-EDGE-CASES.md` holds the method this catalog feeds.",
+  "sections": [
+    {
+      "title": "Worst-case values",
+      "when": "building a worst-case fixture: names, identifiers, labels, numbers, collections, time, media, states, environment",
+      "parts": [
+        {
+          "skill": "break-ui",
+          "source": "emil-kowalski",
+          "path": "CATALOG.md",
+          "from": "Worst-Case Catalog"
+        }
+      ]
+    }
+  ]
+}

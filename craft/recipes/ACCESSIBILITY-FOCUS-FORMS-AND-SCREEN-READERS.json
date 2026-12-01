@@ -1,0 +1,70 @@
+{
+  "file": "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md",
+  "title": "Accessibility: focus, forms and screen readers",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Sibling: `ACCESSIBILITY.md` holds the rules, ARIA semantics, hit areas and motion.",
+  "sections": [
+    {
+      "title": "Focus and keyboard",
+      "when": "focus rings, skip links, tabindex, focus trapping, APG key maps, route changes",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "focus-and-keyboard.md",
+          "from": "Focus and keyboard",
+          "replace": [
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Forms",
+      "when": "labels, error messaging, autocomplete tokens, input types, submit behaviour",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "forms.md",
+          "from": "Forms",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])screen-readers\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Screen readers",
+      "when": "visually hidden content, live regions, aria-hidden, alt text, SVG, media",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "screen-readers.md",
+          "from": "Screen readers",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])focus-and-keyboard\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

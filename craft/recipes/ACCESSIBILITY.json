@@ -1,0 +1,212 @@
+{
+  "file": "ACCESSIBILITY.md",
+  "title": "Accessibility",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Sibling: `ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md` holds the focus, keyboard, form and screen-reader recipes.",
+  "sections": [
+    {
+      "title": "Accessibility rules",
+      "when": "the working rules: native elements, focus, keyboard, hit areas, labels, errors, names, colour cues, motion, timers, announcements, alt text, zoom",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "start": "^Reviewing means two walks",
+          "end": "^Contrast measurement and color fixes",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])semantics-and-aria\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])hit-areas\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])motion-and-zoom\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])focus-and-keyboard\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])forms\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])screen-readers\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ]
+          ]
+        },
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "from": "Criteria, not conventions",
+          "to": "Reporting",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])semantics-and-aria\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])hit-areas\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])motion-and-zoom\\.md",
+              "ACCESSIBILITY.md"
+            ],
+            [
+              "(?<![\\w/-])focus-and-keyboard\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])forms\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])screen-readers\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the 44px touch target is part of the floor, not a heuristic."
+    },
+    {
+      "title": "Semantics and ARIA",
+      "when": "button vs link, landmarks, accessible names, common ARIA mistakes, disabled states",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "semantics-and-aria.md",
+          "from": "Semantics and ARIA",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])forms\\.md",
+              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hit areas",
+      "when": "target sizes, expanding a hit area, decorative layers, drag alternatives",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "hit-areas.md",
+          "from": "Hit areas"
+        }
+      ]
+    },
+    {
+      "title": "Motion, timed UI and zoom",
+      "when": "reduced motion, autoplay and toasts, reflow at 320px",
+      "parts": [
+        {
+          "skill": "better-accessibility",
+          "source": "jakub-krehel",
+          "path": "motion-and-zoom.md",
+          "from": "Motion and zoom",
+          "replace": [
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: stylesheets never hide content; hidden-until-animated states are set by script inside `prefers-reduced-motion: no-preference`."
+    },
+    {
+      "title": "Reduced motion, transparency and contrast preferences",
+      "when": "responding to the three user preference signals",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "from": "14. Reduced motion & accessibility"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "file": "HARDEN.md",
+  "title": "Harden",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `BREAK-AND-EDGE-CASES.md` covers stress testing with worst-case data; `UI-PERFORMANCE.md` covers loading and rendering performance.",
+  "sections": [
+    {
+      "title": "Hardening an interface",
+      "when": "text overflow, i18n and RTL, error handling, empty and loading states, large data, concurrency, interrupted gestures, validation, slow networks",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}
