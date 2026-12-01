@@ -5,6 +5,7 @@
 //   maverloom train <folder> --name <name>  create a profile from your references and prepare it for training
 //   maverloom profile [use <name> | none | link <name> <folder>]   show, switch, or register an existing folder as a profile
 //   maverloom brand [none|low|medium|high|ask]   show or set the default Brand level (how much of your profile a design uses)
+//   maverloom models [think=<m>] [build=<m>] [small=<m>] [reset]   which model each kind of worker runs on (default opus / sonnet / haiku)
 //   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
 //   maverloom phone <folder> [--emulate]    serve pages to a real phone by QR code and record how the motion runs there
 //   maverloom library [--link]              maintainers: fetch the upstream skills craft/ was consolidated from (--link also installs them)
@@ -39,6 +40,17 @@ const run = (bin, args, o = {}) => execFileSync(bin, args, { stdio: 'inherit', .
 const isLink = p => { try { return lstatSync(p).isSymbolicLink(); } catch { return false; } };
 const linkTarget = p => { try { return resolve(dirname(p), readlinkSync(p)); } catch { return null; } };
 const exists = p => { try { lstatSync(p); return true; } catch { return false; } };
+// Model tiers. Thinking and planning, building, and small chores run on different models so that the expensive one is never spent
+// on implementation. The agent files carry the defaults; `maverloom models` overrides them, and the override is applied on install.
+const TIERS = { think: ['brand-strategist'], small: ['reference-researcher', 'qa-synthesizer', 'task-runner'] };   // every other agent is "build"
+const TIER_DEFAULT = { think: 'opus', build: 'sonnet', small: 'haiku' };
+const tierOf = file => { const n = file.replace(/\.md$/, ''); return TIERS.think.includes(n) ? 'think' : TIERS.small.includes(n) ? 'small' : 'build'; };
+const modelsNow = () => ({ ...TIER_DEFAULT, ...(readConfig().models || {}) });
+function copyAgents(c) {
+  const m = modelsNow();
+  mkdirSync(join(c, 'agents'), { recursive: true });
+  for (const a of AGENTS()) writeFileSync(join(c, 'agents', a), readFileSync(join(HOME, 'agents', a), 'utf8').replace(/^model:.*$/m, 'model: ' + m[tierOf(a)]));
+}
 const OURS = t => t && (t === HOME || t.startsWith(USER) || t.startsWith(HOME));
 
 // Link `target` at `link`. Never replaces something that is not ours. Falls back to a copy where links are not permitted.
@@ -69,8 +81,7 @@ function install() {
   writeConfig({});
   for (const c of claudeDirs()) {
     const r = link(join(c, 'skills', 'maverloom'), HOME);
-    mkdirSync(join(c, 'agents'), { recursive: true });
-    for (const a of AGENTS()) cpSync(join(HOME, 'agents', a), join(c, 'agents', a));
+    copyAgents(c);
     log(`skill ${r}: ${join(c, 'skills', 'maverloom')}\nagents: ${AGENTS().length} copied to ${join(c, 'agents')}`);
   }
   if (has('all')) vendor();
@@ -181,6 +192,21 @@ function brand() {
   writeConfig({ defaultBrand: v }); log('default Brand level:', v);
 }
 
+function models() {
+  const args = argv.slice(1).filter(a => !a.startsWith('--'));
+  if (args.includes('reset')) writeConfig({ models: null });
+  const set = {};
+  for (const a of args) { const m = /^(think|build|small)=([A-Za-z0-9._\[\]-]+)$/.exec(a); if (m) set[m[1]] = m[2]; else if (a !== 'reset') throw new Error('usage: maverloom models [think=<model>] [build=<model>] [small=<model>] [reset]'); }
+  if (Object.keys(set).length) writeConfig({ models: { ...(readConfig().models || {}), ...set } });
+  if (args.length) for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) copyAgents(c);
+  const m = modelsNow();
+  log(`think  ${m.think}   concept, briefs, triage: ${TIERS.think.join(', ')}`);
+  log(`build  ${m.build}   mockups, final build, motion, research, critique: ${AGENTS().map(a => a.replace(/\.md$/, '')).filter(a => tierOf(a + '.md') === 'build').join(', ')}`);
+  log(`small  ${m.small}   lookups, script runs, summaries: ${TIERS.small.join(', ')}`);
+  if (args.length) log('\nApplied to the installed agents. Restart Claude Code to pick it up.');
+  else log('\nChange: maverloom models think=sonnet     (for example, to run everything without the largest model)\nReset:  maverloom models reset');
+}
+
 function phone() {
   const folder = argv[1] && !argv[1].startsWith('--') ? resolve(argv[1]) : null;
   if (!folder || !existsSync(folder)) throw new Error('usage: maverloom phone <folder of pages> [--emulate] [--out <dir>] [--port 4173]');
@@ -229,7 +255,7 @@ function uninstall() {
     const skills = join(c, 'skills');
     let n = 0;
     if (existsSync(skills)) for (const e of readdirSync(skills)) { const p = join(skills, e); if (isLink(p) && OURS(linkTarget(p))) { try { unlinkSync(p); } catch { rmdirSync(p); } n++; } }
-    for (const a of AGENTS()) { const p = join(c, 'agents', a); if (existsSync(p) && readFileSync(p, 'utf8') === readFileSync(join(HOME, 'agents', a), 'utf8')) rmSync(p); }
+    for (const a of AGENTS()) { const p = join(c, 'agents', a); if (existsSync(p) && readFileSync(p, 'utf8').replace(/^model:.*$/m, '') === readFileSync(join(HOME, 'agents', a), 'utf8').replace(/^model:.*$/m, '')) rmSync(p); }
     log(`removed ${n} skill links and the unmodified agents from ${c}`);
   }
   log(`Profiles, vendor and library are kept in ${USER}. Delete that folder to remove them.`);
@@ -241,12 +267,12 @@ function update() {
     run('git', ['pull', '--ff-only', '-q'], { cwd: HOME });
     const after = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
     log(before === after ? 'already up to date (' + after + ')' : `updated ${before} -> ${after}`);
-    for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) for (const a of AGENTS()) cpSync(join(HOME, 'agents', a), join(c, 'agents', a));
+    for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) copyAgents(c);
     return;
   }
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
 }
 
-const commands = { update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
-if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
+const commands = { models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
