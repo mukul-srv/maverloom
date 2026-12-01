@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1104" width="1200" height="1104" role="img" aria-labelledby="t d">
+<title id="t">What is inside craft/</title>
+<desc id="d">218 documents in craft/ by group: three.js reference 31, Page and layout 27, three.js scenes and worlds 23, Effects 21, Review and critique 19, GSAP and scroll recipes 18, Motion craft 18, Imagery and assets 13, Research and direction 13, Scroll-craft method 12, Interface and build 9, Type, colour, surface 8, Copy 5, Rulings on conflicts 1. They are built from 12 upstream skill repositories: gsap-skills, threejs-skills, emil-kowalski, impeccable, meng-to, jakub-krehel, web-design-engineer, tastemaker, algorithmic-art, taste-skill, cook, scroll-craft.</desc>
+<rect x="1" y="1" width="1198" height="1102" rx="28" fill="#1c2038" stroke="#454d82" stroke-width="2"/>
+<g font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<text x="56.0" y="84.0" font-size="40" fill="#f1e3c4" font-weight="700">218 craft documents</text>
+<text x="56.0" y="124.0" font-size="23" fill="#b9bdda">218 documents, opened one section at a time, grouped as craft/INDEX.md groups them. Each is</text>
+<text x="56.0" y="153.0" font-size="23" fill="#b9bdda">built from upstream text by a recipe.</text>
+<line x1="56.0" y1="174.0" x2="1144.0" y2="174.0" stroke="#b8504a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<line x1="65.0" y1="180.0" x2="1144.0" y2="180.0" stroke="#f0b98a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="300.0" y="240.0" font-size="21" fill="#f1e3c4" text-anchor="end">three.js reference</text>
+<path d="M316.0,220.0 H690.2 Q694.2,220.0 694.2,224.0 V242.0 Q694.2,246.0 690.2,246.0 H316.0Z" fill="#b8504a"/>
+<text x="706.2" y="240.0" font-size="21" fill="#f1e3c4" font-weight="700">31</text>
+<text x="300.0" y="276.0" font-size="21" fill="#f1e3c4" text-anchor="end">Page and layout</text>
+<path d="M316.0,256.0 H641.4 Q645.4,256.0 645.4,260.0 V278.0 Q645.4,282.0 641.4,282.0 H316.0Z" fill="#b8504a"/>
+<text x="657.4" y="276.0" font-size="21" fill="#f1e3c4" font-weight="700">27</text>
+<text x="300.0" y="312.0" font-size="21" fill="#f1e3c4" text-anchor="end">three.js scenes and worlds</text>
+<path d="M316.0,292.0 H592.6 Q596.6,292.0 596.6,296.0 V314.0 Q596.6,318.0 592.6,318.0 H316.0Z" fill="#b8504a"/>
+<text x="608.6" y="312.0" font-size="21" fill="#f1e3c4" font-weight="700">23</text>
+<text x="300.0" y="348.0" font-size="21" fill="#f1e3c4" text-anchor="end">Effects</text>
+<path d="M316.0,328.0 H568.2 Q572.2,328.0 572.2,332.0 V350.0 Q572.2,354.0 568.2,354.0 H316.0Z" fill="#b8504a"/>
+<text x="584.2" y="348.0" font-size="21" fill="#f1e3c4" font-weight="700">21</text>
+<text x="300.0" y="384.0" font-size="21" fill="#f1e3c4" text-anchor="end">Review and critique</text>
+<path d="M316.0,364.0 H543.8 Q547.8,364.0 547.8,368.0 V386.0 Q547.8,390.0 543.8,390.0 H316.0Z" fill="#b8504a"/>
+<text x="559.8" y="384.0" font-size="21" fill="#f1e3c4" font-weight="700">19</text>
+<text x="300.0" y="420.0" font-size="21" fill="#f1e3c4" text-anchor="end">GSAP and scroll recipes</text>
+<path d="M316.0,400.0 H531.6 Q535.6,400.0 535.6,404.0 V422.0 Q535.6,426.0 531.6,426.0 H316.0Z" fill="#b8504a"/>
+<text x="547.6" y="420.0" font-size="21" fill="#f1e3c4" font-weight="700">18</text>
+<text x="300.0" y="456.0" font-size="21" fill="#f1e3c4" text-anchor="end">Motion craft</text>
+<path d="M316.0,436.0 H531.6 Q535.6,436.0 535.6,440.0 V458.0 Q535.6,462.0 531.6,462.0 H316.0Z" fill="#b8504a"/>
+<text x="547.6" y="456.0" font-size="21" fill="#f1e3c4" font-weight="700">18</text>
+<text x="300.0" y="492.0" font-size="21" fill="#f1e3c4" text-anchor="end">Imagery and assets</text>
+<path d="M316.0,472.0 H470.6 Q474.6,472.0 474.6,476.0 V494.0 Q474.6,498.0 470.6,498.0 H316.0Z" fill="#b8504a"/>
+<text x="486.6" y="492.0" font-size="21" fill="#f1e3c4" font-weight="700">13</text>
+<text x="300.0" y="528.0" font-size="21" fill="#f1e3c4" text-anchor="end">Research and direction</text>
+<path d="M316.0,508.0 H470.6 Q474.6,508.0 474.6,512.0 V530.0 Q474.6,534.0 470.6,534.0 H316.0Z" fill="#b8504a"/>
+<text x="486.6" y="528.0" font-size="21" fill="#f1e3c4" font-weight="700">13</text>
+<text x="300.0" y="564.0" font-size="21" fill="#f1e3c4" text-anchor="end">Scroll-craft method</text>
+<path d="M316.0,544.0 H458.4 Q462.4,544.0 462.4,548.0 V566.0 Q462.4,570.0 458.4,570.0 H316.0Z" fill="#b8504a"/>
+<text x="474.4" y="564.0" font-size="21" fill="#f1e3c4" font-weight="700">12</text>
+<text x="300.0" y="600.0" font-size="21" fill="#f1e3c4" text-anchor="end">Interface and build</text>
+<path d="M316.0,580.0 H421.8 Q425.8,580.0 425.8,584.0 V602.0 Q425.8,606.0 421.8,606.0 H316.0Z" fill="#b8504a"/>
+<text x="437.8" y="600.0" font-size="21" fill="#f1e3c4" font-weight="700">9</text>
+<text x="300.0" y="636.0" font-size="21" fill="#f1e3c4" text-anchor="end">Type, colour, surface</text>
+<path d="M316.0,616.0 H409.6 Q413.6,616.0 413.6,620.0 V638.0 Q413.6,642.0 409.6,642.0 H316.0Z" fill="#b8504a"/>
+<text x="425.6" y="636.0" font-size="21" fill="#f1e3c4" font-weight="700">8</text>
+<text x="300.0" y="672.0" font-size="21" fill="#f1e3c4" text-anchor="end">Copy</text>
+<path d="M316.0,652.0 H373.0 Q377.0,652.0 377.0,656.0 V674.0 Q377.0,678.0 373.0,678.0 H316.0Z" fill="#b8504a"/>
+<text x="389.0" y="672.0" font-size="21" fill="#f1e3c4" font-weight="700">5</text>
+<text x="300.0" y="708.0" font-size="21" fill="#f1e3c4" text-anchor="end">Rulings on conflicts</text>
+<path d="M316.0,688.0 H324.2 Q328.2,688.0 328.2,692.0 V710.0 Q328.2,714.0 324.2,714.0 H316.0Z" fill="#b8504a"/>
+<text x="340.2" y="708.0" font-size="21" fill="#f1e3c4" font-weight="700">1</text>
+<line x1="56.0" y1="738.0" x2="1144.0" y2="738.0" stroke="#b8504a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<line x1="65.0" y1="744.0" x2="1144.0" y2="744.0" stroke="#f0b98a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="56.0" y="790.0" font-size="26" fill="#f1e3c4" font-weight="700">built from 12 upstream skills</text>
+<rect x="56.0" y="814.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="56.0" y="814.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="74.0" y="843.0" font-size="20" fill="#f1e3c4" font-weight="700">gsap-skills</text>
+<text x="74.0" y="868.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="331.0" y="814.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="331.0" y="814.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="349.0" y="843.0" font-size="20" fill="#f1e3c4" font-weight="700">threejs-skills</text>
+<text x="349.0" y="868.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="606.0" y="814.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="606.0" y="814.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="624.0" y="843.0" font-size="20" fill="#f1e3c4" font-weight="700">emil-kowalski</text>
+<text x="624.0" y="868.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="881.0" y="814.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="881.0" y="814.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="899.0" y="843.0" font-size="20" fill="#f1e3c4" font-weight="700">impeccable</text>
+<text x="899.0" y="868.0" font-size="19" fill="#b9bdda">Apache-2.0</text>
+<rect x="56.0" y="894.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="56.0" y="894.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="74.0" y="923.0" font-size="20" fill="#f1e3c4" font-weight="700">meng-to</text>
+<text x="74.0" y="948.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="331.0" y="894.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="331.0" y="894.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="349.0" y="923.0" font-size="20" fill="#f1e3c4" font-weight="700">jakub-krehel</text>
+<text x="349.0" y="948.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="606.0" y="894.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="606.0" y="894.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="624.0" y="923.0" font-size="20" fill="#f1e3c4" font-weight="700">web-design-engineer</text>
+<text x="624.0" y="948.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="881.0" y="894.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="881.0" y="894.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="899.0" y="923.0" font-size="20" fill="#f1e3c4" font-weight="700">tastemaker</text>
+<text x="899.0" y="948.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="56.0" y="974.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="56.0" y="974.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="74.0" y="1003.0" font-size="20" fill="#f1e3c4" font-weight="700">algorithmic-art</text>
+<text x="74.0" y="1028.0" font-size="19" fill="#b9bdda">Apache-2.0</text>
+<rect x="331.0" y="974.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="331.0" y="974.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="349.0" y="1003.0" font-size="20" fill="#f1e3c4" font-weight="700">taste-skill</text>
+<text x="349.0" y="1028.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="606.0" y="974.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="606.0" y="974.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="624.0" y="1003.0" font-size="20" fill="#f1e3c4" font-weight="700">cook</text>
+<text x="624.0" y="1028.0" font-size="19" fill="#b9bdda">MIT</text>
+<rect x="881.0" y="974.0" width="263.0" height="68.0" rx="8" fill="#272c50"/>
+<rect x="881.0" y="974.0" width="6.0" height="68.0" rx="3" fill="#dc7a58"/>
+<text x="899.0" y="1003.0" font-size="20" fill="#f1e3c4" font-weight="700">scroll-craft</text>
+<text x="899.0" y="1028.0" font-size="19" fill="#b9bdda">MIT</text>
+<text x="56.0" y="1078.0" font-size="18" fill="#8f95bd">source: craft/recipes/_index.json and craft/; library/sources.json</text>
+<text x="1144.0" y="1078.0" font-size="18" fill="#8f95bd" text-anchor="end">maverloom</text>
+</g>
+</svg>

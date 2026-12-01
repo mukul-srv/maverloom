@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" width="1200" height="960" role="img" aria-labelledby="t d">
+<title id="t">The nine steps of the Maverloom pipeline</title>
+<desc id="d">The pipeline as a thread of nine blocks: 1 Read and interview makes FACTS.md, DIRECTION.md; 2 Take references makes rows on the board, or none; 3 Research the web makes RESEARCH.md and the bar; 4 Write the concept makes CONCEPT.md and five briefs; 5 Build five mockups makes five mockups, GATE.md; 6 Hear the feedback makes three more, one more, or the final; 7 Build the final makes the site, every state, mobile recomposed; 8 Add site motion makes MOTION-SCORE.md, seven layers; 9 Verify and report makes QA, and what was not tested. It stops and waits for the owner twice: waits for your go on the feel sentence (after step 1) and waits for your choice (after step 5). From step 6 a feedback loop returns to step 5 (three more, or one more), and on to step 7 once the owner approves.</desc>
+<rect x="1" y="1" width="1198" height="958" rx="28" fill="#1c2038" stroke="#454d82" stroke-width="2"/>
+<g font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<text x="56.0" y="84.0" font-size="40" fill="#f1e3c4" font-weight="700">Nine steps, and two places it waits for you</text>
+<text x="56.0" y="124.0" font-size="23" fill="#b9bdda">Left to right along the top, then back along the second row. Each step reads its own document and</text>
+<text x="56.0" y="153.0" font-size="23" fill="#b9bdda">leaves files behind.</text>
+<line x1="56.0" y1="174.0" x2="1144.0" y2="174.0" stroke="#b8504a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<line x1="65.0" y1="180.0" x2="1144.0" y2="180.0" stroke="#f0b98a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<rect x="56.0" y="272.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="56.0" y="272.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="70.0" y="328.0" font-size="40" fill="#f1e3c4" font-weight="700">1</text>
+<text x="70.0" y="364.0" font-size="22" fill="#f1e3c4" font-weight="700">Read and</text>
+<text x="70.0" y="392.0" font-size="22" fill="#f1e3c4" font-weight="700">interview</text>
+<line x1="70.0" y1="408.0" x2="202.0" y2="408.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="70.0" y="434.0" font-size="19" fill="#b9bdda">FACTS.md,</text>
+<text x="70.0" y="459.0" font-size="19" fill="#b9bdda">DIRECTION.md</text>
+<rect x="264.0" y="272.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="264.0" y="272.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="278.0" y="328.0" font-size="40" fill="#f1e3c4" font-weight="700">2</text>
+<text x="278.0" y="364.0" font-size="22" fill="#f1e3c4" font-weight="700">Take</text>
+<text x="278.0" y="392.0" font-size="22" fill="#f1e3c4" font-weight="700">references</text>
+<line x1="278.0" y1="408.0" x2="410.0" y2="408.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="278.0" y="434.0" font-size="19" fill="#b9bdda">rows on the</text>
+<text x="278.0" y="459.0" font-size="19" fill="#b9bdda">board, or</text>
+<text x="278.0" y="484.0" font-size="19" fill="#b9bdda">none</text>
+<rect x="472.0" y="272.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="472.0" y="272.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="486.0" y="328.0" font-size="40" fill="#f1e3c4" font-weight="700">3</text>
+<text x="486.0" y="364.0" font-size="22" fill="#f1e3c4" font-weight="700">Research</text>
+<text x="486.0" y="392.0" font-size="22" fill="#f1e3c4" font-weight="700">the web</text>
+<line x1="486.0" y1="408.0" x2="618.0" y2="408.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="486.0" y="434.0" font-size="19" fill="#b9bdda">RESEARCH.md</text>
+<text x="486.0" y="459.0" font-size="19" fill="#b9bdda">and the bar</text>
+<rect x="680.0" y="272.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="680.0" y="272.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="694.0" y="328.0" font-size="40" fill="#f1e3c4" font-weight="700">4</text>
+<text x="694.0" y="364.0" font-size="22" fill="#f1e3c4" font-weight="700">Write the</text>
+<text x="694.0" y="392.0" font-size="22" fill="#f1e3c4" font-weight="700">concept</text>
+<line x1="694.0" y1="408.0" x2="826.0" y2="408.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="694.0" y="434.0" font-size="19" fill="#b9bdda">CONCEPT.md</text>
+<text x="694.0" y="459.0" font-size="19" fill="#b9bdda">and five briefs</text>
+<rect x="888.0" y="272.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="888.0" y="272.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="902.0" y="328.0" font-size="40" fill="#f1e3c4" font-weight="700">5</text>
+<text x="902.0" y="364.0" font-size="22" fill="#f1e3c4" font-weight="700">Build five</text>
+<text x="902.0" y="392.0" font-size="22" fill="#f1e3c4" font-weight="700">mockups</text>
+<line x1="902.0" y1="408.0" x2="1034.0" y2="408.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="902.0" y="434.0" font-size="19" fill="#b9bdda">five mockups,</text>
+<text x="902.0" y="459.0" font-size="19" fill="#b9bdda">GATE.md</text>
+<rect x="888.0" y="659.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="888.0" y="659.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="902.0" y="715.0" font-size="40" fill="#f1e3c4" font-weight="700">6</text>
+<text x="902.0" y="751.0" font-size="22" fill="#f1e3c4" font-weight="700">Hear the</text>
+<text x="902.0" y="779.0" font-size="22" fill="#f1e3c4" font-weight="700">feedback</text>
+<line x1="902.0" y1="795.0" x2="1034.0" y2="795.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="902.0" y="821.0" font-size="19" fill="#b9bdda">three more,</text>
+<text x="902.0" y="846.0" font-size="19" fill="#b9bdda">one more, or</text>
+<text x="902.0" y="871.0" font-size="19" fill="#b9bdda">the final</text>
+<rect x="680.0" y="659.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="680.0" y="659.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="694.0" y="715.0" font-size="40" fill="#f1e3c4" font-weight="700">7</text>
+<text x="694.0" y="751.0" font-size="22" fill="#f1e3c4" font-weight="700">Build the</text>
+<text x="694.0" y="779.0" font-size="22" fill="#f1e3c4" font-weight="700">final</text>
+<line x1="694.0" y1="795.0" x2="826.0" y2="795.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="694.0" y="821.0" font-size="19" fill="#b9bdda">the site, every</text>
+<text x="694.0" y="846.0" font-size="19" fill="#b9bdda">state, mobile</text>
+<text x="694.0" y="871.0" font-size="19" fill="#b9bdda">recomposed</text>
+<rect x="472.0" y="659.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="472.0" y="659.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="486.0" y="715.0" font-size="40" fill="#f1e3c4" font-weight="700">8</text>
+<text x="486.0" y="751.0" font-size="22" fill="#f1e3c4" font-weight="700">Add site</text>
+<text x="486.0" y="779.0" font-size="22" fill="#f1e3c4" font-weight="700">motion</text>
+<line x1="486.0" y1="795.0" x2="618.0" y2="795.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="486.0" y="821.0" font-size="19" fill="#b9bdda">MOTION-SCORE.md,</text>
+<text x="486.0" y="846.0" font-size="19" fill="#b9bdda">seven layers</text>
+<rect x="264.0" y="659.0" width="160.0" height="237.0" rx="10" fill="#272c50"/>
+<rect x="264.0" y="659.0" width="160.0" height="7.0" rx="3" fill="#b8504a"/>
+<text x="278.0" y="715.0" font-size="40" fill="#f1e3c4" font-weight="700">9</text>
+<text x="278.0" y="751.0" font-size="22" fill="#f1e3c4" font-weight="700">Verify and</text>
+<text x="278.0" y="779.0" font-size="22" fill="#f1e3c4" font-weight="700">report</text>
+<line x1="278.0" y1="795.0" x2="410.0" y2="795.0" stroke="#454d82" stroke-width="2" stroke-linecap="round"/>
+<text x="278.0" y="821.0" font-size="19" fill="#b9bdda">QA, and what</text>
+<text x="278.0" y="846.0" font-size="19" fill="#b9bdda">was not tested</text>
+<line x1="220.0" y1="324.0" x2="253.4" y2="324.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M260.0,324.0 L249.0,330.1 L249.0,317.9Z" fill="#f0b98a"/>
+<line x1="428.0" y1="324.0" x2="461.4" y2="324.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M468.0,324.0 L457.0,330.1 L457.0,317.9Z" fill="#f0b98a"/>
+<line x1="636.0" y1="324.0" x2="669.4" y2="324.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M676.0,324.0 L665.0,330.1 L665.0,317.9Z" fill="#f0b98a"/>
+<line x1="844.0" y1="324.0" x2="877.4" y2="324.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M884.0,324.0 L873.0,330.1 L873.0,317.9Z" fill="#f0b98a"/>
+<line x1="884.0" y1="711.0" x2="850.6" y2="711.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M844.0,711.0 L855.0,705.0 L855.0,717.0Z" fill="#f0b98a"/>
+<line x1="676.0" y1="711.0" x2="642.6" y2="711.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M636.0,711.0 L647.0,705.0 L647.0,717.0Z" fill="#f0b98a"/>
+<line x1="468.0" y1="711.0" x2="434.6" y2="711.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M428.0,711.0 L439.0,705.0 L439.0,717.0Z" fill="#f0b98a"/>
+<rect x="235.0" y="292.0" width="10.0" height="64.0" rx="3" fill="#30d6b2"/>
+<line x1="240.0" y1="234.0" x2="240.0" y2="290.0" stroke="#30d6b2" stroke-width="2" stroke-linecap="round"/>
+<text x="56.0" y="224.0" font-size="21" fill="#30d6b2" font-weight="700">waits for your go on the feel sentence</text>
+<line x1="1002.0" y1="512.0" x2="1002.0" y2="649.4" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M1002.0,656.0 L996.0,645.0 L1008.0,645.0Z" fill="#f0b98a"/>
+<rect x="980.0" y="579.0" width="44.0" height="10.0" rx="3" fill="#30d6b2"/>
+<line x1="934.0" y1="656.0" x2="934.0" y2="518.6" stroke="#f0b98a" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M934.0,512.0 L940.0,523.0 L928.0,523.0Z" fill="#f0b98a"/>
+<text x="1034.0" y="582.0" font-size="20" fill="#30d6b2" font-weight="700">waits for</text>
+<text x="1034.0" y="607.0" font-size="20" fill="#30d6b2" font-weight="700">your choice</text>
+<text x="912.0" y="564.0" font-size="21" fill="#f1e3c4" text-anchor="end">feedback: three more, or</text>
+<text x="912.0" y="590.0" font-size="21" fill="#f1e3c4" text-anchor="end">one more, then on to 7</text>
+<rect x="59.0" y="669.0" width="10.0" height="28.0" rx="3" fill="#30d6b2"/>
+<text x="84.0" y="690.0" font-size="20" fill="#f1e3c4">waits for you</text>
+<line x1="56.0" y1="739.0" x2="89.4" y2="739.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
+<path d="M96.0,739.0 L85.0,745.0 L85.0,733.0Z" fill="#f0b98a"/>
+<text x="108.0" y="746.0" font-size="20" fill="#f1e3c4">next step</text>
+<line x1="56.0" y1="789.0" x2="89.4" y2="789.0" stroke="#f0b98a" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<path d="M96.0,789.0 L85.0,795.0 L85.0,783.0Z" fill="#f0b98a"/>
+<text x="108.0" y="796.0" font-size="20" fill="#f1e3c4">feedback loop</text>
+<text x="56.0" y="936.0" font-size="18" fill="#8f95bd">source: SKILL.md, The pipeline</text>
+<text x="1144.0" y="936.0" font-size="18" fill="#8f95bd" text-anchor="end">maverloom</text>
+</g>
+</svg>

@@ -1,0 +1,493 @@
+{
+  "$description": "Every number and label drawn by scripts/dev/make-charts.py. Each block names the file it was taken from in its source field. The craft block is recomputed from craft/ by the script, which also writes the counts back here.",
+  "pipeline": {
+    "source": "SKILL.md, section 'The pipeline' (table), and the rule 'stop and wait' in step 5 and 'the owner's go on the feel sentence' in step 1",
+    "steps": [
+      {
+        "n": 1,
+        "name": "Read and interview",
+        "makes": "FACTS.md, DIRECTION.md"
+      },
+      {
+        "n": 2,
+        "name": "Take references",
+        "makes": "rows on the board, or none"
+      },
+      {
+        "n": 3,
+        "name": "Research the web",
+        "makes": "RESEARCH.md and the bar"
+      },
+      {
+        "n": 4,
+        "name": "Write the concept",
+        "makes": "CONCEPT.md and five briefs"
+      },
+      {
+        "n": 5,
+        "name": "Build five mockups",
+        "makes": "five mockups, GATE.md"
+      },
+      {
+        "n": 6,
+        "name": "Hear the feedback",
+        "makes": "three more, one more, or the final"
+      },
+      {
+        "n": 7,
+        "name": "Build the final",
+        "makes": "the site, every state, mobile recomposed"
+      },
+      {
+        "n": 8,
+        "name": "Add site motion",
+        "makes": "MOTION-SCORE.md, seven layers"
+      },
+      {
+        "n": 9,
+        "name": "Verify and report",
+        "makes": "QA, and what was not tested"
+      }
+    ],
+    "waits": [
+      {
+        "after": 1,
+        "text": "waits for your go on the feel sentence"
+      },
+      {
+        "after": 5,
+        "text": "waits for your choice"
+      }
+    ],
+    "loop": {
+      "from": 6,
+      "to": 5,
+      "text": "three more, or one more",
+      "then": 7
+    }
+  },
+  "ambition": {
+    "source": "pipeline/RESEARCH.md R3 (quota table); aims from pipeline/INTAKE.md 'The Ambition question'; lean aim from pipeline/MOCKUP-GATE.md 'Round size'",
+    "levels": [
+      {
+        "id": "lean",
+        "name": "Lean",
+        "aim": "spend less before you choose; the five directions are still shown",
+        "listed": 20,
+        "opened": 8,
+        "award": 3,
+        "studied": 3
+      },
+      {
+        "id": "1",
+        "name": "1 Solid",
+        "aim": "clear, correct, well finished",
+        "listed": 30,
+        "opened": 12,
+        "award": 3,
+        "studied": 4
+      },
+      {
+        "id": "2",
+        "name": "2 Distinct",
+        "aim": "not mistakable for another site of its kind",
+        "listed": 45,
+        "opened": 20,
+        "award": 6,
+        "studied": 6
+      },
+      {
+        "id": "3",
+        "name": "3 Showpiece",
+        "aim": "a visitor describes one moment of it to someone else",
+        "listed": 60,
+        "opened": 30,
+        "award": 10,
+        "studied": 8
+      }
+    ]
+  },
+  "brand": {
+    "source": "pipeline/BRAND-DIAL.md, tables 'What each level reads from the profile' and 'What each level does, part by part'",
+    "levels": [
+      {
+        "id": "none",
+        "tag": "owes nothing"
+      },
+      {
+        "id": "low",
+        "tag": "thinks like you"
+      },
+      {
+        "id": "medium",
+        "tag": "a sibling"
+      },
+      {
+        "id": "high",
+        "tag": "your brand, extended"
+      }
+    ],
+    "parts": [
+      {
+        "name": "Refuse list",
+        "cells": [
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            1,
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "Principles",
+        "cells": [
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            1,
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "Tokens and type",
+        "cells": [
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            ""
+          ],
+          [
+            1,
+            ""
+          ]
+        ]
+      },
+      {
+        "name": "Signature move",
+        "cells": [
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            1,
+            "one per page"
+          ],
+          [
+            1,
+            "two or more"
+          ]
+        ]
+      },
+      {
+        "name": "Character and set-pieces",
+        "cells": [
+          [
+            0,
+            ""
+          ],
+          [
+            0,
+            ""
+          ],
+          [
+            2,
+            "a cameo, if asked"
+          ],
+          [
+            1,
+            "all of it"
+          ]
+        ]
+      },
+      {
+        "name": "Writes to profile",
+        "cells": [
+          [
+            0,
+            "nothing"
+          ],
+          [
+            1,
+            "reactions"
+          ],
+          [
+            1,
+            "reactions, signature"
+          ],
+          [
+            1,
+            "reactions, motifs"
+          ]
+        ]
+      }
+    ],
+    "marks": "0 = not used, 1 = used, 2 = only in part"
+  },
+  "tiers": {
+    "source": "SKILL.md, sections 'Models' (table) and 'Workers' (table); agents/*.md model: lines",
+    "tiers": [
+      {
+        "id": "think",
+        "model": "Opus",
+        "does": "the concept, the five briefs, triage",
+        "never": "writes page code, runs checks, fixes QA findings",
+        "workers": [
+          "brand-strategist"
+        ]
+      },
+      {
+        "id": "build",
+        "model": "Sonnet",
+        "does": "mockups, final build, motion, research, critique",
+        "never": "chooses the direction, rewrites a brief it was given",
+        "workers": [
+          "visual-systems-designer",
+          "motion-specialist",
+          "blind-critic",
+          "inspiration-scout",
+          "design-systems-engineer",
+          "asset-scout",
+          "reference-curator"
+        ]
+      },
+      {
+        "id": "small",
+        "model": "Haiku",
+        "does": "checks, screenshots, file chores, lookups, summaries",
+        "never": "anything that needs design judgement or page code",
+        "workers": [
+          "task-runner",
+          "reference-researcher",
+          "qa-synthesizer"
+        ]
+      }
+    ]
+  },
+  "lean": {
+    "source": "pipeline/MOCKUP-GATE.md, section 'Round size: full or lean' (table). No costs were measured, so none are drawn.",
+    "full": {
+      "built": "five full mockups",
+      "checked": "browser checks and copy lint, then a blind critic (up to two passes each)",
+      "after": "three more, one more, or the final"
+    },
+    "lean": {
+      "built": "five first screens",
+      "checked": "browser checks and copy lint",
+      "after": "the one you pick is built out in full and read by a critic, then the same"
+    }
+  },
+  "craft": {
+    "source": "craft/recipes/_index.json (groups and their match patterns) matched against the .md files under craft/, the same way scripts/build-craft.mjs builds craft/INDEX.md; upstream sources from library/sources.json",
+    "short": {
+      "Read when two documents disagree": "Rulings on conflicts",
+      "Research, references and direction": "Research and direction",
+      "Page structure and layout": "Page and layout",
+      "Type, colour and surface": "Type, colour, surface",
+      "Copy": "Copy",
+      "Imagery, illustration and assets": "Imagery and assets",
+      "Review, critique and hardening": "Review and critique",
+      "Interface, states and build": "Interface and build",
+      "Motion craft": "Motion craft",
+      "Scroll-driven pages as a whole (the scroll-craft method, with its engine in runtime/scroll-craft/)": "Scroll-craft method",
+      "GSAP, scroll, type and pointer recipes": "GSAP and scroll recipes",
+      "Effects": "Effects",
+      "three.js scenes: materials, light, sky, water, worlds": "three.js scenes and worlds",
+      "three.js": "three.js reference"
+    },
+    "groups": [
+      {
+        "title": "Read when two documents disagree",
+        "count": 1
+      },
+      {
+        "title": "Research, references and direction",
+        "count": 13
+      },
+      {
+        "title": "Page structure and layout",
+        "count": 27
+      },
+      {
+        "title": "Type, colour and surface",
+        "count": 8
+      },
+      {
+        "title": "Copy",
+        "count": 5
+      },
+      {
+        "title": "Imagery, illustration and assets",
+        "count": 13
+      },
+      {
+        "title": "Review, critique and hardening",
+        "count": 19
+      },
+      {
+        "title": "Interface, states and build",
+        "count": 9
+      },
+      {
+        "title": "Motion craft",
+        "count": 18
+      },
+      {
+        "title": "Scroll-driven pages as a whole (the scroll-craft method, with its engine in runtime/scroll-craft/)",
+        "count": 12
+      },
+      {
+        "title": "GSAP, scroll, type and pointer recipes",
+        "count": 18
+      },
+      {
+        "title": "Effects",
+        "count": 21
+      },
+      {
+        "title": "three.js scenes: materials, light, sky, water, worlds",
+        "count": 23
+      },
+      {
+        "title": "three.js",
+        "count": 31
+      }
+    ],
+    "total": 218,
+    "sources": [
+      {
+        "id": "gsap-skills",
+        "repo": "greensock/gsap-skills",
+        "license": "MIT"
+      },
+      {
+        "id": "threejs-skills",
+        "repo": "CloudAI-X/threejs-skills",
+        "license": "MIT"
+      },
+      {
+        "id": "emil-kowalski",
+        "repo": "emilkowalski/skill",
+        "license": "MIT"
+      },
+      {
+        "id": "impeccable",
+        "repo": "pbakaus/impeccable",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "meng-to",
+        "repo": "MengTo/Skills",
+        "license": "MIT"
+      },
+      {
+        "id": "jakub-krehel",
+        "repo": "jakubkrehel/skills",
+        "license": "MIT"
+      },
+      {
+        "id": "web-design-engineer",
+        "repo": "ConardLi/garden-skills",
+        "license": "MIT"
+      },
+      {
+        "id": "tastemaker",
+        "repo": "codeswithroh/tastemaker",
+        "license": "MIT"
+      },
+      {
+        "id": "algorithmic-art",
+        "repo": "anthropics/skills",
+        "license": "Apache-2.0"
+      },
+      {
+        "id": "taste-skill",
+        "repo": "Leonxlnx/taste-skill",
+        "license": "MIT"
+      },
+      {
+        "id": "cook",
+        "repo": "Leonxlnx/cook",
+        "license": "MIT"
+      },
+      {
+        "id": "scroll-craft",
+        "repo": "nateherkai/scroll-craft",
+        "license": "MIT"
+      }
+    ]
+  },
+  "sync": {
+    "source": "scripts/sync-upstream.mjs (header and RISKS, needsReview) and .github/workflows/sync.yml (cron '17 3 * * *', the three result branches)",
+    "schedule": "every day, 03:17 UTC",
+    "steps": [
+      {
+        "name": "Fetch heads",
+        "what": "the newest commit of each of the 12 sources"
+      },
+      {
+        "name": "Rebuild craft",
+        "what": "every document, from its recipe"
+      },
+      {
+        "name": "Scan the additions",
+        "what": "added lines only, for risky text; changed runtime code"
+      },
+      {
+        "name": "Check the result",
+        "what": "the craft check passes"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "none",
+        "name": "Nothing changed",
+        "what": "nothing is written"
+      },
+      {
+        "id": "clean",
+        "name": "Clean",
+        "what": "committed to main"
+      },
+      {
+        "id": "review",
+        "name": "Needs a person",
+        "what": "a pull request, never a merge; if Actions may not open one, a branch and an issue",
+        "why": "a flagged line, a recipe that broke, a new upstream skill, or any change to runtime code"
+      }
+    ]
+  }
+}

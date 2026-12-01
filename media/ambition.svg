@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 952" width="1200" height="952" role="img" aria-labelledby="t d">
+<title id="t">Research before any design, by Ambition level</title>
+<desc id="d">Grouped bars of the minimum research before any design, for the lean round and Ambition 1, 2 and 3: Lean: 20 sites listed, 8 opened (of which 3 award winners), 3 studied; 1 Solid: 30 sites listed, 12 opened (of which 3 award winners), 4 studied; 2 Distinct: 45 sites listed, 20 opened (of which 6 award winners), 6 studied; 3 Showpiece: 60 sites listed, 30 opened (of which 10 award winners), 8 studied. Each level also states its aim.</desc>
+<rect x="1" y="1" width="1198" height="950" rx="28" fill="#1c2038" stroke="#454d82" stroke-width="2"/>
+<g font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<text x="56.0" y="84.0" font-size="40" fill="#f1e3c4" font-weight="700">Research grows with Ambition</text>
+<text x="56.0" y="124.0" font-size="23" fill="#b9bdda">Sites listed, opened in a real browser and studied in depth before any design starts. The award</text>
+<text x="56.0" y="153.0" font-size="23" fill="#b9bdda">winners are part of those opened.</text>
+<line x1="56.0" y1="174.0" x2="1144.0" y2="174.0" stroke="#b8504a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<line x1="65.0" y1="180.0" x2="1144.0" y2="180.0" stroke="#f0b98a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="56.0" y="238.0" font-size="28" fill="#f1e3c4" font-weight="700">Lean</text>
+<text x="138.7" y="238.0" font-size="21" fill="#b9bdda">spend less before you choose; the five directions are still shown</text>
+<text x="218.0" y="279.0" font-size="21" fill="#b9bdda" text-anchor="end">listed</text>
+<path d="M232.0,260.0 H460.0 Q464.0,260.0 464.0,264.0 V280.0 Q464.0,284.0 460.0,284.0 H232.0Z" fill="#b8504a"/>
+<text x="476.0" y="279.0" font-size="21" fill="#f1e3c4" font-weight="700">20</text>
+<text x="218.0" y="313.0" font-size="21" fill="#b9bdda" text-anchor="end">opened</text>
+<path d="M232.0,294.0 H320.8 Q324.8,294.0 324.8,298.0 V314.0 Q324.8,318.0 320.8,318.0 H232.0Z" fill="#dc7a58"/>
+<rect x="232.0" y="294.0" width="34.8" height="24.0" rx="0" fill="#30d6b2"/>
+<text x="336.8" y="313.0" font-size="21" fill="#f1e3c4" font-weight="700">8</text>
+<rect x="371.5" y="299.0" width="14.0" height="14.0" rx="2" fill="#30d6b2"/>
+<text x="393.5" y="313.0" font-size="21" fill="#b9bdda">3 award winners</text>
+<text x="218.0" y="347.0" font-size="21" fill="#b9bdda" text-anchor="end">studied</text>
+<path d="M232.0,328.0 H262.8 Q266.8,328.0 266.8,332.0 V348.0 Q266.8,352.0 262.8,352.0 H232.0Z" fill="#f0b98a"/>
+<text x="278.8" y="347.0" font-size="21" fill="#f1e3c4" font-weight="700">3</text>
+<text x="56.0" y="410.0" font-size="28" fill="#f1e3c4" font-weight="700">1 Solid</text>
+<text x="169.4" y="410.0" font-size="21" fill="#b9bdda">clear, correct, well finished</text>
+<text x="218.0" y="451.0" font-size="21" fill="#b9bdda" text-anchor="end">listed</text>
+<path d="M232.0,432.0 H576.0 Q580.0,432.0 580.0,436.0 V452.0 Q580.0,456.0 576.0,456.0 H232.0Z" fill="#b8504a"/>
+<text x="592.0" y="451.0" font-size="21" fill="#f1e3c4" font-weight="700">30</text>
+<text x="218.0" y="485.0" font-size="21" fill="#b9bdda" text-anchor="end">opened</text>
+<path d="M232.0,466.0 H367.2 Q371.2,466.0 371.2,470.0 V486.0 Q371.2,490.0 367.2,490.0 H232.0Z" fill="#dc7a58"/>
+<rect x="232.0" y="466.0" width="34.8" height="24.0" rx="0" fill="#30d6b2"/>
+<text x="383.2" y="485.0" font-size="21" fill="#f1e3c4" font-weight="700">12</text>
+<rect x="430.6" y="471.0" width="14.0" height="14.0" rx="2" fill="#30d6b2"/>
+<text x="452.6" y="485.0" font-size="21" fill="#b9bdda">3 award winners</text>
+<text x="218.0" y="519.0" font-size="21" fill="#b9bdda" text-anchor="end">studied</text>
+<path d="M232.0,500.0 H274.4 Q278.4,500.0 278.4,504.0 V520.0 Q278.4,524.0 274.4,524.0 H232.0Z" fill="#f0b98a"/>
+<text x="290.4" y="519.0" font-size="21" fill="#f1e3c4" font-weight="700">4</text>
+<text x="56.0" y="582.0" font-size="28" fill="#f1e3c4" font-weight="700">2 Distinct</text>
+<text x="206.5" y="582.0" font-size="21" fill="#b9bdda">not mistakable for another site of its kind</text>
+<text x="218.0" y="623.0" font-size="21" fill="#b9bdda" text-anchor="end">listed</text>
+<path d="M232.0,604.0 H750.0 Q754.0,604.0 754.0,608.0 V624.0 Q754.0,628.0 750.0,628.0 H232.0Z" fill="#b8504a"/>
+<text x="766.0" y="623.0" font-size="21" fill="#f1e3c4" font-weight="700">45</text>
+<text x="218.0" y="657.0" font-size="21" fill="#b9bdda" text-anchor="end">opened</text>
+<path d="M232.0,638.0 H460.0 Q464.0,638.0 464.0,642.0 V658.0 Q464.0,662.0 460.0,662.0 H232.0Z" fill="#dc7a58"/>
+<rect x="232.0" y="638.0" width="69.6" height="24.0" rx="0" fill="#30d6b2"/>
+<text x="476.0" y="657.0" font-size="21" fill="#f1e3c4" font-weight="700">20</text>
+<rect x="523.4" y="643.0" width="14.0" height="14.0" rx="2" fill="#30d6b2"/>
+<text x="545.4" y="657.0" font-size="21" fill="#b9bdda">6 award winners</text>
+<text x="218.0" y="691.0" font-size="21" fill="#b9bdda" text-anchor="end">studied</text>
+<path d="M232.0,672.0 H297.6 Q301.6,672.0 301.6,676.0 V692.0 Q301.6,696.0 297.6,696.0 H232.0Z" fill="#f0b98a"/>
+<text x="313.6" y="691.0" font-size="21" fill="#f1e3c4" font-weight="700">6</text>
+<text x="56.0" y="754.0" font-size="28" fill="#f1e3c4" font-weight="700">3 Showpiece</text>
+<text x="247.8" y="754.0" font-size="21" fill="#b9bdda">a visitor describes one moment of it to someone else</text>
+<text x="218.0" y="795.0" font-size="21" fill="#b9bdda" text-anchor="end">listed</text>
+<path d="M232.0,776.0 H924.0 Q928.0,776.0 928.0,780.0 V796.0 Q928.0,800.0 924.0,800.0 H232.0Z" fill="#b8504a"/>
+<text x="940.0" y="795.0" font-size="21" fill="#f1e3c4" font-weight="700">60</text>
+<text x="218.0" y="829.0" font-size="21" fill="#b9bdda" text-anchor="end">opened</text>
+<path d="M232.0,810.0 H576.0 Q580.0,810.0 580.0,814.0 V830.0 Q580.0,834.0 576.0,834.0 H232.0Z" fill="#dc7a58"/>
+<rect x="232.0" y="810.0" width="116.0" height="24.0" rx="0" fill="#30d6b2"/>
+<text x="592.0" y="829.0" font-size="21" fill="#f1e3c4" font-weight="700">30</text>
+<rect x="639.4" y="815.0" width="14.0" height="14.0" rx="2" fill="#30d6b2"/>
+<text x="661.4" y="829.0" font-size="21" fill="#b9bdda">10 award winners</text>
+<text x="218.0" y="863.0" font-size="21" fill="#b9bdda" text-anchor="end">studied</text>
+<path d="M232.0,844.0 H320.8 Q324.8,844.0 324.8,848.0 V864.0 Q324.8,868.0 320.8,868.0 H232.0Z" fill="#f0b98a"/>
+<text x="336.8" y="863.0" font-size="21" fill="#f1e3c4" font-weight="700">8</text>
+<line x1="56.0" y1="892.0" x2="1144.0" y2="892.0" stroke="#b8504a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<line x1="65.0" y1="898.0" x2="1144.0" y2="898.0" stroke="#f0b98a" stroke-width="2" stroke-dasharray="10 8" stroke-linecap="round"/>
+<text x="56.0" y="928.0" font-size="18" fill="#8f95bd">source: pipeline/RESEARCH.md R3; pipeline/INTAKE.md; pipeline/MOCKUP-GATE.md</text>
+<text x="1144.0" y="928.0" font-size="18" fill="#8f95bd" text-anchor="end">maverloom</text>
+</g>
+</svg>
