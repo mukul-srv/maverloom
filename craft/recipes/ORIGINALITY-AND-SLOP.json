@@ -1,0 +1,233 @@
+{
+  "file": "ORIGINALITY-AND-SLOP.md",
+  "title": "Originality and slop: the reference-originality audit and the core slop judgment",
+  "useAt": "step 5 (mockups: before a direction is shown), step 7 (build), step 9 (verify: originality audit against the research board and every owner reference)",
+  "siblings": "Sibling files: BRAND-WORLDS.md (building a brand world inspired by a reference without copying it); SLOP-AUDIT.md (the slop audit and prevention procedure); SLOP-PATTERN-LIBRARY.md (the full tell lists); SLOP-GATES.md (numbered build gates and self-critique).",
+  "sections": [
+    {
+      "title": "What may be carried from a reference",
+      "when": "the boundary between evidence and template, and the replacement identity",
+      "parts": [
+        {
+          "skill": "build-daily-inspiration-sites",
+          "source": "meng-to",
+          "from": "Preserve the boundary",
+          "drop": [
+            "recollect inspiration",
+            "Codex",
+            "Attach exactly one",
+            "Do not combine"
+          ]
+        },
+        {
+          "skill": "build-daily-inspiration-sites",
+          "source": "meng-to",
+          "from": "2. Create the originality matrix",
+          "keepHeading": true,
+          "drop": [
+            "Before creating tasks"
+          ]
+        },
+        {
+          "skill": "build-daily-inspiration-sites",
+          "source": "meng-to",
+          "path": "references/thread-brief-contract.md",
+          "start": "^The new identity must be original",
+          "end": "^## Evidence block"
+        }
+      ],
+      "note": "In Maverloom: the upstream workflow turns five captured references into five sites; here the matrix applies to each mockup direction built from researched references. Preserve only high-level visual grammar; everything visible is the project's own."
+    },
+    {
+      "title": "The audit boundary",
+      "when": "what an originality audit claims and does not claim",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "Preserve the audit boundary"
+        }
+      ]
+    },
+    {
+      "title": "Build the source registry",
+      "when": "listing every reference the work was made from",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "1. Build the source registry"
+        }
+      ],
+      "note": "In Maverloom: the registry is the research board plus every reference the owner supplied."
+    },
+    {
+      "title": "Inventory the site and its history",
+      "when": "what to inspect in the rendered output, the source and the repository history",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "2. Inventory the current site and its history",
+          "dropBetween": [
+            [
+              "^Run the deterministic inventory helper",
+              "^The helper finds"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Compare category by category",
+      "when": "the eight categories, and what is not a red flag",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "3. Compare category by category",
+          "drop": [
+            "^Read \\[references/audit-rubric"
+          ]
+        }
+      ],
+      "note": "In Maverloom: judge findings with the rubric sections below."
+    },
+    {
+      "title": "Triangulate every red flag",
+      "when": "the six facts each finding needs",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "4. Triangulate every red flag"
+        }
+      ]
+    },
+    {
+      "title": "Propose fixes",
+      "when": "replacements that break the overlap",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "5. Propose fixes"
+        }
+      ]
+    },
+    {
+      "title": "Report the result",
+      "when": "the verdict line and the report sections",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "6. Report the result"
+        },
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "from": "Completion checks",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the verdict is a recommendation in the decision packet; the owner decides whether a flagged overlap blocks release."
+    },
+    {
+      "title": "Rubric: evidence hierarchy",
+      "when": "which evidence supports a high-confidence flag",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "Evidence hierarchy"
+        }
+      ]
+    },
+    {
+      "title": "Rubric: severity",
+      "when": "the five severity levels and their thresholds",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "Severity"
+        }
+      ]
+    },
+    {
+      "title": "Rubric: category tests",
+      "when": "what to check in text, brands, numbers, images, assets, videos, structure and motion, history",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "Category tests"
+        }
+      ]
+    },
+    {
+      "title": "Rubric: false-positive controls",
+      "when": "similarities that are not red flags on their own",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "False-positive controls"
+        }
+      ]
+    },
+    {
+      "title": "Rubric: report table",
+      "when": "the schema for findings and what follows the table",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "Report table"
+        }
+      ]
+    },
+    {
+      "title": "Rubric: fix patterns",
+      "when": "how each kind of overlap is fixed",
+      "parts": [
+        {
+          "skill": "audit-reference-originality",
+          "source": "meng-to",
+          "path": "references/audit-rubric.md",
+          "from": "Fix patterns"
+        }
+      ]
+    },
+    {
+      "title": "Slop: the core judgment, compact gates and removal test",
+      "when": "whenever a section, component, effect or state is added",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Core Judgment",
+          "keepHeading": true
+        },
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Compact Quality Gates",
+          "keepHeading": true
+        },
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Removal Test",
+          "keepHeading": true
+        }
+      ]
+    }
+  ]
+}

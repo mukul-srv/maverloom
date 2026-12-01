@@ -1,0 +1,173 @@
+{
+  "file": "SLOP-GATES.md",
+  "title": "Numbered anti-slop gates and the pre-emit self-critique",
+  "useAt": "step 5 (mockups: self-critique before showing a direction), step 7 (build: the gate sweep), step 9 (verify)",
+  "siblings": "Sibling files: SLOP-AUDIT.md (the audit that grades against these gates); SLOP-PATTERN-LIBRARY.md (tell lists by area); ORIGINALITY-AND-SLOP.md.",
+  "sections": [
+    {
+      "title": "Pre-emit self-critique",
+      "when": "before finalizing: concept and structure, then execution",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "start": "^Two checks stand between",
+          "end": "^---"
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "start": "^## Pre-emit self-critique",
+          "end": "^---",
+          "drop": [
+            "^## Pre-emit self-critique",
+            "^Record all eleven scores"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the 1 to 5 axis scores are a private check on one direction. They never rank design directions against each other, at most two revision passes run between owner gates, and the owner decides."
+    },
+    {
+      "title": "Running the gate list",
+      "when": "how gates and mood notes work",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "start": "^## The gate list",
+          "end": "^### Show, don",
+          "drop": [
+            "^## The gate list"
+          ],
+          "dropBetween": [
+            [
+              "^Run the static scanner",
+              "^The scanner catches"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the five moods, the scanner scripts and the file names cited in the gates are the upstream skill's own; where a gate cites one, apply the rule it states."
+    },
+    {
+      "title": "Show, don't tell & structure",
+      "when": "gates 1 to 6: visuals over prose, named structure, narrative arc, one rule-break",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Show, don't tell & structure"
+        }
+      ],
+      "note": "In Maverloom: structure differs between the five directions of one project as well as from earlier builds."
+    },
+    {
+      "title": "Hero & logo",
+      "when": "gates 7 to 13: five-second test, fold, hierarchy, logo",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Hero & logo"
+        }
+      ],
+      "note": "In Maverloom: centred heroes and headline scale are decided by the concept; the tests (five seconds, subtraction, fits the fold) always apply."
+    },
+    {
+      "title": "Color & contrast",
+      "when": "gates 14 to 19: default gradient, contrast for every pairing, tinted neutrals, accent footprint",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Color & contrast"
+        }
+      ],
+      "note": "In Maverloom: WCAG AA contrast is a floor that never bends; gradient, neutral tint and accent share are looks set by the concept and the owner's profile, flagged only when reached for by reflex."
+    },
+    {
+      "title": "Spacing & layout",
+      "when": "gates 20 to 26: scale, column balance, section rhythm, overflow, wrapping labels",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Spacing & layout"
+        }
+      ],
+      "note": "In Maverloom: no horizontal overflow at 320px and 44px touch targets are floors."
+    },
+    {
+      "title": "Motion & microinteractions",
+      "when": "gates 27 to 34: specific properties, transform and opacity, focus ring, reduced motion",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Motion & microinteractions"
+        }
+      ],
+      "note": "In Maverloom: \"not static\" follows the project's motion dial: M0 is hover and focus only and is a valid choice. Motion uses GSAP 3.13+, Lenis and three.js vendored locally; with reduced motion, no JavaScript or a failed script the page is complete."
+    },
+    {
+      "title": "Typography",
+      "when": "gates 35 to 39: emoji icons, mono body, headline line-height, italics, family count",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Typography"
+        }
+      ],
+      "note": "In Maverloom: the italic-header and family-count rules are upstream house looks; type choices come from the concept, and these gates flag a reflex, not a deliberate choice."
+    },
+    {
+      "title": "Assets, states & honesty",
+      "when": "gates 40 to 47: real assets, app states, one visual DNA, charts, real content, no invented metrics",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Assets, states & honesty"
+        }
+      ]
+    },
+    {
+      "title": "Token & honesty discipline",
+      "when": "gates 48 to 51: named tokens only, no visible attribution, honest fallbacks, redundant captions",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "from": "Token & honesty discipline"
+        }
+      ]
+    },
+    {
+      "title": "Generic aesthetic tells",
+      "when": "a page that passes every gate and still reads as generated",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/anti-slop-checklist.md",
+          "start": "^## Generic aesthetic tells",
+          "drop": [
+            "^## Generic aesthetic tells"
+          ]
+        }
+      ]
+    }
+  ]
+}

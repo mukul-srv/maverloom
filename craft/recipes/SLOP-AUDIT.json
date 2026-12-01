@@ -1,0 +1,146 @@
+{
+  "file": "SLOP-AUDIT.md",
+  "title": "AI-design-slop: prevention while building, and the audit",
+  "useAt": "step 5 (mockups), step 7 (build: passive quality gate), step 9 (verify: the evidence-backed slop audit)",
+  "siblings": "Sibling files: ORIGINALITY-AND-SLOP.md (the core judgment, compact gates and removal test); SLOP-PATTERN-LIBRARY.md (the full tell lists, by area); SLOP-GATES.md (numbered build gates and the pre-emit self-critique).",
+  "sections": [
+    {
+      "title": "Apply passively while building",
+      "when": "the six steps on every design task",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Apply Passively",
+          "drop": [
+            "separate `audit-ai-design-slop` workflow"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the catalog is SLOP-PATTERN-LIBRARY.md; a formal review uses the audit sections below and does not edit."
+    },
+    {
+      "title": "Design principles",
+      "when": "context, one coherent idea, visible relationships, product specificity, motion that explains",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Design Principles"
+        }
+      ],
+      "note": "In Maverloom: complete static states are the rule: stylesheets never hide content, and hidden-until-animated states are set by script inside prefers-reduced-motion: no-preference."
+    },
+    {
+      "title": "Boundaries of a cleanup",
+      "when": "what a slop pass must not do",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Boundaries"
+        }
+      ]
+    },
+    {
+      "title": "Verify before finishing",
+      "when": "the checks on the rendered result",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "from": "Verification"
+        }
+      ]
+    },
+    {
+      "title": "Audit: boundaries and evidence",
+      "when": "starting a diagnostic audit",
+      "parts": [
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "start": "^Run a diagnostic, evidence-backed audit",
+          "end": "^## Boundaries"
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Boundaries",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Audit the Evidence",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Classify Findings",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: no numeric slop score, as upstream says; the catalog it points to is SLOP-PATTERN-LIBRARY.md."
+    },
+    {
+      "title": "Audit: what to flag",
+      "when": "the six groups of findings",
+      "parts": [
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "What to Flag"
+        }
+      ]
+    },
+    {
+      "title": "Audit: removal test, priority and output",
+      "when": "ranking findings and writing the report",
+      "parts": [
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Use the Removal Test",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Prioritize",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Output",
+          "keepHeading": true
+        },
+        {
+          "skill": "audit-ai-design-slop",
+          "source": "meng-to",
+          "from": "Feedback Rules",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the audit report goes into the decision packet; the owner decides which findings are fixed."
+    },
+    {
+      "title": "Audit against numbered gates",
+      "when": "grading existing UI without editing it, with severity and structural checks",
+      "parts": [
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/verbs/audit.md",
+          "whole": true,
+          "drop": [
+            "^# `audit`"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the gate list is SLOP-GATES.md; the build stamp, mood names and narrative-arc file are the upstream skill's own conventions."
+    }
+  ]
+}

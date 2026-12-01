@@ -1,0 +1,171 @@
+{
+  "file": "SLOP-PATTERN-LIBRARY.md",
+  "title": "AI-design-slop pattern library: the tell lists by area",
+  "useAt": "step 9 (verify: full-page or full-site slop audit), step 7 (build: before keeping a suspect choice), step 5 (mockups)",
+  "siblings": "Sibling files: SLOP-AUDIT.md (how to audit and what a cleanup may do); ORIGINALITY-AND-SLOP.md (core judgment and removal test); SLOP-GATES.md (numbered build gates).",
+  "sections": [
+    {
+      "title": "How to use the library, and its philosophy",
+      "when": "before reading any list",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "start": "^This library combines",
+          "end": "^## Philosophy"
+        },
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "Philosophy"
+        }
+      ]
+    },
+    {
+      "title": "Product and Direction",
+      "when": "no clear product, borrowed style, ignored system",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "1. Product and Direction"
+        }
+      ]
+    },
+    {
+      "title": "Composition, Layout, and Space",
+      "when": "overlap, alignment, spacing rhythm, overflow",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "2. Composition, Layout, and Space"
+        }
+      ]
+    },
+    {
+      "title": "Containers, Cards, and Shape",
+      "when": "cards, bento grids, radii, borders, modals",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "3. Containers, Cards, and Shape"
+        }
+      ]
+    },
+    {
+      "title": "Typography and Hierarchy",
+      "when": "eyebrows, tracking, type roles, line breaks",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "4. Typography and Hierarchy"
+        }
+      ]
+    },
+    {
+      "title": "Color, Lighting, and Material",
+      "when": "gradients, glows, glass, contrast, dark mode",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "5. Color, Lighting, and Material"
+        }
+      ]
+    },
+    {
+      "title": "Imagery, Illustration, and Icons",
+      "when": "generic illustration, stock, mockups, icon tiles",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "6. Imagery, Illustration, and Icons"
+        }
+      ]
+    },
+    {
+      "title": "Components, States, and Interaction",
+      "when": "primary actions, states, focus, hover, forms",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "7. Components, States, and Interaction"
+        }
+      ]
+    },
+    {
+      "title": "Motion and Scroll",
+      "when": "entrances, marquees, easing, scroll effects, reduced motion",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "8. Motion and Scroll"
+        }
+      ]
+    },
+    {
+      "title": "Copy, Proof, and Page Structure",
+      "when": "vague claims, default page sequence, invented proof, pricing",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "9. Copy, Proof, and Page Structure"
+        }
+      ]
+    },
+    {
+      "title": "Quality, Accessibility, and Production",
+      "when": "errors, contrast, keyboard, responsive, layout shift",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "10. Quality, Accessibility, and Production"
+        }
+      ]
+    },
+    {
+      "title": "High-signal clusters",
+      "when": "reading several tells as one root cause",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "High-Signal Clusters"
+        }
+      ]
+    },
+    {
+      "title": "Prompt vocabulary",
+      "when": "naming the exact problem in a revision request",
+      "parts": [
+        {
+          "skill": "no-ai-design-slop",
+          "source": "meng-to",
+          "path": "ARTICLE.md",
+          "from": "Prompt Vocabulary"
+        }
+      ]
+    }
+  ]
+}
