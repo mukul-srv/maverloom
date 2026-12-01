@@ -6,7 +6,7 @@ Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTI
 
 ## How to run it
 
-1. Read what is already known: the invoking message, the repo (real content, current design, data files), `.maverloom/STATE.md`. Pre-fill every answer you can prove and say in one line which ones you pre-filled. Ask only what is still open.
+1. Read what is already known: flags in the invoking message (`--brand`, `--motion`, `--profile`; they are answers, not hints), the rest of the message, the repo (real content, current design, data files), `.maverloom/STATE.md`. Pre-fill every answer you can prove and say in one line which ones you pre-filled. Ask only what is still open.
 2. Ask with the structured question tool, one round per call (at most four questions), in order A, B, C, D. The option labels below are exact. Every question also accepts "Other".
 3. "Other", "Not sure" or "You decide": take the default for the project's mode from the mapping table and record it under Assumptions. Ask one plain follow-up only if the answer blocks the work.
 4. After round D, ask for references in plain chat, not the question tool (`pipeline/RESEARCH.md` R0). "None" is a complete answer.
@@ -30,16 +30,16 @@ Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTI
 | B3 Light | Light / Dark / Shifts as you scroll / You decide |
 | B4 Ambition | Solid and clear, nothing risky / Distinctive, people remember it / Showpiece, award-level / You decide |
 
-## Round C: voice, motion, play
+## Round C: brand, motion, play
 
 | Q | Options |
 |---|---|
-| C1 Whose design is this? | Mine, full (my trained identity) / Mine, light touch (my tokens and one signature detail) / General, with a touch of my favourites / General, none of mine |
+| C1 How much of your brand? (asked only if no level is set: `pipeline/BRAND-DIAL.md`) | None: owes my profile nothing / Low: a new identity that thinks the way I do (two of my favourite principles, none of my look) / Medium: a sibling of my brand (my colours and type, one signature move) / High: my brand, extended |
 | C2 Motion | Still (hover and focus only) / Polished (reveals, micro-interactions) / Expressive (scroll choreography, moving display type, page transitions) / Showpiece (everything: pinned scenes, smooth scroll, WebGL or shader moments, custom cursor) |
 | C3 Play | None / Light micro-interactions / One signature interaction / The visitor makes something |
-| C4 Character (ask only if the active profile has one and C1 is "Mine") | None / One cameo / Recurring signature / Not sure |
+| C4 Character (ask only if the active profile has one and Brand is high) | None / One cameo / Recurring signature / Not sure |
 
-If no profile has been trained (`~/.maverloom/config.json` has no `activeProfile`), skip C1 and C4: the voice is General, and say once that `maverloom train <folder>` would let it learn the owner's taste.
+If no profile has been trained (`~/.maverloom/config.json` has no `activeProfile`), skip C1 and C4: Brand is `none`, and say once that `maverloom train <folder>` would let it learn the owner's taste.
 
 ## Round D: build and guardrails
 
@@ -65,7 +65,7 @@ Then, in plain chat: "Any references? Links, screenshots, a site you like, a 'fe
 | B2 | Spare: Density 2. Balanced: 3. Layered: 4. You decide: Operate 2, Read 3, Persuade 3, Experience 4. Tool screens never above 4 |
 | B3 | Theme light / dark / scroll-driven. You decide: scroll-driven only if the story has time passing, else the profile's default theme |
 | B4 | Ambition 1 / 2 / 3. Sets the surprise budget (`pipeline/CREATIVE-ENGINE.md` D): 1 = one OUTSIDE-ENVELOPE direction; 2 = one, plus every direction carries a move not found on the research board; 3 = two OUTSIDE-ENVELOPE directions and every direction names a set-piece. You decide: Operate 1, others 2 |
-| C1 | **Mine, full:** read `<profile>/TASTE-PROFILE.md` first; the profile's invariants, signature moves and character apply. **Mine, light:** the profile's tokens and type roles plus one signature detail. **General with favourites** (the default when the request is not clearly the owner's own): the project gets its own identity from references, research and concept; lend one or two "favourites that travel" from the profile, named in `CONCEPT.md`; none of the profile's surface (palette, art, character). **General, none:** the same without the favourites |
+| C1 | Brand `none` / `low` / `medium` / `high`. What each level reads, uses and writes back is the table in `pipeline/BRAND-DIAL.md`; follow it to the letter. Set by flag, project state or the saved default before it is ever asked, and never inferred from phrasing |
 | C2 | Motion 0 / 1 / 2 / 3 (`pipeline/MOTION-DIRECTION.md` section 2). Tool screens are capped at 1 whatever the answer. Ambition 3 raises Motion to at least 2 |
 | C3 | Play 0 / 1 / 2 / 3. Every interaction keeps a non-pointer path |
 | C4 | Character presence 0 / 1 / 2. Level 3 (protagonist) only if the story needs one and the owner says so. Not sure: 0 |
@@ -96,7 +96,7 @@ Pre-filled from repo or message (not asked): <list>
 ## Derived dials
 Mode: <>   Ambition: <1-3>   Theme: <>   Density: <1-5>
 Motion: <0-3>   Ease family: <soft/snap/punch>   Play: <0-3>   Character: <0-3 or n/a>
-Voice: <mine-full/mine-light/general+favourites/general>   Favourites lent: <which, or none>
+Brand: <none/low/medium/high> (source: <flag/project/default/asked>)   Favourites lent or signature chosen: <which, or none>
 Proof rule: <yes/no>   Primary action: <>   Depth: decided in CONCEPT.md
 
 ## Feel sentence
