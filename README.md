@@ -224,6 +224,19 @@ maverloom models reset
 
 Research is sized by the project's ambition and ends with a written bar: what the best current work of this kind does, and what the ordinary version looks like. It lists candidates from award winners (Awwwards, FWA, CSS Design Awards), open-source sites on GitHub that have a live page, concept shots (Dribbble, Behance) and design systems of real products (Refero Styles); opens and captures the strongest in a real browser; and writes a teardown of the best few. Every direction has to say how it clears that bar, and a build is set beside a bar reference before it is called strong. What was studied is kept on a shelf in `~/.maverloom/shelf/`, so the next project starts with that exposure.
 
+## Small animations, found for you
+
+For micro-interactions (a tick when something saves, a like, a toggle, a loader) it searches [LottieFiles](https://lottiefiles.com) first, then other open sources, and builds the animation itself in CSS or SVG when nothing found fits the design.
+
+```
+maverloom lottie search "success check"
+maverloom lottie get <url or id> --out assets/third-party/lottiefiles --name success-tick
+maverloom lottie inspect success-tick.json          # size, palette, and anything unsafe or heavy
+maverloom lottie recolor success-tick.json --mono "#b6442f"
+```
+
+Every file is checked before use (no external references, no heavy embedded images, under 80 kB), recoloured to the project's colours, saved with its licence and source beside it, and played by a small vendored player. It plays once on its trigger, rests on its last frame under reduced motion, and leaves a static fallback if the player fails. Searches send only the generic words you see above.
+
 ## Connectors without the cost
 
 A connector (MCP server) registered for all of Claude Code takes up room in every session. Maverloom attaches one to its research worker only, so it is connected while that worker runs and absent everywhere else:

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3
+
+- **Animations for micro-interactions, LottieFiles first.** `scripts/lottie-find.mjs` (`maverloom lottie ...`) searches LottieFiles' public library, downloads a file into its own folder with its source record and the Lottie Simple License text, inspects it (size, duration, palette, expressions, embedded images, external references) and recolours it to the project's tokens. `runtime/motion/maverloom-lottie.js` plays it by attribute: once on its trigger, resting under reduced motion, with a static fallback. `maverloom vendor` now also fetches the light Lottie player. The assets step says when to use a found animation, when to look elsewhere, and when to build it in CSS or SVG instead.
+- **Fixed:** running any command through `npx` after installing could repoint the saved skill home at a temporary npm cache folder. A temporary copy no longer replaces a home that exists.
+- CI: the image guard allows the README's four generated images and nothing else.
+
+Tested: live search, download, inspection and recolouring against LottieFiles; the player and helper in a real browser (trigger, state forward and back, lazy loading, reduced motion, missing player, missing file). Not tested: a Lottie animation inside a design made by the pipeline.
+
+
 ## 0.3.2
 
 - **On npm.** `npx maverloom install`, or `npm install -g maverloom`. Compiled Python and the dev scripts are left out of the package.
