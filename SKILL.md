@@ -14,7 +14,7 @@ You are the conductor. You decide what happens when, keep the score (`STATE.md`)
 |---|---|---|
 | **Skill home** | the folder this file is in (`${CLAUDE_SKILL_DIR}`; also `home` in `~/.maverloom/config.json`) | `pipeline/`, `craft/`, `scripts/`, `templates/`, `runtime/`, `agents/`. Read-only: never write project or profile data here |
 | **Profiles** | `~/.maverloom/profiles/<name>/` | what was learned about one owner or brand. Active one: `activeProfile` in `~/.maverloom/config.json`. Written `<profile>/` below |
-| **Project dossier** | `<project>/.maverloom/` | `STATE.md`, `DIRECTION.md`, `RESEARCH.md`, `CONCEPT.md`, `DIRECTIONS.md`, `GATE.md`, `mockups/`, `screenshots/`, `MOTION-SCORE.md` |
+| **Project dossier** | `<project>/.maverloom/` | `STATE.md`, `FACTS.md`, `DIRECTION.md`, `RESEARCH.md`, `CONCEPT.md`, `DIRECTIONS.md`, `GATE.md`, `mockups/`, `screenshots/`, `MOTION-SCORE.md` |
 | **Fetched code** | `~/.maverloom/vendor/` (GSAP, Lenis) | fetched by `maverloom vendor`; never committed anywhere |
 
 Paths such as `pipeline/INTAKE.md` and `scripts/qa-browser.mjs` are relative to the skill home; run scripts by absolute path from the project. If `~/.maverloom/config.json` is missing, run `node <skill home>/bin/maverloom.mjs doctor` and follow what it says.
@@ -34,18 +34,18 @@ Flags in the request are answers, not hints. Read them before anything else and 
 **Brand, in one line each** (the full contract, part by part, is `pipeline/BRAND-DIAL.md`; follow it to the letter):
 
 - **none:** the profile is not read and not written. The design owes it nothing.
-- **low:** a new identity for the project. Reads only the profile's refuse list and lends exactly two of its "favourites that travel", restated in the project's language. None of its look.
+- **low:** a new identity for the project. Reads only the profile's refuse list and its principles, and fits to the job as many of them as the brief can use, each with a named job and restated in the project's language. None of its look.
 - **medium:** a sibling of the owner's brand. The profile's tokens, type and ease; exactly one signature move per page; the project's own subject matter. No character unless asked.
 - **high:** the owner's brand, extended. The whole profile, including its character and motion set-pieces; every design carries one move the familiarity ledger has not recorded.
 
-Order of precedence: the flag, then `brand:` in the project's `STATE.md`, then `defaultBrand` in `~/.maverloom/config.json`, then ask once at intake (C1). **Never infer the level from wording** such as "my style" or "for a client". No profile: `none`, not asked.
+Order of precedence: the flag, then `brand:` in the project's `STATE.md`, then `defaultBrand` in `~/.maverloom/config.json`, then ask once at intake (C1): one question, four options, the recommended level first with its reason, each option described for this project. **Never infer the level from wording** such as "my style" or "for a client". No profile: `none`, not asked.
 
 **Training:** "train on this folder", new references, or a new brand: `pipeline/TASTE-TRAINING.md`.
 
 ## Every session starts here
 
 1. If `.maverloom/STATE.md` exists, read it and resume from `phase`. Read it again after any context summary. Never re-ask what it answers, never re-propose what it rejects.
-2. If not, create it from `templates/project/STATE.md` and start at step 1.
+2. If not, create it from `templates/project/STATE.md` and start at step 1: read what the project already says into `.maverloom/FACTS.md`, then interview the owner about the gaps and conflicts in it before any other question.
 3. An already approved project or a small change: skip to step 7 and still do 8 and 9.
 
 ## The pipeline
@@ -54,7 +54,7 @@ Each step has one document. Read it when you reach the step, not before.
 
 | # | Step | Read | Produces (in `.maverloom/`) | Ends when |
 |---|---|---|---|---|
-| 1 | **Ask** the direction questions | `pipeline/INTAKE.md` | `DIRECTION.md` (answers, Brand level, dials) | the owner's go on the feel sentence |
+| 1 | **Read the project, interview, ask** the direction questions | `pipeline/INTAKE.md` | `FACTS.md`, `DIRECTION.md` (answers, Brand level, dials) | the owner's go on the feel sentence |
 | 2 | **References** from the owner, optional | `pipeline/RESEARCH.md` R0 | rows `U-n` on the board | they send some, or say none |
 | 3 | **Research** inspiration on the web | `pipeline/RESEARCH.md` | `RESEARCH.md`, `research/` shots, principle cards, technique shortlist | board written; five-line report sent; no wait |
 | 4 | **Concept** before aesthetics | `pipeline/CREATIVE-ENGINE.md` | `CONCEPT.md`, five briefs in `DIRECTIONS.md` | briefs pass the originality tests |
