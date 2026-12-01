@@ -265,7 +265,7 @@ if (flag('url')) {
 } else if (flag('dir')) {
   const t = resolve(flag('dir'));
   root = statSync(t).isDirectory() ? t : dirname(t);
-  for (const f of statSync(t).isDirectory() ? walk(t) : [t]) pages.push({ file: f, name: basename(f, '.html') === 'index' ? basename(dirname(f)) : basename(f, '.html'), out, mockup: true });
+  for (const f of statSync(t).isDirectory() ? walk(t) : [t]) pages.push({ file: f, name: basename(f, '.html') === 'index' ? basename(dirname(f)) : basename(dirname(f)) + '__' + basename(f, '.html'), out, mockup: true });
 }
 if (!pages.length) { console.error('no pages found'); process.exit(2); }
 const browser = await launch();
