@@ -1,0 +1,91 @@
+{
+  "file": "REFINE-DIRECTION.md",
+  "title": "Refine direction: bolder, quieter, distill, delight",
+  "useAt": "step 6 (feedback loop), step 7 (final build)",
+  "siblings": "Siblings: `CRITIQUE.md` finds the problem; these passes change intensity once the direction is approved.",
+  "sections": [
+    {
+      "title": "Bolder",
+      "when": "a surface reads flat or safe",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/bolder.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^An open direction round owns the word first"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quieter",
+      "when": "a surface is too loud or overstimulating",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/quieter.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Distill",
+      "when": "a surface carries too much and needs stripping to its essence",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/distill.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Delight",
+      "when": "adding one earned moment of personality",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/delight.md",
+          "whole": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "Inspect the target, DESIGN\\.md, product voice",
+              "Inspect the target, the design documentation, product voice"
+            ]
+          ],
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "file": "INTERFACE-DETAILS.md",
+  "title": "Interface details",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `SURFACES-AND-MATERIALS.md` covers physical surfaces and translucent materials; `PRODUCT-UI-AND-MODES.md` covers component states on product UI; `LAYOUT-AND-SPACING.md` covers spacing.",
+  "sections": [
+    {
+      "title": "UI polish rules",
+      "when": "radius, optical alignment, shadows vs borders, image outlines, hover gating, scroll containment, icons",
+      "parts": [
+        {
+          "skill": "better-ui",
+          "source": "jakub-krehel",
+          "from": "Exact values, optional polish",
+          "to": "Reporting",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])surfaces\\.md",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "(?<![\\w/-])icons\\.md",
+              "INTERFACE-DETAILS.md"
+            ],
+            [
+              "(?<![\\w/-])reporting\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Surface recipes",
+      "when": "code for concentric radius, optical alignment, the shadow ring and image outlines",
+      "parts": [
+        {
+          "skill": "better-ui",
+          "source": "jakub-krehel",
+          "path": "surfaces.md",
+          "from": "Surfaces"
+        }
+      ]
+    },
+    {
+      "title": "Icon recipes",
+      "when": "stroke weight, sizing, state colours, outline vs fill, RTL mirroring",
+      "parts": [
+        {
+          "skill": "better-ui",
+          "source": "jakub-krehel",
+          "path": "icons.md",
+          "from": "Icons",
+          "replace": [
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

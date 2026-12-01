@@ -1,0 +1,78 @@
+{
+  "file": "VARIANTS.md",
+  "title": "Variants",
+  "useAt": "step 6 (feedback loop), step 7 (final build) when one piece of UI needs alternatives",
+  "siblings": "Sibling: `DESIGN-DIRECTIONS.md` covers whole-page directions.",
+  "sections": [
+    {
+      "title": "Building variants of one piece",
+      "when": "three versions of a component that differ on one named axis, behind a picker",
+      "parts": [
+        {
+          "skill": "variant",
+          "source": "jakub-krehel",
+          "from": "Variants",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])picker\\.md",
+              "the picker spec below"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`interface-review` and `better-interface`",
+              "`INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`better-interface`",
+              "the interface review in `INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`interface-review`",
+              "the change review in `CHANGE-REVIEW.md`"
+            ],
+            [
+              "`break`",
+              "`BREAK-AND-EDGE-CASES.md`"
+            ],
+            [
+              " and working through a component's states is `state-machine`",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: present trade-offs, never a ranking or a pick; the owner chooses."
+    },
+    {
+      "title": "The picker",
+      "when": "the exact structure, behaviour and styling of the variant picker",
+      "parts": [
+        {
+          "skill": "variant",
+          "source": "jakub-krehel",
+          "path": "picker.md",
+          "from": "The picker"
+        }
+      ]
+    }
+  ]
+}

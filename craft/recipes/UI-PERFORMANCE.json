@@ -1,0 +1,26 @@
+{
+  "file": "UI-PERFORMANCE.md",
+  "title": "UI performance",
+  "useAt": "step 7 (final build), step 9 (verify)",
+  "siblings": "Sibling: `MOTION-PERFORMANCE.md` covers the frame budget for animation.",
+  "sections": [
+    {
+      "title": "Diagnosing and fixing UI performance",
+      "when": "loading, rendering, network and Core Web Vitals work",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/optimize.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}

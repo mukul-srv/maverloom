@@ -1,0 +1,26 @@
+{
+  "file": "ONBOARDING-AND-EMPTY-STATES.md",
+  "title": "Onboarding and empty states",
+  "useAt": "step 7 (final build: all states)",
+  "siblings": "Sibling: `UX-WRITING.md` covers the copy for empty, loading and error states.",
+  "sections": [
+    {
+      "title": "Onboarding and empty states",
+      "when": "designing first-run flows, feature discovery, tours and empty states",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/onboard.md",
+          "whole": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}

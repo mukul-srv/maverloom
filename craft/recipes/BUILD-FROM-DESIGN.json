@@ -1,0 +1,81 @@
+{
+  "file": "BUILD-FROM-DESIGN.md",
+  "title": "Build from a design",
+  "useAt": "step 7 (final build) when a Figma file or design image is the source",
+  "siblings": "Sibling: `REDESIGN-PROTOCOL.md` covers changing an existing interface.",
+  "sections": [
+    {
+      "title": "Building UI that matches a design",
+      "when": "turning a Figma frame or screenshot into code with the project's tokens and components",
+      "parts": [
+        {
+          "skill": "build-design",
+          "source": "jakub-krehel",
+          "from": "Build design",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])figma\\.md",
+              "Reading a Figma file, below"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ],
+            [
+              "`interface-review`",
+              "the change review in `CHANGE-REVIEW.md`"
+            ],
+            [
+              "`variant`",
+              "`VARIANTS.md`"
+            ],
+            [
+              "`break`",
+              "`BREAK-AND-EDGE-CASES.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reading a Figma file",
+      "when": "getting exact values out of Figma through its MCP server",
+      "parts": [
+        {
+          "skill": "build-design",
+          "source": "jakub-krehel",
+          "path": "figma.md",
+          "from": "Reading a Figma file"
+        }
+      ]
+    }
+  ]
+}

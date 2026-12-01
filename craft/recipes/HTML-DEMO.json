@@ -1,0 +1,88 @@
+{
+  "file": "HTML-DEMO.md",
+  "title": "HTML demo windows",
+  "useAt": "step 7 (final build) and step 8 (motion, M2 and up) when a page shows an app working",
+  "siblings": "Siblings: `MOTION-CRAFT.md` holds easing and duration rules.",
+  "sections": [
+    {
+      "title": "The mechanism, workflow and rules",
+      "when": "drawing an app live in HTML as a pure function of one clock",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "The mechanism",
+          "to": "Many windows at once",
+          "keepHeading": true,
+          "replace": [
+            [
+              "`references/contract\\.md`",
+              "The step contract below"
+            ],
+            [
+              "`references/film\\.md`",
+              "the film variant below"
+            ],
+            [
+              "(?<![\\w/-])references/contract\\.md",
+              "the step contract below"
+            ],
+            [
+              "(?<![\\w/-])references/film\\.md",
+              "the film variant below"
+            ]
+          ]
+        },
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "replace": [
+            [
+              "`references/contract\\.md`",
+              "The step contract below"
+            ],
+            [
+              "`references/film\\.md`",
+              "the film variant below"
+            ],
+            [
+              "(?<![\\w/-])references/contract\\.md",
+              "the step contract below"
+            ],
+            [
+              "(?<![\\w/-])references/film\\.md",
+              "the film variant below"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source's engine files (`scripts/StepWindow.jsx`, `scripts/step-window.js`, `scripts/shoot.mjs`) are not bundled; build the window, clock and helpers from the step contract below. With reduced motion or without JavaScript the window shows a complete end frame."
+    },
+    {
+      "title": "The step contract",
+      "when": "the step shape, window, clock, helpers and pointer aiming",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "path": "references/contract.md",
+          "from": "The step contract"
+        }
+      ]
+    },
+    {
+      "title": "The film variant",
+      "when": "a hero window that runs whole workflows with a camera",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "path": "references/film.md",
+          "from": "The film variant: a hero window that runs whole workflows"
+        }
+      ]
+    }
+  ]
+}
