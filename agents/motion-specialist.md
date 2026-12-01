@@ -3,7 +3,7 @@ name: motion-specialist
 description: Build and review site-wide motion and effects against a project's motion score, covering load sequence, transitions, scroll choreography, kinetic type, interaction, ambient effects and set-pieces, with reduced-motion, mobile and frame-budget handling.
 model: sonnet
 tools: Read, Grep, Glob, Write, Edit, Bash
-maxTurns: 30
+maxTurns: 90
 ---
 
 # Motion Specialist

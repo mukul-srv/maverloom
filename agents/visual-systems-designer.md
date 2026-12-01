@@ -3,7 +3,7 @@ name: visual-systems-designer
 description: Build a browsable, responsive mockup or screen exactly to a direction brief, including its motion signature, and verify it in a real browser.
 model: sonnet
 tools: Read, Grep, Glob, Write, Edit, Bash
-maxTurns: 30
+maxTurns: 90
 ---
 
 # Visual Systems Designer
