@@ -1,17 +1,20 @@
 // Capture a reference page for study (pipeline/RESEARCH.md R3): one top-of-page shot plus frames down the scroll, tiled into a strip,
 // so scroll-driven motion can be read as a sequence. Study material only: output stays in the project's research/ folder and never ships.
-// usage: node scripts/ref-shot.mjs <url> [--out dir=.maverloom/research] [--name R-01] [--frames 8] [--mobile]
+// Also takes a local .html file: the same strip of your own build, for the motion critique (pipeline/MOTION-DIRECTION.md section 7).
+// usage: node scripts/ref-shot.mjs <url | file.html> [--out dir=.maverloom/research] [--name R-01] [--frames 8] [--mobile]
 // Needs Playwright (scripts/lib/browser.mjs). One ordinary page load; no crawling.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { launch } from './lib/browser.mjs';
 
 const argv = process.argv.slice(2);
 const flag = (n, d = null) => { const i = argv.indexOf('--' + n); return i < 0 ? d : argv[i + 1]; };
-const url = argv.find(a => /^https?:\/\//.test(a));
-if (!url) { console.error('usage: node scripts/ref-shot.mjs <url> [--out dir] [--name R-01] [--frames 8] [--mobile]'); process.exit(2); }
+const local = argv.find(a => /\.html?$/i.test(a) && !/^https?:\/\//.test(a) && existsSync(a));
+const url = argv.find(a => /^https?:\/\//.test(a)) || (local && pathToFileURL(resolve(local)).href);
+if (!url) { console.error('usage: node scripts/ref-shot.mjs <url | file.html> [--out dir] [--name R-01] [--frames 8] [--mobile]'); process.exit(2); }
 const out = resolve(flag('out', join('.maverloom', 'research'))); mkdirSync(out, { recursive: true });
-const name = flag('name', new URL(url).hostname.replace(/\W+/g, '-'));
+const name = flag('name', local ? basename(local).replace(/\.html?$/i, '') : new URL(url).hostname.replace(/\W+/g, '-'));
 const frames = Math.max(2, Math.min(16, +flag('frames', 8)));
 const mobile = argv.includes('--mobile');
 const [w, h] = mobile ? [390, 844] : [1440, 900];
