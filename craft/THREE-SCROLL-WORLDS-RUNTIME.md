@@ -255,6 +255,8 @@ const CAM = [
 
 Create two Catmull–Rom curves: one through positions and one through targets. Interpolate FOV per segment. On a tall viewport, step backward along the view direction and open FOV slightly; do not simply crop the wide composition.
 
+> In Maverloom: these waypoints belong to the example scene; a project composes its own endpoints.
+
 *Source: build-threejs-scroll-worlds (MengTo/Skills)*
 
 ## Worked example: Foreground ownership
@@ -312,5 +314,7 @@ The right chapter rail, nav highlight, and section ownership read `activeChapter
 5. Resize while between chapters at 1440×900, 768×1024, and 390×844.
 6. Enable reduced motion and force the WebGL fallback.
 7. Inspect failed requests, console errors, DPR, hidden-tab pause, and teardown.
+
+> In Maverloom: the "approved Kage reference" is the source's own demo; compare the first live frame with the project's approved mockup frame. The full checklist is THREE-SCROLL-WORLDS-QA.md.
 
 *Source: build-threejs-scroll-worlds (MengTo/Skills)*

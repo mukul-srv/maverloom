@@ -325,6 +325,6 @@ Let depth and elevation control the light in the valley. Keep the near branch sh
 
 Measure frame intervals through chapter boundaries, with an entrance directly at the footer as well as from the top. Share geometry and decoded textures. Stop hidden views and support a deliberately composed still pose for reduced motion.
 
-> In Maverloom: the woodland subject is an example; the technique is one seeded world, one renderer, and one authored pose per chapter.
+> In Maverloom: the woodland subject is an example, and "pricing" is a section of the source's demo page; the technique is one seeded world, one renderer, and one authored pose per chapter.
 
 *Source: woodland-chapter-cameras (MengTo/Skills)*

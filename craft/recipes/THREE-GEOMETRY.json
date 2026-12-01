@@ -48,7 +48,7 @@
           "replace": [
             [
               "see the WebGPU and TSL section",
-              "see THREE-WEBGPU-TSL.md"
+              "see Geometry under WebGPU in THREE-WEBGPU-TSL.md"
             ]
           ]
         }
@@ -100,7 +100,7 @@
     },
     {
       "title": "Common Mistakes",
-      "when": "renamed or removed geometry APIs",
+      "when": "renamed or removed geometry APIs, and mistakes with instancing, BatchedMesh, morph targets, thick lines, points under WebGPU and disposal",
       "parts": [
         {
           "skill": "threejs-geometry",

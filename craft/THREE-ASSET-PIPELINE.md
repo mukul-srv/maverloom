@@ -59,6 +59,8 @@ function animate() {
 renderer.setAnimationLoop(animate);
 ```
 
+> In Maverloom: `npx @gltf-transform/cli` fetches the tool from npm on first use and rewrites model files, so ask the owner before the first run and always write to a new output file, as these commands do. The Draco decoder is served from the locally vendored three.js copy.
+
 *Source: threejs-asset-pipeline (CloudAI-X/threejs-skills)*
 
 ## Inspect and Validate
@@ -71,7 +73,7 @@ npx @gltf-transform/cli inspect model.opt.glb --format csv
 npx @gltf-transform/cli validate model.glb --ignore ACCESSOR_WEIGHTS_NON_NORMALIZED
 ```
 
-`extensionsRequired` is the runtime contract: `KHR_draco_mesh_compression`, `EXT_meshopt_compression` and `KHR_texture_basisu` each map to a piece of loader wiring below, while `KHR_mesh_quantization`, `EXT_mesh_gpu_instancing`, `EXT_texture_webp` and `EXT_texture_avif` need nothing at runtime. `validate` runs the official glTF validator and reports errors, warnings and hints; it exits nonzero when errors are found, so it works as a CI gate. The commands in this skill that write a file log the input and output sizes when they finish; `inspect` the output to see which table the savings came from.
+`extensionsRequired` is the runtime contract: `KHR_draco_mesh_compression`, `EXT_meshopt_compression` and `KHR_texture_basisu` each map to a piece of loader wiring below, while `KHR_mesh_quantization`, `EXT_mesh_gpu_instancing`, `EXT_texture_webp` and `EXT_texture_avif` need nothing at runtime. `validate` runs the official glTF validator and reports errors, warnings and hints; it exits nonzero when errors are found, so it works as a CI gate. The commands in this document that write a file log the input and output sizes when they finish; `inspect` the output to see which table the savings came from.
 
 *Source: threejs-asset-pipeline (CloudAI-X/threejs-skills)*
 
@@ -97,7 +99,7 @@ Main flags (booleans take an explicit value, like `--simplify false`):
 - `--weld <bool>` — merge duplicate vertices; `draco` welds by itself even with `--weld false`, while `simplify` welds only unindexed primitives, so keep `--weld true` when simplifying.
 - `--prune <bool>`, `--resample <bool>`, `--palette <bool>`, `--sparse <bool>`, `--meshopt-level medium|high`.
 
-With `--texture-compress ktx2`, `optimize` picks bitstreams itself: UASTC for the normal, occlusion and metallic-roughness slots, ETC1S for everything else. For alternatives outside this skill's lane, gltfpack covers similar ground; gltf-transform is enough here.
+With `--texture-compress ktx2`, `optimize` picks bitstreams itself: UASTC for the normal, occlusion and metallic-roughness slots, ETC1S for everything else. For alternatives outside this document's lane, gltfpack covers similar ground; gltf-transform is enough here.
 
 *Source: threejs-asset-pipeline (CloudAI-X/threejs-skills)*
 
@@ -183,6 +185,8 @@ scene.add(gltf.scene);
 ```
 
 What each missing piece throws: a Draco file without a DRACOLoader ("No DRACOLoader instance provided"), a meshopt file without a decoder ("setMeshoptDecoder must be called before loading compressed files"), a KTX2 file without a KTX2Loader ("setKTX2Loader must be called before loading KTX2 textures"), and a KTX2Loader that never ran `detectSupport` ("Missing initialization with `.detectSupport( renderer )`"). WebP and AVIF textures, quantized attributes and EXT_mesh_gpu_instancing need none of this.
+
+> In Maverloom: three.js is vendored locally, which is the self-hosting case: if the decoders do not resolve from the vendored copy, set `setDecoderPath` and `setTranscoderPath` to the local files of the same three.js release. No remote path.
 
 *Source: threejs-asset-pipeline (CloudAI-X/threejs-skills)*
 

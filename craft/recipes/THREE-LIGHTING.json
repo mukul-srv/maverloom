@@ -37,7 +37,7 @@
           "replace": [
             [
               "\\(see WebGPU and TSL\\)",
-              "(see THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md)"
+              "(see Lighting under WebGPU in THREE-WEBGPU-SCENE.md)"
             ]
           ]
         }
@@ -65,7 +65,7 @@
           "replace": [
             [
               "\\(see WebGPU and TSL\\)",
-              "(see THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md)"
+              "(see Lighting under WebGPU in THREE-WEBGPU-SCENE.md)"
             ]
           ]
         }
@@ -137,7 +137,7 @@
           "replace": [
             [
               "\\(see WebGPU and TSL\\)",
-              "(see THREE-WEBGPU-TSL.md and THREE-WEBGPU-SCENE.md)"
+              "(see Lighting under WebGPU in THREE-WEBGPU-SCENE.md)"
             ]
           ]
         }

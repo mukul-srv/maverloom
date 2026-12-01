@@ -44,16 +44,7 @@
           "source": "meng-to",
           "path": "references/scroll-conductor.js",
           "whole": true,
-          "replace": [
-            [
-              "^/\\* Portable native-scroll conductor",
-              "```js\n/* Portable native-scroll conductor"
-            ],
-            [
-              "^\\}\\);$",
-              "});\n```"
-            ]
-          ]
+          "fence": "js"
         }
       ]
     }

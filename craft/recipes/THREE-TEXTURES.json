@@ -50,7 +50,7 @@
     },
     {
       "title": "Texture Types",
-      "when": "image, data, canvas, video textures",
+      "when": "image, data, canvas, video, WebCodecs frame and HTML element textures",
       "parts": [
         {
           "skill": "threejs-textures",
@@ -68,7 +68,8 @@
           "source": "threejs-skills",
           "from": "Compressed Textures (KTX2)"
         }
-      ]
+      ],
+      "note": "three.js is vendored locally, which is the self-hosting case: if the transcoder does not resolve from the vendored copy, point `setTranscoderPath` at the local Basis transcoder files of the same three.js release. No remote path."
     },
     {
       "title": "Render Targets",
@@ -134,7 +135,8 @@
           "source": "threejs-skills",
           "from": "Common Mistakes"
         }
-      ]
+      ],
+      "note": "a `setTranscoderPath` that points at the vendored local copy of the same three.js release is the self-hosting case the `setTranscoderPath` entry allows, not the mistake."
     }
   ]
 }

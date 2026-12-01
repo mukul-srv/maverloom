@@ -107,6 +107,8 @@ The orbit math is negligible. The expensive work is the scene already being redr
 - Hide/show and scroll away/back; confirm no jump and only one frame loop.
 - Confirm a clean console at both sizes.
 
+> In Maverloom: "the source" is the scene these values were measured in, and `?reduced=1` is its demo switch; compare against the project's approved mockup and test reduced motion with the system setting.
+
 *Source: add-mouse-driven-orbit (MengTo/Skills)*
 
 ## Hover lean and click to inspect
@@ -169,7 +171,7 @@ Dark room `#0a0806`, `FogExp2 0.42` (materials that must not go murky set `fog:f
 
 Load at 1440x900 and 390x844; hover at three pointer positions (lean left, right, none); press and release on the piece (opens), press-drag-release across it (does not open); drag, wheel, pinch in the hand; click-away, Esc and Close each return the piece to the exact bench pose, including when cancelled 150 ms into the lift; Tab reaches the button, Enter opens, focus lands on Close and returns; reduced motion shows the rest pose and an instant lift; console is clean.
 
-> In Maverloom: the room colours and accent under "Room" are an example; the look comes from the project's concept.
+> In Maverloom: the bench, the timber joint, the caption strings and the room colours and accent under "Room" belong to the source's demo; the look comes from the project's concept.
 
 *Source: 3d-orbit-inspect-demo (MengTo/Skills)*
 
@@ -246,5 +248,7 @@ Keep one render loop, reuse scratch objects, and avoid layout reads or large all
 - Interrupt a transition with another destination, Escape, a resize, or a hidden-tab interval; confirm one active camera owner and no stuck scroll lock.
 - Test keyboard navigation, touch scrolling, pointer cancellation, reduced motion, and failed asset loading.
 - Check desktop and portrait layouts, shader/console errors, opening load, destination loading, and interaction frame time.
+
+> In Maverloom: "Seijaku" is the source's demo, a guided tour of a house.
 
 *Source: 3d-virtual-tour (MengTo/Skills)*

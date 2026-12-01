@@ -139,7 +139,8 @@
           "from": "Camera table",
           "path": "references/kage-anatomy.md"
         }
-      ]
+      ],
+      "note": "these waypoints belong to the example scene; a project composes its own endpoints."
     },
     {
       "title": "Worked example: Foreground ownership",
@@ -199,7 +200,8 @@
           "from": "Verification sequence",
           "path": "references/kage-anatomy.md"
         }
-      ]
+      ],
+      "note": "the \"approved Kage reference\" is the source's own demo; compare the first live frame with the project's approved mockup frame. The full checklist is THREE-SCROLL-WORLDS-QA.md."
     }
   ]
 }

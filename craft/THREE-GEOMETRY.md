@@ -13,7 +13,7 @@ Use at: step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D
 - [Geometry Utilities](#geometry-utilities): merging, welding, tangents
 - [Transforming Geometry](#transforming-geometry): centering, fitting, pivots
 - [Morph Targets](#morph-targets): adding morph targets to a geometry
-- [Common Mistakes](#common-mistakes): renamed or removed geometry APIs
+- [Common Mistakes](#common-mistakes): renamed or removed geometry APIs, and mistakes with instancing, BatchedMesh, morph targets, thick lines, points under WebGPU and disposal
 
 ## Built-in Geometries
 
@@ -206,7 +206,7 @@ const points = new THREE.Points(geometry, material);
 scene.add(points);
 ```
 
-Under WebGPURenderer the WebGPU backend draws points at one pixel whatever the material size; see THREE-WEBGPU-TSL.md for the instanced Sprite that restores sizes.
+Under WebGPURenderer the WebGPU backend draws points at one pixel whatever the material size; see Geometry under WebGPU in THREE-WEBGPU-TSL.md for the instanced Sprite that restores sizes.
 
 *Source: threejs-geometry (CloudAI-X/threejs-skills)*
 

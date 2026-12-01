@@ -35,18 +35,10 @@
           "source": "meng-to",
           "path": "demo/assets/lens.js",
           "whole": true,
-          "replace": [
-            [
-              "^/\\* Sensor and lens in millimetres",
-              "```js\n/* Sensor and lens in millimetres"
-            ],
-            [
-              "^(if\\(typeof module.*)$",
-              "$1\n```"
-            ]
-          ]
+          "fence": "js"
         }
-      ]
+      ],
+      "note": "\"the creek\", \"Momiji Creek\" and the wagtail are the source's demo scene; its lens values are an example."
     },
     {
       "title": "Scroll dolly zoom with a mild fisheye",
@@ -62,7 +54,7 @@
           ]
         }
       ],
-      "note": "native page scroll is never captured. Use the wheel as the lens control only in a full-viewport scene the owner has approved; otherwise drive the width control from a section's scroll progress or an explicit control. Under reduced motion hold the normal lens."
+      "note": "the rider and bike are the source's demo subject. Native page scroll is never captured: use the wheel as the lens control only in a full-viewport scene the owner has approved; otherwise drive the width control from a section's scroll progress or an explicit control. Under reduced motion hold the normal lens."
     },
     {
       "title": "Render sharply on Retina and HiDPI displays",

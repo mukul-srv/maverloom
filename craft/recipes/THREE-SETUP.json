@@ -18,7 +18,7 @@
     },
     {
       "title": "Scene",
-      "when": "background and fog",
+      "when": "background, fog, and which materials scene.environment lights",
       "parts": [
         {
           "skill": "threejs-fundamentals",
@@ -90,7 +90,7 @@
     },
     {
       "title": "Common Mistakes",
-      "when": "an old snippet warns or fails",
+      "when": "an old snippet warns or fails: Clock, PCFSoftShadowMap, outputEncoding, legacy light switches, script-tag builds, ArrayCamera viewports, dispose",
       "parts": [
         {
           "skill": "threejs-fundamentals",

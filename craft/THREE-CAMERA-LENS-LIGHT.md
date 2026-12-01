@@ -50,6 +50,8 @@ function signedBlurRadius(depth, focus, mm, fStop, sensorHeight, pixelsHigh) {
 if(typeof module!=='undefined')module.exports={verticalFieldOfView,eyePlaneDepth,signedBlurRadius};
 ```
 
+> In Maverloom: "the creek", "Momiji Creek" and the wagtail are the source's demo scene; its lens values are an example.
+
 *Source: control-camera-lenses (MengTo/Skills)*
 
 ## Scroll dolly zoom with a mild fisheye
@@ -64,7 +66,7 @@ if(typeof module!=='undefined')module.exports={verticalFieldOfView,eyePlaneDepth
 
 Measure the chest-to-seat distance in pixels at normal and wide settings. A few percent of change gives a convincing dolly zoom. The ground beside the bike should expand, straight features at the edges should bend, and scrolling back should recover the first frame.
 
-> In Maverloom: native page scroll is never captured. Use the wheel as the lens control only in a full-viewport scene the owner has approved; otherwise drive the width control from a section's scroll progress or an explicit control. Under reduced motion hold the normal lens.
+> In Maverloom: the rider and bike are the source's demo subject. Native page scroll is never captured: use the wheel as the lens control only in a full-viewport scene the owner has approved; otherwise drive the width control from a section's scroll progress or an explicit control. Under reduced motion hold the normal lens.
 
 *Source: scroll-fisheye-dolly-zoom (MengTo/Skills)*
 

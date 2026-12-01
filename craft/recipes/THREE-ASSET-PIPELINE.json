@@ -13,7 +13,8 @@
           "source": "threejs-skills",
           "from": "Quick Start"
         }
-      ]
+      ],
+      "note": "`npx @gltf-transform/cli` fetches the tool from npm on first use and rewrites model files, so ask the owner before the first run and always write to a new output file, as these commands do. The Draco decoder is served from the locally vendored three.js copy."
     },
     {
       "title": "Inspect and Validate",
@@ -22,7 +23,13 @@
         {
           "skill": "threejs-asset-pipeline",
           "source": "threejs-skills",
-          "from": "Inspect and Validate"
+          "from": "Inspect and Validate",
+          "replace": [
+            [
+              "The commands in this skill that",
+              "The commands in this document that"
+            ]
+          ]
         }
       ]
     },
@@ -33,7 +40,13 @@
         {
           "skill": "threejs-asset-pipeline",
           "source": "threejs-skills",
-          "from": "The optimize Command"
+          "from": "The optimize Command",
+          "replace": [
+            [
+              "outside this skill's lane",
+              "outside this document's lane"
+            ]
+          ]
         }
       ]
     },
@@ -79,7 +92,8 @@
           "source": "threejs-skills",
           "from": "Loader Setup for Each Output"
         }
-      ]
+      ],
+      "note": "three.js is vendored locally, which is the self-hosting case: if the decoders do not resolve from the vendored copy, set `setDecoderPath` and `setTranscoderPath` to the local files of the same three.js release. No remote path."
     },
     {
       "title": "Scripted Pipelines",

@@ -42,7 +42,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "models and textures are served from the project itself; the `cdn.example.com` rewrite only shows how `setURLModifier` works and is not a route to use."
     },
     {
       "title": "Cloning and Disposal",

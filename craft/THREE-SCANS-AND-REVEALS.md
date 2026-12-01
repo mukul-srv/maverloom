@@ -57,7 +57,7 @@ Orbit sideways during a paused pulse. The edge and surface bands should meet at 
 
 [Three.js edge extraction](https://threejs.org/docs/pages/EdgesGeometry.html).
 
-> In Maverloom: the cyan colour is an example. Replay is a real button; reduced motion gets the scrubbed still or the resting scene.
+> In Maverloom: "Shinonome Harbour" is the source's demo scene and the cyan colour is an example. Replay is a real button; reduced motion gets the scrubbed still or the resting scene.
 
 *Source: 3d-survey-scan (MengTo/Skills)*
 
@@ -157,6 +157,8 @@ The temporary second representation and its line coverage are the real cost. Top
 - Hide/show the tab and leave/re-enter the viewport; confirm no time jump.
 - Confirm a clean console and disposed cage resources after completion.
 
+> In Maverloom: "the source" is the scene these values were measured in, and `?reduced=1` is its demo switch; compare against the project's approved mockup and test reduced motion with the system setting.
+
 *Source: build-wireframe-scan-reveal (MengTo/Skills)*
 
 ## Construction sequence
@@ -195,5 +197,7 @@ Prepare edge buffers, arrival attributes and shader variants before replay. Trac
 Scrub a long truss from wire-only through contact and final fill. Its corners should stay aligned. Inspect the ground for shadows from absent pieces. Compare phase one against the ordinary scene at the same camera. Cancel halfway and replay twice. Check for displaced geometry, remaining lines, duplicated animation loops and a first-use frame spike.
 
 [Three.js geometry attributes and draw ranges](https://threejs.org/docs/pages/BufferGeometry.html).
+
+> In Maverloom: "Shinonome Harbour" and its districts are the source's demo scene; its timings are an example.
 
 *Source: 3d-construction-sequence (MengTo/Skills)*

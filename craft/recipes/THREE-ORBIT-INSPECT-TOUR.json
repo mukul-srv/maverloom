@@ -28,7 +28,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "\"the source\" is the scene these values were measured in, and `?reduced=1` is its demo switch; compare against the project's approved mockup and test reduced motion with the system setting."
     },
     {
       "title": "Hover lean and click to inspect",
@@ -53,7 +54,7 @@
           ]
         }
       ],
-      "note": "the room colours and accent under \"Room\" are an example; the look comes from the project's concept."
+      "note": "the bench, the timber joint, the caption strings and the room colours and accent under \"Room\" belong to the source's demo; the look comes from the project's concept."
     },
     {
       "title": "Virtual tours through a 3D environment",
@@ -65,7 +66,8 @@
           "start": "^Help the viewer understand a place",
           "end": "^## Reference"
         }
-      ]
+      ],
+      "note": "\"Seijaku\" is the source's demo, a guided tour of a house."
     }
   ]
 }

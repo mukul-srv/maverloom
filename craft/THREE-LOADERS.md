@@ -214,6 +214,8 @@ THREE.Cache.clear(); // empty it when you need to force reloads
 
 Keep payloads small — Draco or meshopt for geometry, KTX2 for textures, produced as in THREE-ASSET-PIPELINE.md — and show a placeholder mesh while the real model loads, swapping it in once loading resolves.
 
+> In Maverloom: models and textures are served from the project itself; the `cdn.example.com` rewrite only shows how `setURLModifier` works and is not a route to use.
+
 *Source: threejs-loaders (CloudAI-X/threejs-skills)*
 
 ## Cloning and Disposal

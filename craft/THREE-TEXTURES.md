@@ -9,7 +9,7 @@ Use at: step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D
 - [Color Space](#color-space): which textures are sRGB and which are data
 - [Transform: Wrap, Repeat, Offset, Rotation](#transform-wrap-repeat-offset-rotation): tiling and UV transforms
 - [Filtering, Mipmaps, Anisotropy](#filtering-mipmaps-anisotropy): sharpness, mipmaps, anisotropy
-- [Texture Types](#texture-types): image, data, canvas, video textures
+- [Texture Types](#texture-types): image, data, canvas, video, WebCodecs frame and HTML element textures
 - [Compressed Textures (KTX2)](#compressed-textures-ktx2): GPU-compressed textures at runtime
 - [Render Targets](#render-targets): render to texture, depth textures, MSAA, MRT
 - [UV Channels](#uv-channels): second UV sets for AO and light maps
@@ -200,6 +200,8 @@ const compressedMap = await ktx2Loader.loadAsync("diffuse.ktx2");
 
 Basis Universal KTX2 transcodes to a compressed format the GPU supports: smaller uploads and less memory than PNG or JPEG, which upload uncompressed (where the GPU supports none of the targets, KTX2Loader also falls back to uncompressed RGBA). Compressed textures cannot be flipped or mipmapped at upload: `flipY` stays false, so author the file in the orientation your UVs expect, and mipmaps must be embedded in the file.
 
+> In Maverloom: three.js is vendored locally, which is the self-hosting case: if the transcoder does not resolve from the vendored copy, point `setTranscoderPath` at the local Basis transcoder files of the same three.js release. No remote path.
+
 *Source: threejs-textures (CloudAI-X/threejs-skills)*
 
 ## Render Targets
@@ -357,5 +359,7 @@ Share one texture instance across materials rather than loading per mesh. Non-po
 - `normalMap.colorSpace = THREE.LinearSRGBColorSpace` → `normalMap.colorSpace = THREE.NoColorSpace`: normal, roughness, metalness, ao, alpha and displacement maps hold data, not color, so they keep the default `NoColorSpace`.
 - `const texture = await new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject))` → `const texture = await loader.loadAsync(url)`: `loadAsync` is that promise, built into the `Loader` base class.
 - `cubeCamera.update(renderer, scene)` → `mesh.visible = false; cubeCamera.update(renderer, scene); mesh.visible = true;`: while visible, the reflective mesh is drawn into the cube map that its own `envMap` reads.
+
+> In Maverloom: a `setTranscoderPath` that points at the vendored local copy of the same three.js release is the self-hosting case the `setTranscoderPath` entry allows, not the mistake.
 
 *Source: threejs-textures (CloudAI-X/threejs-skills)*

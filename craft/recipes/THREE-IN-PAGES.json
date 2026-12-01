@@ -18,10 +18,16 @@
           "skill": "webgl-landing-steering",
           "source": "meng-to",
           "from": "7) Common failure patterns and corrections",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "^### 7[)] ",
+              "### 6) "
+            ]
+          ]
         }
       ],
-      "note": "the palette and brand signal come from the project's concept; the owner chooses the lane at the direction gate. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+      "note": "the palette and brand signal come from the project's concept; the owner chooses the lane at the direction gate. The poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame."
     },
     {
       "title": "When three.js is the right tool, pitfalls, questions to ask",
@@ -60,7 +66,7 @@
           ]
         }
       ],
-      "note": "the colours in the recipe are an example. on current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). Under reduced motion or without WebGL the poster still stands in. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+      "note": "the colours in the recipe are an example. On current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). The poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame."
     },
     {
       "title": "Feature-card objects that turn on hover",
@@ -85,7 +91,7 @@
           ]
         }
       ],
-      "note": "every card keeps a still image fallback and its turn control meets the 44px target with visible focus."
+      "note": "\"Saltmere\" and \"the example\" are the source's demo page. Every card keeps a still image fallback and its turn control meets the 44px target with visible focus."
     },
     {
       "title": "Modelled 3D icons for small controls",

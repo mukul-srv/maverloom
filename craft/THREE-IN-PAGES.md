@@ -93,7 +93,7 @@ Pass these gates before adding more visual complexity:
 
 Default to low/medium risk for conversion pages unless user explicitly asks for campaign-grade immersion.
 
-### 7) Common failure patterns and corrections
+### 6) Common failure patterns and corrections
 - Failure: "Looks cool but conversion dropped."
   - Fix: reduce motion amplitude, darken/soften background, raise CTA contrast.
 - Failure: "Mobile stutters."
@@ -103,7 +103,7 @@ Default to low/medium risk for conversion pages unless user explicitly asks for 
 - Failure: "Team cannot maintain shader complexity."
   - Fix: simplify to modular Three.js scene with documented parameters.
 
-> In Maverloom: the palette and brand signal come from the project's concept; the owner chooses the lane at the direction gate. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content.
+> In Maverloom: the palette and brand signal come from the project's concept; the owner chooses the lane at the direction gate. The poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame.
 
 *Source: webgl-landing-steering (MengTo/Skills)*
 
@@ -322,7 +322,7 @@ const cleanupObject = initWebGL3DObject(
 - Resize does not stretch the object.
 - Geometry, material, event listeners, RAF, and renderer are cleaned up.
 
-> In Maverloom: the colours in the recipe are an example. on current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). Under reduced motion or without WebGL the poster still stands in. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content.
+> In Maverloom: the colours in the recipe are an example. On current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). The poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame.
 
 *Source: webgl-3d-object (MengTo/Skills)*
 
@@ -347,7 +347,7 @@ Give each feature a recognizable object. Saltmere pairs a tidal reading with a d
 
 Check three cards of different widths, a stationary hover, and a pointer crossing from one card to the next. Confirm the previous instrument settles, the next responds, the copy stays sharp, and the corners of a turning model stay in frame.
 
-> In Maverloom: every card keeps a still image fallback and its turn control meets the 44px target with visible focus.
+> In Maverloom: "Saltmere" and "the example" are the source's demo page. Every card keeps a still image fallback and its turn control meets the 44px target with visible focus.
 
 *Source: 3d-feature-objects (MengTo/Skills)*
 

@@ -6,13 +6,13 @@ Use at: step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D
 ## Contents
 
 - [Quick Start](#quick-start): starting a scene from nothing: renderer, camera, loop, resize, import map
-- [Scene](#scene): background and fog
+- [Scene](#scene): background, fog, and which materials scene.environment lights
 - [Cameras](#cameras): perspective, orthographic, array and cube cameras
 - [WebGLRenderer](#webglrenderer): renderer options, pixel ratio cap, tone mapping, shadows, clear colour
 - [Objects](#objects): transforms, hierarchy, layers, groups, per-face materials
 - [Coordinate System](#coordinate-system): axis conventions
 - [Cleanup](#cleanup): tearing a scene down and what dispose frees
-- [Common Mistakes](#common-mistakes): an old snippet warns or fails
+- [Common Mistakes](#common-mistakes): an old snippet warns or fails: Clock, PCFSoftShadowMap, outputEncoding, legacy light switches, script-tag builds, ArrayCamera viewports, dispose
 
 ## Quick Start
 

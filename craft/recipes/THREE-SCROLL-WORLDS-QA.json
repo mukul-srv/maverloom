@@ -2,7 +2,7 @@
   "file": "THREE-SCROLL-WORLDS-QA.md",
   "title": "Three.js scroll worlds: visual, interaction and runtime QA",
   "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
-  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers). For three.js API reference start at THREE-SETUP.md. Use after the graybox route works and again before delivery. A build, lint pass, or DOM inspection does not prove a live Three.js journey.",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers). For three.js API reference start at THREE-SETUP.md. Use after the graybox route works and again before the owner's final gate. A build, lint pass, or DOM inspection does not prove a live Three.js journey.",
   "sections": [
     {
       "title": "Evidence matrix",
@@ -137,8 +137,8 @@
       ]
     },
     {
-      "title": "Release evidence",
-      "when": "what to hand over",
+      "title": "Verification evidence",
+      "when": "what to record and show the owner at build verification",
       "parts": [
         {
           "skill": "build-threejs-scroll-worlds",
@@ -146,7 +146,8 @@
           "from": "12. Release evidence",
           "path": "references/quality-and-qa.md"
         }
-      ]
+      ],
+      "note": "this evidence goes into the build verification record shown to the owner; nothing is released, deployed or published by this step."
     }
   ]
 }
