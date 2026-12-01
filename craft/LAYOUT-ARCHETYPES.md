@@ -48,10 +48,10 @@ Use at: step 4 (concept, choosing a skeleton per direction), step 5 (mockups, so
 
 | Treatment | File | Section |
 |---|---|---|
-| Hairline frames, L-shaped corner brackets, diagonal texture | `SURFACE-TREATMENTS.md` | Hairline frames, corner brackets and diagonal texture |
+| Hairline frames, L-shaped corner brackets, diagonal texture | `LAYOUT-FRAMED.md` | Framed grid with guide borders |
 | Glass panels, masked gradient border | `SURFACE-TREATMENTS.md` | Glass panels and masked gradient borders |
 | Gradient border by padding-box and border-box backgrounds, rails, corner squares, node pills, canvas mesh | `LAYOUT-MESH-SHELL.md` | Hero shell with a mesh field |
-| Paper grain | `SURFACE-TREATMENTS.md` | Paper grain and ink |
+| Paper grain | `LAYOUT-EDITORIAL.md` | Illustrated ledger spread |
 | Dither and laser | `SURFACE-TREATMENTS.md` | Dither texture and a thin laser atmosphere |
 | Duotone icons | `SURFACE-TREATMENTS.md` | Duotone icons |
 | Relit painted surface | `SURFACE-TREATMENTS.md` | Pointer-driven relighting of a painted surface |

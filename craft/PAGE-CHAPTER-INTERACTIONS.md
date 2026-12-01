@@ -9,8 +9,6 @@ Use at: step 4 (concept, choosing chapter devices), step 5 (mockup motion signat
 
 ## Chapter interaction briefs
 
-This prompt pack extracts the reusable interaction systems from the supplied `Mara Voss Field Recordist Portfolio Template.html`. The reference uses GSAP 3.13, ScrollTrigger, SplitText, Lenis, CSS sticky positioning, variable-font weight, and a small custom-cursor layer.
-
 Use the interaction logic with original identity, copy, colors, imagery, data, and claims. Derive styling from the target project. Keep semantic document order complete before motion runs.
 
 ### 1. Signal Acquisition Loader Into a Decoded Hero
@@ -166,6 +164,6 @@ Use the interaction logic with original identity, copy, colors, imagery, data, a
 - Kill timelines, tickers, observers, and pointer listeners when components unmount or routes change.
 - Treat every screenshot here as motion evidence, not a style specification. Replace the reference's name, wording, images, numerical claims, and contact details.
 
-> In Maverloom: Example dress, not to be reused as-is: the reference portfolio's name, copy and look. SplitText is free in GSAP 3.13+ and vendored, so the "already licensed" condition does not apply; pins, wipes, sticky stacks and the custom cursor are M3, and hidden start states are set by script inside `prefers-reduced-motion: no-preference`.
+> In Maverloom: Example dress, not to be reused as-is: the reference portfolio's name, copy and look (its screenshots are not carried here). SplitText is free in GSAP 3.13+ and vendored, so the "already licensed" condition does not apply; pins, wipes, sticky stacks and the custom cursor are M3, and hidden start states are set by script inside `prefers-reduced-motion: no-preference`.
 
 *Source: editorial-portfolio-chapters (MengTo/Skills)*

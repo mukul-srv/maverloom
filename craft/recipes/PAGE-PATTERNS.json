@@ -2,7 +2,7 @@
   "file": "PAGE-PATTERNS.md",
   "title": "Page patterns: landing page",
   "useAt": "step 4 (concept, section order), step 5 (mockups), step 7 (final build content and states)",
-  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PATTERNS.md` covers the landing page; `PAGE-PRODUCT.md` product-proof SaaS and operational enterprise pages; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PRODUCT.md` product-proof SaaS and operational enterprise pages; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
   "sections": [
     {
       "title": "Landing page",
@@ -30,7 +30,10 @@
           "skill": "landing-page",
           "source": "meng-to",
           "path": "REFERENCES.md",
-          "whole": true
+          "whole": true,
+          "drop": [
+            "^- Copywriting skill example"
+          ]
         }
       ],
       "note": "The questions under \"Before you design/write\" are asked only where the answer blocks the work; pre-fill the rest from the brief. The \"Design direction\" examples are examples: direction comes from the concept."

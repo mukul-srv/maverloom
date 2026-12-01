@@ -2,45 +2,8 @@
   "file": "SURFACE-TREATMENTS.md",
   "title": "Surface treatments",
   "useAt": "step 5 (mockups), step 7 (final build), step 8 (pointer-driven lighting)",
-  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: the `LAYOUT-*.md` files hold the skeletons these treatments sit on. Rails, corner squares, node pills and a gradient-border shell with a canvas mesh are in `LAYOUT-MESH-SHELL.md`; wireframe objects with connector annotations are in `LAYOUT-TECHNICAL.md` (annotated wireframe object layout).",
+  "siblings": "Every entry is a treatment to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: the `LAYOUT-*.md` files hold the skeletons these treatments sit on, and `LAYOUT-ARCHETYPES.md` indexes both. Hairline frames, L-shaped corner brackets and the diagonal texture are in `LAYOUT-FRAMED.md` (framed grid with guide borders, with the CSS); paper grain and its reading test are in `LAYOUT-EDITORIAL.md` (illustrated ledger spread); rails, corner squares, node pills and a gradient-border shell with a canvas mesh are in `LAYOUT-MESH-SHELL.md`; wireframe objects with connector annotations are in `LAYOUT-TECHNICAL.md` (annotated wireframe object layout).",
   "sections": [
-    {
-      "title": "Hairline frames, corner brackets and diagonal texture",
-      "when": "1px frames, L-shaped brackets from background layers, low-opacity hatch",
-      "parts": [
-        {
-          "skill": "framed-grid-layout",
-          "source": "meng-to",
-          "from": "Base Tokens",
-          "keepHeading": true
-        },
-        {
-          "skill": "framed-grid-layout",
-          "source": "meng-to",
-          "from": "Parent Grid",
-          "keepHeading": true
-        },
-        {
-          "skill": "framed-grid-layout",
-          "source": "meng-to",
-          "from": "Framed Section",
-          "keepHeading": true
-        },
-        {
-          "skill": "framed-grid-layout",
-          "source": "meng-to",
-          "from": "L-Shaped Corner Brackets",
-          "keepHeading": true
-        },
-        {
-          "skill": "framed-grid-layout",
-          "source": "meng-to",
-          "from": "Taste Rules",
-          "keepHeading": true
-        }
-      ],
-      "note": "Example dress, not to be reused as-is: the colour values in Base Tokens. The diagonal texture is the `repeating-linear-gradient` layer in Parent Grid; the grid rules themselves are in `LAYOUT-FRAMED.md`."
-    },
     {
       "title": "Glass panels and masked gradient borders",
       "when": "frosted panel CSS, the pseudo-element border mask, contrast checklist",
@@ -54,25 +17,6 @@
         }
       ],
       "note": "Example dress, not to be reused as-is: every colour value, including the `#cbd5e1` body-text floor. What carries over is AA contrast for body text against the lightest content that can pass behind the glass, and the solid-fill fallback where `backdrop-filter` is unsupported."
-    },
-    {
-      "title": "Paper grain and ink",
-      "when": "grain under content, where to keep paper clean, how to test it",
-      "parts": [
-        {
-          "skill": "neoclassical-ledger-ui",
-          "source": "meng-to",
-          "from": "Establish the paper",
-          "keepHeading": true
-        },
-        {
-          "skill": "neoclassical-ledger-ui",
-          "source": "meng-to",
-          "from": "Check paper and ink",
-          "keepHeading": true
-        }
-      ],
-      "note": "Example dress, not to be reused as-is: the paper and ink colour values. The grain-disabled reading test is the rule to keep."
     },
     {
       "title": "Dither texture and a thin laser atmosphere",
@@ -113,7 +57,7 @@
     },
     {
       "title": "Pointer-driven relighting of a painted surface",
-      "when": "depth, normal and roughness maps under a 2D painting",
+      "when": "depth, normal and roughness map conventions under a 2D painting, the light and compositing values, and the checks",
       "parts": [
         {
           "skill": "relight-painted-surfaces",
@@ -127,11 +71,21 @@
             [
               "\\[([^\\]]*)\\]\\((?!https?:|#)[^)]*\\)",
               "$1"
+            ],
+            [
+              " The demo prompt also gives a different subject for testing reuse.",
+              ""
+            ]
+          ],
+          "dropBetween": [
+            [
+              "^Use existing authored maps",
+              "^For a painting without depth"
             ]
           ]
         }
       ],
-      "note": "The source's modules and its `bake_maps.py` helper are not bundled, so the `createPaintLighting` call shows the intended interface, not an available import; rebuild from the map conventions and values, and see `THREE-MATERIALS.md` and `THREE-TEXTURES.md` for the 3D material skills it names. This is an M3 moment: touch, reduced motion and no-WebGL views keep the plain painting."
+      "note": "Example dress, not to be reused as-is: the armoured hand, steel and cloth of the source's demo (Folvra). The source's three modules, fragment shader and studio light are not bundled, so the `createPaintLighting` call shows the intended interface, not an available import; author or bake the three maps with your own tools and rebuild from the map conventions and values. The \"3D Metal Material skill\" and \"3D High-Resolution Textures\" it names are `THREE-MATERIALS.md` and `THREE-TEXTURES.md`. This is an M3 moment: three.js is vendored locally, and touch, reduced motion and no-WebGL views keep the plain painting."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "file": "PAGE-PRODUCT.md",
   "title": "Page patterns: product-proof SaaS and operational enterprise pages",
   "useAt": "step 4 (concept, section order), step 5 (mockups), step 7 (final build content and states), step 8 (motion defaults), step 9 (validation lists)",
-  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PATTERNS.md` covers the landing page; `PAGE-PRODUCT.md` product-proof SaaS and operational enterprise pages; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `PAGE-PATTERNS.md` covers the landing page; `PAGE-PRICING.md` the pricing page; `PAGE-EDITORIAL.md` chapter-based portfolio, documentary agency, service-booking and field-guide pages; `PAGE-CHAPTER-INTERACTIONS.md` twelve chapter interaction briefs; `PAGE-QUALITY-BAR.md` the award-quality acceptance bar.",
   "sections": [
     {
       "title": "Product-proof SaaS page",

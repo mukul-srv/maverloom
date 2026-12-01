@@ -15,7 +15,8 @@
           "whole": true,
           "drop": [
             "^# ",
-            "^!\\["
+            "^!\\[",
+            "^This prompt pack extracts"
           ],
           "dropBetween": [
             [
@@ -25,7 +26,7 @@
           ]
         }
       ],
-      "note": "Example dress, not to be reused as-is: the reference portfolio's name, copy and look. SplitText is free in GSAP 3.13+ and vendored, so the \"already licensed\" condition does not apply; pins, wipes, sticky stacks and the custom cursor are M3, and hidden start states are set by script inside `prefers-reduced-motion: no-preference`."
+      "note": "Example dress, not to be reused as-is: the reference portfolio's name, copy and look (its screenshots are not carried here). SplitText is free in GSAP 3.13+ and vendored, so the \"already licensed\" condition does not apply; pins, wipes, sticky stacks and the custom cursor are M3, and hidden start states are set by script inside `prefers-reduced-motion: no-preference`."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "file": "LAYOUT-EDITORIAL.md",
   "title": "Layout skeletons: editorial, index, ledger, field guide and showcase",
   "useAt": "step 4 (concept, choosing a skeleton), step 5 (mockups), step 7 (final build grid and phone recomposition)",
-  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-FRAMED.md`, `LAYOUT-SHELLS.md` and `LAYOUT-TECHNICAL.md` cover the framed, shell and technical skeletons; `PAGE-EDITORIAL.md` holds the chapter-based portfolio, documentary agency and service-booking pages with their grids; `SURFACE-TREATMENTS.md` covers paper grain and the other treatments.",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-FRAMED.md`, `LAYOUT-SHELLS.md` and `LAYOUT-TECHNICAL.md` cover the framed, shell and technical skeletons; `PAGE-EDITORIAL.md` holds the chapter-based portfolio, documentary agency and service-booking pages with their grids; `SURFACE-TREATMENTS.md` covers glass, dither, duotone icons and painted-surface relighting (paper grain is here, in the illustrated ledger spread).",
   "sections": [
     {
       "title": "Minimal agency grid",
@@ -90,11 +90,11 @@
           ]
         }
       ],
-      "note": "Example dress, not to be reused as-is: the paper and ink colour values and the named typefaces. The \"Painted Product Showcase skill\" it mentions is the painted product showcase section of this file."
+      "note": "Example dress, not to be reused as-is: the paper and ink colour values and the named typefaces; Folvra is the source's demo brand. The \"Painted Product Showcase skill\" it mentions is the painted product showcase section of this file."
     },
     {
       "title": "Logo register",
-      "when": "a family of marks typeset as an ordered ledger list",
+      "when": "a family of generated fictional marks, checked, cut from one sheet and typeset as an ordered ledger list",
       "parts": [
         {
           "skill": "generate-ledger-logo-register",
@@ -108,11 +108,15 @@
             [
               "\\[([^\\]]*)\\]\\((?!https?:|#)[^)]*\\)",
               "$1"
+            ],
+            [
+              "The Company Logos skill covers",
+              "`TAILWIND-AND-LOGOS.md` (company logos) covers"
             ]
           ]
         }
       ],
-      "note": "The extraction script, the sample generation prompt and the named image provider are not bundled; the sheet layout, the checks and the register typesetting rules carry over. Generated marks are only for fictional or owner-approved identities, never presented as real customer proof."
+      "note": "Example dress, not to be reused as-is: the marks and names of the source's demo brand (Folvra). The production prompt, `scripts/extract_sheet.py` and the named image provider are the source's own and are not bundled; the sheet layout, the checks and the register typesetting rules carry over. Image generation costs money, so the owner is asked before any sheet is generated; generated marks are only for fictional or owner-approved identities, never presented as real customer proof."
     },
     {
       "title": "Field guide layout",
@@ -144,7 +148,7 @@
           ]
         }
       ],
-      "note": "Example dress, not to be reused as-is: the fern subject. A live 3D plate is an M3 moment with a still pose as its fallback."
+      "note": "Example dress, not to be reused as-is: the fern subject and its colours. A live 3D plate is an M3 moment with a still pose as its fallback."
     },
     {
       "title": "Painted product showcase",
@@ -161,7 +165,7 @@
           ]
         }
       ],
-      "note": "Example dress, not to be reused as-is: the painted harbour and the charcoal panel. The placement method, the real local data model and the playback controls carry over."
+      "note": "Example dress, not to be reused as-is: the painted harbour, the charcoal panel and its serif and mono faces; Folvra is the source's demo brand. The placement method, the real local data model and the playback controls carry over."
     }
   ]
 }
