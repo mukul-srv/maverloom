@@ -1,6 +1,6 @@
 # Taste profile: <name>
 
-Trained on: <n references, date>. Status: VALIDATING | APPROVED. Method: `pipeline/TASTE-TRAINING.md`. Evidence: `inspiration/`, `TASTE-MODEL.md`. Read this page first whenever the owner asks for "my version", "my style" or "my brand".
+Trained on: <n references, date>. Status: VALIDATING | APPROVED. Method: `pipeline/TASTE-TRAINING.md`. Evidence: `inspiration/`, `TASTE-MODEL.md`. Which parts are read depends on the Brand level (`pipeline/BRAND-DIAL.md`).
 
 ## In one paragraph
 
@@ -32,6 +32,16 @@ One or two of these may be lent to a design that is not their identity, restated
 
 | Favourite | How it travels | Must NOT travel (surface) |
 |---|---|---|
+
+## At each brand level
+
+The general contract is `pipeline/BRAND-DIAL.md`. This makes it concrete for this profile.
+
+| Level | What goes in | What stays out |
+|---|---|---|
+| low | <the two favourites lent by default> | <all surface: palette, faces, art, character> |
+| medium | <tokens and type, and the one signature move it usually takes> | <the rest of the signature moves, the character> |
+| high | <what must always be present> | <what even a full expression should not repeat> |
 
 ## Dials and their usual range
 

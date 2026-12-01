@@ -86,6 +86,6 @@ Per direction: what leads, what moves, what is dropped, what re-stacks, hero fit
 | Accessibility floor | yes | always |
 | Character (level 0-3, if the profile has one) | | |
 | Palette / type / depth / texture | | |
-| Favourites lent (general voice) | | |
+| Favourites lent (Brand low) or signature chosen (Brand medium) | | |
 
 Must NOT carry:
