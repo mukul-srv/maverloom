@@ -4,15 +4,15 @@
 
 | Place | Holds | Who writes it |
 |---|---|---|
-| **Skill home** (this repository, linked into `~/.claude/skills/maverloom`) | the conductor `SKILL.md`, the pipeline documents, scripts, templates, the motion kit, agent definitions, the library manifest | maintainers. Never a project or a profile |
-| **User home** (`~/.maverloom/`, or `MAVERLOOM_HOME`) | `config.json` (skill home path, active profile), `profiles/`, `vendor/` (GSAP, Lenis), `library/` (cloned upstream skills) | the CLI and training |
+| **Skill home** (this repository, linked into `~/.claude/skills/maverloom`) | the conductor `SKILL.md`, the pipeline documents, the craft reference, scripts, templates, the motion kit, agent definitions | maintainers and the upstream sync. Never a project or a profile |
+| **User home** (`~/.maverloom/`, or `MAVERLOOM_HOME`) | `config.json` (skill home path, active profile, default Brand level), `profiles/`, `vendor/` (GSAP, Lenis) | the CLI and training |
 | **Project dossier** (`<project>/.maverloom/`) | `STATE.md`, direction, research, concept, mockups, gate record, motion score | the conductor during a project |
 
 The split is what makes the system exportable: the method is public, a taste profile is personal, a project's decisions belong to the project.
 
 ## The conductor
 
-`SKILL.md` is deliberately short. It holds the pipeline table, the two voices, the rules that apply at every step and the routing table. Each step's detail lives in one document under `pipeline/`, read only when that step is reached, so the context spent on any one turn stays small.
+`SKILL.md` is deliberately short. It holds the pipeline table, the flags, the rules that apply at every step and the list of workers. Each step's detail lives in one document under `pipeline/`, read only when that step is reached, so the context spent on any one turn stays small.
 
 ```
 intake -> references -> research -> concept -> five mockups -> feedback loop -> final build -> motion -> verify
@@ -24,9 +24,25 @@ State is a file, not memory: `.maverloom/STATE.md` records the phase, what is lo
 
 ## Three kinds of helper
 
-- **Worker agents** (`agents/`): narrow jobs run in parallel with their own context, such as one research lane, one mockup build, or one slice of a training pass. The conductor writes the brief and reads the summary.
-- **Specialist skills** (the library): other authors' open-source skills for GSAP, three.js, motion review, critique, accessibility and many single effects. `library/sources.json` pins each source to a commit; `maverloom library` clones them outside this repository and links them. `library/INDEX.md` holds the rules that bind them: the owner, the project state and the gate always outrank a specialist.
-- **Scripts** (`scripts/`): everything that can be checked mechanically is. The gate check refuses a final build without a recorded approval. The QA script loads each page five ways and fails on hidden text under reduced motion or with JavaScript off.
+- **Worker agents** (`agents/`): narrow jobs run in parallel with their own context, such as one research lane, one mockup build, one blind read of a set of screenshots, or one slice of a training pass. The conductor writes the brief and reads the summary.
+- **The craft reference** (`craft/`): the working knowledge for each discipline, opened one section at a time. See the next section.
+- **Scripts** (`scripts/`): everything that can be checked mechanically is. The gate check refuses a final build without a recorded approval. The QA script loads each page six ways (desktop, phone, 320px, reduced motion, no JavaScript, and no WebGL when the page uses it) and fails on hidden text, reveals that never fire, blank visuals and blown weight budgets. The copy lint fails placeholder residue, vague actions and unmarked proof. The device check serves the pages to a real phone and records frame times.
+
+## The craft reference and how it stays current
+
+Earlier versions installed about 230 third-party skills next to the conductor. Every installed skill adds its description to every Claude Code session, and loading one brings its whole text, so most of the token cost was spent on things a given step never used. Now nothing but Maverloom is installed. The same material lives in `craft/` and is read a section at a time, at the step that needs it.
+
+The text is not rewritten. Those skills were tuned by use, so their wording, numbers and code are carried over as written. Each craft document is defined by a **recipe** (`craft/recipes/<NAME>.json`): which sections of which upstream files it is made of (selected by heading, not line number), which lines are left out (frontmatter, a source's own kit names, instructions to act without asking), and which short "In Maverloom:" notes are added where a source and the pipeline disagree. `scripts/build-craft.mjs` builds every document, and `craft/INDEX.md`, from the recipes.
+
+Because the build is mechanical, updates are automatic:
+
+1. `.github/workflows/sync.yml` runs daily. `scripts/sync-upstream.mjs` asks GitHub for the head commit of every source in `library/sources.json`, fetches each one (text only; nothing from upstream is executed), and rebuilds.
+2. If the result is clean, it commits the rebuilt documents and the new pins to `main`.
+3. If something needs a person, it pushes a branch and opens a pull request instead. That happens when a recipe no longer resolves (upstream restructured a file; its craft document is left as it was), when upstream added a skill no recipe uses, or when an added line matches a risk pattern: telling the reader to ignore instructions or act without asking, piping a download into a shell, a destructive command, publishing, hook declarations, long encoded blobs.
+
+The scan exists because text that enters a skill is read by an agent as guidance. An upstream repository is someone else's account; a careless or hostile change there should not reach every installed copy unread.
+
+Users get the result with `maverloom update` (a git checkout) or by running the `npx` install again.
 
 ## Tokens
 
@@ -46,11 +62,14 @@ A project never edits a profile's tokens. It adds its own layer on top.
 - **Principles, not artifacts.** Taste is stored as transferable principles with confidence and scope. "Liked the draggable photos" becomes "things the visitor can handle", which can inform a design with no photos in it.
 - **A surprise budget.** At least one of every five directions sits outside the owner's taste envelope, labelled as such, so a profile widens over time instead of narrowing.
 - **Familiarity ledger.** Motif use is counted across projects; a motif used three times needs a reason to appear again.
-- **Nothing bundled.** No third-party skill, library, font or image is stored in this repository. They are fetched from their sources at pinned versions under their own licences.
+- **An explicit Brand level.** How much of a profile enters a design is a four-step flag with a written contract per level (`pipeline/BRAND-DIAL.md`), not an inference from phrasing. A level also limits which profile files are read: what is not read cannot leak in.
+- **Bounded self-correction.** A blind critic that sees only screenshots lists gaps before the owner sees anything; two passes at most, no scores, no ranking.
+- **No binaries, no code libraries.** No font, image, or library is stored here; GSAP and Lenis are fetched from npm. Upstream skill text is carried in `craft/` under its authors' licences (`craft/NOTICE.md`).
 
 ## Extending
 
 - A new pipeline step: one document in `pipeline/`, one row in the `SKILL.md` table.
 - A new worker: one file in `agents/`, one row in the workers table. Keep the `description` free of `: ` so the frontmatter stays valid YAML.
-- A new upstream source: one entry in `library/sources.json` with a full commit hash, after scanning it for hooks, scripts and instructions that grant autonomy; one row in the trigger map.
+- A new upstream source: one entry in `library/sources.json` with a full commit hash and its licence, recipes for the parts worth carrying, an entry in `craft/recipes/_ignored.json` for each skill left out, and its notice in `craft/NOTICE.md`.
+- A change to a craft document: edit its recipe, never the generated file; then `node scripts/build-craft.mjs --upstream <checkout root>`.
 - A new QA check: `scripts/qa-browser.mjs`, with an opt-out attribute if it can produce false positives.

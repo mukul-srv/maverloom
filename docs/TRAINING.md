@@ -42,7 +42,7 @@ Expect it to take a while on a large folder: it reads every file.
 
 ```
 ~/.maverloom/profiles/<name>/
-  TASTE-PROFILE.md     one page: what you reach for, what you refuse, signature moves, favourites that travel
+  TASTE-PROFILE.md     one page: what you reach for, what you refuse, signature moves, favourites that travel, and what each Brand level means for you
   TASTE-MODEL.md       one row per reaction, stored as a principle with confidence and scope
   PRINCIPLES.md        invariants and dials
   DECISIONS.md         only what you confirmed is a decision
@@ -53,7 +53,7 @@ Expect it to take a while on a large folder: it reads every file.
   inspiration/         inventory, sheets, frame grids, deep and motion passes, analysis
 ```
 
-Read `TASTE-PROFILE.md` and correct it. It is plain Markdown; your edits are the training.
+Read `TASTE-PROFILE.md` and correct it. It is plain Markdown; your edits are the training. Look hardest at the section "At each brand level": it says which two favourites a `--brand low` design borrows, which single signature move a `--brand medium` design takes, and what a `--brand high` design must always include.
 
 ## It keeps learning
 
@@ -64,7 +64,9 @@ Every reaction you give at a mockup gate becomes one row in `TASTE-MODEL.md`: th
 ```
 maverloom profile            # list; * marks the active one
 maverloom profile use acme   # switch
-maverloom profile none       # general voice only
+maverloom profile none       # no active profile: every design at Brand none
+maverloom profile link acme D:/brands/acme    # register a profile folder kept elsewhere (a private repo, a shared drive)
+maverloom brand medium       # default Brand level; `maverloom brand ask` to be asked per project
 ```
 
 Profiles never read from or write to each other.

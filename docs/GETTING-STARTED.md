@@ -3,11 +3,10 @@
 ## 1. Install
 
 ```
-git clone https://github.com/mukul-srv/maverloom.git
-cd maverloom
-node bin/maverloom.mjs install
-node bin/maverloom.mjs doctor
+npx --yes github:mukul-srv/maverloom install
 ```
+
+or `git clone https://github.com/mukul-srv/maverloom.git`, then `node bin/maverloom.mjs install` inside it. Then `node bin/maverloom.mjs doctor` (from the checkout, or from `~/.maverloom/app` after an `npx` install).
 
 `doctor` prints one line per requirement. The pipeline runs with only the first three lines green; each missing extra costs you something specific:
 
@@ -16,9 +15,8 @@ node bin/maverloom.mjs doctor
 | Python, Pillow | token validation, gate check, compare page, brand kit, training inventory |
 | Playwright and a browser | screenshots, automated QA, reference capture |
 | `maverloom vendor` | GSAP and Lenis in mockups (motion falls back to CSS) |
-| `maverloom library` | the specialist skills: the conductor works from its own documents only |
 | ffmpeg | video references are skipped in training |
-| A trained profile | the "mine" voice; the general voice works without one |
+| A trained profile | Brand levels low, medium and high; without one every design is built at `none` |
 
 Restart Claude Code after installing so it picks up the skill.
 
@@ -28,7 +26,10 @@ In the project's folder, in Claude Code:
 
 ```
 /maverloom  a landing page for my friend's bike repair shop
+/maverloom --brand low --motion 2  a landing page for my friend's bike repair shop
 ```
+
+The flags are optional. `--brand` says how much of your trained profile goes in (`none`, `low`, `medium`, `high`; see the README table). Without it, and without a default set by `maverloom brand <level>`, intake asks once.
 
 It asks up to four short rounds of questions. Answer with the options or in your own words; "you decide" is always fine. It then shows you a one-sentence summary of the feel and waits for your go.
 
@@ -38,7 +39,7 @@ It asks once for links, screenshots or a "feels like" sentence. Say "none" to sk
 
 ## 4. Look at five directions
 
-It writes a concept, builds five mockups and opens a compare page: `.maverloom/compare.html`. Each card links to a live page. They are not ranked. Tell it what you think in plain words:
+It writes a concept, builds five mockups, checks each one (browser QA, copy lint, and a blind critic that sees only screenshots; two correction passes at most) and opens a compare page: `.maverloom/compare.html`. Each card links to a live page. They are not ranked. Tell it what you think in plain words:
 
 | You say | It does |
 |---|---|
@@ -52,9 +53,17 @@ Whatever you say is recorded word for word in `.maverloom/STATE.md`. Things you 
 
 ## 5. The final, then motion
 
-It builds the approved direction with real content, every state, and a separate mobile composition. When that looks right in the browser it writes a motion score (`.maverloom/MOTION-SCORE.md`) and builds the motion section by section. Ask for "calmer" or "more" and it moves one level and re-derives the score.
+It builds the approved direction with real content, every state, and a separate mobile composition. Copy is written only from facts you gave or the repo holds; anything it had to assume is marked and listed for you. When the static build looks right in the browser it writes a motion score (`.maverloom/MOTION-SCORE.md`) and builds the motion section by section. Ask for "calmer" or "more" and it moves one level and re-derives the score.
 
-## 6. What it leaves in your project
+## 6. Check it on your phone
+
+```
+maverloom phone .maverloom/final
+```
+
+prints a QR code. With your phone on the same Wi-Fi, scan it, open a page, scroll it top to bottom, use what is interactive, and tap "Send report". Frame times, layout shift and errors from the real device are saved to `.maverloom/device/` and judged against a budget. `--emulate` runs the same probe in a throttled phone-sized browser when no phone is at hand; it is a proxy, and the handover says so.
+
+## 7. What it leaves in your project
 
 ```
 .maverloom/
@@ -65,7 +74,9 @@ It builds the approved direction with real content, every state, and a separate 
   CONCEPT.md        premise, tension, metaphors, arc
   DIRECTIONS.md     the five briefs
   mockups/          m1..m5, later rounds r2a.., each a folder with index.html
-  screenshots/      from the QA script
+  screenshots/      from the QA script (fixed shots per round in shots/)
+  device/           reports sent from real devices
+  waivers.json      findings you accepted, each with a reason
   compare.html      the side-by-side page
   GATE.md           your decision, in your words
   MOTION-SCORE.md   what moves, where, and why
@@ -82,7 +93,7 @@ Run `/maverloom` again in the same project. It reads `STATE.md` and continues fr
 
 - "Skip intake, use what is in the repo."
 - "Go straight to final."
-- "Use my style" / "none of my style in this one."
+- "--brand high" / "--brand none" (or say "brand medium").
 - "Motion level 3" / "no motion."
 - "Train on this folder."
 - "What did you not test?"
