@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.1
+
+- **`--ambition 1|2|3`** is a flag with a saved default (`maverloom ambition`), asked once with a recommendation when unset, and never inferred from the wording of a request. What each level does is a table in `pipeline/INTAKE.md` and the README.
+- **Connectors scoped to one worker.** `maverloom mcp add <name> <url>` attaches a remote MCP server to the research scout only: connected while it runs, absent from every other session.
+- **Refero Styles** is read in a real browser, one style page at a time, with the page text saved (`ref-shot.mjs --text`). No crawling.
+- **Imagery without paying**: the assets step lists the routes in order (the owner's own, free stock with a licence, rendered in the page, generated locally, and only then a paid service with approval).
+- An animated installer (a shuttle weaving a band of cloth as each step completes), with a plain fallback for pipes, CI and `NO_COLOR`.
+- npm publishing workflow, issue templates, README flags table.
+
+
 ## 0.3.0
 
 ### Added

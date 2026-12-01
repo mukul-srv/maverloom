@@ -1,5 +1,7 @@
 # Maverloom
 
+[![check](https://github.com/mukul-srv/maverloom/actions/workflows/check.yml/badge.svg)](https://github.com/mukul-srv/maverloom/actions/workflows/check.yml) [![upstream sync](https://github.com/mukul-srv/maverloom/actions/workflows/sync.yml/badge.svg)](https://github.com/mukul-srv/maverloom/actions/workflows/sync.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 A trainable design system for [Claude Code](https://claude.com/claude-code). One skill runs a full design pipeline, carries its own craft reference for every discipline it needs, and learns your taste from your own references.
 
 ```
@@ -16,6 +18,22 @@ A trainable design system for [Claude Code](https://claude.com/claude-code). One
 8. **Adds motion site-wide** as one score across seven layers: load, travel, scroll, type, touch, ambient and a set-piece (GSAP, ScrollTrigger, Lenis, three.js).
 9. **Verifies** in a real browser (including reduced motion, no JavaScript and no WebGL) and on your real phone, and tells you what it did not test.
 
+## Flags
+
+Every dial is a flag you set, a saved default, or a question it asks once with its recommendation first. Nothing is guessed from how you phrase a request.
+
+| Flag | Values | What it sets | Saved default |
+|---|---|---|---|
+| `--brand` | `none` `low` `medium` `high` | how much of your trained profile goes into the design | `maverloom brand medium` |
+| `--ambition` | `1` `2` `3` | solid, distinct or showpiece: how much research it does and how hard the result is measured against the best current work | `maverloom ambition 3` |
+| `--motion` | `0` `1` `2` `3` | still, polished, expressive or showpiece motion | asked per project |
+| `--lean` / `--full` | | a lighter first round for small plans | `maverloom lean on` |
+| `--profile` | a profile name | which trained profile to use | `maverloom profile use <name>` |
+
+```
+/maverloom --brand low --ambition 3 --motion 3  a launch site for a synthesizer
+```
+
 ## Install
 
 Needs Node 18+ and git. Python 3 is needed for the token, gate and training scripts.
@@ -30,6 +48,20 @@ or, to keep a checkout you can update with `git pull`:
 git clone https://github.com/mukul-srv/maverloom.git
 cd maverloom
 node bin/maverloom.mjs install
+```
+
+The installer weaves a small band of cloth as it works, one row per step (plain lines when piped, in CI, or with `NO_COLOR` or `--plain`):
+
+```
+  m a v e r l o o m
+  a trainable design system for Claude Code
+
+  ━│━│━│━│━│━│━│━│━│━│━│━│━│━│  ✓  skill linked     ~/.claude/skills/maverloom
+  │━│━│━│━│━│━│━│━│━│━│━│━│━│━  ✓  11 agents copied ~/.claude/agents
+  ━│━│━│━│━│━│━│━│━│━│━│━│━│━│  ✓  craft reference  220 documents
+  │━│━│━│━│━│━│━│━│━│━│━│━│━│━  ✓  profile          none yet
+
+  next  /maverloom in Claude Code
 ```
 
 Either way it links one skill and copies eleven worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
@@ -88,6 +120,19 @@ maverloom models reset
 
 The tiers are written into the installed worker agents, so they hold whatever model your own session is on.
 
+## How far it reaches: `--ambition`
+
+| | 1 Solid | 2 Distinct | 3 Showpiece |
+|---|---|---|---|
+| Aim | clear, correct, well finished | not mistakable for another site of its kind | a visitor describes one moment of it to someone else |
+| Research before any design | 30 sites listed, 12 opened, 4 studied | 45 listed, 20 opened, 6 studied | 60 listed, 30 opened (10 award winners), 8 studied |
+| Directions outside your usual taste | one of five | one of five | two of five |
+| Each direction must carry | one thing left out | plus a move found nowhere in the research | plus a named set-piece and its one moment |
+| Measured against the best | the brief says how it clears the bar | a critic reads the build beside an award-level site | the same, and "nothing memorable" is the first gap |
+| Motion | as you chose | as you chose | at least 2 |
+
+Higher costs more: more research and more authored work. A tool or internal product is usually 1, most sites 2, your own showpiece or a launch 3. If you set nothing, it asks once and says which it recommends and why.
+
 ## On a small plan: `--lean`
 
 A full round builds five complete mockups and has each one read by a critic before you see it. That is the expensive part. `--lean` spends less before you have chosen and the same after:
@@ -110,7 +155,15 @@ Five directions are still shown before anything is built for real, and you still
 
 ## It looks widely before it judges
 
-Research is sized by the project's ambition and ends with a written bar: what the best current work of this kind does, and what the ordinary version looks like. It lists candidates from award winners (Awwwards, FWA, CSS Design Awards), open-source sites on GitHub that have a live page, and concept shots (Dribbble, Behance); opens and captures the strongest in a real browser; and writes a teardown of the best few. Every direction has to say how it clears that bar, and a build is set beside a bar reference before it is called strong. What was studied is kept on a shelf in `~/.maverloom/shelf/`, so the next project starts with that exposure.
+Research is sized by the project's ambition and ends with a written bar: what the best current work of this kind does, and what the ordinary version looks like. It lists candidates from award winners (Awwwards, FWA, CSS Design Awards), open-source sites on GitHub that have a live page, concept shots (Dribbble, Behance) and design systems of real products (Refero Styles); opens and captures the strongest in a real browser; and writes a teardown of the best few. Every direction has to say how it clears that bar, and a build is set beside a bar reference before it is called strong. What was studied is kept on a shelf in `~/.maverloom/shelf/`, so the next project starts with that exposure.
+
+## Connectors without the cost
+
+A connector (MCP server) registered for all of Claude Code takes up room in every session. Maverloom attaches one to its research worker only, so it is connected while that worker runs and absent everywhere else:
+
+```
+maverloom mcp add refero <the URL from your account>     # then: maverloom mcp list | maverloom mcp remove refero
+```
 
 ## It keeps itself current
 
@@ -124,7 +177,7 @@ To get the latest: `maverloom update` in a git checkout, or run the `npx` line a
 |---|---|
 | `SKILL.md` | the conductor: pipeline, flags, rules, workers |
 | `pipeline/` | one document per step: intake, research, creative engine, mockup gate, critique loop, feedback loop, final build, motion direction; plus the Brand dial, mobile recomposition, assets, anti-patterns and taste training |
-| `craft/` | the working reference, about 200 documents, opened one section at a time: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from |
+| `craft/` | the working reference, about 220 documents, opened one section at a time: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from |
 | `runtime/scroll-craft/` | the scroll engine, page template, diagnostic page and scripts of the scroll-craft skill, carried unchanged for scroll-driven pages (`craft/SCROLLCRAFT*.md`) |
 | `agents/` | eleven workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer, task runner |
 | `scripts/` | browser QA, copy lint, real-device check, shot pairing, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser, and the craft builder and upstream sync |

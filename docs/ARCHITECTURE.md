@@ -56,6 +56,10 @@ Research runs in three passes on three tiers: a small-tier sweep lists candidate
 
 Some upstream skills ship code their documents rely on. `craft/recipes/_files.json` lists such files; `build-craft.mjs` copies them byte for byte into `runtime/`, and `check-craft.mjs` verifies they exist. Because they are code, the daily sync never commits a change to one straight to main: it always opens a pull request.
 
+## Connectors
+
+Claude Code can scope an MCP server to one subagent through `mcpServers` in the agent's frontmatter: it connects when the agent starts and disconnects when it finishes. `maverloom mcp add` stores a remote server in `~/.maverloom/config.json` and writes it into the installed copy of `inspiration-scout` only (with `mcp__<name>__*` added to its tools); `install` and `update` apply it again. The repository's own agent file never contains a connector. Not verified here: a connector that needs an interactive sign-in from inside a subagent.
+
 ## Model tiers
 
 Each worker agent belongs to one of three tiers: think (concept, briefs, triage), build (everything that produces or reads a page) and small (script runs, file chores, lookups). The agent files carry the defaults (opus, sonnet, haiku). `maverloom models` stores an override in `~/.maverloom/config.json` and rewrites the `model:` line of the installed copies; `install` and `update` apply it again. The conductor's rules in `SKILL.md` forbid the think tier from writing page code and require implementation and chores to be handed to the lower tiers, so cost follows the kind of work and not the model the session happens to be on.
