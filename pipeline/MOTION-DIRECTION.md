@@ -71,6 +71,7 @@ A row with no beat gets no motion. That is the beat rule applied to time.
 | React components | `gsap-react` (`useGSAP`), or Motion for layout and gesture animation already in the repo | Do not add a second animation library to a repo that has one |
 | 3D, shaders, particles, post-processing | three.js (plain or React Three Fiber) | One canvas, one context, lazy-loaded, paused offscreen. Read the `craft/THREE-*` file for the topic |
 | Vector character animation from a designer's file | Rive or Lottie | Only when the asset exists |
+| Small ready-made animations for micro-interactions (a tick, a like, a toggle, a loader) | Lottie, with the light player vendored by `maverloom vendor` and the helper `runtime/motion/maverloom-lottie.js` | Found with `scripts/lottie-find.mjs` (LottieFiles first), checked, recoloured to tokens. Rules: `pipeline/ASSETS.md`, "Animations for micro-interactions". Build it in CSS or SVG instead when nothing found fits the direction |
 
 Vendor libraries locally: `maverloom kit` copies GSAP and Lenis into `.maverloom/_kit/vendor/` for mockups; a real repo uses its package manager. No remote script tags in shipped pages.
 
@@ -97,6 +98,7 @@ Read the one craft file the effect needs, when you need it, and only the section
 | Shared-element morph, pill to card, layout change, page and view transitions | L2, L5 | Flip, View Transitions | `GSAP-PLUGINS.md`, `MOTION-LAYOUT.md`, `MOTION-TRANSITIONS.md` |
 | Ink draw-on, path travel, shape morph | L3, L4 | DrawSVG, MotionPath, MorphSVG | `GSAP-PLUGINS.md`, `GSAP-PLUGINS-MORE.md` |
 | Drag, throw, swipe, sheets | L5 | Draggable + Inertia, pointer events | `MOTION-GESTURES.md`, `GSAP-PLUGINS-MORE.md` |
+| Micro-interaction feedback: saved, liked, toggled, loading, empty | L5 | CSS or SVG first; a Lottie file when one fits | `MOTION-PATTERNS.md`, `INTERFACE-DETAILS.md`; sourcing in `pipeline/ASSETS.md` |
 | Hover reveals, image trails, magnetic and pointer effects | L5 | CSS, GSAP quickTo | `HOVER-REVEAL.md`, `POINTER-RECIPES.md`, `effects/pointer-hover.md`, `effects/pointer-trails.md` |
 | Shader cursor trail, ripples | L5, L6 | WebGL | `effects/pointer-shader-trail.md`, `effects/pointer-shader-ripples.md` |
 | Particles, ambient fields, dissolve | L6 | canvas or three.js | `effects/particles-ambient.md`, `effects/globe-particles.md` |

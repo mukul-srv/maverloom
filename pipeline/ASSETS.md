@@ -37,6 +37,34 @@ A scroll-driven or layered page (`craft/SCROLLCRAFT-ASSETS.md`, `craft/SCROLLCRA
 
 No free hosted generator is relied on by the pipeline: the ones that exist change terms and availability too often to build on. If the owner names one, treat it as route 5 without the cost: approval first, and nothing about the project beyond the prompt is sent.
 
+## Animations for micro-interactions
+
+A micro-interaction is a small animated answer to something the visitor did or is waiting for: a tick when a form saves, a heart filling, a toggle, a loader, an empty state that breathes. Look for one in this order:
+
+1. **LottieFiles first.** `node scripts/lottie-find.mjs search "<plain words>"` searches its public library (no account, no key). Pick by looking at the result's page, then `node scripts/lottie-find.mjs get <url or id> --out assets/third-party/lottiefiles --name <role>`: the file lands in its own folder with `SOURCE.json` (author, page, date, checksum) and the licence text. Free public files there are under the Lottie Simple License: use and modification are allowed, including commercially, and the notice travels with the file.
+2. **Somewhere else,** when LottieFiles has nothing that fits: open-source animation sets on GitHub (`gh search repos "lottie" --sort stars`, and icon sets that ship animated versions). Read the licence of each before taking a file; the licence gate below applies unchanged. Bring the file in with `lottie-find.mjs inspect` so it gets the same checks.
+3. **Build it.** A tick, a toggle or a loader is often smaller and more on-brand as CSS, an SVG stroke draw or a short GSAP timeline (`craft/MOTION-PATTERNS.md`, `craft/GSAP-PLUGINS.md` for DrawSVG and MorphSVG). Choose this whenever nothing found matches the direction's line weight and character: a mismatched stock animation is worse than none.
+
+Every animation that is used passes these, whatever its source:
+
+| Check | Rule |
+|---|---|
+| `lottie-find.mjs inspect` | verdict `ok`, or `usable with care` with the reasons written in the ledger. `reject` is final: no external references, no heavy embedded images |
+| Weight | under 80 kB each; at most four per page; the player (`lottie_light.min.js`, from `maverloom vendor`) loads only on pages that use one |
+| Colour and line | recoloured to the project's tokens (`lottie-find.mjs recolor --map` or `--mono`); line weight and corner style agree with the icons around it, or it is not used |
+| Behaviour | plays once on its trigger; loops only for real waiting; never autoplays as decoration; under reduced motion it rests on its final frame; if the player fails, the fallback inside the element is what the visitor sees |
+| Meaning | names the beat it serves in `MOTION-SCORE.md` like any other motion; a state it shows (saved, failed, on) is also carried by text or an `aria-label` |
+| Record | a row in `.maverloom/ASSETS.md` and `ATTRIBUTION.md`: name, author, page, licence, what was changed |
+
+Mark-up, with the helper `runtime/motion/maverloom-lottie.js` (copied by `maverloom kit`):
+
+```html
+<button aria-pressed="false">
+  <span data-ml-lottie="assets/third-party/lottiefiles/like/like.json" data-ml-trigger="state" aria-hidden="true"><svg><!-- static fallback icon --></svg></span>
+  Like
+</button>
+```
+
 ## Licence gate
 
 Allowed for web use: CC0, public domain, MIT, Apache-2.0, OFL (fonts), CC-BY (with attribution), site-specific free licences that explicitly allow commercial web use (record the clause). **Rejected:** NC, ND, "personal use only", unclear, images lifted from boards or other people's portfolios, anything with trademarks/IP characters. The owner's own art is always allowed.
