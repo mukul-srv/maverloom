@@ -1,0 +1,43 @@
+{
+  "file": "POINTER-RECIPES.md",
+  "title": "Pointer recipes: magnetic hover, custom cursor, mouse-reactive layers",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Premium hover interactions",
+      "when": "magnetic elements with quickTo, hover recipe limits (M1)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Premium Hover Interactions"
+        }
+      ],
+      "note": "magnetic movement must not take a control below a 44px target or away from the pointer; focus-visible styling carries the affordance for keyboard users."
+    },
+    {
+      "title": "Custom cursor",
+      "when": "cursor follower with labels (M3)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Custom Cursor"
+        }
+      ],
+      "note": "a custom cursor is M3. Its styles (`[data-cursor]`) are in the CSS section of `TYPE-RECIPES-MASKED.md`."
+    },
+    {
+      "title": "Mouse-reactive layers",
+      "when": "slight depth under the pointer (M2)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Mouse-Reactive Layers"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "file": "HOVER-REVEAL.md",
+  "title": "Hover reveal: cursor-following spotlight between two aligned images",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures) (M1)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Core contract",
+      "when": "the seven requirements",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Core Contract"
+        }
+      ]
+    },
+    {
+      "title": "Motion defaults",
+      "when": "radius, easing factors, mask stops",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Motion Defaults"
+        }
+      ]
+    },
+    {
+      "title": "Markup",
+      "when": "the two stacked images",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Markup"
+        }
+      ]
+    },
+    {
+      "title": "CSS mask",
+      "when": "the feathered radial mask",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "CSS Mask"
+        }
+      ],
+      "note": "class names and the `#f3f1ec` background are the source's example; the base image is always visible, so the effect needs no hidden start state."
+    },
+    {
+      "title": "Eased pointer tracking",
+      "when": "the requestAnimationFrame loop and cleanup",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Eased Pointer Tracking"
+        }
+      ]
+    },
+    {
+      "title": "Optional grid parallax",
+      "when": "a barely moving background grid",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Optional Grid Parallax"
+        }
+      ]
+    },
+    {
+      "title": "Nested glass or refraction cards",
+      "when": "a foreground card that shares the reveal",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Nested Glass or Refraction Cards"
+        }
+      ]
+    },
+    {
+      "title": "Touch and accessibility",
+      "when": "coarse pointers, keyboard, reduced motion",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Touch and Accessibility"
+        }
+      ]
+    },
+    {
+      "title": "Performance rules",
+      "when": "keeping the loop cheap",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Performance Rules"
+        }
+      ]
+    },
+    {
+      "title": "Quick checks",
+      "when": "review list",
+      "parts": [
+        {
+          "skill": "reveal-hover-effect",
+          "source": "meng-to",
+          "from": "Quick Checks"
+        }
+      ]
+    }
+  ]
+}

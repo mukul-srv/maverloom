@@ -1,0 +1,35 @@
+{
+  "file": "TYPE-RECIPES.md",
+  "title": "Type recipes: staggered word reveal, scroll-scrubbed word reveal",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Staggered word reveal",
+      "when": "words fade and rise once on entering the viewport, IntersectionObserver, no GSAP needed (M1)",
+      "parts": [
+        {
+          "skill": "staggered-word-reveal",
+          "source": "meng-to",
+          "start": "^## Use When"
+        }
+      ],
+      "note": "the stylesheet rule that sets `opacity: 0` behind `html.js` hides content from CSS. Set that pre-split state from script instead, inside `prefers-reduced-motion: no-preference`, so a failed script leaves the heading visible. With GSAP loaded, SplitText (`GSAP-PLUGINS.md`) can replace the hand-written splitter."
+    },
+    {
+      "title": "Scroll-scrubbed word reveal",
+      "when": "marked-up text revealed word by word as scroll advances, links and emphasis preserved (M2)",
+      "parts": [
+        {
+          "skill": "scroll-scrubbed-word-reveal",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Scroll-Scrubbed Word Reveal",
+            "^Use \\[demo/index\\.html\\]"
+          ]
+        }
+      ]
+    }
+  ]
+}

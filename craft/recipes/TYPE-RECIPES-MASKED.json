@@ -1,0 +1,44 @@
+{
+  "file": "TYPE-RECIPES-MASKED.md",
+  "title": "Type recipes: masked word and line reveals",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Masked reveal",
+      "when": "words rise through an overflow mask on scroll with GSAP ScrollTrigger (M1)",
+      "parts": [
+        {
+          "skill": "masked-reveal",
+          "source": "meng-to",
+          "start": "^## Use When"
+        }
+      ],
+      "note": "SplitText is free in GSAP 3.13+, so the \"paid plugin\" remark is outdated; `SplitText.create(el, { type: \"words\", mask: \"words\" })` (`GSAP-PLUGINS.md`) does this split and mask and is preferred over building `innerHTML`. The `html.js` visibility rules and the stylesheet `translateY(110%)` hide content from CSS; set those start states from script inside `prefers-reduced-motion: no-preference`."
+    },
+    {
+      "title": "Masked word and line reveals in a motion system",
+      "when": "word and line splitters with masks, line-by-line reveal with manual wrappers when exact breaks matter (M1, M2 as moving display type)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Staggered Text Reveals"
+        }
+      ],
+      "note": "for lines that wrap on their own, SplitText `type: \"lines\"`, `mask: \"lines\"`, `autoSplit: true` with the tween built in `onSplit` (`GSAP-PLUGINS.md`) replaces `splitLines`, which only splits on authored newlines. Start states are set by the `fromTo` calls, not by a stylesheet."
+    },
+    {
+      "title": "Mask, parallax and cursor CSS for the motion system",
+      "when": "the stylesheet the motion-system snippets assume",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "CSS Foundation"
+        }
+      ],
+      "note": "do not ship the first rule (`html.has-motion ... { visibility: hidden }`): it hides content from the stylesheet. The `fromTo` calls in the snippets set the start states by script. `mix-blend-mode: difference` on the cursor is one look, not a requirement."
+    }
+  ]
+}

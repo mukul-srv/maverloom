@@ -1,0 +1,143 @@
+{
+  "file": "SCROLL-WORLD.md",
+  "title": "Scroll world storytelling: video scrub, three.js world, HTML and data",
+  "useAt": "step 3 (concept, when choosing a scroll structure), step 8 (motion), M3",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Overview: three modes",
+      "when": "what the technique is",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "start": "^Turn source material",
+          "end": "^## Start with the contract"
+        }
+      ]
+    },
+    {
+      "title": "Start with the contract",
+      "when": "goal, house rules and the bar",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Start with the contract"
+        }
+      ],
+      "note": "the owner decides direction, style studies and any paid asset generation at the pipeline's gates; nothing here runs unattended, and three.js is vendored locally."
+    },
+    {
+      "title": "Read the whole source",
+      "when": "before writing beats",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Read the whole source",
+          "drop": [
+            "^If a local daily-inspiration archive"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Build the story map",
+      "when": "5 to 7 beats and the beat ledger",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Build the story map"
+        }
+      ]
+    },
+    {
+      "title": "Write the style bible",
+      "when": "mood, world metaphor, motion grammar",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Write the style bible"
+        }
+      ]
+    },
+    {
+      "title": "Choose one mode",
+      "when": "video, three.js or HTML and data",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Choose one mode"
+        }
+      ]
+    },
+    {
+      "title": "Mode 1: video scrub",
+      "when": "source clip, ffmpeg encode for seeking, seek rules",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Mode 1 — Video scrub",
+          "drop": [
+            "^Use \\[demo/"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mode 2: three.js world",
+      "when": "camera and world state from scroll",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Mode 2 — Three.js world",
+          "drop": [
+            "^Use \\[demo/"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Mode 3: HTML, data and type",
+      "when": "charts, counters and type from one scroll value",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Mode 3 — HTML / data / type",
+          "drop": [
+            "^Use \\[demo/"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Shared page contract",
+      "when": "story config and what every runtime needs",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Shared page contract"
+        }
+      ]
+    },
+    {
+      "title": "Verify with a fresh pass",
+      "when": "ten checks",
+      "parts": [
+        {
+          "skill": "scroll-world-storytelling",
+          "source": "meng-to",
+          "from": "Verify with a fresh pass"
+        }
+      ]
+    }
+  ]
+}

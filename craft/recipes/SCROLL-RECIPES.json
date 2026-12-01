@@ -1,0 +1,134 @@
+{
+  "file": "SCROLL-RECIPES.md",
+  "title": "Scroll recipes: tokens, pinned scenes, card stack, parallax, preloader",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Motion taste and tokens",
+      "when": "default eases, durations, staggers, scrub and trigger values",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Motion Taste",
+          "keepHeading": true
+        },
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Base Tokens",
+          "keepHeading": true
+        },
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Motion Tokens",
+          "keepHeading": true
+        }
+      ],
+      "note": "the target feel described here (restrained, no bounce) is one example of a motion language; the feel comes from the project's concept. The numbers are starting values."
+    },
+    {
+      "title": "Choreography rules and build order",
+      "when": "what enters first, the order to add motion in",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Choreography Rules"
+        },
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Build Order",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Scroll storytelling with pinned scenes",
+      "when": "scope, patterns, tuning knobs and what to avoid",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger-storytelling",
+          "source": "meng-to",
+          "start": "^## Scope"
+        }
+      ]
+    },
+    {
+      "title": "Pinned scrubbed scene",
+      "when": "one pinned scene with media and copy on a scrubbed timeline (M3)",
+      "parts": [
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Scroll-Linked Progression"
+        }
+      ]
+    },
+    {
+      "title": "Horizontal gallery and pinned story panels",
+      "when": "a horizontal track and a panel stack inside a pin (M3)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Pinned Scroll Sections"
+        }
+      ],
+      "note": "pinned sections are M3. With reduced motion (the snippets return early), on phones where pinning drops frames, and with no JavaScript, the track must still be reachable: a natively scrollable row or a vertical stack, with no horizontal overflow at 320px."
+    },
+    {
+      "title": "Sticky card stack",
+      "when": "cards that layer, scale and recede (M2)",
+      "parts": [
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Sticky Card Stack"
+        }
+      ]
+    },
+    {
+      "title": "Parallax and footer reveal",
+      "when": "speed-difference depth, footer handoff (M2)",
+      "parts": [
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Parallax"
+        }
+      ]
+    },
+    {
+      "title": "Preloader sequence",
+      "when": "opening loader that hands off into the hero (M2)",
+      "parts": [
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "Preloader Sequence"
+        }
+      ],
+      "note": "the preloader element is created by script inside `prefers-reduced-motion: no-preference`, not authored in the static markup, so with no JavaScript or a failed script nothing covers the page."
+    },
+    {
+      "title": "QA checklist",
+      "when": "what to check before calling scroll motion done",
+      "parts": [
+        {
+          "skill": "cinematic-scroll-storytelling",
+          "source": "meng-to",
+          "from": "QA Checklist"
+        },
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "QA Checklist"
+        }
+      ]
+    }
+  ]
+}

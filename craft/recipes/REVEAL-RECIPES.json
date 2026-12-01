@@ -1,0 +1,68 @@
+{
+  "file": "REVEAL-RECIPES.md",
+  "title": "Reveal recipes: in-view reveals, clip image reveal, marquee, numeric markers",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling recipe files: `SCROLL-RECIPES.md` (motion tokens, pinned scenes, sticky card stack, horizontal gallery, parallax, preloader, QA), `SCROLL-RECIPES-SCRUBBED.md` (scrubbed image or frame sequence, progress timeline, horizontal scenes with dwell, object handoff between sections), `SCROLL-WORLD.md` (story to scroll journey: video scrub, three.js camera path, HTML and data), `TYPE-RECIPES.md` (staggered word reveal, scroll-scrubbed word reveal), `TYPE-RECIPES-MASKED.md` (masked word and line reveals), `REVEAL-RECIPES.md` (in-view reveals, clip image reveal, marquee, numeric markers), `POINTER-RECIPES.md` (magnetic hover, custom cursor, mouse-reactive layers), `HOVER-REVEAL.md` (cursor spotlight image reveal). API reference: `GSAP-CORE.md`, `GSAP-SCROLLTRIGGER.md`, `GSAP-PLUGINS.md` and their siblings.",
+  "sections": [
+    {
+      "title": "Animation on scroll with IntersectionObserver",
+      "when": "CSS keyframe reveal triggered when visible, no GSAP (M1)",
+      "parts": [
+        {
+          "skill": "animation-on-scroll",
+          "source": "meng-to",
+          "start": "^## Workflow",
+          "end": "^## Questions to ask"
+        }
+      ],
+      "note": "run the observer setup only inside `prefers-reduced-motion: no-preference` (the source has no reduced-motion branch), and attach the animation class from that script so the keyframe's hidden first frame never applies without it."
+    },
+    {
+      "title": "Scroll reveals with GSAP presets",
+      "when": "fade-up, blur-in, scale and slide presets, grouped stagger (M1)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Scroll Reveals"
+        }
+      ],
+      "note": "the hidden start state comes from the `fromTo` calls; do not pair them with a stylesheet rule that hides `[data-reveal]` elements. The attribute names are the source's own and can be renamed."
+    },
+    {
+      "title": "Clip image reveals",
+      "when": "image unveiled by an inset clip-path (M1)",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Clip Image Reveals"
+        }
+      ]
+    },
+    {
+      "title": "Marquee loop",
+      "when": "seamless infinite loop from duplicated items (M1)",
+      "parts": [
+        {
+          "skill": "marquee-loop",
+          "source": "meng-to",
+          "start": "^## Use When"
+        }
+      ],
+      "note": "with reduced motion use the static wrap, not slow movement; start the loop from script or inside a `no-preference` media query."
+    },
+    {
+      "title": "Number details",
+      "when": "decorative 01, 02, 03 markers (M0)",
+      "parts": [
+        {
+          "skill": "number-details",
+          "source": "meng-to",
+          "start": "^## Use When"
+        }
+      ],
+      "note": "low contrast is acceptable only while the numbers are decorative; if they carry meaning they meet WCAG AA."
+    }
+  ]
+}
