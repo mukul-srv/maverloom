@@ -44,7 +44,7 @@ notes / open questions: ...
 
 ## Models
 
-Opus writes the five briefs and checks distinctness. Sonnet implements mockups and QA. Haiku only for file/path checks and summaries. No agent judges, scores or ranks directions; the blind critic reads one mockup at a time and only lists gaps.
+The think tier writes the five briefs and checks distinctness, and never builds. The build tier implements the mockups and reads them as blind critics. The small tier runs the checks and file chores. Tiers and how to change them: `SKILL.md`, "Models". No agent judges, scores or ranks directions; the blind critic reads one mockup at a time and only lists gaps.
 
 ## What counts as failure
 

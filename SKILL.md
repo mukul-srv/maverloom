@@ -82,22 +82,39 @@ Rules of the pipeline:
 
 **How to use it:** open `craft/INDEX.md`, find the row for the job in hand, read that one file's relevant section. Do not read craft files ahead of need, and do not write GSAP, three.js, shader or accessibility-pattern code from memory when a craft section covers it. Where a craft section and this pipeline disagree, the "In Maverloom:" note in the section says which applies; if there is none, the pipeline wins. Where two craft documents disagree with each other (their authors do not always agree), `craft/CONFLICTS.md` has the ruling. The look always comes from the concept and, as far as the Brand level admits, the profile: a palette or font shown in a craft document is an example, never a default.
 
+## Models: who thinks, who builds, who fetches
+
+Three tiers, so the largest model is spent only where it changes the outcome. This is a rule, not a preference.
+
+| Tier | Default | Does | Never does |
+|---|---|---|---|
+| **think** | opus | the concept, the five briefs, principle selection, triage of critique, rulings on conflicts, deciding the round size | writing or editing HTML, CSS, JavaScript, shaders, tokens or any page code; running checks; fixing QA findings |
+| **build** | sonnet | mockups, the final build, motion, tokens and components, research lanes, reference study, blind critique | choosing the direction; rewriting a brief it was given |
+| **small** | haiku | running a script and reporting it, screenshots, file moves and renames, checking paths and links, licence and version lookups, deduplicating findings, summaries | anything that needs design judgement or page code |
+
+- **Every implementation task goes to a build worker.** If this session itself is running on the think-tier model, you (the conductor) do not write page code either: you write the brief and hand it to `visual-systems-designer` or `motion-specialist`. A one-line fix is still a build task; batch small fixes into one hand-off.
+- **Every chore goes to a small worker** (`task-runner`, `reference-researcher`, `qa-synthesizer`): do not spend a build or think turn on running `qa-browser.mjs` and reading its output when a small worker can run it and return the failing lines.
+- **Use the think tier once per phase, not per file:** one `brand-strategist` call writes the concept and all five briefs; one call triages a round's critiques. Give it documents to read, not screenshots to describe.
+- Workers are spawned with their own agent type, never as a general agent that inherits this session's model.
+- The owner can change the tiers: `maverloom models think=<model> build=<model> small=<model>` (stored in `~/.maverloom/config.json`, applied to the installed agents), or `maverloom models reset`. On a small plan, `maverloom models think=sonnet` runs the whole pipeline without the largest model. Follow whatever is configured; do not upgrade a worker's model on your own.
+
 ## Workers
 
-`agents/`, installed by `maverloom install`; at most three at once, none for work you finish faster yourself. Give each worker the path of the one craft file it needs.
+`agents/`, installed by `maverloom install`; at most three at once. Give each worker the path of the one craft file it needs.
 
-| Agent | Model | Use |
+| Agent | Tier | Use |
 |---|---|---|
-| inspiration-scout | sonnet | step 3: one research lane each, opens pages, captures, writes board rows |
-| brand-strategist | opus | step 4: principle cards, concept, the five briefs, distinctness check |
-| visual-systems-designer | sonnet | steps 5 to 7: builds a mockup or screen to its brief |
-| blind-critic | sonnet | steps 5 to 8: reads the shots of one design with no context and lists gaps |
-| motion-specialist | sonnet | step 8: builds and reviews motion against `MOTION-SCORE.md` |
-| asset-scout | sonnet | assets with licences, `.maverloom/ASSETS.md` |
-| design-systems-engineer | sonnet | tokens, components, validation scripts |
-| reference-curator | sonnet | taste training: deep pass and motion pass over references |
-| reference-researcher | haiku | repo, licence and version metadata |
-| qa-synthesizer | haiku | dedupe and triage review findings |
+| brand-strategist | think | step 4: principle cards, concept, the five briefs, distinctness check; triage of a round's critique |
+| inspiration-scout | build | step 3: one research lane each, opens pages, captures, writes board rows |
+| visual-systems-designer | build | steps 5 to 7: builds a mockup or screen to its brief |
+| blind-critic | build | steps 5 to 8: reads the shots of one design with no context and lists gaps |
+| motion-specialist | build | step 8: builds and reviews motion against `MOTION-SCORE.md` |
+| asset-scout | build | assets with licences, `.maverloom/ASSETS.md` |
+| design-systems-engineer | build | tokens, components, validation scripts |
+| reference-curator | build | taste training: deep pass and motion pass over references |
+| reference-researcher | small | repo, licence and version metadata |
+| qa-synthesizer | small | dedupe and triage review findings |
+| task-runner | small | run a script and report it, capture shots, move files, check links |
 
 ## Scripts (run from the project, by absolute path into the skill home)
 
