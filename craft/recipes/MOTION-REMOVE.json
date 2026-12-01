@@ -1,0 +1,111 @@
+{
+  "file": "MOTION-REMOVE.md",
+  "title": "Motion removal",
+  "useAt": "step 9 (QA), any report that the interface feels slow or over-animated",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Posture and hard rules",
+      "when": "before removing anything",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Operating Posture"
+        },
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Hard Rules",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "The gate",
+      "when": "deciding delete, reduce or keep for each animation",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "The Gate"
+        }
+      ]
+    },
+    {
+      "title": "Reducing",
+      "when": "what a reduced version looks like",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Reducing"
+        }
+      ]
+    },
+    {
+      "title": "Where to hunt",
+      "when": "classes of motion that rarely survive, and grep terms",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Where to Hunt"
+        }
+      ]
+    },
+    {
+      "title": "Removal hazards",
+      "when": "what breaks when an animation is deleted",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Removal Hazards"
+        }
+      ]
+    },
+    {
+      "title": "Cleanup",
+      "when": "orphaned code to delete afterwards",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Cleanup"
+        }
+      ]
+    },
+    {
+      "title": "Workflow",
+      "when": "the order of work",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Workflow"
+        }
+      ]
+    },
+    {
+      "title": "Required output format",
+      "when": "the removed, kept and cleanup report",
+      "parts": [
+        {
+          "skill": "remove-animations",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Required Output Format"
+        }
+      ]
+    }
+  ]
+}

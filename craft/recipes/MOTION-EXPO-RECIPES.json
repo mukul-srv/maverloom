@@ -1,0 +1,239 @@
+{
+  "file": "MOTION-EXPO-RECIPES.md",
+  "title": "Motion recipes for React Native and Expo",
+  "useAt": "any build step for a React Native or Expo app",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files. Setup, shared imports and the `EASE_*` constants are in MOTION-EXPO.md under \"Setup the recipes assume\".",
+  "sections": [
+    {
+      "title": "Two worklets you'll need everywhere",
+      "when": "momentum projection and rubber-band helpers",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Two worklets you'll need everywhere",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Press feedback",
+      "when": "every pressable",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Press feedback",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bottom sheet you can drag to dismiss",
+      "when": "a sheet inside an existing screen",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Bottom sheet you can drag to dismiss",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Swipe to delete a row",
+      "when": "swipe to commit with momentum",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Swipe to delete a row",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Collapsing header on scroll",
+      "when": "a header that fades and shifts with scroll",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Collapsing header on scroll",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "List entrances",
+      "when": "staggered rows, and why not in virtualized lists",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "List entrances",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Keyboard-synced UI",
+      "when": "UI that follows the keyboard",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Keyboard-synced UI",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tab or segmented indicator",
+      "when": "a pill that moves between tabs",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Tab / segmented indicator",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Screen transitions (Expo Router)",
+      "when": "native stack options",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Screen transitions (Expo Router)",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Toast",
+      "when": "enter, exit and safe areas",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Toast",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Firing something once at a threshold",
+      "when": "haptic or state change at a crossing point",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Firing something once at a threshold",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

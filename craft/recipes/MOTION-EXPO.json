@@ -1,0 +1,183 @@
+{
+  "file": "MOTION-EXPO.md",
+  "title": "Motion in React Native and Expo",
+  "useAt": "any build step for a React Native or Expo app; not used for web projects",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "What mobile changes, and the hard rules",
+      "when": "first: the three differences from web",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "start": "^Mobile changes three things",
+          "end": "^## Operating Posture"
+        },
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Hard Rules",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Should it animate, and for what purpose",
+      "when": "the frequency gate for mobile",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "1. Should this animate at all?",
+          "to": "3. Pick the tool — cheapest that works",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Pick the tool",
+      "when": "Reanimated, layout animations, native stack and the rest",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "3. Pick the tool — cheapest that works"
+        }
+      ]
+    },
+    {
+      "title": "Pick the properties",
+      "when": "what is free and what costs layout",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "4. Pick the properties"
+        }
+      ]
+    },
+    {
+      "title": "Timing or spring",
+      "when": "spring configs, easing and durations",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "5. Timing or spring"
+        }
+      ]
+    },
+    {
+      "title": "Keep it off the JS thread",
+      "when": "the worklet rules",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "6. Keep it off the JS thread"
+        }
+      ]
+    },
+    {
+      "title": "Press, not hover",
+      "when": "press feedback and touch targets",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "7. Press, not hover"
+        }
+      ]
+    },
+    {
+      "title": "Haptics",
+      "when": "which haptic, when",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "8. Haptics"
+        }
+      ]
+    },
+    {
+      "title": "Reduced motion and accessibility",
+      "when": "reduce-motion API and font scaling",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "9. Reduced motion and accessibility"
+        }
+      ]
+    },
+    {
+      "title": "Setup that silently breaks motion",
+      "when": "when the animation does not run",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Setup that silently breaks motion"
+        }
+      ]
+    },
+    {
+      "title": "120fps",
+      "when": "ProMotion frame cap",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "120fps"
+        }
+      ]
+    },
+    {
+      "title": "Setup the recipes assume",
+      "when": "install, root wrappers, shared imports and conventions",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Setup the recipes assume",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "in SKILL\\.md",
+              "in MOTION-EXPO.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Never ship",
+      "when": "self-check before finishing",
+      "parts": [
+        {
+          "skill": "animate-expo",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Never Ship"
+        }
+      ]
+    }
+  ]
+}

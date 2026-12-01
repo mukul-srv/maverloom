@@ -1,0 +1,120 @@
+{
+  "file": "MOTION-OFFSCREEN.md",
+  "title": "Motion offscreen work and leaks",
+  "useAt": "step 8 (any looping, canvas or WebGL effect, dial M2 and M3), step 9 (long-session and leak checks)",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Core rule",
+      "when": "the goal in one paragraph",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "from": "Core Rule",
+          "drop": [
+            "^Use Codex Browser"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Workflow",
+      "when": "inspect, baseline, patch, verify, check, report",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "start": "^1\\. Inspect repo context",
+          "end": "^6\\. Commit narrowly",
+          "drop": [
+            "reusable Codex Browser evaluator"
+          ]
+        },
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "start": "^7\\. Report with evidence",
+          "end": "^## Good Fix Patterns"
+        }
+      ],
+      "note": "use the pipeline's own browser tool for the measurements. The source's step 6 (committing) is left out; commits are the owner's call."
+    },
+    {
+      "title": "Good fix patterns",
+      "when": "patterns that hold up",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "from": "Good Fix Patterns"
+        }
+      ]
+    },
+    {
+      "title": "Avoid",
+      "when": "mistakes to avoid",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "from": "Avoid"
+        }
+      ]
+    },
+    {
+      "title": "CSS animation profiler",
+      "when": "script that counts running and offscreen animations",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "references/browser-profiling.md",
+          "from": "CSS Animation Profiler"
+        }
+      ],
+      "note": "`tab.playwright.evaluate` is the source's browser wrapper; pass the same function to whatever page-evaluate call the pipeline's browser tool offers."
+    },
+    {
+      "title": "Suggested measurement pass",
+      "when": "top, mid, footer and mobile sampling",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "references/browser-profiling.md",
+          "from": "Suggested Measurement Pass"
+        }
+      ]
+    },
+    {
+      "title": "Memory and leak audit sampler",
+      "when": "script for heap, DOM and canvas counts",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "references/browser-profiling.md",
+          "from": "Memory And Leak Audit Sampler"
+        }
+      ]
+    },
+    {
+      "title": "Idle and route-cycle checks",
+      "when": "bounded route cycling and how to read the result",
+      "parts": [
+        {
+          "skill": "optimize-web-animations",
+          "source": "meng-to",
+          "path": "references/browser-profiling.md",
+          "from": "Idle And Route-Cycle Checks"
+        }
+      ]
+    }
+  ]
+}
