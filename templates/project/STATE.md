@@ -7,6 +7,7 @@ project: <name>
 profile: <active profile, or none>
 brand: <none | low | medium | high>      brand_source: <flag | project | default | asked>
 motion: <0 | 1 | 2 | 3>
+ambition: <1 | 2 | 3>      ambition_source: <flag | project | default | asked>
 size: <full | lean>      size_source: <flag | project | default>
 updated: <yyyy-mm-dd>
 phase: intake | references | research | concept | gate-r1 | gate-r<N> | final-build | motion | qa | shipped
