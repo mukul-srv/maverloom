@@ -1,0 +1,99 @@
+{
+  "file": "ILLUSTRATION-STYLES-OUTLINED.md",
+  "title": "Illustration styles: outlined characters",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Sibling files: `ILLUSTRATION-STYLES.md` (choosing a style, the card file contract, hands, pose, composition, the render and critique loop: read it with any style); `ILLUSTRATION-STYLES-FLAT.md` (Flat, Flat with black); `ILLUSTRATION-STYLES-LINE.md` (Line interior, One-line); `ILLUSTRATION-STYLES-INK.md` (Ink sketch, Two-colour brush); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-OBJECTS.md` (Teal spot, Isometric mono); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Outlined cartoon",
+      "when": "big-headed characters in a weighted ink outline with huge white eyes and sparkle crosses",
+      "parts": [
+        {
+          "skill": "illustration-outlined-cartoon",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-outlined-cartoon",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^The kit `scripts/outline-kit\\.mjs`",
+              "^`view: 'palm'`"
+            ]
+          ]
+        },
+        {
+          "skill": "illustration-outlined-cartoon",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-outlined-cartoon",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    },
+    {
+      "title": "Framed panel",
+      "when": "a person at work inside a framed panel on a pastel card, with bubbles, UI cards and bushes breaking out",
+      "parts": [
+        {
+          "skill": "illustration-framed-panel",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-framed-panel",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^\\s*```sh",
+              "^\\s*```$"
+            ]
+          ],
+          "drop": [
+            "^`scripts/panel-kit\\.mjs` holds"
+          ]
+        },
+        {
+          "skill": "illustration-framed-panel",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-framed-panel",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    }
+  ]
+}

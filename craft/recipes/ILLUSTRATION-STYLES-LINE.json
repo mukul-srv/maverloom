@@ -1,0 +1,93 @@
+{
+  "file": "ILLUSTRATION-STYLES-LINE.md",
+  "title": "Illustration styles: thin line",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Sibling files: `ILLUSTRATION-STYLES.md` (choosing a style, the card file contract, hands, pose, composition, the render and critique loop: read it with any style); `ILLUSTRATION-STYLES-FLAT.md` (Flat, Flat with black); `ILLUSTRATION-STYLES-OUTLINED.md` (Outlined cartoon, Framed panel); `ILLUSTRATION-STYLES-INK.md` (Ink sketch, Two-colour brush); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-OBJECTS.md` (Teal spot, Isometric mono); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Line interior",
+      "when": "wide, airy rooms in one thin line around white fills, with sparse flat colour",
+      "parts": [
+        {
+          "skill": "illustration-line-interior",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-line-interior",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^\\*\\*1\\. A parts toolkit",
+              "^It still needs the far arm"
+            ]
+          ]
+        },
+        {
+          "skill": "illustration-line-interior",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-line-interior",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    },
+    {
+      "title": "One-line",
+      "when": "action figures drawn as one continuous line over colour patches knocked out of register",
+      "parts": [
+        {
+          "skill": "illustration-one-line",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-one-line",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "drop": [
+            "^\\*\\*1\\. The toolkit\\."
+          ]
+        },
+        {
+          "skill": "illustration-one-line",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-one-line",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    }
+  ]
+}

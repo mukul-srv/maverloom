@@ -1,0 +1,87 @@
+{
+  "file": "ILLUSTRATION-STYLES-INK.md",
+  "title": "Illustration styles: brush and ink",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Sibling files: `ILLUSTRATION-STYLES.md` (choosing a style, the card file contract, hands, pose, composition, the render and critique loop: read it with any style); `ILLUSTRATION-STYLES-FLAT.md` (Flat, Flat with black); `ILLUSTRATION-STYLES-OUTLINED.md` (Outlined cartoon, Framed panel); `ILLUSTRATION-STYLES-LINE.md` (Line interior, One-line); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-OBJECTS.md` (Teal spot, Isometric mono); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Ink sketch",
+      "when": "googly-eyed critters in tapered brush-pen outlines, loose marker fills, hatched shadows",
+      "parts": [
+        {
+          "skill": "illustration-ink-sketch",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-ink-sketch",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^`scripts/ink-kit\\.mjs` is the seeded",
+              "^Parts in the kit:"
+            ]
+          ],
+          "drop": [
+            "^`node scripts/ink-kit"
+          ]
+        },
+        {
+          "skill": "illustration-ink-sketch",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-ink-sketch",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    },
+    {
+      "title": "Two-colour brush",
+      "when": "chunky characters in a fat, wobbly marker line with one second ink slipped off the line",
+      "parts": [
+        {
+          "skill": "illustration-two-colour-brush",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-two-colour-brush",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-two-colour-brush",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    }
+  ]
+}

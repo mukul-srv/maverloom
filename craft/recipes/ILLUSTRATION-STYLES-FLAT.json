@@ -1,0 +1,102 @@
+{
+  "file": "ILLUSTRATION-STYLES-FLAT.md",
+  "title": "Illustration styles: flat people",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Sibling files: `ILLUSTRATION-STYLES.md` (choosing a style, the card file contract, hands, pose, composition, the render and critique loop: read it with any style); `ILLUSTRATION-STYLES-OUTLINED.md` (Outlined cartoon, Framed panel); `ILLUSTRATION-STYLES-LINE.md` (Line interior, One-line); `ILLUSTRATION-STYLES-INK.md` (Ink sketch, Two-colour brush); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-OBJECTS.md` (Teal spot, Isometric mono); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Flat",
+      "when": "slim, long-limbed people with one hero prop, no outlines, white fold strokes, floating confetti",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^```js$",
+              "^```$"
+            ]
+          ],
+          "drop": [
+            "^The examples were generated",
+            "^- \\*\\*Facing right",
+            "^- \\*\\*Margins:",
+            "^`node scripts/flat-kit"
+          ]
+        },
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    },
+    {
+      "title": "Flat with black",
+      "when": "tall people in flat colour held together by big solid black shapes and one thin ground line",
+      "parts": [
+        {
+          "skill": "illustration-flat-with-black",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-flat-with-black",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^```js$",
+              "^```$"
+            ]
+          ]
+        },
+        {
+          "skill": "illustration-flat-with-black",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-flat-with-black",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    }
+  ]
+}

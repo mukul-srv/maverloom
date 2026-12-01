@@ -1,0 +1,60 @@
+{
+  "file": "ILLUSTRATION-CONCEPT.md",
+  "title": "Illustration concept: one idea, a fresh metaphor, a scene",
+  "useAt": "step 4 (concept: what each illustration depicts), step 5 (mockups), step 7 (build: illustration assets)",
+  "siblings": "Sibling files: REFERENCE-BRIEFS.md (UI prompt and comp briefs); the illustration style files cover specific looks.",
+  "sections": [
+    {
+      "title": "Distill the concept and reuse real illustrator work",
+      "when": "before choosing what to draw, and why hand-drawn path data is avoided",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "from": "The core idea", "drop": ["^Read `references/undraw-anatomy"] },
+        { "skill": "ideagram", "source": "tastemaker", "start": "^### Step 1 ", "end": "^### Step 3 " },
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/undraw-anatomy.md", "from": "A whole illustration is a SCENE, not a floating figure", "keepHeading": true },
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/undraw-anatomy.md", "from": "The two reliable operations (and one fragile one)", "keepHeading": true, "drop": ["recolor_undraw"] },
+        { "skill": "ideagram", "source": "tastemaker", "from": "Honesty", "keepHeading": true }
+      ],
+      "note": "In Maverloom: the local unDraw library and its scripts are the upstream skill's own kit and are not bundled; the method that carries over is one sentence per concept, a match on the scene rather than the word, whole components reused rather than limbs recombined, and saying plainly which path produced the image. Third-party illustration files are used only under their licence and never redistributed in a public repository."
+    },
+    {
+      "title": "Structure, metaphor and scene",
+      "when": "choosing one structure, inventing a metaphor past the obvious one, building depth",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/composition-patterns.md", "whole": true, "drop": ["^# Composition patterns"] }
+      ]
+    },
+    {
+      "title": "Concept to metaphor lookup",
+      "when": "the obvious mapping for a concept, and how to pick when nothing matches",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/metaphor-library.md", "whole": true, "drop": ["^# Concept"] }
+      ],
+      "note": "In Maverloom: the primitive file names are the upstream kit's; read the middle column. The lookup gives the obvious mapping, and the fresh-metaphor recipe above is how to get past it."
+    },
+    {
+      "title": "A style contract for a set",
+      "when": "making several illustrations read as one system",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/style-contract.md", "whole": true, "drop": ["^# Style contract"] },
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/style-dna.md", "whole": true, "drop": ["^# Style DNA"] }
+      ],
+      "note": "In Maverloom: the two-colour flat register, the default hex values and the single saturated accent are one example of a contract. The grammar (palette size, shape language, figure style) is set by the project's concept and the owner's profile; what carries over is that a set has one grammar, one idea per image and one focal point."
+    },
+    {
+      "title": "Image-generation prompt",
+      "when": "writing the prompt for one generated illustration, and the three iteration prompts",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/prompt-template.md", "whole": true, "drop": ["^# Image-generation prompt template"] }
+      ],
+      "note": "In Maverloom: replace the Visual DNA and avoid paragraphs with the project's own illustration grammar; keep the structure of the prompt."
+    },
+    {
+      "title": "QA checklist",
+      "when": "before any generated or composed illustration is used",
+      "parts": [
+        { "skill": "ideagram", "source": "tastemaker", "path": "references/qa-checklist.md", "whole": true, "drop": ["^# QA checklist"] }
+      ],
+      "note": "In Maverloom: the palette items test against the project's own illustration grammar. Also parse every SVG before use: a malformed one (a double hyphen inside a comment) reads fine as text and renders broken."
+    }
+  ]
+}

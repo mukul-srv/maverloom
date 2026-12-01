@@ -1,0 +1,90 @@
+{
+  "file": "ILLUSTRATION-STYLES-OBJECTS.md",
+  "title": "Illustration styles: objects without people",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Sibling files: `ILLUSTRATION-STYLES.md` (choosing a style, the card file contract, hands, pose, composition, the render and critique loop: read it with any style); `ILLUSTRATION-STYLES-FLAT.md` (Flat, Flat with black); `ILLUSTRATION-STYLES-OUTLINED.md` (Outlined cartoon, Framed panel); `ILLUSTRATION-STYLES-LINE.md` (Line interior, One-line); `ILLUSTRATION-STYLES-INK.md` (Ink sketch, Two-colour brush); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Teal spot",
+      "when": "one hero object in an oblique 3/4 view with one-tone sides and a hard drop shadow",
+      "parts": [
+        {
+          "skill": "illustration-teal-spot",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-teal-spot",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "drop": [
+            "^All of them come from"
+          ]
+        },
+        {
+          "skill": "illustration-teal-spot",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-teal-spot",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    },
+    {
+      "title": "Isometric mono",
+      "when": "true-isometric workspaces on one bevelled slab, every face shaded from a single ramp",
+      "parts": [
+        {
+          "skill": "illustration-isometric-mono",
+          "source": "meng-to",
+          "start": "^# Illustration",
+          "end": "^## Techniques",
+          "drop": [
+            "^# Illustration",
+            "^Extracted from a set of 42"
+          ]
+        },
+        {
+          "skill": "illustration-isometric-mono",
+          "source": "meng-to",
+          "from": "Techniques",
+          "keepHeading": true,
+          "drop": [
+            "^A full worked card:"
+          ]
+        },
+        {
+          "skill": "illustration-isometric-mono",
+          "source": "meng-to",
+          "from": "Failure modes",
+          "keepHeading": true
+        },
+        {
+          "skill": "illustration-isometric-mono",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ]
+        }
+      ],
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+    }
+  ]
+}

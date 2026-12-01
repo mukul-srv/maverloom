@@ -1,0 +1,124 @@
+{
+  "file": "ILLUSTRATION-STYLES.md",
+  "title": "Illustration styles: choosing a style and the rules every card shares",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "This file holds what all fourteen styles share. Each style's own specification is in a sibling file: `ILLUSTRATION-STYLES-FLAT.md` (Flat, Flat with black); `ILLUSTRATION-STYLES-OUTLINED.md` (Outlined cartoon, Framed panel); `ILLUSTRATION-STYLES-LINE.md` (Line interior, One-line); `ILLUSTRATION-STYLES-INK.md` (Ink sketch, Two-colour brush); `ILLUSTRATION-STYLES-PRINT.md` (Halftone line, Vintage emblem); `ILLUSTRATION-STYLES-OBJECTS.md` (Teal spot, Isometric mono); `ILLUSTRATION-STYLES-POP-GOUACHE.md` (Bold pop, Grainy gouache).",
+  "sections": [
+    {
+      "title": "Choosing a style and keeping a set consistent",
+      "when": "before picking a style, or when a page needs several illustrations",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "../README.md",
+          "start": "^Fourteen skills",
+          "end": "^## What each skill contains",
+          "drop": [
+            "^!\\["
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\(illustration-[a-z-]+/SKILL\\.md\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "../README.md",
+          "start": "^Copy the skill folder",
+          "end": "^```",
+          "replace": [
+            [
+              "^Copy the skill folder.*?as context\\. ",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: each style's colours are an Example palette; the project's tokens supply the colour, and the style supplies line, shape, texture, composition and the roles the colours play. The owner chooses the style at the mockup gate."
+    },
+    {
+      "title": "The card file",
+      "when": "writing any illustration SVG",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "start": "^These rules hold",
+          "end": "^## The card file"
+        },
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "The card file"
+        }
+      ]
+    },
+    {
+      "title": "Originality",
+      "when": "working from any reference image",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "Originality"
+        }
+      ]
+    },
+    {
+      "title": "Hands and handedness",
+      "when": "drawing any hand; the thumb-side table",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "Hands"
+        }
+      ]
+    },
+    {
+      "title": "Pose and contact",
+      "when": "posing a figure, seating it, or resting anything on a surface",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "Pose and contact"
+        }
+      ]
+    },
+    {
+      "title": "Composition",
+      "when": "placing the group on the card",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "Composition"
+        }
+      ]
+    },
+    {
+      "title": "The loop: render, critique, fix",
+      "when": "checking a drawn card, scoring it, or briefing a judge",
+      "parts": [
+        {
+          "skill": "illustration-flat",
+          "source": "meng-to",
+          "path": "references/craft.md",
+          "from": "The loop: render, critique, fix"
+        }
+      ],
+      "note": "In Maverloom: the `scripts/render.mjs` and `scripts/lint.mjs` commands and the example cards belong to the source and are not bundled; render headlessly with the project's own browser tooling and sheet a new card against the cards already approved for the project. The scores grade one card's craft; they never rank design directions, which the owner decides."
+    }
+  ]
+}
