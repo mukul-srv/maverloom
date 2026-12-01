@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0
+
+### Added
+
+- **Lean round** (`--lean`, `maverloom lean on|off`) for small plans: research at a smaller quota, the five directions built as first screens with machine checks only, the chosen one developed in full with one critique pass, later critique loops at one pass. The five-direction rule and the owner's choice are unchanged.
+- **Research with exposure.** Three passes (a small-tier candidate sweep, build-tier opening and capture, teardowns of the strongest) with quotas that scale with the Ambition dial: up to 60 candidates, 30 opened, 8 studied, with minimum counts of award winners, open-source sites with a live page, concept shots and out-of-category work. Sources now spell out how to use Awwwards, FWA, CSS Design Awards, GitHub topics and Dribbble. Research ends with a written **bar**, and the board records its counts against the quota.
+- **The bar test and the bar pass.** Each brief states how it clears the bar; at Ambition 2 or 3 a blind critic reads the build beside a bar reference and lists gaps in level of craft (never style, never a score).
+- **Reference shelf** in `~/.maverloom/shelf/`: what earlier projects opened and studied, reused by later ones.
+- **scroll-craft** carried: twelve `SCROLLCRAFT*.md` craft documents (method, page grammars, signature move, fingerprint gate, feeling curve and peak, device kit, layered hero, worlds, worldflight, assets, verification) and its engine, template and scripts unchanged in `runtime/scroll-craft/`. Rulings added to `craft/CONFLICTS.md`.
+- Builder: `craft/recipes/_files.json` carries runtime files byte for byte. The daily sync sends any change to one through a pull request.
+- `ref-shot.mjs` takes a local page, so the motion critique has a scroll strip of the build.
+
+### Changed
+
+- **Steps 7 to 9 revised.** The gate check must pass before the final build; who writes the brief, who builds and who runs checks is stated by tier; the static build is shown before motion; the verification commands have an order; the motion score carries a feeling curve and a peak at Motion 2 or 3; stale references to separately installed skills removed.
+- `design-systems-engineer` and `qa-synthesizer` had a 14-turn limit that stopped real jobs; raised.
+- Refero's style library is listed as a source with its limits: its `robots.txt` asks AI agents to stay out, so it is used through its own connector or what the owner pastes, never fetched.
+
+### Tested, and not
+
+- Tested: the lean command and gate check in a sandbox; every step 9 command on a fixture build (QA, copy lint, emulated device, scroll strips at both widths, bar pairing); the full craft build and its check; scroll-craft's preflight script from `runtime/`.
+- Not tested: a complete project through steps 7 to 9 with an owner's approval; a lean round on a real project; the research quotas on a real project; scroll-craft's engine in a build made by this pipeline; a real phone.
+
 ## 0.2.1
 
 Found and fixed by the first complete project runs and by reading every craft document end to end.

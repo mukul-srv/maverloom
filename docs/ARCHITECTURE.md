@@ -44,6 +44,18 @@ The scan exists because text that enters a skill is read by an agent as guidance
 
 Users get the result with `maverloom update` (a git checkout) or by running the `npx` install again.
 
+## Research, the bar and the shelf
+
+Research runs in three passes on three tiers: a small-tier sweep lists candidates from winners lists, GitHub and shot searches; build-tier scouts open the live pages in a real browser and capture them; the strongest get an eight-line teardown. Quotas scale with the Ambition dial. The conductor then writes "the bar" (what the best do, and what the ordinary version of this project looks like). Briefs must say how they clear it, and a blind critic reads the build beside a bar reference at Ambition 2 or 3. Opened references are appended to `~/.maverloom/shelf/<category>.md`: public work only, never the owner's taste and never project data.
+
+## Round size
+
+`--lean`, `size:` in a project's `STATE.md`, or `defaultSize` in the config (`maverloom lean on`). Lean builds the five directions as first screens with machine checks only and develops what the owner picks. `gate-check.py` reads `size: lean` from `GATE.md` and then accepts one, two or three mockups in later rounds.
+
+## Carried runtime files
+
+Some upstream skills ship code their documents rely on. `craft/recipes/_files.json` lists such files; `build-craft.mjs` copies them byte for byte into `runtime/`, and `check-craft.mjs` verifies they exist. Because they are code, the daily sync never commits a change to one straight to main: it always opens a pull request.
+
 ## Model tiers
 
 Each worker agent belongs to one of three tiers: think (concept, briefs, triage), build (everything that produces or reads a page) and small (script runs, file chores, lookups). The agent files carry the defaults (opus, sonnet, haiku). `maverloom models` stores an override in `~/.maverloom/config.json` and rewrites the `model:` line of the installed copies; `install` and `update` apply it again. The conductor's rules in `SKILL.md` forbid the think tier from writing page code and require implementation and chores to be handed to the lower tiers, so cost follows the kind of work and not the model the session happens to be on.

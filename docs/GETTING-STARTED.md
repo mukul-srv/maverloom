@@ -35,9 +35,11 @@ It first reads what the project already contains and asks you about the gaps and
 
 ## 3. Give references, or do not
 
-It asks once for links, screenshots or a "feels like" sentence. Say "none" to skip. Then it researches on its own and tells you in five lines what it found.
+It asks once for links, screenshots or a "feels like" sentence. Say "none" to skip. Then it researches on its own: award winners, open-source sites with a live page, concept shots, and sites from outside your category, more of them the more ambitious the project. It tells you in six lines what it found, including where the bar is for this kind of work.
 
 ## 4. Look at five directions
+
+On a small plan, start with `--lean` (or run `maverloom lean on` once): you get five first screens instead of five full mockups, and only the one you pick is built out. Everything below works the same.
 
 It writes a concept, builds five mockups, checks each one (browser QA, copy lint, and a blind critic that sees only screenshots; two correction passes at most) and opens a compare page: `.maverloom/compare.html`. Each card links to a live page. They are not ranked. Tell it what you think in plain words:
 

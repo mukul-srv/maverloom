@@ -88,6 +88,30 @@ maverloom models reset
 
 The tiers are written into the installed worker agents, so they hold whatever model your own session is on.
 
+## On a small plan: `--lean`
+
+A full round builds five complete mockups and has each one read by a critic before you see it. That is the expensive part. `--lean` spends less before you have chosen and the same after:
+
+| | Full | Lean |
+|---|---|---|
+| Research | sized by how ambitious the project is (up to 60 sites listed, 30 opened, 8 studied) | 20 listed, 8 opened, 3 studied |
+| Concept and five briefs | written | written, unchanged |
+| What you see first | five browsable mockups | five first screens (the first viewport and one defining moment each, at desktop and phone width, motion working) |
+| Checked before you see them | browser QA, copy lint, a blind critic (up to two passes each) | browser QA and copy lint |
+| After you pick | three more, one more, or the final | the one you pick is built out in full and read by a critic, then the same |
+
+```
+/maverloom --lean  a booking site for a climbing gym
+maverloom lean on            # make it the default
+maverloom models think=sonnet   # and, for the smallest spend, run without the largest model
+```
+
+Five directions are still shown before anything is built for real, and you still choose.
+
+## It looks widely before it judges
+
+Research is sized by the project's ambition and ends with a written bar: what the best current work of this kind does, and what the ordinary version looks like. It lists candidates from award winners (Awwwards, FWA, CSS Design Awards), open-source sites on GitHub that have a live page, and concept shots (Dribbble, Behance); opens and captures the strongest in a real browser; and writes a teardown of the best few. Every direction has to say how it clears that bar, and a build is set beside a bar reference before it is called strong. What was studied is kept on a shelf in `~/.maverloom/shelf/`, so the next project starts with that exposure.
+
 ## It keeps itself current
 
 The craft reference is built from open-source skills by other authors (credits below), with their text carried over as written. A scheduled job checks those repositories every day. When one changes, it rebuilds the affected craft files from recipes and commits the result here. An update that adds something a person should read first (a new upstream skill, a restructured file, a line that tells an agent to act without asking) is opened as a pull request instead of being merged.
@@ -101,6 +125,7 @@ To get the latest: `maverloom update` in a git checkout, or run the `npx` line a
 | `SKILL.md` | the conductor: pipeline, flags, rules, workers |
 | `pipeline/` | one document per step: intake, research, creative engine, mockup gate, critique loop, feedback loop, final build, motion direction; plus the Brand dial, mobile recomposition, assets, anti-patterns and taste training |
 | `craft/` | the working reference, about 200 documents, opened one section at a time: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from |
+| `runtime/scroll-craft/` | the scroll engine, page template, diagnostic page and scripts of the scroll-craft skill, carried unchanged for scroll-driven pages (`craft/SCROLLCRAFT*.md`) |
 | `agents/` | eleven workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer, task runner |
 | `scripts/` | browser QA, copy lint, real-device check, shot pairing, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser, and the craft builder and upstream sync |
 | `runtime/motion/` | an attribute-driven GSAP motion kit |
