@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // Maverloom CLI. Zero npm dependencies. Node 18+.
-//   maverloom install [--project] [--all]   link the skill and copy the agents into Claude Code (--project: this repo only; --all: also vendor + library)
+//   maverloom install [--project] [--all]   link the skill and copy the agents into Claude Code (--project: this repo only; --all: also vendor)
 //   maverloom vendor                        fetch GSAP and Lenis into ~/.maverloom/vendor (needs npm and tar)
-//   maverloom library [--include-optional]  fetch the pinned upstream skills and link them (needs git)
 //   maverloom train <folder> --name <name>  create a profile from your references and prepare it for training
-//   maverloom profile [list | use <name>]   show or switch the active profile
-//   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and profile tokens into <dossier>/_kit
+//   maverloom profile [use <name> | none | link <name> <folder>]   show, switch, or register an existing folder as a profile
+//   maverloom brand [none|low|medium|high|ask]   show or set the default Brand level (how much of your profile a design uses)
+//   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
+//   maverloom phone <folder> [--emulate]    serve pages to a real phone by QR code and record how the motion runs there
+//   maverloom library [--link]              maintainers: fetch the upstream skills craft/ was consolidated from (--link also installs them)
+//   maverloom update                        get the latest Maverloom (and with it the latest craft reference built from upstream)
 //   maverloom doctor                        check what is installed and what is missing
 //   maverloom uninstall                     remove the links and agents this tool created (profiles are kept)
 import { execFileSync, execSync } from 'node:child_process';
@@ -49,7 +52,20 @@ function link(link_, target) {
   catch { cpSync(target, link_, { recursive: true }); return 'copied'; }
 }
 
+// Run through npx (or from any package cache), the files live in a folder that can be cleaned at any time. Keep a durable copy in
+// ~/.maverloom/app and hand over to it, so the skill link never points at a cache.
+const REPO = 'mukul-srv/maverloom';
+const transient = /[\\/](_npx|node_modules|_cacache)[\\/]/.test(HOME);
+function settle() {
+  const app = join(USER, 'app');
+  rmSync(app, { recursive: true, force: true });
+  cpSync(HOME, app, { recursive: true, filter: f => !/[\\/](\.git|node_modules|\.upstream)$/.test(f) });
+  log('installed a durable copy to', app);
+  run(process.execPath, [join(app, 'bin', 'maverloom.mjs'), ...argv]);
+}
+
 function install() {
+  if (transient && !has('project')) return settle();
   writeConfig({});
   for (const c of claudeDirs()) {
     const r = link(join(c, 'skills', 'maverloom'), HOME);
@@ -57,8 +73,8 @@ function install() {
     for (const a of AGENTS()) cpSync(join(HOME, 'agents', a), join(c, 'agents', a));
     log(`skill ${r}: ${join(c, 'skills', 'maverloom')}\nagents: ${AGENTS().length} copied to ${join(c, 'agents')}`);
   }
-  if (has('all')) { vendor(); library(); }
-  log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom library   |   maverloom train <folder> --name <you>`);
+  if (has('all')) vendor();
+  log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
 }
 
 function vendor() {
@@ -100,7 +116,6 @@ function library() {
   mkdirSync(lib, { recursive: true });
   let linked = 0, kept = 0;
   for (const s of sources) {
-    if (s.optional && !has('include-optional')) { log(`skip   ${s.id} (optional: ${s.why.split('Optional because ')[1] || 'see sources.json'})`); continue; }
     const dir = join(lib, s.id);
     const q = { cwd: dir, stdio: 'ignore' };
     try {
@@ -109,15 +124,16 @@ function library() {
       execFileSync('git', ['checkout', '-q', '--detach', 'FETCH_HEAD'], q);
     } catch (e) { log(`FAILED ${s.id}: could not fetch ${s.repo}@${s.commit.slice(0, 7)}`); continue; }
     let n = 0;
-    for (const p of s.paths) for (const d of findSkills(join(dir, p))) {
+    for (const p of s.paths || ['.']) for (const d of findSkills(join(dir, p))) {
       if ((s.skip || []).includes(basename(d))) continue;
       let name; try { name = skillName(d); } catch { continue; }
-      for (const c of claudeDirs()) { const r = link(join(c, 'skills', name), d); r === 'kept' ? kept++ : (linked++, n++); }
+      n++;
+      if (has('link') && !s.neverLink) for (const c of claudeDirs()) { const r = link(join(c, 'skills', name), d); r === 'kept' ? kept++ : linked++; }
     }
     log(`ok     ${s.id}  ${s.repo}@${s.commit.slice(0, 7)}  ${s.license}  ${n} skills`);
   }
   writeConfig({ library: new Date().toISOString().slice(0, 10) });
-  log(`\n${linked} skills linked, ${kept} names left alone because another skill already uses them.\nRules that bind them: ${join(HOME, 'library', 'INDEX.md')}`);
+  log(has('link') ? `\n${linked} skills linked, ${kept} names left alone because another skill already uses them.` : `\nFetched to ${lib}. Nothing was installed into Claude Code: the pipeline reads craft/, which already carries this material.`);
 }
 
 const profileDir = name => join(USER, 'profiles', name);
@@ -140,8 +156,35 @@ function profile() {
   const c = readConfig(), dir = join(USER, 'profiles');
   const names = existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : [];
   if (argv[1] === 'use') { if (!names.includes(argv[2])) throw new Error('no such profile: ' + argv[2]); writeConfig({ activeProfile: argv[2] }); return log('active profile:', argv[2]); }
-  if (argv[1] === 'none') { writeConfig({ activeProfile: null }); return log('no active profile: general voice only'); }
+  if (argv[1] === 'none') { writeConfig({ activeProfile: null }); return log('no active profile: every design is built at Brand none'); }
+  if (argv[1] === 'link') {
+    const name = argv[2], folder = argv[3] && resolve(argv[3]);
+    if (!name || !/^[a-z0-9][a-z0-9-]*$/.test(name) || !folder || !existsSync(folder)) throw new Error('usage: maverloom profile link <lowercase-name> <existing profile folder>');
+    if (!existsSync(join(folder, 'TASTE-PROFILE.md'))) throw new Error('not a profile: no TASTE-PROFILE.md in ' + folder);
+    const p = profileDir(name);
+    if (exists(p) && !isLink(p)) throw new Error('a profile folder with that name already exists: ' + p);
+    if (exists(p)) { try { unlinkSync(p); } catch { rmdirSync(p); } }
+    mkdirSync(dirname(p), { recursive: true });
+    symlinkSync(folder, p, platform() === 'win32' ? 'junction' : 'dir');
+    writeConfig({ activeProfile: name });
+    return log(`profile ${name} -> ${folder}\nactive profile: ${name}`);
+  }
   log(names.length ? names.map(n => (n === c.activeProfile ? '* ' : '  ') + n).join('\n') : 'no profiles yet. Create one: maverloom train <folder> --name <name>');
+}
+
+const LEVELS = ['none', 'low', 'medium', 'high'];
+function brand() {
+  const c = readConfig(), v = argv[1];
+  if (!v) return log(`default Brand level: ${c.defaultBrand || 'ask (intake asks once per project)'}\nSet it: maverloom brand none|low|medium|high|ask     Per request: /maverloom --brand <level> ...\nWhat each level does: ${join(HOME, 'pipeline', 'BRAND-DIAL.md')}`);
+  if (v === 'ask') { writeConfig({ defaultBrand: null }); return log('default Brand level cleared: intake will ask once per project'); }
+  if (!LEVELS.includes(v)) throw new Error('usage: maverloom brand none|low|medium|high|ask');
+  writeConfig({ defaultBrand: v }); log('default Brand level:', v);
+}
+
+function phone() {
+  const folder = argv[1] && !argv[1].startsWith('--') ? resolve(argv[1]) : null;
+  if (!folder || !existsSync(folder)) throw new Error('usage: maverloom phone <folder of pages> [--emulate] [--out <dir>] [--port 4173]');
+  run(process.execPath, [join(HOME, 'scripts', 'device-check.mjs'), folder, ...argv.slice(2)]);
 }
 
 function kit() {
@@ -150,9 +193,13 @@ function kit() {
   cpSync(join(HOME, 'runtime', 'motion'), join(out, 'motion'), { recursive: true });
   const v = join(USER, 'vendor');
   if (existsSync(v)) cpSync(v, join(out, 'vendor'), { recursive: true }); else log('note: no vendored libraries yet. Run: maverloom vendor');
-  const tok = c.activeProfile && existsSync(join(profileDir(c.activeProfile), 'tokens', 'tokens.css')) ? join(profileDir(c.activeProfile), 'tokens') : join(HOME, 'templates', 'profile', 'tokens');
+  // Profile tokens only at Brand medium or high (pipeline/BRAND-DIAL.md). The level is read from the dossier's STATE.md, else the default.
+  const state = existsSync(join(dossier, 'STATE.md')) ? readFileSync(join(dossier, 'STATE.md'), 'utf8') : '';
+  const level = opt('brand') || (state.match(/^brand:\s*(none|low|medium|high)\b/m) || [])[1] || c.defaultBrand || 'none';
+  const useProfile = ['medium', 'high'].includes(level) && c.activeProfile && existsSync(join(profileDir(c.activeProfile), 'tokens', 'tokens.css'));
+  const tok = useProfile ? join(profileDir(c.activeProfile), 'tokens') : join(HOME, 'templates', 'profile', 'tokens');
   cpSync(join(tok, 'tokens.css'), join(out, 'tokens.css'));
-  log(`kit -> ${out}\n  tokens.css (${tok.startsWith(HOME) ? 'starter tokens' : 'profile ' + c.activeProfile}), motion/maverloom-motion.{js,css}${existsSync(v) ? ', vendor/gsap, vendor/lenis' : ''}`);
+  log(`kit -> ${out}\n  tokens.css (${useProfile ? 'profile ' + c.activeProfile : 'starter tokens'}, Brand ${level}), motion/maverloom-motion.{js,css}${existsSync(v) ? ', vendor/gsap, vendor/lenis' : ''}`);
 }
 
 function doctor() {
@@ -171,8 +218,10 @@ function doctor() {
   let pw = false; try { execSync('node -e "import(\'' + join(HOME, 'scripts', 'lib', 'browser.mjs').replace(/\\/g, '/').replace(/^([A-Za-z]):/, 'file:///$1:') + '\').then(m=>m.launch()).then(b=>b.close())"', { stdio: 'ignore', timeout: 60000 }); pw = true; } catch { /* reported below */ }
   ok(pw, 'playwright and a browser (QA and reference capture)', 'no usable Playwright browser: npm i -g playwright && npx playwright install chromium');
   ok(existsSync(join(USER, 'vendor', 'gsap', 'gsap.min.js')), 'vendored GSAP and Lenis', 'no vendored libraries: run `maverloom vendor`');
-  ok(existsSync(join(USER, 'library')), 'upstream skill library fetched' + (c.library ? ' on ' + c.library : ''), 'no upstream skills: run `maverloom library` (the pipeline runs without them, with less specialist help)');
-  ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: general voice only. Train one: maverloom train <folder> --name <name>');
+  const craft = join(HOME, 'craft');
+  ok(existsSync(join(craft, 'INDEX.md')), 'craft reference: ' + (existsSync(craft) ? readdirSync(craft, { recursive: true }).filter(f => String(f).endsWith('.md')).length : 0) + ' documents', 'craft/ is missing: re-clone the repository');
+  ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: every design is built at Brand none. Train one: maverloom train <folder> --name <name>');
+  if (c.activeProfile) log('       default Brand level: ' + (c.defaultBrand || 'ask'));
 }
 
 function uninstall() {
@@ -186,6 +235,18 @@ function uninstall() {
   log(`Profiles, vendor and library are kept in ${USER}. Delete that folder to remove them.`);
 }
 
-const commands = { install, vendor, library, train, profile, kit, doctor, uninstall };
-if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 11).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
+function update() {
+  if (existsSync(join(HOME, '.git'))) {
+    const before = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
+    run('git', ['pull', '--ff-only', '-q'], { cwd: HOME });
+    const after = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
+    log(before === after ? 'already up to date (' + after + ')' : `updated ${before} -> ${after}`);
+    for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) for (const a of AGENTS()) cpSync(join(HOME, 'agents', a), join(c, 'agents', a));
+    return;
+  }
+  log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
+}
+
+const commands = { update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 13).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
