@@ -3,7 +3,8 @@
 //   1. for every source in library/sources.json, ask GitHub for the head commit of its default branch
 //   2. fetch each source at that commit into <work>/<id> (shallow, text only; nothing from upstream is executed)
 //   3. rebuild craft/ from the recipes (scripts/build-craft.mjs)
-//   4. scan the lines the update ADDED to craft/ for things that should not enter a skill unreviewed
+//   4. scan the lines the update ADDED to craft/ for things that should not enter a skill unreviewed;
+//      a change to a carried runtime file (runtime/, listed in craft/recipes/_files.json) always needs review, because it is code
 //   5. move the pins in library/sources.json to the commits that were built
 // Result, for the workflow: "clean" (commit straight to main), "review" (open a pull request: something was flagged, a recipe broke,
 // or upstream added skills that no recipe uses yet), or "none" (nothing changed).
@@ -45,6 +46,7 @@ for (const s of manifest.sources) {
 const reportFile = join(WORK, 'build-report.json');
 const build = spawnSync(process.execPath, [join(HOME, 'scripts', 'build-craft.mjs'), '--report', reportFile, '--upstream', WORK], { cwd: HOME, encoding: 'utf8' });
 const report = existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : { built: [], failed: [{ recipe: '(all)', errors: [build.stderr || 'build did not run'] }], unrouted: [] };
+const changedRuntime = (report.files || []).filter(x => x.changed).map(x => x.file);      // engine, templates and scripts carried byte for byte (recipes/_files.json)
 rmSync(reportFile, { force: true });
 
 // 4. scan what the update added. Only added lines are read: text that was already reviewed is not re-flagged.
@@ -73,12 +75,14 @@ const changedFiles = report.built.filter(b => b.changed).map(b => b.file);
 for (const s of manifest.sources) { if (s._built) s.commit = s._built; delete s._built; }
 if (moved.length) writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
-const needsReview = flags.length || report.failed.length || fetchFailed.length || report.unrouted.length;
-const result = !moved.length && !changedFiles.length ? 'none' : needsReview ? 'review' : 'clean';
+// Carried runtime files are code that runs on someone's machine: a change to any of them is never shipped without a person reading the diff.
+const needsReview = flags.length || report.failed.length || fetchFailed.length || report.unrouted.length || changedRuntime.length;
+const result = !moved.length && !changedFiles.length && !changedRuntime.length ? 'none' : needsReview ? 'review' : 'clean';
 const md = [
   `## Upstream sync: ${result}`, '',
   moved.length ? '**Sources that moved**\n\n' + moved.map(m => `- ${m.id}: [${m.from.slice(0, 7)}...${m.to.slice(0, 7)}](https://github.com/${m.repo}/compare/${m.from}...${m.to})`).join('\n') : 'No source moved.', '',
   changedFiles.length ? `**Craft files rebuilt (${changedFiles.length})**\n\n` + changedFiles.map(f => '- craft/' + f).join('\n') : 'No craft file changed.', '',
+  changedRuntime.length ? `**Runtime files that changed upstream (${changedRuntime.length}): code, so this update needs a person to read the diff**\n\n` + changedRuntime.map(x => '- ' + x).join('\n') + '\n' : '',
   report.failed.length ? '**Recipes that no longer resolve** (their craft files were left as they were; the upstream file was probably restructured)\n\n' + report.failed.map(f => `- ${f.recipe}\n` + f.errors.map(e => '  - ' + e).join('\n')).join('\n') + '\n' : '',
   report.unrouted.length ? '**Upstream skills no recipe uses yet** (add a recipe, or list them in craft/recipes/_ignored.json with a reason)\n\n' + report.unrouted.map(u => '- ' + u).join('\n') + '\n' : '',
   flags.length ? '**Added lines that need a human read before they ship**\n\n' + flags.map(f => `- craft/${f.file}: ${f.why}\n  > ${f.line}`).join('\n') + '\n' : '',

@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "maverloom-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add craft library/sources.json
+          git add craft runtime library/sources.json
           git commit -m "Sync upstream skills: ${{ steps.sync.outputs.sources }}"
           git push
       - name: Open a pull request for an update that needs review
@@ -48,7 +48,7 @@ jobs:
           git config user.name "maverloom-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
-          git add craft library/sources.json
+          git add craft runtime library/sources.json
           git commit -m "Sync upstream skills (needs review): ${{ steps.sync.outputs.sources }}" || echo "nothing to commit"
           git push -f origin "$branch"
           # A repository can forbid Actions from opening pull requests (Settings, Actions, General, Workflow permissions).
