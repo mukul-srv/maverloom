@@ -101,6 +101,13 @@
       ]
     },
     {
+      "title": "Scroll-driven pages as a whole (the scroll-craft method, with its engine in runtime/scroll-craft/)",
+      "steps": "4, 5, 7 to 9",
+      "match": [
+        "^SCROLLCRAFT"
+      ]
+    },
+    {
       "title": "GSAP, scroll, type and pointer recipes",
       "steps": "5, 8",
       "match": [

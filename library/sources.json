@@ -66,6 +66,12 @@
       "repo": "Leonxlnx/cook",
       "commit": "b23cac6fd9439dfddcab61b14808e7bf72549b46",
       "license": "MIT"
+    },
+    {
+      "id": "scroll-craft",
+      "repo": "nateherkai/scroll-craft",
+      "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
+      "license": "MIT"
     }
   ]
 }

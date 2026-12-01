@@ -1,0 +1,80 @@
+[
+  {
+    "source": "scroll-craft",
+    "repo": true,
+    "from": "LICENSE",
+    "to": "runtime/scroll-craft/LICENSE"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "engine/scrollcraft.js",
+    "to": "runtime/scroll-craft/engine/scrollcraft.js"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "engine/scrollcraft.css",
+    "to": "runtime/scroll-craft/engine/scrollcraft.css"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "references/template.html",
+    "to": "runtime/scroll-craft/references/template.html"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "references/device-diag.html",
+    "to": "runtime/scroll-craft/references/device-diag.html"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "templates/FINGERPRINTS.md",
+    "to": "runtime/scroll-craft/templates/FINGERPRINTS.md"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/doctor.mjs",
+    "to": "runtime/scroll-craft/scripts/doctor.mjs"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/encode.sh",
+    "to": "runtime/scroll-craft/scripts/encode.sh"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/kie.mjs",
+    "to": "runtime/scroll-craft/scripts/kie.mjs"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/serve.mjs",
+    "to": "runtime/scroll-craft/scripts/serve.mjs"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/shoot.mjs",
+    "to": "runtime/scroll-craft/scripts/shoot.mjs"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/workspace.mjs",
+    "to": "runtime/scroll-craft/scripts/workspace.mjs"
+  },
+  {
+    "source": "scroll-craft",
+    "skill": "scroll-craft",
+    "from": "scripts/worldflight-assert.mjs",
+    "to": "runtime/scroll-craft/scripts/worldflight-assert.mjs"
+  }
+]

@@ -1,0 +1,1825 @@
+{
+  "file": "SCROLLCRAFT-TASTE.md",
+  "title": "Scroll-craft: the taste floor",
+  "useAt": "steps 5 and 7 (before writing markup for a scroll-driven page: spacing, type, colour, text over media, depth, states), step 9 (the refuse list and the squint test)",
+  "siblings": "The scroll-craft method is SCROLLCRAFT.md; its parts are SCROLLCRAFT-STRUCTURE.md (grammars, signature move, fingerprint gate), SCROLLCRAFT-FEEL.md (feeling curve, peak), SCROLLCRAFT-DEVICES.md (the device kit), SCROLLCRAFT-HERO-DEPTH.md, SCROLLCRAFT-STANDARD.md, SCROLLCRAFT-TASTE.md, SCROLLCRAFT-WORLDS.md, SCROLLCRAFT-WORLDFLIGHT.md, SCROLLCRAFT-ASSETS.md, SCROLLCRAFT-VERIFY.md and SCROLLCRAFT-FINGERPRINTS.md. The engine, template and scripts they name are carried unchanged in runtime/scroll-craft/.",
+  "sections": [
+    {
+      "title": "Spacing, typography and colour",
+      "when": "setting the spacing scale, type roles and colour roles of a scroll-driven page",
+      "parts": [
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "start": "^# The\\ taste\\ floor",
+          "end": "^## ",
+          "drop": [
+            "^# The\\ taste\\ floor"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Spacing",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Typography",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Colour",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the palette, fonts and world come from the concept and, as far as the Brand level admits, the profile. Values shown here are examples."
+    },
+    {
+      "title": "Text over media, depth and cards",
+      "when": "keeping text readable over photographs and video; shadows and layering; cards",
+      "parts": [
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Text over media",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Depth",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Cards",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion, states and browser surfaces",
+      "when": "motion rules for the page, the states every control needs, and the browser chrome around it",
+      "parts": [
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Motion",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "States and content",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "Browser surfaces",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: under reduced motion the pipeline's floor applies: no pinning, scrub, parallax or smooth scroll; opacity fades are allowed."
+    },
+    {
+      "title": "The refuse list and the squint test",
+      "when": "before presenting: what marks a page as machine-made, and the last look",
+      "parts": [
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "The refuse list",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        },
+        {
+          "skill": "scroll-craft",
+          "source": "scroll-craft",
+          "path": "references/taste.md",
+          "from": "The squint test",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]*?)(?:references/)?devices\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-DEVICES.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?devices\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-DEVICES.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?devices\\.md",
+              "SCROLLCRAFT-DEVICES.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?feel\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-FEEL.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?feel\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-FEEL.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?feel\\.md",
+              "SCROLLCRAFT-FEEL.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?uniqueness\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STRUCTURE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?uniqueness\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STRUCTURE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?uniqueness\\.md",
+              "SCROLLCRAFT-STRUCTURE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?hero\\-depth\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-HERO-DEPTH.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?hero\\-depth\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-HERO-DEPTH.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?hero\\-depth\\.md",
+              "SCROLLCRAFT-HERO-DEPTH.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?approved\\-collection\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-STANDARD.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?approved\\-collection\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-STANDARD.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?approved\\-collection\\.md",
+              "SCROLLCRAFT-STANDARD.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?taste\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-TASTE.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?taste\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-TASTE.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?taste\\.md",
+              "SCROLLCRAFT-TASTE.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worlds\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worlds\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worlds\\.md",
+              "SCROLLCRAFT-WORLDS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?worldflight\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-WORLDFLIGHT.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?worldflight\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-WORLDFLIGHT.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?worldflight\\.md",
+              "SCROLLCRAFT-WORLDFLIGHT.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?assets\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-ASSETS.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?assets\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-ASSETS.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?assets\\.md",
+              "SCROLLCRAFT-ASSETS.md"
+            ],
+            [
+              "\\[([^\\]]*?)(?:references/)?verify\\.md([^\\]]*)\\]\\([^)]*\\)",
+              "$1SCROLLCRAFT-VERIFY.md$2"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:references/)?verify\\.md(?:#[^)]*)?\\)",
+              "$1 (SCROLLCRAFT-VERIFY.md)"
+            ],
+            [
+              "(?<![A-Za-z-])(?:references/)?verify\\.md",
+              "SCROLLCRAFT-VERIFY.md"
+            ],
+            [
+              "<skill>/scripts/",
+              "runtime/scroll-craft/scripts/"
+            ],
+            [
+              "(?<![\\w/-])scripts/(kie\\.mjs|encode\\.sh)",
+              "runtime/scroll-craft/scripts/$1"
+            ],
+            [
+              "(?<!scroll-craft/)engine/scrollcraft",
+              "runtime/scroll-craft/engine/scrollcraft"
+            ],
+            [
+              "(?<!scroll-craft/)references/(template|device-diag)\\.html",
+              "runtime/scroll-craft/references/$1.html"
+            ],
+            [
+              "\\[CHANGELOG\\.md\\]\\(CHANGELOG\\.md\\)",
+              "the changelog in the source repository"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
