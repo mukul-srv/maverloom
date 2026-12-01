@@ -16,7 +16,7 @@ Read first: `pipeline/MOTION-DIRECTION.md` (seven layers, Motion dial, stack, ef
 
 Do:
 
-1. Load only the skill each part needs (section 5 of the motion document). For GSAP read the matching `gsap-*` skill before writing that part; for three.js the matching `threejs-*` skill. Never write library code from memory.
+1. Read only the craft file each part needs (section 5 of the motion document maps effects to files in `craft/`). For GSAP read the matching `craft/GSAP-*.md` section before writing that part; for three.js the matching `craft/THREE-*.md`. Never write either from memory.
 2. Build in the order of the score: first viewport and set-piece, then section by section. Reduced motion, no-JS and mobile variants are written with the effect, not after (`gsap.matchMedia()`, CSS media queries, `(hover: hover) and (pointer: fine)`). `runtime/motion/maverloom-motion.js` already covers reveals, split type, marquee, draw-on, magnetic targets and pinned scenes.
 3. Vendor libraries locally; no remote script tags. Clean up with `gsap.context()` or `useGSAP()`. One scroll driver, one WebGL context.
 4. Verify in a real browser with `scripts/qa-browser.mjs` (it fails when text stays hidden under reduced motion or with JS off). Read the desktop, mobile and reduced screenshots.

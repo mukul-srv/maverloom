@@ -67,47 +67,50 @@ A row with no beat gets no motion. That is the beat rule applied to time.
 | Timelines, stagger, reference and scrub, split text, FLIP, SVG draw and morph, drag with inertia | **GSAP** with ScrollTrigger, SplitText, Flip, DrawSVG, MorphSVG, Draggable, Inertia, Observer, CustomEase | Every plugin is free, including commercial use. Load the `gsap-*` skills before writing GSAP code; do not write it from memory |
 | Smooth scroll | **Lenis**, driven from the GSAP ticker with ScrollTrigger updated on its scroll event | Level 3 only, or level 2 when a pinned scene needs it. Native scroll stays the fallback and the reduced-motion state |
 | React components | `gsap-react` (`useGSAP`), or Motion for layout and gesture animation already in the repo | Do not add a second animation library to a repo that has one |
-| 3D, shaders, particles, post-processing | three.js (plain or React Three Fiber) | One canvas, one context, lazy-loaded, paused offscreen. Load the `threejs-*` library skill for the topic |
+| 3D, shaders, particles, post-processing | three.js (plain or React Three Fiber) | One canvas, one context, lazy-loaded, paused offscreen. Read the `craft/THREE-*` file for the topic |
 | Vector character animation from a designer's file | Rive or Lottie | Only when the asset exists |
 
 Vendor libraries locally: `maverloom kit` copies GSAP and Lenis into `.maverloom/_kit/vendor/` for mockups; a real repo uses its package manager. No remote script tags in shipped pages.
 
-## 5. Effects catalogue and which skill to load
+## 5. Effects catalogue and which craft file to read
 
-Load the one skill the effect needs, when you need it. Skills are invoked by name once `maverloom library` has fetched them, or read by path under `~/.maverloom/library/` (sources and rules: `library/INDEX.md`).
+Read the one craft file the effect needs, when you need it, and only the section for the job (`craft/INDEX.md` lists every file; each file opens with its contents). The craft files carry the tested upstream text; do not write these techniques from memory.
 
-| Effect | Layer | Tool | Skill |
+| Effect | Layer | Tool | Read in `craft/` |
 |---|---|---|---|
-| Whether and how anything should animate; easing and duration choice | all | any | `animate`, `emil-design-eng` |
-| Several elements moving as one (hero entrance, list stagger, view swap) | L1, L3 | CSS or GSAP timeline | `choreograph` (if installed), `gsap-timeline` |
-| Tweens, stagger, `matchMedia` for responsive and reduced motion | all | GSAP | `gsap-core` |
-| Reveal on scroll, reference, scrub, snap, horizontal sections | L3 | ScrollTrigger | `gsap-scrolltrigger`; method: `meng-to/web-design/animation-on-scroll`, `horizontal-scroll-scenes`, `gsap-scrolltrigger-storytelling` |
-| Smooth scroll wired to pinned scenes | L3 | Lenis + GSAP | `meng-to/web-design/cinematic-gsap-lenis-motion-system` |
-| Scroll-told story with chapters, a world you travel through | L3, L7 | GSAP, optional three.js | `meng-to/web-design/scroll-world-storytelling`, `cinematic-scroll-storytelling`, `build-threejs-scroll-worlds` |
-| Multi-plane parallax (only after the depth test) | L3 | transforms from one scroll value | `pipeline/CREATIVE-ENGINE.md` G; `meng-to/3d/endless-riding-parallax` |
-| Split-text line, word and character reveals; scramble | L4 | SplitText, ScrambleText | `gsap-plugins` |
-| Word-by-word reveal tied to scroll | L4 | ScrollTrigger scrub | `meng-to/web-design/scroll-scrubbed-word-reveal` |
-| Marquee and looping strips | L4 | CSS or GSAP | `meng-to/web-design/marquee-loop` |
-| Shared-element morph, pill to card, layout change | L5 | Flip, View Transitions | `gsap-plugins` (Flip), `animate` |
-| One object handed from section to section | L3, L7 | ScrollTrigger + Flip | `meng-to/web-design/scroll-scrubbed-object-handoff` |
-| Scrubbed image or frame sequence | L3 | canvas + ScrollTrigger | `meng-to/web-design/scroll-scrubbed-visual-sequence` |
-| Ink draw-on, path travel, shape morph | L3, L4 | DrawSVG, MotionPath, MorphSVG | `gsap-plugins` |
-| Drag, throw, swipe, sheets | L5 | Draggable + Inertia, pointer events | `gestures` (if installed), `gsap-plugins`, `apple-design` |
-| Hover reveals, image trails | L5 | CSS, GSAP quickTo | `meng-to/web-design/reveal-hover-effect` |
-| Custom cursor, shader cursor trail, ripples | L5, L6 | GSAP quickTo, WebGL | `meng-to/web-design/add-shader-cursor-trail`, `shaders-cursor-ripples` |
-| Particles, ambient fields, dissolve | L6 | canvas or three.js | `meng-to/web-design/ambient-section-particles`, `build-interactive-particle-trail`, `meng-to/3d/hover-particle-dissolve` |
-| Dither, ASCII, halftone transitions | L2, L6 | canvas, shader | `meng-to/web-design/dither-ascii-ink-hover`, `dither-background` |
-| Page transition with a material (paper, burn, wipe) | L2 | View Transitions, canvas | `meng-to/web-design/paper-cinder-transition` |
-| 3D object, camera path, scroll dolly | L3, L7 | three.js | `threejs-skills/threejs-fundamentals`, `threejs-animation`, `threejs-interaction`; `meng-to/3d/scroll-fisheye-dolly-zoom`, `control-camera-lenses` |
-| Custom shaders, post-processing | L6, L7 | GLSL or TSL | `threejs-skills/threejs-shaders`, `threejs-postprocessing` |
-| React Three Fiber scenes | L7 | R3F | `threejs-skills/threejs-react-three-fiber` |
-| Generative texture or pattern | L6 | p5 or canvas | `algorithmic-art` |
-| Ambitious one-off effect | L7 | any | `impeccable` (`overdrive`), `meng-to/web-design/build-awwwards-quality-sites` |
-| Frame drops, jank | all | DevTools trace | `animation-performance`, `gsap-performance`, `threejs-skills/threejs-performance`, `meng-to/codex/optimize-web-animations` |
-| Review of the finished motion | all | browser | `review-animations`, then `remove-animations` for anything that earned no beat |
-| Naming an effect seen in a reference | research | | `animation-vocabulary` |
-| React, Vue, Svelte lifecycle and cleanup | build | GSAP | `gsap-react`, `gsap-frameworks` |
-| Native mobile | all | Reanimated | `animate-expo` |
+| Whether and how anything should animate; easing and duration choice | all | any | `MOTION-CRAFT.md`, `MOTION-SYSTEM.md` |
+| Enter and exit, interruption, springs | L1, L5 | CSS, GSAP | `MOTION-ENTER-EXIT.md`, `MOTION-PATTERNS.md` |
+| Several elements moving as one (hero entrance, list stagger, view swap) | L1, L3 | GSAP timeline | `GSAP-TIMELINE.md`, `MOTION-PATTERNS.md` |
+| Tweens, stagger, `matchMedia` for responsive and reduced motion | all | GSAP | `GSAP-CORE.md`, `GSAP-UTILS.md` |
+| Reveal on scroll, scrub, pin, snap, horizontal sections | L3 | ScrollTrigger | `GSAP-SCROLLTRIGGER.md`, `SCROLL-RECIPES.md`, `REVEAL-RECIPES.md` |
+| Smooth scroll wired to pinned scenes | L3 | Lenis + GSAP | `GSAP-SMOOTH-SCROLL.md` |
+| Scroll-told story with chapters, a world you travel through | L3, L7 | GSAP, optional three.js | `SCROLL-WORLD.md`, `THREE-SCROLL-WORLDS.md`, `THREE-SCROLL-CONDUCTOR.md` |
+| Multi-plane parallax (only after the depth test) | L3 | transforms from one scroll value | `pipeline/CREATIVE-ENGINE.md` G, `SCROLL-RECIPES.md` |
+| Split-text line, word and character reveals; scramble | L4 | SplitText, ScrambleText | `GSAP-PLUGINS.md`, `TYPE-RECIPES.md`, `TYPE-RECIPES-MASKED.md` |
+| Word-by-word reveal tied to scroll; scrubbed image or frame sequence; one object handed between sections | L3, L4, L7 | ScrollTrigger scrub, canvas, Flip | `SCROLL-RECIPES-SCRUBBED.md` |
+| Marquee and looping strips | L4 | CSS or GSAP | `TYPE-RECIPES.md` |
+| Shared-element morph, pill to card, layout change, page and view transitions | L2, L5 | Flip, View Transitions | `GSAP-PLUGINS.md`, `MOTION-LAYOUT.md`, `MOTION-TRANSITIONS.md` |
+| Ink draw-on, path travel, shape morph | L3, L4 | DrawSVG, MotionPath, MorphSVG | `GSAP-PLUGINS.md`, `GSAP-PLUGINS-MORE.md` |
+| Drag, throw, swipe, sheets | L5 | Draggable + Inertia, pointer events | `MOTION-GESTURES.md`, `GSAP-PLUGINS-MORE.md` |
+| Hover reveals, image trails, magnetic and pointer effects | L5 | CSS, GSAP quickTo | `HOVER-REVEAL.md`, `POINTER-RECIPES.md`, `effects/pointer-hover.md`, `effects/pointer-trails.md` |
+| Shader cursor trail, ripples | L5, L6 | WebGL | `effects/pointer-shader-trail.md`, `effects/pointer-shader-ripples.md` |
+| Particles, ambient fields, dissolve | L6 | canvas or three.js | `effects/particles-ambient.md`, `effects/globe-particles.md` |
+| Backgrounds: grids, dither, atmosphere, lasers, topography | L6 | canvas, shader | `effects/backgrounds-fields.md`, `effects/backgrounds-lasers.md` |
+| Borders, masks, shadows, glass, progressive blur, lit states | L5, L6 | CSS | `effects/css-borders.md`, `effects/css-surface.md`, `effects/glass.md`, `effects/progressive-blur.md`, `effects/state-beam.md`, `effects/state-metal-border.md`, `effects/state-status-orb.md` |
+| Page transition or loader with a material (paper, burn, wipe) | L2 | View Transitions, canvas | `effects/transitions-loaders.md` |
+| Any other named effect | | | `EFFECTS.md` (the index: what the visitor sees, cost, minimum Motion level) |
+| 3D object in a page, pointer orbit, inspect, tours | L3, L7 | three.js | `THREE-IN-PAGES.md`, `THREE-ORBIT-INSPECT-TOUR.md`, `THREE-CAMERA-LENS-LIGHT.md` |
+| Scans, wireframe-to-solid and construction reveals | L7 | three.js | `THREE-SCANS-AND-REVEALS.md` |
+| three.js setup, geometry, materials, lighting, textures, loading | L7 | three.js | `THREE-SETUP.md` and the `THREE-*` file for the topic |
+| Materials, water, sky, weather, landscapes | L7 | three.js | the `THREE-SCENE-*` files |
+| Custom shaders, post-processing | L6, L7 | GLSL or TSL | `THREE-SHADERS.md`, `THREE-SHADER-PATTERNS.md`, `THREE-POST.md`, `THREE-POST-EFFECTS.md` |
+| React Three Fiber scenes | L7 | R3F | `THREE-R3F.md`, `THREE-R3F-DREI.md` |
+| Generative texture or pattern | L6 | p5 or canvas | `GENERATIVE-ART.md` |
+| Frame drops, jank | all | DevTools trace | `MOTION-PERFORMANCE.md`, `MOTION-OFFSCREEN.md`, `GSAP-PERFORMANCE.md`, `THREE-PERFORMANCE.md` |
+| Review of the finished motion; what to cut | all | browser | `MOTION-REVIEW.md`, `MOTION-AUDIT.md`, then `MOTION-REMOVE.md` for anything that earned no beat |
+| Naming an effect seen in a reference | research | | `MOTION-VOCABULARY.md` |
+| React, Vue, Svelte lifecycle and cleanup | build | GSAP | `GSAP-REACT.md`, `GSAP-FRAMEWORKS.md` |
+| Native mobile | all | Reanimated | `MOTION-EXPO.md`, `MOTION-EXPO-RECIPES.md` |
 
 ## 6. Hard rules (these hold at every level)
 
@@ -120,14 +123,14 @@ Load the one skill the effect needs, when you need it. Skills are invoked by nam
 7. **Mobile is a different score.** Coarse pointer or small screen: drop cursor effects, halve pinned-scene length, replace WebGL set-pieces with a composed still or a lighter variant, keep touch targets 44 px. Hover effects sit behind `(hover: hover) and (pointer: fine)`.
 8. **Loading is not a show.** A preloader holds for real loading only, under about 1.5 s on a fast connection, is skippable or skipped on repeat visits, and never blocks the largest paint behind a timer. No layout shift when motion initialises: wait for `document.fonts.ready` before splitting text, and refresh ScrollTrigger after images settle.
 9. **Clean up.** `gsap.context()` or `useGSAP()` with revert on unmount; kill ScrollTriggers and Lenis on route change; one WebGL context.
-10. **Tool layer stays fast.** Keyboard-triggered and high-frequency actions do not animate; UI transitions stay under about 300 ms; no bounce on controls (`emil-design-eng`).
+10. **Tool layer stays fast.** Keyboard-triggered and high-frequency actions do not animate; UI transitions stay under about 300 ms; no bounce on controls (`craft/MOTION-CRAFT.md`).
 
 ## 7. Order of work
 
 1. Static final is approved in the browser. Motion never rescues a weak layout.
-2. Write the score (section 3). Load the skills the score names (section 5).
+2. Write the score (section 3). Read the craft files the score names (section 5).
 3. Build the first viewport and the set-piece. Look at it in the browser at desktop and 390 px, and under reduced motion.
 4. Roll out section by section in page order; after each, check the frame rate in the heaviest moment.
-5. Review: `review-animations` on the whole page, then cut what earned no beat.
-6. QA: `node scripts/qa-browser.mjs` (desktop, mobile, reduced motion, focus, overflow, axe), plus a manual pass on a real phone, which the script cannot do.
+5. Review: `craft/MOTION-REVIEW.md` on the whole page, one blind-critic pass on frame strips (`pipeline/CRITIQUE-LOOP.md`), then cut what earned no beat.
+6. QA: `node scripts/qa-browser.mjs` (desktop, mobile, reduced motion, no JavaScript, no WebGL, stuck reveals, focus, overflow, axe), `node scripts/device-check.mjs <folder> --emulate`, then the real phone: `node scripts/device-check.mjs <folder>` prints a QR code; the owner scrolls each page and sends the report.
 7. Show the owner the result. Motion feedback is recorded in `STATE.md` like any other reaction; "calmer" or "more" moves the dial one step and the score is re-derived, not patched.
