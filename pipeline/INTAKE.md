@@ -1,16 +1,17 @@
-# Step 1. Intake: the direction questionnaire
+# Step 1. Intake: the project interview and the direction questionnaire
 
-Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTION.md` already exists or the owner says "skip intake". Output: `.maverloom/DIRECTION.md` (template at the end). Same answers always produce the same dials.
+Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTION.md` already exists or the owner says "skip intake". Outputs: `.maverloom/FACTS.md` (what the project already says) and `.maverloom/DIRECTION.md` (template at the end). Same answers always produce the same dials.
 
 "The owner" is the person the design is for: whoever is talking to you.
 
 ## How to run it
 
-1. Read what is already known: flags in the invoking message (`--brand`, `--motion`, `--profile`; they are answers, not hints), the rest of the message, the repo (real content, current design, data files), `.maverloom/STATE.md`. Pre-fill every answer you can prove and say in one line which ones you pre-filled. Ask only what is still open.
-2. Ask with the structured question tool, one round per call (at most four questions), in order A, B, C, D. The option labels below are exact. Every question also accepts "Other".
-3. "Other", "Not sure" or "You decide": take the default for the project's mode from the mapping table and record it under Assumptions. Ask one plain follow-up only if the answer blocks the work.
-4. After round D, ask for references in plain chat, not the question tool (`pipeline/RESEARCH.md` R0). "None" is a complete answer.
-5. Map answers with the tables below, write `DIRECTION.md`, show the feel sentence and the dial table, and get the owner's go before research and concept. To change something, change the answer and re-map; never hand-tweak a dial.
+1. **Read the project before asking anything.** Flags in the invoking message (`--brand`, `--motion`, `--profile`; they are answers, not hints), the rest of the message, `.maverloom/STATE.md`, and everything the project already says about itself: the repo, README, product and UX documents, data and content files, the current design. Write `.maverloom/FACTS.md` from `templates/project/FACTS.md`: who and what, the content verbatim, the stated requirements verbatim, the current structure and look, constraints, assets, and gaps. Quote; do not paraphrase a requirement into something softer or stronger. Never record secrets. For a large repo give the reading to one worker and keep only its summary.
+2. **Interview the owner about the project.** The questions come from the fact sheet: its gaps (content a strong design needs that the project does not hold), its conflicts (the documents name three different primary users; two structures are described and only one can be designed), and its edges (what is out of scope for this round). Ask them before rounds A to D, in plain chat or with the structured tool, at most four at a time. Each question says what was found and where, and lists first the answer the evidence supports. A project with no repo and no documents gets the same interview in plain words: what it is, who it is for, what a visitor must be able to do, what exists already. Record the answers in `FACTS.md` under "From the owner", in their words.
+3. **Pre-fill rounds A to D from the fact sheet** and say in one line which answers you pre-filled. Ask only what is still open, with the structured question tool, one round per call (at most four questions), in order A, B, C, D. The option labels below are exact. Every question also accepts "Other".
+4. "Other", "Not sure" or "You decide": take the default for the project's mode from the mapping table and record it under Assumptions. Ask one plain follow-up only if the answer blocks the work.
+5. After round D, ask for references in plain chat, not the question tool (`pipeline/RESEARCH.md` R0). "None" is a complete answer.
+6. Map answers with the tables below, write `DIRECTION.md`, show the feel sentence and the dial table, and get the owner's go before research and concept. To change something, change the answer and re-map; never hand-tweak a dial.
 
 ## Round A: what is this
 
@@ -34,10 +35,14 @@ Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTI
 
 | Q | Options |
 |---|---|
-| C1 How much of your brand? (asked only if no level is set: `pipeline/BRAND-DIAL.md`) | None: owes my profile nothing / Low: a new identity that thinks the way I do (two of my favourite principles, none of my look) / Medium: a sibling of my brand (my colours and type, one signature move) / High: my brand, extended |
+| C1 How much of your brand? (asked only if no level is set, as its own question: see "The Brand question" below) | none / low / medium / high, the recommended level first and labelled, each described for this project |
 | C2 Motion | Still (hover and focus only) / Polished (reveals, micro-interactions) / Expressive (scroll choreography, moving display type, page transitions) / Showpiece (everything: pinned scenes, smooth scroll, WebGL or shader moments, custom cursor) |
 | C3 Play | None / Light micro-interactions / One signature interaction / The visitor makes something |
 | C4 Character (ask only if the active profile has one and Brand is high) | None / One cameo / Recurring signature / Not sure |
+
+### The Brand question (C1)
+
+Asked only when no flag, no `brand:` in `STATE.md` and no `defaultBrand` sets the level. One question, structured tool, four options. Work out a recommendation first (`pipeline/BRAND-DIAL.md`, "The recommendation"), put it first and label it "(Recommended)" with a one-clause reason drawn from this project. Write every option's description for this project, from the profile's "At each brand level" section and the fact sheet: which of the owner's principles would come in and what job each would do here, which tokens and faces, which signature move, whether the character appears. Never the generic sentence. The recommendation is shown and the owner chooses; the level is never set silently. If the answer is something other than a level, record their words, act on what they asked, and ask again only if the level is still unknown.
 
 If no profile has been trained (`~/.maverloom/config.json` has no `activeProfile`), skip C1 and C4: Brand is `none`, and say once that `maverloom train <folder>` would let it learn the owner's taste.
 
@@ -91,12 +96,13 @@ B1 <> | B2 <> | B3 <> | B4 <>
 C1 <> | C2 <> | C3 <> | C4 <>
 D1 <> | D2 <> | D3 <>
 References given: <links, files, words, or "none">
-Pre-filled from repo or message (not asked): <list>
+Pre-filled from FACTS.md or the message (not asked): <list>
+Project interview: <the questions asked from the fact sheet and the answers, or "nothing open">
 
 ## Derived dials
 Mode: <>   Ambition: <1-3>   Theme: <>   Density: <1-5>
 Motion: <0-3>   Ease family: <soft/snap/punch>   Play: <0-3>   Character: <0-3 or n/a>
-Brand: <none/low/medium/high> (source: <flag/project/default/asked>)   Favourites lent or signature chosen: <which, or none>
+Brand: <none/low/medium/high> (source: <flag/project/default/asked>; recommended: <level, reason>)   Principles fitted: <list, or none>   Signature chosen (medium): <which, or n/a>
 Proof rule: <yes/no>   Primary action: <>   Depth: decided in CONCEPT.md
 
 ## Feel sentence

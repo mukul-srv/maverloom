@@ -51,6 +51,6 @@ repo: <path of the real build, or none yet>
 <what this project has not been tested on: real devices, browsers, content states. "Nothing" is never the honest answer>
 
 ## Files
-DIRECTION.md, RESEARCH.md, CONCEPT.md, DIRECTIONS.md, GATE.md, MOTION-SCORE.md, compare pages, final build path.
+FACTS.md, DIRECTION.md, RESEARCH.md, CONCEPT.md, DIRECTIONS.md, GATE.md, MOTION-SCORE.md, compare pages, final build path.
 
 ## Skills used (one line each: skill, phase, what was taken)
