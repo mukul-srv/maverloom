@@ -100,9 +100,11 @@ Read the one craft file the effect needs, when you need it, and only the section
 | Page transition or loader with a material (paper, burn, wipe) | L2 | View Transitions, canvas | `effects/transitions-loaders.md` |
 | Any other named effect | | | `EFFECTS.md` (the index: what the visitor sees, cost, minimum Motion level) |
 | 3D object in a page, pointer orbit, inspect, tours | L3, L7 | three.js | `THREE-IN-PAGES.md`, `THREE-ORBIT-INSPECT-TOUR.md`, `THREE-CAMERA-LENS-LIGHT.md` |
-| Scans, wireframe-to-solid and construction reveals | L7 | three.js | `THREE-SCANS-AND-REVEALS.md` |
+| Scans, wireframe-to-solid and construction reveals; point-cloud scan and model handoff | L7 | three.js | `THREE-SCANS-AND-REVEALS.md`, `THREE-SCENE-POINT-CLOUD-SCAN.md` |
 | three.js setup, geometry, materials, lighting, textures, loading | L7 | three.js | `THREE-SETUP.md` and the `THREE-*` file for the topic |
 | Materials, water, sky, weather, landscapes | L7 | three.js | the `THREE-SCENE-*` files |
+| A district or street built from a reference view along a measured route (retrofuturistic) | L7 | three.js | `THREE-SCENE-WORLD-RETROFUTURISTIC.md` |
+| Raindrops on the lens that refract a rendered scene | L6, L7 | WebGL 2 shader | `effects/lens-raindrops.md` |
 | Custom shaders, post-processing | L6, L7 | GLSL or TSL | `THREE-SHADERS.md`, `THREE-SHADER-PATTERNS.md`, `THREE-POST.md`, `THREE-POST-EFFECTS.md` |
 | React Three Fiber scenes | L7 | R3F | `THREE-R3F.md`, `THREE-R3F-DREI.md` |
 | Generative texture or pattern | L6 | p5 or canvas | `GENERATIVE-ART.md` |
