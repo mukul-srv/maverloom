@@ -1,0 +1,129 @@
+{
+  "file": "HTML-MOTION-REEL.md",
+  "title": "HTML reels and motion scenes: structure, timing, judging",
+  "useAt": "case-study clip or social cut after step 9, on the owner's request",
+  "siblings": "Sibling files: HTML-MOTION-EXPLAINER.md (the frame-by-frame mechanism and rendering); HTML-MOTION-LOOKS-SOUND.md; REFERENCE-STUDY.md (studying a reference reel, picking shots from a film).",
+  "sections": [
+    {
+      "title": "The mechanism: word times and a pure function of t",
+      "when": "why a scene can be retimed without re-animating it",
+      "parts": [
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "from": "The mechanism"
+        }
+      ],
+      "note": "In Maverloom: the scene engine and renderer named are the upstream kit; the mechanism is a 540x960 stage at 2x drawn by window.__frame(t)."
+    },
+    {
+      "title": "Rules, each with the failure it prevents",
+      "when": "while planning and cutting a reel",
+      "parts": [
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "from": "Rules, each with the failure it prevents",
+          "drop": [
+            "^- \\*\\*(Captions are one track|Overlays in Fil|A rounded bubble|Pictures cover the frame|Export from a fresh window|Hand over the phone|Settings live in the cloud|Two cuts|Paint the cursor out)"
+          ]
+        }
+      ],
+      "note": "In Maverloom: nothing is posted or scheduled; the piece is finished when it is exported and checked, and the owner publishes it. The type sizes and caption style are the upstream example; the look comes from the project."
+    },
+    {
+      "title": "Structures and layouts",
+      "when": "choosing beats and the layout for each",
+      "parts": [
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "path": "references/structures.md",
+          "whole": true,
+          "drop": [
+            "^# Structures and layouts"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reading a source into words and a look",
+      "when": "what the piece may say and how it should look",
+      "parts": [
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "path": "references/source.md",
+          "from": "Source.md: the words",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "path": "references/source.md",
+          "from": "Look.md: the look",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Timing and motion of a single scene",
+      "when": "a 5 to 8 second scene that plays once and holds its last frame",
+      "parts": [
+        {
+          "skill": "url-to-motion-design",
+          "source": "meng-to",
+          "path": "references/scene-contract.md",
+          "from": "Timing and motion"
+        }
+      ],
+      "note": "In Maverloom: this is the contract of the upstream author's editor; the timing shape (composed first frame, main beat by 40%, second by 70%, poster by 85%, alive to the end) and deterministic frames are what carries over."
+    },
+    {
+      "title": "What separates a 7 from an 8",
+      "when": "the faults judges name most, how far to change a scene, the builder's own checklist",
+      "parts": [
+        {
+          "skill": "url-to-motion-design",
+          "source": "meng-to",
+          "path": "references/seven-to-eight.md",
+          "start": "^The bar is 8/10",
+          "end": "^## What happened in round 19"
+        }
+      ],
+      "note": "In Maverloom: the upstream loop ran up to ten judged versions; here at most two rounds run between owner gates, and a scene left at 7 is reported as 7 with what would move it. Scores never rank design directions."
+    },
+    {
+      "title": "Judging a piece",
+      "when": "the brief for a blind judge, the rubric, a round, when to stop",
+      "parts": [
+        {
+          "skill": "url-to-motion-design",
+          "source": "meng-to",
+          "path": "references/judge.md",
+          "start": "^For each scene NN",
+          "end": "^Write your answer as one JSON"
+        },
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "path": "references/judging.md",
+          "whole": true,
+          "drop": [
+            "^# Scoring to 8/10"
+          ]
+        },
+        {
+          "skill": "html-reel",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "Chapters name the beats"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the owner sets the bar and watches the piece at speed; judges see stills. Two rounds at most between owner gates."
+    }
+  ]
+}

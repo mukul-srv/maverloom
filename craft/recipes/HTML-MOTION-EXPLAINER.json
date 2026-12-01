@@ -1,0 +1,164 @@
+{
+  "file": "HTML-MOTION-EXPLAINER.md",
+  "title": "HTML explainer film: scenes drawn from one clock and rendered frame by frame",
+  "useAt": "case-study clip or product explainer after step 9, on the owner's request",
+  "siblings": "Sibling files: HTML-MOTION-LOOKS-SOUND.md (looks as one block of variables, sound cues); HTML-MOTION-PIECES.md (a live window instead of a video file); HTML-MOTION-REEL.md (vertical reels and judging).",
+  "sections": [
+    {
+      "title": "The mechanism and the three inputs",
+      "when": "why every frame is a pure function of one number, and look, shape and camera as settings",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "start": "^An explainer is a voice with pictures",
+          "end": "^\\*\\*Boundary"
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "from": "The mechanism"
+        }
+      ],
+      "note": "In Maverloom: the engine file is the upstream kit; the mechanism to build is window.__frame(t) with every time named after a word."
+    },
+    {
+      "title": "Workflow",
+      "when": "from the fact sheet to the rendered scenes",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "from": "Workflow",
+          "drop": [
+            "^11\\. \\*\\*Assemble in Fil",
+            "^With a camera, steps"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the scripts and the Fil editor named are the upstream author's tools. A paid voice or music run happens only on the owner's typed yes after seeing the price; a silent or captioned piece needs neither. Rendering is Playwright calling __frame(t) and screenshotting each frame into ffmpeg (60 fps at 2x for a final, 30 fps at 1x for a draft; H.264 yuv420p). Nothing is posted."
+    },
+    {
+      "title": "Rules, each with the failure it prevents",
+      "when": "while writing scenes",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "from": "Rules, each with the failure it prevents",
+          "drop": [
+            "^- \\*\\*A caption edit must keep",
+            "^- \\*\\*Never remove a caption",
+            "^- \\*\\*No generated person"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Numbers",
+      "when": "length, stage sizes, frame rates, scene lengths, loudness",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "from": "Numbers from the source films and this one",
+          "drop": [
+            "^\\| voice \\|",
+            "^\\| captions \\|"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The format: four parts, the script, the fact sheet",
+      "when": "writing a one-minute piece",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/format.md",
+          "start": "^One minute, four parts",
+          "end": "^## The scene patterns"
+        }
+      ]
+    },
+    {
+      "title": "Scene patterns, real UI and the set piece",
+      "when": "choosing how each scene is drawn",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/format.md",
+          "from": "The scene patterns",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/format.md",
+          "from": "Drawing someone's real UI",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/format.md",
+          "from": "The set piece",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Checks",
+      "when": "looking at three sizes, sharp pictures, highlights, what a checker cannot see, blind judges",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/checks.md",
+          "from": "Look at it, at three sizes",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/checks.md",
+          "from": "Pictures are always sharp",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/checks.md",
+          "from": "Highlights",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/checks.md",
+          "from": "What the checker can't see",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/checks.md",
+          "from": "Blind judges",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "from": "Verify",
+          "keepHeading": true,
+          "drop": [
+            "Chapters name the parts"
+          ]
+        }
+      ],
+      "note": "In Maverloom: judges' scores apply to one piece against its bar and never rank design directions; at most two fix rounds between owner gates, then the owner watches it and decides."
+    }
+  ]
+}

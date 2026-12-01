@@ -1,0 +1,69 @@
+{
+  "file": "HTML-MOTION-LOOKS-SOUND.md",
+  "title": "HTML films: looks as variables, and sound",
+  "useAt": "case-study clip or product explainer after step 9, when setting its look from the project's tokens or placing sound",
+  "siblings": "Sibling files: HTML-MOTION-EXPLAINER.md (mechanism, workflow, rules, checks).",
+  "sections": [
+    {
+      "title": "Looks",
+      "when": "reading a look from a site, naming one, the variables, telling two looks apart",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/looks.md",
+          "whole": true,
+          "drop": [
+            "^# Looks"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the look of a project film is the project's own tokens, mapped onto these variables; the four worked looks are examples. The caption font list is the upstream editor's. Fonts are self-hosted and licensed for the use."
+    },
+    {
+      "title": "Sound: cues, placement, music, listening",
+      "when": "a piece with sound",
+      "parts": [
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/sound.md",
+          "start": "^Three layers under one voice",
+          "end": "^## The cues"
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/sound.md",
+          "from": "The cues",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/sound.md",
+          "from": "Placing them",
+          "keepHeading": true
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/sound.md",
+          "from": "Music",
+          "keepHeading": true,
+          "drop": [
+            "^A bed under the voice"
+          ]
+        },
+        {
+          "skill": "html-explainer-video",
+          "source": "meng-to",
+          "path": "references/sound.md",
+          "from": "Listening",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the sound kit and its script are upstream's (MIT); the sync points and levels are the tuned numbers. Music is instrumental, calm, at about 0.12 under the voice, from a library the owner has rights to."
+    }
+  ]
+}

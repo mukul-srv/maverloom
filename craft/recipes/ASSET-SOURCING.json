@@ -1,0 +1,246 @@
+{
+  "file": "ASSET-SOURCING.md",
+  "title": "Asset sourcing: stock images, generated images, logos",
+  "useAt": "step 5 (mockups), step 7 (final build), with `pipeline/ASSETS.md` for the licence gate and the ledger",
+  "sections": [
+    {
+      "title": "Ratios and sizes by use",
+      "when": "deciding the crop and export size for an avatar, headshot, hero or wallpaper",
+      "parts": [
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "start": "^## Quick",
+          "drop": [
+            "^## Quick"
+          ]
+        },
+        {
+          "skill": "aura-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "Ratios (what to crop to)"
+        }
+      ]
+    },
+    {
+      "title": "Unsplash: what to return, licence, sizing, candidate picks",
+      "when": "sourcing photographs from Unsplash",
+      "parts": [
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "start": "^Goal:",
+          "end": "^## Output rule"
+        },
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "Output rule"
+        },
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "License / safety (keep it simple)"
+        },
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "How to deliver the right size + ratio"
+        },
+        {
+          "skill": "unsplash-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "Curated picks (5 each)"
+        }
+      ],
+      "note": "In Maverloom: open each photo page and read its licence before use; every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in. Images are downloaded and served locally, and the curated picks are candidates, not defaults."
+    },
+    {
+      "title": "Aura assets: search, URL formats, candidate picks",
+      "when": "sourcing backgrounds, abstract, architecture or portrait images from Aura",
+      "parts": [
+        {
+          "skill": "aura-asset-images",
+          "source": "meng-to",
+          "start": "^Aura has a big",
+          "end": "^## How to search"
+        },
+        {
+          "skill": "aura-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "How to search (fast)"
+        },
+        {
+          "skill": "aura-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "URL formats (what to return)"
+        },
+        {
+          "skill": "aura-asset-images",
+          "source": "meng-to",
+          "drop": [
+            "^---$"
+          ],
+          "keepHeading": true,
+          "from": "Curated picks (5 each)"
+        }
+      ],
+      "note": "In Maverloom: confirm the licence on the asset page (an unclear licence is rejected), download the file rather than hotlinking the storage URL, and remember that every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
+    },
+    {
+      "title": "Generated transparent images: asset contract, prompt, alpha verification, provenance",
+      "when": "generating an ornament, emblem, sprite or UI graphic with an image model",
+      "parts": [
+        {
+          "skill": "codex-gpt-image-2-5-flare",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "1. Establish the asset contract"
+        },
+        {
+          "skill": "codex-gpt-image-2-5-flare",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "2. Write the generation prompt"
+        },
+        {
+          "skill": "codex-gpt-image-2-5-flare",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "4. Verify the PNG and transparency",
+          "dropBetween": [
+            [
+              "^Run the bundled read-only helper",
+              "^```$"
+            ]
+          ]
+        },
+        {
+          "skill": "codex-gpt-image-2-5-flare",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "5. Preserve and integrate"
+        },
+        {
+          "skill": "codex-gpt-image-2-5-flare",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "6. Deliver"
+        }
+      ],
+      "note": "In Maverloom: the owner approves generated imagery at the gate, so \"do not add an approval step\" does not apply; \"the helper\" is the source's read-only PNG inspection script, which is not bundled. The saved prompt, generator and hashes go in the asset ledger (`.maverloom/ASSETS.md`), and a generated stand-in is disclosed as one."
+    },
+    {
+      "title": "Real company logos",
+      "when": "a logo row, integrations grid, customer proof or partner list",
+      "parts": [
+        {
+          "skill": "company-logos",
+          "source": "meng-to",
+          "from": "Use When",
+          "keepHeading": true
+        },
+        {
+          "skill": "company-logos",
+          "source": "meng-to",
+          "from": "Workflow",
+          "keepHeading": true
+        },
+        {
+          "skill": "company-logos",
+          "source": "meng-to",
+          "from": "Guardrails",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: a company's logo appears only where the relationship is real and the owner has confirmed it; nothing is invented. Icons are vendored as local SVG, and every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
+    },
+    {
+      "title": "A register of fictional marks: commission, generation sheet, extraction, typesetting",
+      "when": "a design needs a family of invented wordmarks as stand-ins",
+      "parts": [
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "start": "^Design the family",
+          "end": "^Extracted from"
+        },
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "Prepare the commission"
+        },
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "Generate for extraction",
+          "replace": [
+            [
+              "\\[production prompt\\]\\(references/generation-prompt\\.md\\)",
+              "production prompt (below)"
+            ]
+          ]
+        },
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "Inspect and cut"
+        },
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "keepHeading": true,
+          "from": "Typeset the register"
+        },
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "keepHeading": true,
+          "path": "references/generation-prompt.md",
+          "from": "Original identity sheet",
+          "drop": [
+            "^Install Pillow"
+          ],
+          "dropBetween": [
+            [
+              "^```sh",
+              "^```$"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: fictional marks are stand-ins and are disclosed as such (`data-assumed`, listed in the handover); they are never presented as real clients or partners, and nothing is published by the pipeline. `scripts/extract_sheet.py` is the source's script and is not bundled; every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
+    }
+  ]
+}

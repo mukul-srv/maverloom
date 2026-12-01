@@ -1,0 +1,134 @@
+{
+  "file": "GENERATIVE-ART.md",
+  "title": "Generative art with p5.js",
+  "useAt": "step 5 (a mockup whose concept calls for generated imagery), step 7 (final build), step 8 (an animated sketch as an effect)",
+  "sections": [
+    {
+      "title": "The method in two steps",
+      "when": "starting any generative piece",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "start": "^Algorithmic philosophies are",
+          "end": "^First, undertake"
+        }
+      ]
+    },
+    {
+      "title": "Write the algorithmic philosophy",
+      "when": "before any code: naming the movement and writing its 4-6 paragraphs",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "ALGORITHMIC PHILOSOPHY CREATION"
+        }
+      ],
+      "note": "In Maverloom: the philosophy is written from the project's approved concept, and the owner decides direction at the gate; \"creative freedom\" applies inside that."
+    },
+    {
+      "title": "Deduce the conceptual seed",
+      "when": "after the philosophy, before the algorithm",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "DEDUCING THE CONCEPTUAL SEED"
+        }
+      ]
+    },
+    {
+      "title": "Seeded randomness, parameters, the core algorithm and the canvas",
+      "when": "writing the sketch",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "TECHNICAL REQUIREMENTS"
+        },
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "CRAFTSMANSHIP REQUIREMENTS",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: palettes come from the project's tokens. A sketch that animates on a page is an M2 effect or above; under reduced motion it renders one seeded still frame with `noLoop()`, and the page is complete without the canvas."
+    },
+    {
+      "title": "The explorer: what is fixed and what is variable",
+      "when": "building the page that lets the owner explore seeds and parameters",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "CRITICAL: WHAT'S FIXED VS VARIABLE"
+        }
+      ],
+      "note": "In Maverloom: the fixed part is the structure (seed section, parameters, optional colours, actions). The source's Anthropic brand colours and fonts are an example look; the explorer takes the project's tokens."
+    },
+    {
+      "title": "Required features: parameter controls, seed navigation, single-file structure, sidebar",
+      "when": "wiring the explorer's controls",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "REQUIRED FEATURES"
+        }
+      ],
+      "note": "In Maverloom: p5.js is vendored locally, with no CDN script tag; \"Anthropic branding\" here means the explorer's UI styling, which comes from the project's tokens."
+    },
+    {
+      "title": "Variations and exploration",
+      "when": "the owner wants particular seeds highlighted or compared",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "VARIATIONS & EXPLORATION"
+        }
+      ]
+    },
+    {
+      "title": "The creative process, start to finish",
+      "when": "a one-screen recap of the order of work",
+      "parts": [
+        {
+          "skill": "algorithmic-art",
+          "source": "algorithmic-art",
+          "drop": [
+            "^---$"
+          ],
+          "from": "THE CREATIVE PROCESS"
+        }
+      ],
+      "note": "In Maverloom: of the listed constants, seed navigation and the self-contained file hold; the branding constant is replaced by the project's tokens."
+    }
+  ]
+}

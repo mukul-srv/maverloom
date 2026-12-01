@@ -1,0 +1,39 @@
+{
+  "file": "HTML-MOTION-DEMO-CONTRACT.md",
+  "title": "HTML demo window: the step contract and the hero film variant",
+  "useAt": "step 7 (build) and step 8 (motion pass) when writing the steps of a live demo window",
+  "siblings": "Sibling files: HTML-MOTION-PIECES.md (mechanism, workflow, rules, numbers).",
+  "sections": [
+    {
+      "title": "The step contract",
+      "when": "a step, the window, the clock, helpers, writing a step, two kinds of motion, aiming at real elements",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "path": "references/contract.md",
+          "whole": true,
+          "drop": [
+            "^# The step contract"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the component and helper names are the upstream engine's; the contract (pure view from t, named times, measured aims) holds for any engine written for the project."
+    },
+    {
+      "title": "The film variant: a hero window that runs whole workflows",
+      "when": "several flows one after another with a camera that follows the work",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "path": "references/film.md",
+          "whole": true,
+          "drop": [
+            "^# The film variant"
+          ]
+        }
+      ]
+    }
+  ]
+}

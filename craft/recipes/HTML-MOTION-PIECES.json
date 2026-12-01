@@ -1,0 +1,97 @@
+{
+  "file": "HTML-MOTION-PIECES.md",
+  "title": "HTML motion pieces: a live app window drawn from one clock",
+  "useAt": "step 7 (build: a product demo window on a page), step 8 (motion pass), case-study pieces after step 9",
+  "siblings": "Sibling files: HTML-MOTION-DEMO-CONTRACT.md (step contract, clock API, the hero film variant); HTML-MOTION-EXPLAINER.md (a one-minute film rendered frame by frame); HTML-MOTION-LOOKS-SOUND.md (looks as variables, sound); HTML-MOTION-REEL.md (vertical reels, judging). REFERENCE-CAPTURE.md covers a real recording of a real browser.",
+  "sections": [
+    {
+      "title": "What it is and the mechanism",
+      "when": "deciding whether a live HTML window is the right piece, and the one rule everything rests on",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "start": "^It looks recorded",
+          "end": "^\\*\\*Provenance"
+        },
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "The mechanism"
+        }
+      ],
+      "note": "In Maverloom: the engine file named is the upstream kit; the mechanism (a pure View(t) on a fixed 1200x750 stage, one CSS scale) is what to build. This is an M2 piece; it plays only on screen and shows designed end frames under reduced motion."
+    },
+    {
+      "title": "Workflow",
+      "when": "one example, real references, scripted steps, pointer choreography, three rounds of shoot and compare",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "Workflow"
+        }
+      ],
+      "note": "In Maverloom: three shoot-compare-fix rounds are the upstream bar; run at most two between owner gates and show the frames."
+    },
+    {
+      "title": "Rules, each with the failure it prevents",
+      "when": "while drawing and timing the steps",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "Rules, each with the failure it prevents"
+        }
+      ],
+      "note": "In Maverloom: fonts are self-hosted with the project, not linked from a CDN. The stage is a picture for assistive tech, the steps bar is keyboard operable with visible focus, and controls keep 44px targets."
+    },
+    {
+      "title": "Numbers that shipped",
+      "when": "durations, pointer timing, clock tick, thresholds",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "Numbers that shipped"
+        }
+      ]
+    },
+    {
+      "title": "Verify",
+      "when": "before the window is wired into the page",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "from": "Verify"
+        }
+      ],
+      "note": "In Maverloom: also check 320px width."
+    },
+    {
+      "title": "Shooting frames",
+      "when": "screenshots at chosen seconds or frozen frames, at 2x",
+      "parts": [
+        {
+          "skill": "html-demo",
+          "source": "meng-to",
+          "path": "scripts/shoot.mjs",
+          "start": "^/\\* Screenshots of a demo window",
+          "end": "^import ",
+          "replace": [
+            [
+              "^/\\* ",
+              ""
+            ],
+            [
+              " \\*/$",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: this is the header of the upstream shoot script, kept as the description of the method: Playwright, device scale 2, seek then wait 1.1 s so transitions settle, print page errors."
+    }
+  ]
+}
