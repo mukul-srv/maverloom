@@ -1,0 +1,54 @@
+{
+  "file": "THREE-SCENE-WORLD-STRUCTURES.md",
+  "title": "Three.js scenes: placeable structures, construction, terrain texture, glass panels over 3D",
+  "useAt": "step 8 (Motion 3 WebGL set-pieces with built structures or terrain), step 5 (a mockup whose signature is a 3D scene with controls over it)",
+  "siblings": "Procedural towers and modular buildings: THREE-SCENE-WORLD-ARCHITECTURE.md. Terrain, grass and sky: THREE-SCENE-WORLD-LANDSCAPE.md. Wireframe and construction reveals on a page: THREE-SCANS-AND-REVEALS.md. Glass surfaces in CSS: effects/glass.md.",
+  "sections": [
+    {
+      "title": "Structures that fit their site",
+      "when": "building houses, walls or bridges that sit on terrain and whose footprint matches the space they occupy",
+      "parts": [
+        {
+          "skill": "site-3d-game-structures",
+          "source": "meng-to",
+          "from": "3D game structures"
+        }
+      ],
+      "note": "In Maverloom: the source is a 3D game. On a page, \"the player\" is the visitor, a 3D scene is a Motion 3 set-piece over a page that is complete without it, and three.js is vendored locally."
+    },
+    {
+      "title": "Construction animation that ends in the real model",
+      "when": "animating an assembly, scaffold or staged reveal that must finish in the exact final state",
+      "parts": [
+        {
+          "skill": "animate-3d-construction",
+          "source": "meng-to",
+          "from": "3D build animation"
+        }
+      ]
+    },
+    {
+      "title": "Landscape texture at three scales",
+      "when": "terrain that tiles visibly, or biome edges that look painted on",
+      "parts": [
+        {
+          "skill": "texture-3d-game-landscapes",
+          "source": "meng-to",
+          "from": "3D landscape textures"
+        }
+      ]
+    },
+    {
+      "title": "Glass panels over a moving 3D scene",
+      "when": "toolbars, inspectors or menus that sit over WebGL and must stay readable",
+      "parts": [
+        {
+          "skill": "design-glass-game-hud",
+          "source": "meng-to",
+          "from": "Glass game UI"
+        }
+      ],
+      "note": "In Maverloom: text on glass still meets AA contrast against the brightest frame behind it, and every control keeps a visible focus state and a 44px target."
+    }
+  ]
+}

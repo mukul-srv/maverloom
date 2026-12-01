@@ -227,6 +227,7 @@ Find the row for the job in hand, open that one file, and read the section its C
 - `THREE-SCENE-WORLD-LIFE.md`: Three.js scenes: procedural birds and a fern specimen
 - `THREE-SCENE-WORLD-PAINTERLY.md`: Three.js scenes: painterly realism for walkable environments
 - `THREE-SCENE-WORLD-RETROFUTURISTIC.md`: Three.js scenes: a retrofuturistic district built from a reference view
+- `THREE-SCENE-WORLD-STRUCTURES.md`: Three.js scenes: placeable structures, construction, terrain texture, glass panels over 3D
 
 ## three.js (steps 8 (Motion 3))
 

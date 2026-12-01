@@ -30,6 +30,7 @@
   "jakub-krehel:state-machine": "Throwaway state workbench page and switcher; a working method, not motion craft.",
   "jakub-krehel:upskill": "Excluded by instruction; skill-authoring workflow, not design craft.",
   "meng-to:article-prompts-to-skills": "Skill authoring; not design craft.",
+  "meng-to:author-game-foley": "Sound effects for games. Pages built by this pipeline carry no audio.",
   "meng-to:author-game-levels": "Game development or game-asset production; outside website, product and brand design.",
   "meng-to:blue-laser-clean-glass-layout": "Duplicate: its glass shell layout is covered by dark-glass-clean-layout and its laser atmosphere by dither-laser-dark-mode.",
   "meng-to:build-3d-character-selector": "Game development or game-asset production; outside website, product and brand design.",
