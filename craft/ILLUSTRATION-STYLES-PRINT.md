@@ -54,7 +54,7 @@ Widths at 480 wide. The art group carries `stroke="#111" stroke-width="2" stroke
 - Hair: a solid black blob with one 1.3 paper highlight stroke, or a dotted blob (0.38 plus an outline with two 1.3 strand lines); buns are black circles, ponytails black teardrops, beanies dotted with a ribbed paper band. Presets from the shipped cards, in the head's frame: `H.hair.curly(t)` (dotted crop with a front curl; `'flat 0.3'` reads as grey), `H.hair.bun()`, `H.hair.ponytail()`, `H.hair.long` (pass `.back` as the head's `back` option and `.front` as its hair) and `H.hair.glasses()`. Hair needs a broken silhouette (a bun, a tail, curls or a fringe notch): a smooth cap with a straight hairline reads as a helmet.
 - Necks are a paper quad with one or two 1.5 lines. Shoulders slope; torsos are soft sacks, not boxes.
 - Clothing: light dots on the near sleeve and body, mid dots on the shadow side and the far limb, or a solid black garment with paper crease lines. Ribbed hems and cuffs are rows of 1.3 ticks. `${H.limb([[x,y] shoulder, elbow, wrist], [halfWidths], tone)}` builds a sleeve or trouser leg as the toned-shape triple with open ends (tone `'flat 0.19'`, `''` for bare skin, `'black'` for a solid garment); two black legs need a 1.4 paper crease line between them.
-- Hands are large and expressive, about 0.8 of the head height from wrist to fingertip. Follow `references/craft.md` for construction and handedness. In this style each finger and the thumb is its own paper-filled shape; the outer contour is an open line at 2.0; creases and nail ticks are 1.2–1.6; fingers fan with small gaps; a cuff line crosses the wrist. `${H.hand(x, y, rot, sc, thumb)}` in `scripts/halftone.mjs` draws the typing or resting hand used on the shipped cards: wrist at `(x, y)`, fingers along local +x bending onto a surface toward +y, the index on the −y edge and the thumb beside it when `thumb` is true. For fingers pointing left, mirror it: `<g transform="translate(x y) scale(-1 1)">${H.hand(0, 0, rot, sc, false)}</g>`. Pointing and gripping hands are drawn by hand in the same manner (back of hand, an extended index, curled fingers as stacked loops with 1.3 creases, the thumb as its own shape).
+- Hands are large and expressive, about 0.8 of the head height from wrist to fingertip. Follow `ILLUSTRATION-STYLES.md` for construction and handedness. In this style each finger and the thumb is its own paper-filled shape; the outer contour is an open line at 2.0; creases and nail ticks are 1.2–1.6; fingers fan with small gaps; a cuff line crosses the wrist. `${H.hand(x, y, rot, sc, thumb)}` in `scripts/halftone.mjs` draws the typing or resting hand used on the shipped cards: wrist at `(x, y)`, fingers along local +x bending onto a surface toward +y, the index on the −y edge and the thumb beside it when `thumb` is true. For fingers pointing left, mirror it: `<g transform="translate(x y) scale(-1 1)">${H.hand(0, 0, rot, sc, false)}</g>`. Pointing and gripping hands are drawn by hand in the same manner (back of hand, an extended index, curled fingers as stacked loops with 1.3 creases, the thumb as its own shape).
 - Feet: simple sneakers with a paper upper, a black sole slab and 1.3–1.6 lace ticks (`${H.shoe(x, y, dir, sc)}`, sc ≈ 0.6, `(x, y)` = heel bottom, the ankle lands at `x + 8·dir`, `y − 14`), resting on the floor stroke. Set a figure's two heels at least 26 apart: two shoes overlapping by more than a toe read as one double shoe.
 - Poses that work: leaning over a table with one knee bent and one arm braced behind the back; seated with a laptop on a raised thigh, back against a partition; perched on a stool typing with the far leg tucked; standing in contrapposto, chin resting on one hand, the other holding a cup at the hip; two people seated either side of a small table, the explainer leaning in and pointing. Never bolt upright with both arms hanging. To lean a finished torso, wrap torso, neck and head in `rotate(−8 hipX hipY)` and re-aim the arm's shoulder point to match.
 
@@ -76,22 +76,22 @@ Widths at 480 wide. The art group carries `stroke="#111" stroke-width="2" stroke
 
 ### Techniques
 
-2. **The toned-shape triple.** Same `d` three times: paper fill, dots, open outline.
+1. **The toned-shape triple.** Same `d` three times: paper fill, dots, open outline.
    ```svg
    <path d="M98 190 C94 214 … Z" fill="#f4f1ea" stroke="none"/>
    <stip d="M98 190 C94 214 … Z" t="flat 0.19"/>
    <path d="M98 190 C94 214 90 236 88 252 C86 268 82 284 79 299 M96 300 C98 284 102 268 104 254"/>
    ```
    A second, smaller `<stip … t="flat 0.36"/>` laid over part of the shape makes its shadow side. The first shipped card used flat 60-unit dot tiles instead (`fill="url(#@P@dl)"` light, `url(#@P@dm)` mid); the compiler adds a tile when a source references it. Prefer `<stip>`: it grades and stays crisp. Tone terms: `flat t`, `lin x1 y1 t1 x2 y2 t2`, `rad cx cy r t0 t1`, `noise a scale` (multiplies). `<stip>` paths take M L H V C S Q T Z, not arcs: use `${H.E(cx, cy, rx, ry)}` for ellipses.
-3. **Solid black with paper detail.** `<path d="…hair…" fill="#111"/>` then `<path d="…" stroke="#f4f1ea" stroke-width="1.3"/>` for one highlight or crease.
-4. **Doodle squiggle** (2.3, three loops): `<path d="M60 268 C53 259 60 248 67 253 C74 258 65 265 63 256 C61 245 74 236 81 243 C88 250 75 257 75 246 C75 233 91 224 96 234" stroke-width="2.3"/>`.
+2. **Solid black with paper detail.** `<path d="…hair…" fill="#111"/>` then `<path d="…" stroke="#f4f1ea" stroke-width="1.3"/>` for one highlight or crease.
+3. **Doodle squiggle** (2.3, three loops): `<path d="M60 268 C53 259 60 248 67 253 C74 258 65 265 63 256 C61 245 74 236 81 243 C88 250 75 257 75 246 C75 233 91 224 96 234" stroke-width="2.3"/>`.
 
 ### Failure modes
 
 - **Dots too coarse.** Train Ride stayed at 7 because its trousers used tone 0.52: the dots merged into blotches. Keep dotted areas at 0.38 or lighter; anything darker is solid black.
 - **Stiff standing figure, mitten hands.** Design Critique scored 6 with an upright figure and blob hands. Give standing figures contrapposto and a task for each hand; build every finger as its own outlined shape.
-- **Echoing the reference set.** Design Critique's first layout was rejected by two judges as too close to a reference image the style was studied from. Stage each scene around furniture and a real action of your own, and never borrow a reference image's layout (`references/craft.md`, Originality).
-- **Thumbs on the wrong side.** All three shipped cards needed handedness fixes. Write down left or right, palm or back and finger direction for each hand, then run the thumb proof (`references/craft.md`).
+- **Echoing the reference set.** Design Critique's first layout was rejected by two judges as too close to a reference image the style was studied from. Stage each scene around furniture and a real action of your own, and never borrow a reference image's layout (`ILLUSTRATION-STYLES.md`, Originality).
+- **Thumbs on the wrong side.** All three shipped cards needed handedness fixes. Write down left or right, palm or back and finger direction for each hand, then run the thumb proof (`ILLUSTRATION-STYLES.md`).
 - **Closed, even outlines.** A fully closed outline at one weight reads as clip art. Open 1–3 gaps per object and vary 2.0 / 1.6 / 1.3 by role.
 - **Grey wash instead of dots.** A dot pattern that is too fine (pitch under 2.2 or r under 0.4) reads as flat grey at 1x. Keep pitch 2.58.
 - **Stray grey.** Any `#888`, `opacity` or blurred shadow breaks the two-ink rule; lint with `--palette` catches the colours.
@@ -117,7 +117,7 @@ Widths at 480 wide. The art group carries `stroke="#111" stroke-width="2" stroke
 - [ ] Ink box 78–82% wide, 73–80% tall; margins 37–55 px (75–110 px on the 2x render); most of the card is open paper.
 - [ ] The subject reads at 1x without a caption.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files. `<stip>` is the kit's own shorthand, which its compiler expands into halftone dots; it is not an SVG element, so write the dots themselves.
 
 *Source: illustration-halftone-line (MengTo/Skills)*
 
@@ -222,6 +222,6 @@ Carving inside a shape, clipped so gouges never cross the outline (as the rocket
 - [ ] Lockup centred vertically: equal space above the emblem and below the tagline (± 6 px).
 - [ ] The subject reads at 1x without the words.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-vintage-emblem (MengTo/Skills)*

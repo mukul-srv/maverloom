@@ -118,7 +118,7 @@
           "from": "The loop: render, critique, fix"
         }
       ],
-      "note": "In Maverloom: the `scripts/render.mjs` and `scripts/lint.mjs` commands and the example cards belong to the source and are not bundled; render headlessly with the project's own browser tooling and sheet a new card against the cards already approved for the project. The scores grade one card's craft; they never rank design directions, which the owner decides."
+      "note": "In Maverloom: the `scripts/render.mjs` and `scripts/lint.mjs` commands and the example cards belong to the source and are not bundled; render headlessly with the project's own browser tooling and sheet a new card against the cards already approved for the project. The upstream expects four or more rounds; here at most two rounds run between owner gates, then the card and its score go to the owner. The scores grade one card's craft; they never rank design directions, which the owner decides."
     }
   ]
 }

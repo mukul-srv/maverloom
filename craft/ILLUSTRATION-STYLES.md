@@ -156,6 +156,6 @@ The bar for every card is 8/10: "polished and intentional, only minor nits". The
 - When a judge's notes go back to the illustrator, send them to the same illustrator who drew the card. A fresh redraw rarely beats a focused fix.
 - When fixing one element (a hand, a head), diff the before and after renders and confirm only that element changed. If a designer says "it was better before" about one part, restore that part in place and keep the other fixes.
 
-> In Maverloom: the `scripts/render.mjs` and `scripts/lint.mjs` commands and the example cards belong to the source and are not bundled; render headlessly with the project's own browser tooling and sheet a new card against the cards already approved for the project. The scores grade one card's craft; they never rank design directions, which the owner decides.
+> In Maverloom: the `scripts/render.mjs` and `scripts/lint.mjs` commands and the example cards belong to the source and are not bundled; render headlessly with the project's own browser tooling and sheet a new card against the cards already approved for the project. The upstream expects four or more rounds; here at most two rounds run between owner gates, then the card and its score go to the owner. The scores grade one card's craft; they never rank design directions, which the owner decides.
 
 *Source: illustration-flat (MengTo/Skills)*

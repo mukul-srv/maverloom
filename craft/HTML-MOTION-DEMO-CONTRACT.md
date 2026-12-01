@@ -186,4 +186,6 @@ Draw the links as the real canvas draws them: a cubic from the source node's rig
 
 The film shows one frame: the first flow just after its run (`R + runEnd + 0.6`), with everything made.
 
+> In Maverloom: 'Fil' is the upstream author's own product, used as the worked example; its flows, credits and file names are that product's. What carries over is the mechanism: one pure frameAt(t), run times derived from the graph, beats folded into state, a camera keyed to the scene it was measured on, and one complete frame under reduced motion.
+
 *Source: html-demo (MengTo/Skills)*

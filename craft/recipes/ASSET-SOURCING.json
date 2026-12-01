@@ -5,7 +5,7 @@
   "sections": [
     {
       "title": "Ratios and sizes by use",
-      "when": "deciding the crop and export size for an avatar, headshot, hero or wallpaper",
+      "when": "deciding the crop and export size for an avatar, headshot, hero or wallpaper, and where to place faces and horizons",
       "parts": [
         {
           "skill": "unsplash-asset-images",
@@ -18,11 +18,8 @@
         {
           "skill": "aura-asset-images",
           "source": "meng-to",
-          "drop": [
-            "^---$"
-          ],
-          "keepHeading": true,
-          "from": "Ratios (what to crop to)"
+          "start": "^Cropping tip:",
+          "end": "^(---|#)"
         }
       ]
     },
@@ -113,7 +110,7 @@
           "from": "Curated picks (5 each)"
         }
       ],
-      "note": "In Maverloom: confirm the licence on the asset page (an unclear licence is rejected), download the file rather than hotlinking the storage URL, and remember that every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
+      "note": "In Maverloom: Aura is the upstream author's own asset library. Confirm the licence on the asset page (an unclear licence is rejected), download the file rather than returning or hotlinking the storage URL, and remember that every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in. The curated picks are candidates, not defaults."
     },
     {
       "title": "Generated transparent images: asset contract, prompt, alpha verification, provenance",
@@ -123,7 +120,13 @@
           "skill": "codex-gpt-image-2-5-flare",
           "source": "meng-to",
           "keepHeading": true,
-          "from": "1. Establish the asset contract"
+          "from": "1. Establish the asset contract",
+          "replace": [
+            [
+              " Generate directly when the request is sufficient; do not add an approval step\\.",
+              ""
+            ]
+          ]
         },
         {
           "skill": "codex-gpt-image-2-5-flare",
@@ -141,22 +144,40 @@
               "^Run the bundled read-only helper",
               "^```$"
             ]
+          ],
+          "replace": [
+            [
+              "^(#+) 4\\. Verify",
+              "$1 3. Verify"
+            ]
           ]
         },
         {
           "skill": "codex-gpt-image-2-5-flare",
           "source": "meng-to",
           "keepHeading": true,
-          "from": "5. Preserve and integrate"
+          "from": "5. Preserve and integrate",
+          "replace": [
+            [
+              "^(#+) 5\\. Preserve",
+              "$1 4. Preserve"
+            ]
+          ]
         },
         {
           "skill": "codex-gpt-image-2-5-flare",
           "source": "meng-to",
           "keepHeading": true,
-          "from": "6. Deliver"
+          "from": "6. Deliver",
+          "replace": [
+            [
+              "^(#+) 6\\. Deliver",
+              "$1 5. Deliver"
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: the owner approves generated imagery at the gate, so \"do not add an approval step\" does not apply; \"the helper\" is the source's read-only PNG inspection script, which is not bundled. The saved prompt, generator and hashes go in the asset ledger (`.maverloom/ASSETS.md`), and a generated stand-in is disclosed as one."
+      "note": "In Maverloom: image generation spends credits, so the owner approves the number of images and the cost before anything is generated, and approves the result at the gate. The source is written for another coding agent's built-in image tool; use the image tool the session has. 'The helper' is the source's read-only PNG inspection script, which is not bundled: read format, alpha range and visible bounds with any image library. The saved prompt, generator and hashes go in the asset ledger (`.maverloom/ASSETS.md`), and a generated stand-in is disclosed as one. Nothing is committed, pushed or deployed unless the owner asks."
     },
     {
       "title": "Real company logos",
@@ -221,7 +242,13 @@
           "skill": "generate-ledger-logo-register",
           "source": "meng-to",
           "keepHeading": true,
-          "from": "Typeset the register"
+          "from": "Typeset the register",
+          "replace": [
+            [
+              "The Company Logos skill covers",
+              "The Real company logos section above covers"
+            ]
+          ]
         },
         {
           "skill": "generate-ledger-logo-register",
@@ -230,7 +257,8 @@
           "path": "references/generation-prompt.md",
           "from": "Original identity sheet",
           "drop": [
-            "^Install Pillow"
+            "^Install Pillow",
+            "^Seedream 5\\.5 · Fil · master sheet"
           ],
           "dropBetween": [
             [
@@ -240,7 +268,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: fictional marks are stand-ins and are disclosed as such (`data-assumed`, listed in the handover); they are never presented as real clients or partners, and nothing is published by the pipeline. `scripts/extract_sheet.py` is the source's script and is not bundled; every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
+      "note": "In Maverloom: fictional marks are stand-ins and are disclosed as such (`data-assumed`, listed in the handover); they are never presented as real clients or partners, and nothing is published by the pipeline. 'Folvra', Seedream and Fil are the upstream author's example project, image model and product; generating the sheet spends credits and needs the owner's approval first. `scripts/extract_sheet.py` is the source's script and is not bundled; every asset used is logged with its source and licence in the project's asset ledger (`.maverloom/ASSETS.md`), and any stand-in is disclosed as a stand-in."
     }
   ]
 }

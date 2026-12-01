@@ -31,7 +31,7 @@
           "from": "ALGORITHMIC PHILOSOPHY CREATION"
         }
       ],
-      "note": "In Maverloom: the philosophy is written from the project's approved concept, and the owner decides direction at the gate; \"creative freedom\" applies inside that."
+      "note": "In Maverloom: the philosophy is written from the project's approved concept, and the owner decides direction at the gate; \"creative freedom\" applies inside that. 'The next Claude' is whoever writes the sketch from the philosophy."
     },
     {
       "title": "Deduce the conceptual seed",
@@ -79,12 +79,13 @@
           "skill": "algorithmic-art",
           "source": "algorithmic-art",
           "drop": [
-            "^---$"
+            "^---$",
+            "^The `templates/viewer\\.html` file is the foundation"
           ],
           "from": "CRITICAL: WHAT'S FIXED VS VARIABLE"
         }
       ],
-      "note": "In Maverloom: the fixed part is the structure (seed section, parameters, optional colours, actions). The source's Anthropic brand colours and fonts are an example look; the explorer takes the project's tokens."
+      "note": "In Maverloom: the upstream starter file for the explorer is not carried here, so 'exactly as shown' means the structure listed (seed section, parameters, optional colours, actions). The source's Anthropic brand colours and fonts are an example look; the explorer takes the project's tokens."
     },
     {
       "title": "Required features: parameter controls, seed navigation, single-file structure, sidebar",

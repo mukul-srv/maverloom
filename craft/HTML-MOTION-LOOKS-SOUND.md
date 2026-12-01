@@ -84,13 +84,13 @@ Blind judges called the film's first looks reskins, and named Night and Terminal
 
 ### Fonts and licences
 
-Rendering a font into a film still uses it. Use faces you may use: Google Fonts' are free for this. A system font such as SF Pro is licensed for mock-ups on its own platform, so don't put it in a public film unless the person holds that licence. Fil's captions come from its own list, so pick the closest of these for `look.font`: Geist, Inter, Inter Tight, Instrument Sans, DM Sans, Manrope, Space Grotesk, Sora, Outfit, Plus Jakarta Sans, Figtree, Poppins, Montserrat, Work Sans, IBM Plex Sans, Roboto, Open Sans, Archivo, Bricolage Grotesque, Funnel Display, Funnel Sans, Syne, Unbounded, Anton, Bebas Neue, Instrument Serif, Fraunces, Newsreader, Playfair Display, Cormorant Garamond, EB Garamond, Lora, Source Serif 4, Libre Baskerville, STIX Two Text, Geist Mono, JetBrains Mono, DM Mono, IBM Plex Mono, Space Mono, Shantell Sans, Caveat.
+Rendering a font into a film still uses it. Use faces you may use: Google Fonts' are free for this. A system font such as SF Pro is licensed for mock-ups on its own platform, so don't put it in a public film unless the person holds that licence.
 
 ### Telling two looks apart
 
 Render the same still in both and put them side by side. If you squint and they look like the same film, they're not different enough yet: where the headline sits, how windows are drawn and how pictures are treated do more of that work than the colour does. Then run `check-film.mjs` in each, because a look with bigger type can push words out of a window that fit before.
 
-> In Maverloom: the look of a project film is the project's own tokens, mapped onto these variables; the four worked looks are examples. The caption font list is the upstream editor's. Fonts are self-hosted and licensed for the use.
+> In Maverloom: the look of a project film is the project's own tokens, mapped onto these variables; the four worked looks are examples. `read-look.mjs` and `check-film.mjs` are the upstream kit's scripts (what the first measures is listed under Reading one), and 'Fil' is the upstream author's own product, used as the worked example. Fonts are self-hosted and licensed for the use, never linked from Google Fonts.
 
 *Source: html-explainer-video (MengTo/Skills)*
 
@@ -152,6 +152,8 @@ Each role has a measured sync point, because a sound's peak isn't its start and 
 
 ### Music
 
+A bed under the voice: from their library, or an audio node priced first (`eleven-music`, about 8 for a minute). Instrumental, calm, no drop. In Fil: `set: { sound: "music", volume: 0.12, under_voices: 0.5, fade_out: 1.5 }`.
+
 ### Listening
 
 None of us has ears, so measure. [earshot](https://github.com/Leonxlnx/earshot) (optional, its own install) gives a transcript of what a film sounds like:
@@ -163,6 +165,6 @@ python -m earshot timeline preview.wav | head -60
 
 Fix what it says is wrong: an effect louder than the voice, a run reading as a rattle, dead air. Without it: `ffmpeg -i film.mp4 -af ebur128=peak=true -f null -` for loudness and true peak, and watch at 0.25× for sync.
 
-> In Maverloom: the sound kit and its script are upstream's (MIT); the sync points and levels are the tuned numbers. Music is instrumental, calm, at about 0.12 under the voice, from a library the owner has rights to.
+> In Maverloom: the sound kit and `sfx.mjs` are upstream's (MIT) and are not carried here; the sync points and levels are the tuned numbers. `eleven-music` and the `set:` command belong to the upstream author's editor: generated music costs credits and needs the owner's yes to a stated price; otherwise use a library the owner has rights to.
 
 *Source: html-explainer-video (MengTo/Skills)*

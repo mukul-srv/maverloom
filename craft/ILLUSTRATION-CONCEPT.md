@@ -50,7 +50,7 @@ A figure alone on white reads as unfinished. The background + midground are what
 
 Say what actually happened: which illustration was matched and why, whether it was recolored, and if you fell back to generated primitives because there was no library, say that plainly and note the quality gap rather than presenting it as equal. Respect the sourcing model — reuse real unDraw art from the user's local library for their own sites; never redistribute unDraw's files into a public repo.
 
-> In Maverloom: the local unDraw library and its scripts are the upstream skill's own kit and are not bundled; the method that carries over is one sentence per concept, a match on the scene rather than the word, whole components reused rather than limbs recombined, and saying plainly which path produced the image. Third-party illustration files are used only under their licence and never redistributed in a public repository.
+> In Maverloom: the local unDraw library (`~/.ideagram/`), its index script and 'Step 5' (the upstream fallback to generated primitives) are the upstream skill's own kit and are not bundled; the method that carries over is one sentence per concept, a match on the scene rather than the word, whole components reused rather than limbs recombined, and saying plainly which path produced the image. Third-party illustration files are used only under their licence and never redistributed in a public repository.
 
 *Source: ideagram (codeswithroh/tastemaker)*
 
@@ -110,7 +110,7 @@ After composing, ask: *if I removed the person, would the metaphor still fully r
 
 The single hardest part of this whole skill isn't drawing — it's picking *what to draw*. Given a paragraph of content, the temptation is to try to depict everything in it. Don't. Pick the one concrete object or scene that a viewer would recognize in under a second, even with zero context. This file is a starting lookup for that translation; treat it as scaffolding, not an exhaustive catalog — extend it as new concepts come up.
 
-Every row below defaults to **figure + prop together**, per `style-contract.md`'s "default to including a human figure" rule — `figure-pointing.svg` is the usual choice since its gesture reads naturally as presenting/explaining whatever the prop represents. Treat the "prop alone" variant as the exception, for cases where the output needs to work as a small inline icon rather than a scene.
+Every row below defaults to **figure + prop together**, per the style contract section below's "default to including a human figure" rule — `figure-pointing.svg` is the usual choice since its gesture reads naturally as presenting/explaining whatever the prop represents. Treat the "prop alone" variant as the exception, for cases where the output needs to work as a small inline icon rather than a scene.
 
 | Abstract concept | Concrete visual metaphor | Primitives to compose |
 |---|---|---|
@@ -122,8 +122,8 @@ Every row below defaults to **figure + prop together**, per `style-contract.md`'
 | Speed / launch / momentum / going live | A figure gesturing toward a rocket | `figure-pointing.svg` + `prop-rocket.svg` |
 | Remote work / focus / desk work / building something | A figure already sitting at a desk with a laptop — the figure is built into this primitive, no separate pairing needed | `figure-sitting-desk.svg` |
 | A single user / person / individual contributor | A standing figure alone | `figure-standing.svg` |
-| Collaboration / teamwork | Two `figure-standing.svg` instances, mirrored toward each other (see `style-contract.md`'s mirroring note — a plain side-by-side placement doesn't read as "facing"), with a shared object (chart, speech bubble) between them | multiple figures + one shared prop |
-| Real-time co-editing / live presence / multiple people in one document | Two figures flanking a `prop-document.svg`, with two small cursor markers (a simple triangle + a small rounded-rect "nameplate") pointing at different lines of text — use the fill-vs-outline technique from `style-contract.md` to make the two cursors distinguishable without a third color | 2× `figure-standing.svg` (mirrored) + `prop-document.svg` + two small hand-built cursor markers |
+| Collaboration / teamwork | Two `figure-standing.svg` instances, mirrored toward each other (see the style contract section below's mirroring note — a plain side-by-side placement doesn't read as "facing"), with a shared object (chart, speech bubble) between them | multiple figures + one shared prop |
+| Real-time co-editing / live presence / multiple people in one document | Two figures flanking a `prop-document.svg`, with two small cursor markers (a simple triangle + a small rounded-rect "nameplate") pointing at different lines of text — use the fill-vs-outline technique from the style contract section below to make the two cursors distinguishable without a third color | 2× `figure-standing.svg` (mirrored) + `prop-document.svg` + two small hand-built cursor markers |
 | Writing / content / documents / notes | A figure gesturing toward a document with visible text lines | `figure-pointing.svg` + `prop-document.svg` |
 | Onboarding / getting started | A standing figure + an open envelope or a lit path forward — pick whichever the actual product does (welcome email vs. guided steps) | context-dependent |
 | Data / cloud / storage | Not yet in the primitive kit — until a dedicated primitive exists, compose from simple shapes (rounded rectangle stack) following the style contract rather than skipping the concept, and still pair it with a figure by default |
@@ -133,15 +133,15 @@ Every row below defaults to **figure + prop together**, per `style-contract.md`'
 1. Strip the input down to one sentence: "this is fundamentally about ___." If that sentence still has two unrelated nouns in it, the content needs two illustrations, not one overloaded scene.
 2. Ask what a five-year-old would draw for this concept with three crayons. That instinct — the single, obvious, almost-too-simple image — is usually the right one. Sophistication in this style comes from restraint, not from adding detail.
 3. If the concept is genuinely abstract (e.g. "reliability," "scale," "trust") and no object maps to it directly, pick the closest adjacent concrete thing (trust → shield or handshake; scale → upward chart or multiplying figures) rather than inventing a literal abstraction (there's no good visual noun for "trust" itself — the shield stands in for it).
-4. When composing multiple primitives into one scene, keep the same one-focal-point rule from `style-contract.md` — one element (usually the prop, not the figure) should carry the accent color and be the thing the eye lands on first.
+4. When composing multiple primitives into one scene, keep the same one-focal-point rule from the style contract section below — one element (usually the prop, not the figure) should carry the accent color and be the thing the eye lands on first.
 
 ### When a new concept doesn't map to anything here
 
-Don't force it into a bad-fit existing primitive. The default move is still to compose a new simple flat shape following `style-contract.md`'s shape language (circles, rounded rects, capsules, flat fill, two colors only) — this keeps the illustration original artwork with zero licensing questions, which is the whole point of this skill existing rather than just pointing people at an existing illustration site. Validate it with `scripts/validate_assets.py`, and add it to `assets/primitives/` if it's likely to recur.
+Don't force it into a bad-fit existing primitive. The default move is still to compose a new simple flat shape following the style contract section below's shape language (circles, rounded rects, capsules, flat fill, two colors only) — this keeps the illustration original artwork with zero licensing questions, which is the whole point of this skill existing rather than just pointing people at an existing illustration site. Validate it with `scripts/validate_assets.py`, and add it to `assets/primitives/` if it's likely to recur.
 
-Only if the concept needs a level of detail this flat-primitive system genuinely can't produce well (see `style-contract.md`'s "what this style is not" note), mention to the user that browsing an existing illustration library — unDraw (undraw.co/illustrations) or Streamline (streamlinehq.com/illustrations) — for a closer pre-made match is a reasonable alternative for that one asset. That's a manual, occasional escape hatch, not something this skill automates: both sites explicitly prohibit automated scraping/bulk downloading in their own terms (unDraw's license bans it outright; Streamline's Fair Use Policy states downloading via scripts "does not fall within fair use"), and pulling from either changes the artwork from "generated by this skill" to "sourced from a third party," which the user should make deliberately, not by default.
+Only if the concept needs a level of detail this flat-primitive system genuinely can't produce well (see the style contract section below's "what this style is not" note), mention to the user that browsing an existing illustration library — unDraw (undraw.co/illustrations) or Streamline (streamlinehq.com/illustrations) — for a closer pre-made match is a reasonable alternative for that one asset. That's a manual, occasional escape hatch, not something this skill automates: both sites explicitly prohibit automated scraping/bulk downloading in their own terms (unDraw's license bans it outright; Streamline's Fair Use Policy states downloading via scripts "does not fall within fair use"), and pulling from either changes the artwork from "generated by this skill" to "sourced from a third party," which the user should make deliberately, not by default.
 
-> In Maverloom: the primitive file names are the upstream kit's; read the middle column. The lookup gives the obvious mapping, and the fresh-metaphor recipe above is how to get past it.
+> In Maverloom: the primitive file names, `assets/primitives/` and `validate_assets.py` are the upstream kit's; read the middle column. The lookup gives the obvious mapping, and the fresh-metaphor recipe above is how to get past it.
 
 *Source: ideagram (codeswithroh/tastemaker)*
 
@@ -164,7 +164,7 @@ Every illustration this skill produces follows the same visual grammar, on purpo
 
 ### Composition
 
-- **One concept, one scene.** Resist the urge to depict every aspect of the input content — pick the single idea that explains it fastest and build the whole illustration around that (see `references/metaphor-library.md` for how to choose it).
+- **One concept, one scene.** Resist the urge to depict every aspect of the input content — pick the single idea that explains it fastest and build the whole illustration around that (see the concept to metaphor lookup above for how to choose it).
 - **One clear focal point.** The accent color should land on the thing that matters most in the scene, not be spread evenly across several elements — if everything is accented, nothing is.
 - **Default to including a human figure, not a bare object.** This is the single biggest thing that makes unDraw-style illustration read as "explaining an idea to a person" rather than "a stock icon" — almost every unDraw illustration has a character *doing something* with the concept, not just the concept floating alone. So the default composition is a figure (usually `figure-pointing.svg`, gesturing toward the prop as if presenting or explaining it) plus the prop that carries the actual concept — not the prop by itself. Reach for a bare, figure-less prop only when the illustration is meant to work as a small standalone icon (e.g. inline next to a heading) rather than as a scene — that's the exception, not the starting point.
 - Canvas: build on a `400 400` viewBox per primitive; when composing a scene from multiple primitives, lay them out with simple `transform="translate(x y)"` groups rather than editing each primitive's internal coordinates — this keeps primitives reusable and each new composition low-risk.
@@ -187,7 +187,7 @@ Clean modern flat-vector illustration on a calm background: proportioned, charac
 
 - **One idea per image.** Depict a single concept, action, or metaphor — not a busy montage. If the brief has two ideas, that's two images.
 - **One clear focal point**, carried by the brand accent. The eye should land in one place first.
-- **A real scene, not a floating object.** Ground the subject: a surface, a soft background shape, a subtle shadow, a suggested environment. (See `composition-patterns.md` — this is the thing amateur output most often misses.)
+- **A real scene, not a floating object.** Ground the subject: a surface, a soft background shape, a subtle shadow, a suggested environment. (See the structure, metaphor and scene section — this is the thing amateur output most often misses.)
 - **Generous whitespace / calm negative space** — the subject occupies ~50–65% of the frame; the rest breathes.
 - **Proportioned characters** when people are used: natural ~7–8 head proportions, relaxed poses, simple faces. People should look designed, not deformed.
 - **Cohesive palette:** a restrained set of neutrals + skin tones + exactly one **brand accent** color (passed in per request). The accent is the only saturated color and it lands on the focal point.
@@ -217,13 +217,13 @@ These are the tells that make generated illustration look cheap or generic — f
 
 Confident, tasteful, a little bit clever. Clean but not sterile; simple but not empty; characterful but not busy. It should feel *art-directed by someone with taste*, not auto-generated. When in doubt: fewer elements, more whitespace, one strong idea, one accent.
 
-> In Maverloom: the two-colour flat register, the default hex values and the single saturated accent are one example of a contract. The grammar (palette size, shape language, figure style) is set by the project's concept and the owner's profile; what carries over is that a set has one grammar, one idea per image and one focal point.
+> In Maverloom: this section joins two upstream contracts: the first (to 'What this style is not') is for scenes composed from flat two-colour primitives, the second (from 'This is the style contract for generating') is for generated images. Their flat register, default hex values and single saturated accent are one example of a contract. The grammar (palette size, shape language, figure style) is set by the project's concept and the owner's profile; what carries over is that a set has one grammar, one idea per image and one focal point.
 
 *Source: ideagram (codeswithroh/tastemaker)*
 
 ## Image-generation prompt
 
-Fill the variables from the brief and the decisions made in `composition-patterns.md`. Generate ONE image per prompt — never ask for a grid or multiple concepts in one call. Keep the whole Style DNA in every prompt; image models forget constraints that aren't restated.
+Fill the variables from the brief and the decisions made in the structure, metaphor and scene section. Generate ONE image per prompt — never ask for a grid or multiple concepts in one call. Keep the whole Style DNA in every prompt; image models forget constraints that aren't restated.
 
 ```text
 Generate one standalone modern flat-vector editorial illustration, landscape orientation, on a calm near-white background.
@@ -237,7 +237,7 @@ Concept:
 {ONE_SENTENCE_CORE_IDEA}
 
 Structure:
-{STRUCTURE from composition-patterns.md: hero scene / before-after / character state / concept metaphor / workflow / layers / journey}
+{STRUCTURE from the structure, metaphor and scene section: hero scene / before-after / character state / concept metaphor / workflow / layers / journey}
 
 Fresh metaphor:
 {THE_METAPHOR — the physical action + the low-key object, from the 3-step recipe. e.g. "a person tuning the dials of a control panel that raises a set of bars" rather than "a bar chart"}
@@ -272,13 +272,13 @@ Regenerate simpler: remove secondary objects and any extra colors, keep only the
 Edit the provided image: remove the text "{TEXT}" and fill that area with the matching clean background. Preserve everything else exactly — characters, shapes, colors, composition, aspect ratio. Add no new text or objects.
 ```
 
-> In Maverloom: replace the Visual DNA and avoid paragraphs with the project's own illustration grammar; keep the structure of the prompt.
+> In Maverloom: replace the Visual DNA and avoid paragraphs with the project's own illustration grammar; keep the structure of the prompt. Each generation or regeneration spends credits: tell the owner how many images are planned and generate only after the owner agrees.
 
 *Source: ideagram (codeswithroh/tastemaker)*
 
 ## QA checklist
 
-Run every generated image against this before delivering. If it fails, regenerate or edit (see the iteration prompts in `prompt-template.md`) rather than shipping it. This is what separates "an AI image" from "a designed illustration."
+Run every generated image against this before delivering. If it fails, regenerate or edit (see the iteration prompts in the image-generation prompt section) rather than shipping it. This is what separates "an AI image" from "a designed illustration."
 
 - [ ] **One idea, one focal point.** The eye lands in one place first, and that place is the accent color. If attention scatters, it's too busy — simplify.
 - [ ] **The character earned its place.** If a person is present, they're *performing the core action*, not standing beside the scene. (Remove-them test: does the metaphor still fully read without them? If yes, rewrite.)

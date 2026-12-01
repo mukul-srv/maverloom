@@ -16,6 +16,24 @@
           "drop": [
             "^# Illustration",
             "^Extracted from a set of 42"
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
           ]
         },
         {
@@ -34,13 +52,49 @@
             "^- \\*\\*Facing right",
             "^- \\*\\*Margins:",
             "^`node scripts/flat-kit"
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
           ]
         },
         {
           "skill": "illustration-flat",
           "source": "meng-to",
           "from": "Failure modes",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
+          ]
         },
         {
           "skill": "illustration-flat",
@@ -49,10 +103,28 @@
           "keepHeading": true,
           "drop": [
             "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files."
     },
     {
       "title": "Flat with black",
@@ -66,6 +138,24 @@
           "drop": [
             "^# Illustration",
             "^Extracted from a set of 42"
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
           ]
         },
         {
@@ -78,13 +168,57 @@
               "^```js$",
               "^```$"
             ]
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              " \\(import it by absolute path\\):$",
+              "."
+            ],
+            [
+              " Contact sheet of every part: .*$",
+              ""
+            ]
           ]
         },
         {
           "skill": "illustration-flat-with-black",
           "source": "meng-to",
           "from": "Failure modes",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
+          ]
         },
         {
           "skill": "illustration-flat-with-black",
@@ -93,10 +227,28 @@
           "keepHeading": true,
           "drop": [
             "^- \\[ \\] `(scripts/)?lint\\.mjs|^- \\[ \\] `ramp-check|^- \\[ \\] Lint passes|lint passes\\.$"
+          ],
+          "replace": [
+            [
+              "`references/craft\\.md`",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "references/craft\\.md",
+              "`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "(^|[^-`/A-Z])craft\\.md",
+              "$1`ILLUSTRATION-STYLES.md`"
+            ],
+            [
+              "the craft table",
+              "the handedness table in `ILLUSTRATION-STYLES.md`"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to."
+      "note": "In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files."
     }
   ]
 }

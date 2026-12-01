@@ -15,10 +15,16 @@
           "whole": true,
           "drop": [
             "^# Looks"
+          ],
+          "replace": [
+            [
+              " Fil's captions come from its own list, so pick the closest of these for `look\\.font`:.*$",
+              ""
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: the look of a project film is the project's own tokens, mapped onto these variables; the four worked looks are examples. The caption font list is the upstream editor's. Fonts are self-hosted and licensed for the use."
+      "note": "In Maverloom: the look of a project film is the project's own tokens, mapped onto these variables; the four worked looks are examples. `read-look.mjs` and `check-film.mjs` are the upstream kit's scripts (what the first measures is listed under Reading one), and 'Fil' is the upstream author's own product, used as the worked example. Fonts are self-hosted and licensed for the use, never linked from Google Fonts."
     },
     {
       "title": "Sound: cues, placement, music, listening",
@@ -50,10 +56,7 @@
           "source": "meng-to",
           "path": "references/sound.md",
           "from": "Music",
-          "keepHeading": true,
-          "drop": [
-            "^A bed under the voice"
-          ]
+          "keepHeading": true
         },
         {
           "skill": "html-explainer-video",
@@ -63,7 +66,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: the sound kit and its script are upstream's (MIT); the sync points and levels are the tuned numbers. Music is instrumental, calm, at about 0.12 under the voice, from a library the owner has rights to."
+      "note": "In Maverloom: the sound kit and `sfx.mjs` are upstream's (MIT) and are not carried here; the sync points and levels are the tuned numbers. `eleven-music` and the `set:` command belong to the upstream author's editor: generated music costs credits and needs the owner's yes to a stated price; otherwise use a library the owner has rights to."
     }
   ]
 }

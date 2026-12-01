@@ -60,7 +60,7 @@ Measured from the three examples (fills and strokes, 1x renders). White and the 
 - Put a fingertip on a target with `wristFor(HANDS[name].tip, target, angle, scale, flip)`. It returns the wrist point to solve the arm to.
 - The far arm in a profile view: show it. Swing it back behind the hip (or forward behind a held object), drawn before the torso, so a forearm and a `rest` hand show below the torso. A figure with one arm reads as "an arm is missing".
 - Hands (toolkit `HANDS`): 17 local units at scale 1.05–1.15, so 18–20 px long, about the face from chin to brow. Fingers are 3–4 rounded bands with 0.9 separation lines; the middle finger is longest, the little finger shortest. Shapes: `type` (palm down on keys), `cup` (wrapped round a mug, thumb over the rim), `wrap` (same, thumb hidden behind the object), `marker` (fist round a pen, with `HANDS.marker.pen()`), `point` (index out, thumb tucked), `rest` (relaxed).
-- Every hand shape has its thumb on local −y. Decide LEFT or RIGHT and PALM or BACK with the table in `references/craft.md`, then pass `flip = true` when the thumb belongs on +y.
+- Every hand shape has its thumb on local −y. Decide LEFT or RIGHT and PALM or BACK with the table in `ILLUSTRATION-STYLES.md`, then pass `flip = true` when the thumb belongs on +y.
 - Legs and feet: `trouserLeg()` for standing legs (tapered, flat hem, 5.2 px rolled cuff band, 4–10 px of ankle skin); `bentLeg()` + `cuffAndAnkle()` for sitting or stepping. `sneaker()` is 25 × 10.6 with a 3 px sole band and two lace ticks; heel at the floor point, mirrored with `scale(-1 1)`. End each trouser leg at the shoe's `shoeOpening(heel, rot, mirror)`.
 - Rear foot on its toes: `heel = liftedHeel(toeX, 22–28, mirror)`, then `sneaker(\`translate(heel) rotate(deg)\`)`. For a mirrored shoe use `rotate(-deg) scale(-1 1)` and `shoeOpening(heel, -deg, true)`.
 - Poses that work: reaching up to a shelf or board, or pressing a button, with the upper body leaning 4–9° (rotate the upper-body group about the hip and the shoulder points with `rotAbout()`); the rear heel lifted so only the toe touches the floor; lying in a hammock with the laptop on the thighs; sitting on a stool, one foot on the rung, holding a cup.
@@ -82,11 +82,11 @@ Measured from the three examples (fills and strokes, 1x renders). White and the 
 
 ### Techniques
 
-**2. Hands without a wrist wedge.** Draw the hand outline twice: once filled with `stroke="none"`, once as an open path (the `Z` removed), then the 0.9 finger lines, then the thumb. `hand()` does this. A closed stroke across the wrist draws a dark wedge where the forearm meets the hand.
+**1. Hands without a wrist wedge.** Draw the hand outline twice: once filled with `stroke="none"`, once as an open path (the `Z` removed), then the 0.9 finger lines, then the thumb. `hand()` does this. A closed stroke across the wrist draws a dark wedge where the forearm meets the hand.
 
-**3. Lean by group rotation.** Put the torso (with its neck), any backpack or strap and the head in one `<g transform="rotate(-7 hipX hipY)">`. Solve the arms in card coordinates from `rotAbout(shoulder, -7, [hipX, hipY])`, so the hand still lands on the object, and draw the arm, sleeve and hand outside the group.
+**2. Lean by group rotation.** Put the torso (with its neck), any backpack or strap and the head in one `<g transform="rotate(-7 hipX hipY)">`. Solve the arms in card coordinates from `rotAbout(shoulder, -7, [hipX, hipY])`, so the hand still lands on the object, and draw the arm, sleeve and hand outside the group.
 
-**4. Screen and board content in colour, not ink.** Code on a monitor is 4–6 rows of round-capped dashes, `stroke-width="1.8"`, each dash one accent (purple, teal, coral, lavender, orange), on a white screen with three window dots (coral, mustard, teal, r 0.9). Diagrams are 1.2 px boxes and arrows in ink, one box in coral and one in teal.
+**3. Screen and board content in colour, not ink.** Code on a monitor is 4–6 rows of round-capped dashes, `stroke-width="1.8"`, each dash one accent (purple, teal, coral, lavender, orange), on a white screen with three window dots (coral, mustard, teal, r 0.9). Diagrams are 1.2 px boxes and arrows in ink, one box in coral and one in teal.
 
 ### Failure modes
 - **Too much colour.** The first Books draft (scored 6) had a mustard top, a brown shelf, an orange pot and x marks on the clothes. The redraw that reached 8 used colour more sparingly. Keep big shapes white or peach, and accents under 7% (white ≥ 83%).
@@ -112,13 +112,13 @@ Measured from the three examples (fills and strokes, 1x renders). White and the 
 - [ ] Lamps hang from y 0; nothing else touches a card edge; the y 308–360 band is empty.
 - [ ] A standing person is about 230 px tall with a head about 34 px (1:7).
 - [ ] Each person wears at most two accents plus white; two people have different skin tones.
-- [ ] Every hand is 18–20 px long, has 3–4 grouped fingers with 0.9 separation lines, and its thumb is on the side the craft table gives (thumb proof done).
+- [ ] Every hand is 18–20 px long, has 3–4 grouped fingers with 0.9 separation lines, and its thumb is on the side the handedness table in `ILLUSTRATION-STYLES.md` gives (thumb proof done).
 - [ ] Every arm has a shoulder, a pointed elbow with a crease, and a wrist narrower than the hand. Both arms show, even in profile.
 - [ ] The upper body leans or twists; the weight is on one leg or on a seat.
 - [ ] The subject reads at 1x from the figure's action alone, without the labels.
 - [ ] No x marks on clothing; 2–4 on pots or boxes at most.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-line-interior (MengTo/Skills)*
 
@@ -164,7 +164,7 @@ Measured from the three examples (1x renders): paper 87–89% of the pixels, ink
 - Joints with hands and shoes: check where a limb side meets a placed shape at 8x. If the shape's first point sits behind the limb edge, the line hooks back on itself. Drop that point (`shape.slice(1)`) or shift the shape 3–4 px.
 - Sitting astride or on a prop (a rocket, a stool, a chair): draw only the near leg, in front of the prop, and mask the prop's line with the figure's own route used as a silhouette (`C.mask('m-rider', [[route, 5]])`). For that, start and end the route at the same place, such as the heel.
 - Hands are small loose loops, 19–27 px long (local shapes × 1.1–1.3), with a coral patch behind, offset 2–3 px. Shapes in the toolkit: `HAND.mitten` (swinging, thumb notch), `HAND.fist` (round a handle, knuckle bumps), `HAND.tray` (open palm carrying something), `HAND.open` (catching, thumb hooked out), `spreadHand()` (waving, four separate finger loops and a thumb), `CLAMP` (fist from the side gripping an edge). Never a plain oval.
-- Handedness: decide LEFT or RIGHT, PALM or BACK and the finger direction with the table in `references/craft.md`, then flip the shape (`place(..., flip)`) so its thumb lobe lands on that side. The comment above each shape in `scripts/oneline.mjs` says which side its thumb is on.
+- Handedness: decide LEFT or RIGHT, PALM or BACK and the finger direction with the table in `ILLUSTRATION-STYLES.md`, then flip the shape (`place(..., flip)`) so its thumb lobe lands on that side. The comment above each shape in `scripts/oneline.mjs` says which side its thumb is on.
 - Feet: `SHOE` loops, 30–35 px long (× 1.25–1.3), with a white patch, offset 3–4 px. A small heel loop is allowed on one shoe.
 - Loops: 2–4 cursive loops per figure, radius 3–5, at a waistband, a heel, a knee, a bun or the end of a ponytail (`loopAt()`, `cornerLoop()`). More reads as scribble. A loop in the middle of a leg reads as a mistake.
 - Poses: big and diagonal, never standing still. Leaping between two objects, sprinting with the body pitched 11° forward, balancing on one leg while juggling. Lean the upper body by rotating its points about the hips (`rot()`) before routing.
@@ -186,7 +186,7 @@ Measured from the three examples (1x renders): paper 87–89% of the pixels, ink
 
 ### Techniques
 
-**2. A limb route.** Down the R side, round the hand, back up the L side:
+**1. A limb route.** Down the R side, round the hand, back up the L side:
 ```js
 import { makeCard, tube, blob, place, rev, T, ang, HAND, PERI, WHITE, CORAL } from '/abs/path/to/illustration-one-line/scripts/oneline.mjs';
 const C = makeCard('sd-');
@@ -199,15 +199,15 @@ C.patch('hand', T(place([[0, -5], [12, -5], [17, 0], [12, 7], [2, 6]], arm[4], a
 ```
 Local shapes run from their +y wrist corner, round the tip, to the −y corner. Going down a limb's L side instead, use `rev(shape)` or `flip = true`.
 
-**3. Knock-out masks.** `const m = C.mask('m-arm', [[armSilhouettePts, 2]]); C.line('laptop', lapPts, m);` hides the laptop's line under the arm. For a path that threads several objects, pass each object's silhouette with stroke 9–10 so the path stops short of them with a gap.
+**2. Knock-out masks.** `const m = C.mask('m-arm', [[armSilhouettePts, 2]]); C.line('laptop', lapPts, m);` hides the laptop's line under the arm. For a path that threads several objects, pass each object's silhouette with stroke 9–10 so the path stops short of them with a gap.
 
-**4. Ground the planted foot.** `const sole = lowest(route);` then draw the squiggle at `sole[1] + 1.1` with `T(pts, sole[0], sole[1] + 1.1)`. A foot meant to stand must sit on it, not float above.
+**3. Ground the planted foot.** `const sole = lowest(route);` then draw the squiggle at `sole[1] + 1.1` with `T(pts, sole[0], sole[1] + 1.1)`. A foot meant to stand must sit on it, not float above.
 
-**5. A whole-figure route order** (the sprinter in `examples/hackathon-sprint.svg`, authored facing right). Every contour is visited once:
+**4. A whole-figure route order** (the sprinter in `examples/hackathon-sprint.svg`, authored facing right). Every contour is visited once:
 ground squiggle behind → planted shoe top → front of the trailing leg up → crotch → lead leg underside → lead shoe → shin front → knee → thigh top into the belly → far arm underside → fist → far arm top → shoulder → short neck → `FACE_R` → crown → ponytail → back of the skull → ear → nape → near arm top → mitten → near arm underside → armpit → back → waistband loop → seat → back of the trailing leg → heel loop → sole → toe → ground squiggle ahead.
 A seated rider runs heel → calf → thigh underside → seat → back → raised arm → hand → nape → skull → bun loop → `rev(FACE_R)` → throat → near arm → fist → belly → thigh top → shin → shoe → back to the heel.
 
-**6. Patch recipe** (offsets `T(dx, dy)`, wobble amp, from the examples' generators). Top: the chest outline, (−4, −3), amp 2.4–2.6. Sleeves: `blob(arm.slice(0, 3), W, 0.95–1.05)`, (±2–3, −3), amp 1.4–1.6. Trousers: `blob(leg, W, 1.0)`, (5, 3), amp 2.2–2.4. Face: head-local `[[6,-12],[16,-8],[22,2],[19,13],[9,15],[5,2]]`, (2, −1), amp 1.1–1.5. Hair: (−3, −2), amp 1.2–1.6. Hands: a 5–6 point blob of the hand, (2–3, ±2–3), amp 0.8–1.2. Shoes: `[[-6,-2],[10,-3],[22,3],[22,10],[4,11],[-7,8]]` through the shoe's own `place()`, (3–4, 2–3), amp 1.2. Props: (3–5, ±3), amp 1–1.8. Every seed different.
+**5. Patch recipe** (offsets `T(dx, dy)`, wobble amp, from the examples' generators). Top: the chest outline, (−4, −3), amp 2.4–2.6. Sleeves: `blob(arm.slice(0, 3), W, 0.95–1.05)`, (±2–3, −3), amp 1.4–1.6. Trousers: `blob(leg, W, 1.0)`, (5, 3), amp 2.2–2.4. Face: head-local `[[6,-12],[16,-8],[22,2],[19,13],[9,15],[5,2]]`, (2, −1), amp 1.1–1.5. Hair: (−3, −2), amp 1.2–1.6. Hands: a 5–6 point blob of the hand, (2–3, ±2–3), amp 0.8–1.2. Shoes: `[[-6,-2],[10,-3],[22,3],[22,10],[4,11],[-7,8]]` through the shoe's own `place()`, (3–4, 2–3), amp 1.2. Props: (3–5, ±3), amp 1–1.8. Every seed different.
 
 ### Failure modes
 - **Hackathon Sprint shipped at 6.5.** Judges named the head shape, the planted back foot and a weak hackathon cue. On the card, the skull is small next to the ponytail, the planted loop shoe reads as a blob, and a `</>` baton plus a stopwatch don't say "hackathon". Don't copy that card's head or back foot, and give the subject a prop that names it.
@@ -236,6 +236,6 @@ A seated rider runs heel → calf → thigh underside → seat → back → rais
 - [ ] The subject reads at 1x from the action and props, with no text.
 - [ ] Patch ids carry a colour suffix, and `lint.mjs --palette style.json` passes with no ERROR or WARN.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-one-line (MengTo/Skills)*

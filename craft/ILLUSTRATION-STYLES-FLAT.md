@@ -68,7 +68,7 @@ Numbers at 480 wide. Every stroke has `stroke-linecap="round" stroke-linejoin="r
 - **Neck:** a slim skin quad from the collar to under the jaw, behind the chin, with a navy 1.2 collar arc.
 - **Torso:** a smooth blob about 85 tall and 40 wide, leaning 12 to 30 degrees from the pelvis (30 for a hard push), sometimes arched; white hem fold plus two body folds.
 - **Arms:** cuff, then a tapered forearm (9 px below the elbow to 5.6 to 6.2 px at the wrist), then a wrist narrower than the palm. Sleeves: a short tee sleeve 17 px long with a white hem fold, a 3/4 sleeve with a flared cuff and a white cuff fold, or a long sleeve to the wrist.
-- **Hands in this style:** skin palm shape plus four fingers drawn as round-capped skin strokes 3.45 wide (lengths 9.0, 10.2, 9.4, 7.4: the middle is longest, the little finger shortest), a thumb stroke 3.6 to 3.7 angled out about 45 degrees, and three navy 0.8 separation lines. Fists: four finger bumps wrapping the bar with navy 0.8 knuckle ticks, the thumb crossing over with a navy 0.9 crease. Put the thumb on the side the handedness table in `references/craft.md` gives (the kit's `openHand` takes `hand` and `side` and does it for you). Palms pressed onto anything flat in the picture plane (a poster, a wall, a big UI knob) show their BACK to the viewer.
+- **Hands in this style:** skin palm shape plus four fingers drawn as round-capped skin strokes 3.45 wide (lengths 9.0, 10.2, 9.4, 7.4: the middle is longest, the little finger shortest), a thumb stroke 3.6 to 3.7 angled out about 45 degrees, and three navy 0.8 separation lines. Fists: four finger bumps wrapping the bar with navy 0.8 knuckle ticks, the thumb crossing over with a navy 0.9 crease. Put the thumb on the side the handedness table in `ILLUSTRATION-STYLES.md` gives (the kit's `openHand` takes `hand` and `side` and does it for you). Palms pressed onto anything flat in the picture plane (a poster, a wall, a big UI knob) show their BACK to the viewer.
 - **Legs:** tapered tubes, hip 29 to 32, knee 22 to 23.5, hem 19 to 20.5; a coloured sock band 10 px tall between hem and shoe. Knees bend; one leg usually carries the weight.
 - **Feet:** white low-top sneakers, toe toward the direction of travel. A lifted heel (tiptoe) or lifted toe (weight rocking back) gives the pose life.
 - **Poses that work:** kneeling with one knee up while pulling; recoiling with arms up and the torso arched back; stepping up on tiptoe to press something onto a wall; lunging into a push, front knee bent, back leg straight on tiptoe. Twist the torso against the action. Never front-facing and symmetric.
@@ -106,7 +106,7 @@ White keyline, hand-written (from the chain card):
 - **Front-facing symmetric pose.** A redraw that faced the viewer squarely dropped from 7 to 6.5. Use profile or 3/4, lean the torso 12 to 30 degrees, twist it against the action.
 - **Limp pulling or pushing.** Lean away from a pull, bend the elbows, brace a knee; lean into a push with the heel lifted.
 - **Stripe mitten hands.** Fingers drawn as parallel bars on a box. Use separate round-capped strokes of different lengths and a 45-degree thumb.
-- **Thumbs on the wrong side.** A designer rejected a whole pass for this. Decide left/right and palm/back for every hand and pass them to `openHand`; mirror `fist` from the table, then run the thumb proof in craft.md.
+- **Thumbs on the wrong side.** A designer rejected a whole pass for this. Decide left/right and palm/back for every hand and pass them to `openHand`; mirror `fist` from the table, then run the thumb proof in `ILLUSTRATION-STYLES.md`.
 - **Outlines creeping in.** A navy stroke round a sleeve or leg turns it into a different style. Only the listed hairlines are navy.
 - **Same-colour parts merging into one blob.** Two pink legs or two yellow links overlapping. Separate them with a white keyline or one navy 1.3 contour.
 - **A drawn floor or shadow.** This style has none; align the feet on one y instead.
@@ -129,7 +129,7 @@ White keyline, hand-written (from the chain card):
 - [ ] Nothing inside 40 px of the card edge; the contact point between figure and prop sits near the centre.
 - [ ] The subject reads at 1x without the title.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-flat (MengTo/Skills)*
 
@@ -213,20 +213,20 @@ Numbers at 480 wide, before the scene group's 0.94–0.95 scale.
 
 ### Techniques
 
-**1. Limbs are tapered tubes with a crisp knee.** Write a small Node generator for the card that prints the SVG, and build legs, sleeves, forearms and necks with `scripts/parts.mjs` (import it by absolute path):
+**1. Limbs are tapered tubes with a crisp knee.** Write a small Node generator for the card that prints the SVG, and build legs, sleeves, forearms and necks with `scripts/parts.mjs`.
 
 **2. Depth by the darker sibling, then draw order.** Far arm, far leg and far shoe take the shade colour (`#8fbb57`, `#5b9bb6`, `#26313f`, `#c94d42`, `#eec55a`). Draw: far arm, far leg, near leg, seat patch, neck, torso, hood or collar, near arm, hand, head. The head goes last unless a near arm crosses the face.
 
 **3. Black carries detail in white.** On black trousers and shoes the seam, welt and laces are white strokes (0.85–1.0). On coloured garments the folds are the garment's own shade colour. Ink lines appear only on skin and light fills.
 
-**4. Paper props with a hand-cut edge.** Envelopes and bubbles bow each side out by 1–1.5 units with `Q` curves (`wob()`, `envelope()`, `bubble()` in `scripts/parts.mjs`) and tilt ±6–12°. Contact sheet of every part: `node scripts/parts.mjs sheet parts-sheet.svg && node scripts/render.mjs parts-sheet.svg parts-sheet.png`.
+**4. Paper props with a hand-cut edge.** Envelopes and bubbles bow each side out by 1–1.5 units with `Q` curves (`wob()`, `envelope()`, `bubble()` in `scripts/parts.mjs`) and tilt ±6–12°.
 
 ### Failure modes
 - **Outline-only prop.** An envelope drawn as an ink outline on white read as a different style; fill every prop with a palette colour and keep ink for interior lines.
 - **Second skin colour on one arm.** A forearm in a different tone read as a glove; use `#fadfb9` for all skin and `#efc9a0` only for lines and small wedges.
 - **Straight stick legs.** Judges marked unbent legs as stiff; every leg has a knee point with a fold line, and at least one knee per figure is visibly bent.
 - **Front-facing, symmetric figure.** A face-on bearded figure scored 6.5; turned 3/4 toward the colleague with weight on one leg it scored 8.
-- **Thumb on the wrong side.** A whole hand pass was rejected for this; follow the handedness table in references/craft.md and run the thumb proof on every hand you rotate or flip.
+- **Thumb on the wrong side.** A whole hand pass was rejected for this; follow the handedness table in `ILLUSTRATION-STYLES.md` and run the thumb proof on every hand you rotate or flip.
 - **Fist pasted on a sleeve.** Always draw cuff band, narrower skin wrist, then the hand.
 - **Shoes floating or sinking.** The sole bottom must sit on the ground y: a loafer placed at `y = G - 13 * scale`, a sneaker built with `sneakerMap(x, G, ...)`.
 - **Ground line off-centre.** It must be centred under the figure group, or the card reads lopsided.
@@ -254,6 +254,6 @@ Numbers at 480 wide, before the scene group's 0.94–0.95 scale.
 - [ ] Ink box about 300 x 258 with side margins 86–92 and top margin 46–50, the top set by a sparkle, bubble or wall prop.
 - [ ] The subject reads at 1x from the figure's action and one prop, without the caption.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-flat-with-black (MengTo/Skills)*

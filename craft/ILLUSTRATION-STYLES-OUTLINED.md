@@ -64,7 +64,7 @@ All widths are final card px at 480 wide.
 - **Brows:** thick, tapered, 4.0 and 3.6 px. Thin brows were a judge note on the first card.
 - **Mouth:** open, dark red fill with a tongue, outlined 1.9; a grin adds a white top-teeth band. Pink blush ellipses (4.8 × 2.8) under each eye, no outline.
 - **Hair:** a scalloped blob (arcs between points, `hair()`), 2.5 outline, 2–3 white highlight dashes plus one white dot, and 3–5 split slivers in ink or the hair's shade. Buns and pencils behind the ear are hair accessories.
-- **Hands** (follow references/craft.md for handedness, then check here):
+- **Hands** (follow `ILLUSTRATION-STYLES.md` for handedness, then check here):
   - Built cuff → tapered forearm (12 → 10 local units) → palm unioned into the forearm (no wrist seam) → a finger band → a thumb.
   - Fingers are one band with scalloped knuckle bumps; separations are short ink slivers (1.15 px) running in from the knuckle edge, 2.5–2.8 units long. Never separate sausage fingers, never stripes.
   - The thumb's root has no outline across it: only its two sides and tip are inked, so it grows out of the palm.
@@ -102,7 +102,7 @@ Union outline by hand, when you don't use the kit:
 - **Weak, generic face.** Brows were thin lines; draw them as 3.6–4.0 px tapered slivers with a heavy upper lid.
 - **Decor reads as noise.** Marks were sprinkled evenly. Group them: one sparkle cluster, then a few rings, dots and one square in the empty corners.
 - **Prop balanced on fingertips.** A laptop sat on the fingertips; hold flat objects from below with the thumb over the lip.
-- **Thumb on the wrong side.** A designer rejected a whole pass of hands for this. Decide left/right and palm/back per craft.md, use `fist()` and check its `hand`, then render a `--proof`-style copy at 8×.
+- **Thumb on the wrong side.** A designer rejected a whole pass of hands for this. Decide left/right and palm/back per `ILLUSTRATION-STYLES.md`, use `fist()` and check its `hand`, then render a `--proof`-style copy at 8×.
 - **Mitten or pasted-on fist.** No forearm taper, no wrist, no finger splits. Build cuff → forearm → palm → finger band → thumb.
 - **Seam lines where parts join.** Sleeves outlined separately from the torso. Union same-colour shapes.
 - **Knee notches.** Two separate trouser tubes overlapping at the crotch. Union the pelvis with the front leg; outline the back leg on its own behind it.
@@ -121,14 +121,14 @@ Union outline by hand, when you don't use the kit:
 - [ ] Brows are thick (3.6–4 px) and the eyes are white ellipses with a pupil and a white highlight.
 - [ ] Pink blush ellipses with no outline sit under the eyes; the mouth is open with a tongue.
 - [ ] Hair is a scalloped blob with at least two white highlight dashes.
-- [ ] Each hand: cuff, tapering forearm, palm, finger band with short splits, thumb on the side craft.md requires (proof render checked).
+- [ ] Each hand: cuff, tapering forearm, palm, finger band with short splits, thumb on the side `ILLUSTRATION-STYLES.md` requires (proof render checked).
 - [ ] Same-colour joins (sleeve to torso, pelvis to leg) show no seam line.
 - [ ] Sneakers have a white sole and toe cap; trousers end in rolled hems.
 - [ ] Exactly one sparkle cluster (big + two small); 7–9 decor marks in total, none touching a contour or hidden under a prop.
 - [ ] No ground line, shadow, gradient, texture or background rect.
 - [ ] Group inside x 70–430, y 40–310; figure 230–260 px tall; the subject reads at 1x.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-outlined-cartoon (MengTo/Skills)*
 
@@ -194,7 +194,7 @@ Measured from the examples. Every card uses the navy line, the panel set and the
 - **Placing the head:** wrap face, neck and hair in one `<g transform="translate(dx dy) rotate(a 232 166)">`; tilt 4–8° into the action. Mirror with `scale(-1 1)` to look left. Never scale the head: the line weight would change.
 - **Hair:** navy-violet `#433D71` masses with 1.25 outline: a back mass drawn before the face and a fringe or cap after it. Add 3–5 highlight strokes `#7C74C4` (1.1–1.2) following the hair direction and 1–2 navy inner strokes (0.9–1.0). The examples show a bob with a side fringe, a high bun with a scrunchie, and a curly crop.
 - **Body:** torso 60–70 wide, soft trapezoid, sleeves as separate shapes overlapping the torso. Necklines and hems drawn as a second line 3–4 px inside (ribbed hem: a line plus short vertical ticks every 6–7 px). Cardigans have 2 buttons (r 1.5); hoodies have cream drawstrings (1.6) with tiny rectangular tips.
-- **Hands:** about 22–26 px long, a little shorter than the face. Built as cuff band (the sleeve's shade tone, 5–6 wide, one centre line at 0.8) → forearm in skin → wrist → palm → fingers separated by short inner curves at 0.75–1.0, knuckle bumps on the outline. Thumbs are a separate small shape. Templates: `typeHand()` (flat or typing, back of hand), `pointHand()` + `pointCuff()` (index extended, others curled, thumb across), `gripHand()` (a right fist round a handle, back to the viewer, thumb over the top on the business end) and `kneeHand()` (the far arm of a right-facing seated figure, hand palm-down over a knee). Before placing any of them, decide left or right, palm or back, finger direction, and check the thumb side with the table in `references/craft.md`; mirror the template with `scale(1 -1)` when the table says the thumb belongs on the other edge.
+- **Hands:** about 22–26 px long, a little shorter than the face. Built as cuff band (the sleeve's shade tone, 5–6 wide, one centre line at 0.8) → forearm in skin → wrist → palm → fingers separated by short inner curves at 0.75–1.0, knuckle bumps on the outline. Thumbs are a separate small shape. Templates: `typeHand()` (flat or typing, back of hand), `pointHand()` + `pointCuff()` (index extended, others curled, thumb across), `gripHand()` (a right fist round a handle, back to the viewer, thumb over the top on the business end) and `kneeHand()` (the far arm of a right-facing seated figure, hand palm-down over a knee). Before placing any of them, decide left or right, palm or back, finger direction, and check the thumb side with the table in `ILLUSTRATION-STYLES.md`; mirror the template with `scale(1 -1)` when the table says the thumb belongs on the other edge.
 - **Legs and feet:** jeans taper from hip to ankle with a knee bend; when both legs overlap, give the far leg the darker jean `#4A4488` (folds `#7C74C4`) behind a `#6A63B0` near leg; hems as a single line; a sock or bare ankle 2–3 px; white sneakers with a 3-px red sole (`sneaker()`), a toes-tucked shoe for kneeling (`tuckedShoe()`). Shoes always touch the floor band or a footrest, with a contact ellipse under them.
 - **Poses that work:** cross-legged on a beanbag leaning into a laptop (the body rotated −5° about the hips), kneeling on one knee while pressing a button into a board, seated on a chair pointing at a monitor while looking back at the viewer. Each has a lean, a twist or a bent knee.
 
@@ -258,6 +258,6 @@ Measured from the examples. Every card uses the navy line, the panel set and the
 - [ ] 2–4 hatch pairs per garment, hair highlight strokes, at least one flat shade panel or darker cuff.
 - [ ] Text is three words or fewer, 700–800 weight, navy or white.
 
-> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to.
+> In Maverloom: read the Palette in this section as an Example palette: colour comes from the project's tokens, so keep the roles, proportions and what-never-touches-what rules and map each hex to a token. The source's generator kit, lint and render scripts, `style.json` and example cards are not bundled; where a rule names a kit function, an example card or a lint check, the numbers beside it are the specification to draw to. A name such as `illustration-flat` in a Boundary line is that style's section in the ILLUSTRATION-STYLES files.
 
 *Source: illustration-framed-panel (MengTo/Skills)*

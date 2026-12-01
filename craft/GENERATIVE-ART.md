@@ -97,7 +97,7 @@ Algorithmic expression: Randomized circle packing or Voronoi tessellation. Start
 
 **The algorithmic philosophy should be 4-6 paragraphs long.** Fill it with poetic computational philosophy that brings together the intended vision. Avoid repeating the same points. Output this algorithmic philosophy as a .md file.
 
-> In Maverloom: the philosophy is written from the project's approved concept, and the owner decides direction at the gate; "creative freedom" applies inside that.
+> In Maverloom: the philosophy is written from the project's approved concept, and the owner decides direction at the gate; "creative freedom" applies inside that. 'The next Claude' is whoever writes the sketch from the philosophy.
 
 *Source: algorithmic-art (anthropics/skills)*
 
@@ -196,8 +196,6 @@ function draw() {
 
 ## The explorer: what is fixed and what is variable
 
-The `templates/viewer.html` file is the foundation. It contains the exact structure and styling needed.
-
 **FIXED (always include exactly as shown):**
 - Layout structure (header, sidebar, main canvas area)
 - Anthropic branding (UI colors, fonts, gradients)
@@ -226,7 +224,7 @@ The `templates/viewer.html` file is the foundation. It contains the exact struct
 
 **Every artwork should have unique parameters and algorithm!** The fixed parts provide consistent UX - everything else expresses the unique vision.
 
-> In Maverloom: the fixed part is the structure (seed section, parameters, optional colours, actions). The source's Anthropic brand colours and fonts are an example look; the explorer takes the project's tokens.
+> In Maverloom: the upstream starter file for the explorer is not carried here, so 'exactly as shown' means the structure listed (seed section, parameters, optional colours, actions). The source's Anthropic brand colours and fonts are an example look; the explorer takes the project's tokens.
 
 *Source: algorithmic-art (anthropics/skills)*
 

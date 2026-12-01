@@ -16,8 +16,6 @@ Use at: step 7 (build: a product demo window on a page), step 8 (motion pass), c
 
 It looks recorded, but it's HTML. Each frame is computed, so it stays sharp at any size and pixel density, its words are real text, and it can loop, jump to a step, scrub, freeze for a screenshot and stand still for reduced motion, all from the same code.
 
-**Boundary.** Use `browser-video-recording` when you need a real recording of a real browser as an MP4. Use `website-to-motion-design` when a page becomes a fixed-length film. Use this skill when the deliverable is a live window on a web page that shows an app working.
-
 **Every frame of the app is a pure function of one number.** A step's `View({ t })` draws everything inside the window at a fixed 1200 × 750 design size from `t` alone, where `t` is seconds into the step. One CSS scale (`--k = width / 1200`) then fits that stage to the window.
 
 If you take that away, the demo breaks. When state lives in `setTimeout` chains, animation callbacks or effects, you can't jump to a step. It drifts after a hidden tab, screenshots differ between runs, and reduced motion catches it half-done. Designing responsively inside the window breaks it differently: text reflows at every width, the pointer misses its targets, and phones show a different app.
@@ -42,9 +40,9 @@ export const STEPS = [
 <StepWindow steps={STEPS} tabs={['The Ashen One']} label="Make a picture" />
 ```
 
-`scripts/StepWindow.jsx` provides the window, its clock (`useStepClock`), the scaling, the steps bar, `Cursor`, and the helpers `ease`, `typed`, `cue`, `held` and `glide`. `references/contract.md` has the full API, and `references/film.md` covers the hero variant (many flows, a camera, beats).
+`scripts/StepWindow.jsx` provides the window, its clock (`useStepClock`), the scaling, the steps bar, `Cursor`, and the helpers `ease`, `typed`, `cue`, `held` and `glide`. `HTML-MOTION-DEMO-CONTRACT.md` has the full API, and its film section covers the hero variant (many flows, a camera, beats).
 
-> In Maverloom: the engine file named is the upstream kit; the mechanism (a pure View(t) on a fixed 1200x750 stage, one CSS scale) is what to build. This is an M2 piece; it plays only on screen and shows designed end frames under reduced motion.
+> In Maverloom: `scripts/StepWindow.jsx` is the upstream kit's engine file and is not carried here; the mechanism (a pure View(t) on a fixed 1200x750 stage, one CSS scale) is what to build. This is an M2 piece; it plays only on screen and shows designed end frames under reduced motion.
 
 *Source: html-demo (MengTo/Skills)*
 
@@ -59,7 +57,7 @@ export const STEPS = [
 7. **Shoot, compare, fix: at least three rounds.** Take frames every 0.5–1 s through each step (`scripts/shoot.mjs`) and put them side by side with the references. Ask: would someone who uses this app believe it's a recording? Fix structure (layout, sizes, wording) before polish (motion).
 8. **Check the edges.** Look at the reduced-motion end frames, phone widths (390 px and 340 px), a hidden tab coming back, and the console.
 
-> In Maverloom: three shoot-compare-fix rounds are the upstream bar; run at most two between owner gates and show the frames.
+> In Maverloom: three shoot-compare-fix rounds are the upstream bar; run at most two between owner gates and show the frames. 'Fil' is the upstream author's own product, used as the worked example; `scripts/shoot.mjs` is the upstream shoot script (its method is in Shooting frames below).
 
 *Source: html-demo (MengTo/Skills)*
 
@@ -81,7 +79,7 @@ export const STEPS = [
 - **Mark it as a picture for assistive tech.** Give the stage `role="img"` and an `aria-label` that lists the steps, and keep `pointer-events: none` and `user-select: none` on the stage. The steps bar uses real buttons with `aria-current="step"` and a visible focus ring. A screen reader should hear "Import a page: Paste a link, Open in Design, Edit with the agent", not 400 nodes of fake UI.
 - **`<figure>` needs `margin: 0`.** The browser's default 40 px side margins take 80 px off a 390 px phone.
 
-> In Maverloom: fonts are self-hosted with the project, not linked from a CDN. The stage is a picture for assistive tech, the steps bar is keyboard operable with visible focus, and controls keep 44px targets.
+> In Maverloom: fonts are self-hosted with the project, not linked from a CDN. The stage is a picture for assistive tech, the steps bar is keyboard operable with visible focus, and controls keep 44px targets. 'Fil' is the upstream author's own product, used as the worked example.
 
 *Source: html-demo (MengTo/Skills)*
 
@@ -121,6 +119,7 @@ export const STEPS = [
 
 ## Shooting frames
 
+```text
 Screenshots of a demo window at chosen moments, at 2×, to compare with
    the real app's references.
 
@@ -134,6 +133,7 @@ Screenshots of a demo window at chosen moments, at 2×, to compare with
    the seek so CSS transitions settle. Prints page errors, or "no errors".
 
    Needs Playwright: npm i -D playwright (or point PLAYWRIGHT at an install).
+```
 
 > In Maverloom: this is the header of the upstream shoot script, kept as the description of the method: Playwright, device scale 2, seek then wait 1.1 s so transitions settle, print page errors.
 

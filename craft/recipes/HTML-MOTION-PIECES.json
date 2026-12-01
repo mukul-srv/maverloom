@@ -12,15 +12,24 @@
           "skill": "html-demo",
           "source": "meng-to",
           "start": "^It looks recorded",
-          "end": "^\\*\\*Provenance"
+          "end": "^\\*\\*Provenance",
+          "drop": [
+            "^\\*\\*Boundary"
+          ]
         },
         {
           "skill": "html-demo",
           "source": "meng-to",
-          "from": "The mechanism"
+          "from": "The mechanism",
+          "replace": [
+            [
+              "`references/contract\\.md` has the full API, and `references/film\\.md` covers",
+              "`HTML-MOTION-DEMO-CONTRACT.md` has the full API, and its film section covers"
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: the engine file named is the upstream kit; the mechanism (a pure View(t) on a fixed 1200x750 stage, one CSS scale) is what to build. This is an M2 piece; it plays only on screen and shows designed end frames under reduced motion."
+      "note": "In Maverloom: `scripts/StepWindow.jsx` is the upstream kit's engine file and is not carried here; the mechanism (a pure View(t) on a fixed 1200x750 stage, one CSS scale) is what to build. This is an M2 piece; it plays only on screen and shows designed end frames under reduced motion."
     },
     {
       "title": "Workflow",
@@ -32,7 +41,7 @@
           "from": "Workflow"
         }
       ],
-      "note": "In Maverloom: three shoot-compare-fix rounds are the upstream bar; run at most two between owner gates and show the frames."
+      "note": "In Maverloom: three shoot-compare-fix rounds are the upstream bar; run at most two between owner gates and show the frames. 'Fil' is the upstream author's own product, used as the worked example; `scripts/shoot.mjs` is the upstream shoot script (its method is in Shooting frames below)."
     },
     {
       "title": "Rules, each with the failure it prevents",
@@ -44,7 +53,7 @@
           "from": "Rules, each with the failure it prevents"
         }
       ],
-      "note": "In Maverloom: fonts are self-hosted with the project, not linked from a CDN. The stage is a picture for assistive tech, the steps bar is keyboard operable with visible focus, and controls keep 44px targets."
+      "note": "In Maverloom: fonts are self-hosted with the project, not linked from a CDN. The stage is a picture for assistive tech, the steps bar is keyboard operable with visible focus, and controls keep 44px targets. 'Fil' is the upstream author's own product, used as the worked example."
     },
     {
       "title": "Numbers that shipped",
@@ -88,7 +97,8 @@
               " \\*/$",
               ""
             ]
-          ]
+          ],
+          "fence": "text"
         }
       ],
       "note": "In Maverloom: this is the header of the upstream shoot script, kept as the description of the method: Playwright, device scale 2, seek then wait 1.1 s so transitions settle, print page errors."

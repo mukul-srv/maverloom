@@ -35,7 +35,7 @@ HTMLReel.scene({
 
 `scripts/render-frames.mjs` renders any such page to an MP4 (and checks the safe area every frame); Fil's video editor plays the same page as an HTML scene, stepping its clock frame by frame; a browser plays it live with `?controls`.
 
-> In Maverloom: the scene engine and renderer named are the upstream kit; the mechanism is a 540x960 stage at 2x drawn by window.__frame(t).
+> In Maverloom: the scene engine and renderer named are the upstream kit, and 'Fil' is the upstream author's own product, used as the worked example; the mechanism is a 540x960 stage at 2x drawn by window.__frame(t).
 
 *Source: html-reel (MengTo/Skills)*
 
@@ -62,7 +62,7 @@ HTMLReel.scene({
 - **Renders take minutes, more on a busy machine.** Every frame is a browser screenshot or an ffmpeg pass: at a load average of 350 a 1,017-frame caption layer took 9 minutes. Run them niced (`nice -n 10`), one at a time, in the background, and judge on `--test` stills and contact sheets before rendering a whole film.
 - **Verify the export, not the timeline.** Download the MP4, tile frames every 0.5 s, measure loudness (ebur128), check lip sync on a plosive, and compare the voice's high band with the raw take to confirm Studio Sound is in it. Positions read from the docs were wrong twice; the frames weren't.
 
-> In Maverloom: nothing is posted or scheduled; the piece is finished when it is exported and checked, and the owner publishes it. The type sizes and caption style are the upstream example; the look comes from the project.
+> In Maverloom: nothing is posted or scheduled; the piece is finished when it is exported and checked, and the owner publishes it. Fil, its caption list and Studio Sound, `read-source` and `reel-clock.css` are the upstream author's editor and kit. A cloned voice or an avatar is made only with the owner's approval and a stated price. The type sizes and caption style are the upstream example; the look comes from the project.
 
 *Source: html-reel (MengTo/Skills)*
 
@@ -128,6 +128,8 @@ The camera is the creator's placeholder, a backlit studio silhouette, until thei
 - When a post shows the creator's result and someone else's tool, lead with the result (it's the hook), credit the tool's maker right after, then show the tool.
 - Glass cards in a see-through title layer can't blur the video under them: give them an opaque fill, or draw the card into a full-frame piece.
 
+> In Maverloom: `formula.md` (the eight-section promo; its beats are in the Promo row) and `fil-editor.md` are not carried here, and `frame-video.mjs`, `record-window.mjs` and `read-source` are the upstream kit's scripts. An avatar twin of a person is never generated without that person's and the owner's approval.
+
 *Source: html-reel (MengTo/Skills)*
 
 ## Reading a source into words and a look
@@ -159,6 +161,8 @@ Fill each line from what was measured, then look at the frames and screens befor
 
 The defaults in `reel-clock.css` (a cinematic serif, a heavy condensed payoff, an orange dot) are one reel's look. Use them only when the source has no look of its own.
 
+> In Maverloom: the source is the project's own material and the look is the project's tokens; `read-source`, `frame-video`, `HTMLReel` and `reel-clock.css` are the upstream kit. Where it says the closest Google font, use a licensed face saved with the project.
+
 *Source: html-reel (MengTo/Skills)*
 
 ## Timing and motion of a single scene
@@ -172,7 +176,7 @@ The defaults in `reel-clock.css` (a cinematic serif, a heavy condensed payoff, a
   sparingly. One focal point at a time.
 - UI rules: no left accent stripes on cards or list items, no browser focus rings, consistent radii, soft layered shadows, real labels.
 
-> In Maverloom: this is the contract of the upstream author's editor; the timing shape (composed first frame, main beat by 40%, second by 70%, poster by 85%, alive to the end) and deterministic frames are what carries over.
+> In Maverloom: this is the contract of the upstream author's editor for a rendered video scene; the timing shape (composed first frame, main beat by 40%, second by 70%, poster by 85%, alive to the end) and deterministic frames are what carries over. 'No browser focus rings' applies to a video frame only: pages always keep visible focus.
 
 *Source: url-to-motion-design (MengTo/Skills)*
 
@@ -207,7 +211,6 @@ the point. Fix what the scene's judges named first, then check all of these.
   orbit") means polish won't get there: a new idea in the same look, same message.
 - At 6 or 5: don't polish the old composition. New idea, same look, same subject.
 - A version that scores lower than the one before is dropped; keep every judged version so you can restore it.
-- Keep `data-fil-text` keys where the idea survives.
 
 ### Before a builder calls a scene done
 1. Look at the sheet and the last frame, frame by frame; close looks with `--times`. List flaws, fix them. 3 to 5 rounds; stop at 6.
@@ -218,7 +221,7 @@ the point. Fix what the scene's judges named first, then check all of these.
    renderer's, render again).
 Builders' own scores run about one point high.
 
-> In Maverloom: the upstream loop ran up to ten judged versions; here at most two rounds run between owner gates, and a scene left at 7 is reported as 7 with what would move it. Scores never rank design directions.
+> In Maverloom: the upstream loop ran up to ten judged versions and three to five builder rounds; here at most two rounds run between owner gates, and a scene left at 7 is reported as 7 with what would move it. Scores never rank design directions. The `--times`, `--mode` and `--t` flags and `out/` paths belong to the upstream renderer.
 
 *Source: url-to-motion-design (MengTo/Skills)*
 
@@ -291,6 +294,6 @@ Stopped after r4, flat at 7–7.5 for two rounds, short of 8. Still short, named
 - [ ] Integrated loudness −14 LUFS ± 1, true peak under −1 dBTP; the voice's high band sits below the raw take's (the clean voice is in).
 - [ ] Captions match what was said, word for word, with names spelled right.
 
-> In Maverloom: the owner sets the bar and watches the piece at speed; judges see stills. Two rounds at most between owner gates.
+> In Maverloom: the owner sets the bar and watches the piece at speed; judges see stills. Scores and the paired judge compare versions of one piece against its bar and never rank design directions. Two rounds at most between owner gates; the four-round scorecard is the upstream record.
 
 *Source: url-to-motion-design (MengTo/Skills); html-reel (MengTo/Skills)*

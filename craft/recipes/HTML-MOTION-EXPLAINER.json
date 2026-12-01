@@ -17,10 +17,16 @@
         {
           "skill": "html-explainer-video",
           "source": "meng-to",
-          "from": "The mechanism"
+          "from": "The mechanism",
+          "replace": [
+            [
+              "`references/looks\\.md`",
+              "`HTML-MOTION-LOOKS-SOUND.md`"
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: the engine file is the upstream kit; the mechanism to build is window.__frame(t) with every time named after a word."
+      "note": "In Maverloom: `HTMLExplainer` is the upstream kit's engine and `references/camera.md` (the presenter camera) is not carried here; the mechanism to build is window.__frame(t) with every time named after a word."
     },
     {
       "title": "Workflow",
@@ -33,10 +39,32 @@
           "drop": [
             "^11\\. \\*\\*Assemble in Fil",
             "^With a camera, steps"
+          ],
+          "replace": [
+            [
+              "^12\\. ",
+              "11. "
+            ],
+            [
+              "`references/looks\\.md`",
+              "`HTML-MOTION-LOOKS-SOUND.md`"
+            ],
+            [
+              "`references/sound\\.md`",
+              "`HTML-MOTION-LOOKS-SOUND.md`"
+            ],
+            [
+              "`references/format\\.md`",
+              "the format section below"
+            ],
+            [
+              "`references/checks\\.md`",
+              "the Checks section below"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: the scripts and the Fil editor named are the upstream author's tools. A paid voice or music run happens only on the owner's typed yes after seeing the price; a silent or captioned piece needs neither. Rendering is Playwright calling __frame(t) and screenshotting each frame into ffmpeg (60 fps at 2x for a final, 30 fps at 1x for a draft; H.264 yuv420p). Nothing is posted."
+      "note": "In Maverloom: the `scripts/...` files, the Fil editor, its audio node and the ElevenLabs voice named are the upstream author's tools and services, not carried here. A paid voice or music run happens only on the owner's typed yes after seeing the price; a silent or captioned piece needs neither. Rendering is Playwright calling __frame(t) and screenshotting each frame into ffmpeg (60 fps at 2x for a final, 30 fps at 1x for a draft; H.264 yuv420p). Nothing is posted."
     },
     {
       "title": "Rules, each with the failure it prevents",
@@ -52,7 +80,8 @@
             "^- \\*\\*No generated person"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: 'Fil' is the upstream author's own product, used as the worked example, and `max_credits: 0` is its price check: any paid run needs the owner's yes to a stated price. Nothing is posted, scheduled or saved as a pending post; publishing is the owner's own step."
     },
     {
       "title": "Numbers",
@@ -91,14 +120,26 @@
           "source": "meng-to",
           "path": "references/format.md",
           "from": "The scene patterns",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              " `demo/film\\.js` has a working one of each\\.",
+              ""
+            ]
+          ]
         },
         {
           "skill": "html-explainer-video",
           "source": "meng-to",
           "path": "references/format.md",
           "from": "Drawing someone's real UI",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "`html-demo`'s method",
+              "the method in `HTML-MOTION-PIECES.md`"
+            ]
+          ]
         },
         {
           "skill": "html-explainer-video",
@@ -139,7 +180,13 @@
           "source": "meng-to",
           "path": "references/checks.md",
           "from": "What the checker can't see",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "See `sound\\.md`",
+              "See `HTML-MOTION-LOOKS-SOUND.md`"
+            ]
+          ]
         },
         {
           "skill": "html-explainer-video",
@@ -158,7 +205,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: judges' scores apply to one piece against its bar and never rank design directions; at most two fix rounds between owner gates, then the owner watches it and decides."
+      "note": "In Maverloom: `render.mjs`, `preview.mjs` and `check-film.mjs` ('the checker') are the upstream kit's scripts, not carried here; make the same checks by measuring in the browser. Judges' scores apply to one piece against its bar and never rank design directions; at most two fix rounds between owner gates, then the owner watches it and decides."
     }
   ]
 }

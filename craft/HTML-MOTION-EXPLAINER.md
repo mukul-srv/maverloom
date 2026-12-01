@@ -42,13 +42,13 @@ None of these touches a scene. Read them from the person, or use the defaults.
 
 | input | how it's set | default | what it changes |
 | --- | --- | --- | --- |
-| **Look** | `<html data-look="…">` or `?look=`, one block of `--x-` variables (`references/looks.md`) | read from their site, else ask for a style | type, colour, corners, edges, where the headline sits, window chrome, picture treatment, captions, and how things move |
+| **Look** | `<html data-look="…">` or `?look=`, one block of `--x-` variables (`HTML-MOTION-LOOKS-SOUND.md`) | read from their site, else ask for a style | type, colour, corners, edges, where the headline sits, window chrome, picture treatment, captions, and how things move |
 | **Shape** | `shape:` or `?shape=`: `4:3`, `16:9`, `1:1`, `9:16` | where it'll be seen; `4:3` if nobody says | the stage (short side always 1080) and every region: `--pic-x`, `--head-y`… |
 | **Camera** | `camera:` or `?camera=on` | **off** | off: no slots, no kept corner, scenes fill the frame. On: `references/camera.md` |
 
 `show(el, t, at, leave)` is why a look can move differently without a change to a scene: the scene says when, and `--x-motion` (`rise`, `fade`, `snap`, `wipe`) says how. A look's block of variables can sit on any element too, which is how the film shows three looks side by side.
 
-> In Maverloom: the engine file is the upstream kit; the mechanism to build is window.__frame(t) with every time named after a word.
+> In Maverloom: `HTMLExplainer` is the upstream kit's engine and `references/camera.md` (the presenter camera) is not carried here; the mechanism to build is window.__frame(t) with every time named after a word.
 
 *Source: html-explainer-video (MengTo/Skills)*
 
@@ -57,18 +57,18 @@ None of these touches a scene. Read them from the person, or use the defaults.
 Ask at most one question before starting, and only if the thing to explain is missing. Say the defaults you took.
 
 1. **Write Explainer.md**: what it is, the one idea someone should leave believing, who it's for, every fact the film may state with where it comes from, and the ask. Read the product's own site, docs or source for those facts. A film can only say what's on this list.
-2. **Set the look** (`references/looks.md`): `scripts/read-look.mjs <their site> --name brand` measures it into `brand.css` and `brand.md`; or they name a style and you write the block. Compare it with their page by eye. Collect their real logo and real pictures now, sized for where they'll be drawn.
-3. **Write the script** (`references/format.md`): hook, benefit, quick tutorial, try it. About 2.6 words a second, so 140 to 155 words a minute. Write for the ear. Under each line, say what the picture does and the word it lands on.
+2. **Set the look** (`HTML-MOTION-LOOKS-SOUND.md`): `scripts/read-look.mjs <their site> --name brand` measures it into `brand.css` and `brand.md`; or they name a style and you write the block. Compare it with their page by eye. Collect their real logo and real pictures now, sized for where they'll be drawn.
+3. **Write the script** (the format section below): hook, benefit, quick tutorial, try it. About 2.6 words a second, so 140 to 155 words a minute. Write for the ear. Under each line, say what the picture does and the word it lands on.
 4. **Build on a free clock.** `scripts/words.py --draft script.txt --out words` times the script from its letters and punctuation, for nothing. Scenes on it are timed by name, so the real voice replaces it without changing a scene.
 5. **Build the scenes** on `scripts/explainer.js` and `explainer.css`, one `<section class="x-scene">` each, about 4 to 8 s long. The first frame is the cover. Only variables and regions, no fixed colour or size that belongs to one look or one shape. Look at stills as you go: `scripts/render.mjs film.html --stills 0,3,8,16 --out stills`. At least three rounds, in at least two looks: a scene that only works in one look isn't finished.
 6. **Check.** `scripts/check-film.mjs film.html` in every look, shape and camera setting you'll render: enlarged pictures, soft 3D, two headlines at once, words at the edge or under the camera, a frame that differs between runs.
 7. **Show the price, then make the voice.** In Fil, an audio node on `eleven-v4` with `max_credits: 0` gives the price. Wait for the person's typed yes, then run it. For their own cloned ElevenLabs voice, what worked best: `eleven-v4` with no tag, run-on text, numbers as words. Captions with `look: { max_words: 1 }` give word times (about 1 a minute); `get_video` with `captions: "list"`, saved, goes through `scripts/words.py --voice voice.mp3`. Read the words against the script before going on: names and numbers above all.
-8. **Place the sound.** `window.SFX` lists the cues, and `scripts/sfx.mjs film.html` gives each its take, sync point and level (`references/sound.md`).
+8. **Place the sound.** `window.SFX` lists the cues, and `scripts/sfx.mjs film.html` gives each its take, sync point and level (`HTML-MOTION-LOOKS-SOUND.md`).
 9. **Preview it.** `scripts/preview.mjs film.html --voice voice.mp3 --music bed.mp3 --sfx sfx.json --out preview.mp4`: the whole film at 1×, 30 fps, with captions and sound at −14 LUFS, and a contact sheet. Judge it here: a change costs a minute.
 10. **Render.** `scripts/render.mjs film.html --scene all --fps 60 --scale 2 --out final` writes one MP4 per scene. Run it niced and in the background; it takes minutes per scene.
-12. **Export and verify** the file, not the timeline. Then score it with blind judges and fix what they both name (`references/checks.md`).
+11. **Export and verify** the file, not the timeline. Then score it with blind judges and fix what they both name (the Checks section below).
 
-> In Maverloom: the scripts and the Fil editor named are the upstream author's tools. A paid voice or music run happens only on the owner's typed yes after seeing the price; a silent or captioned piece needs neither. Rendering is Playwright calling __frame(t) and screenshotting each frame into ffmpeg (60 fps at 2x for a final, 30 fps at 1x for a draft; H.264 yuv420p). Nothing is posted.
+> In Maverloom: the `scripts/...` files, the Fil editor, its audio node and the ElevenLabs voice named are the upstream author's tools and services, not carried here. A paid voice or music run happens only on the owner's typed yes after seeing the price; a silent or captioned piece needs neither. Rendering is Playwright calling __frame(t) and screenshotting each frame into ffmpeg (60 fps at 2x for a final, 30 fps at 1x for a draft; H.264 yuv420p). Nothing is posted.
 
 *Source: html-explainer-video (MengTo/Skills)*
 
@@ -94,6 +94,8 @@ Ask at most one question before starting, and only if the thing to explain is mi
 - **About one sound a second.** On presses, arrivals you can see and the hook's beats, at measured sync points, never more than two in 150 ms, with quiet stretches under the voice. Fewer and better.
 - **Spend nothing without the price and a typed yes.** `max_credits: 0` first, every time, however small the run. A voice is about 7 a minute. Everything else in this skill is free, including all of the rendering and the whole edit.
 - **Post nothing.** The film is finished when it's exported and checked. Publishing it is the person's step: any post is saved paused and goes out only on their typed yes.
+
+> In Maverloom: 'Fil' is the upstream author's own product, used as the worked example, and `max_credits: 0` is its price check: any paid run needs the owner's yes to a stated price. Nothing is posted, scheduled or saved as a pending post; publishing is the owner's own step.
 
 *Source: html-explainer-video (MengTo/Skills)*
 
@@ -166,7 +168,7 @@ The tutorial part changes name, not shape. For an idea with no product ("why the
 
 ### The scene patterns
 
-Each is a section of HTML plus a `draw(t, $, f)`. `demo/film.js` has a working one of each.
+Each is a section of HTML plus a `draw(t, $, f)`.
 
 | pattern | when | how it adapts |
 | --- | --- | --- |
@@ -183,7 +185,7 @@ Each is a section of HTML plus a `draw(t, $, f)`. `demo/film.js` has a working o
 
 ### Drawing someone's real UI
 
-A demo in a scene is redrawn in HTML from their screenshots, never a screenshot playing as the demo. Use `html-demo`'s method for a whole window. Copy every label, menu item and number from the source with grep, never from memory. Where a screenshot and the live product differ, the live product wins. Crop a real picture only for what HTML can't draw: a thumbnail, a photo.
+A demo in a scene is redrawn in HTML from their screenshots, never a screenshot playing as the demo. Use the method in `HTML-MOTION-PIECES.md` for a whole window. Copy every label, menu item and number from the source with grep, never from memory. Where a screenshot and the live product differ, the live product wins. Crop a real picture only for what HTML can't draw: a thumbnail, a photo.
 
 Put the window under a view (`view(el, t, stops)`) and move it, rather than animating the UI inside it. Keep buttons clear of the camera's corner if the camera's on. Hide any cursor the demo draws if you draw your own, or you get two pointers.
 
@@ -237,7 +239,7 @@ Find them all: `grep -n "ring(\|outline\|--x-ring" film.js film.css`. For each, 
 - **A wrong picture.** A real picture of the wrong thing passes every check.
 - **Two pointers,** if you drew one over a demo that draws its own.
 - **Dead air.** A hold with nothing changing, longer than it takes to read.
-- **Sound.** See `sound.md`.
+- **Sound.** See `HTML-MOTION-LOOKS-SOUND.md`.
 
 ### Blind judges
 
@@ -257,6 +259,6 @@ Judges swing about half a point on unchanged work, so act only on faults both na
 - [ ] Frames every 0.5 s from the export: no text cut off, no caption under big type.
 - [ ] Integrated loudness −14 LUFS ± 1, true peak under −1 dBTP.
 
-> In Maverloom: judges' scores apply to one piece against its bar and never rank design directions; at most two fix rounds between owner gates, then the owner watches it and decides.
+> In Maverloom: `render.mjs`, `preview.mjs` and `check-film.mjs` ('the checker') are the upstream kit's scripts, not carried here; make the same checks by measuring in the browser. Judges' scores apply to one piece against its bar and never rank design directions; at most two fix rounds between owner gates, then the owner watches it and decides.
 
 *Source: html-explainer-video (MengTo/Skills)*
