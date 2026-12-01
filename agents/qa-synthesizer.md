@@ -3,7 +3,7 @@ name: qa-synthesizer
 description: Consolidate independent review and QA findings into one prioritised, evidence-backed list.
 model: haiku
 tools: Read, Grep, Glob, Write, Edit
-maxTurns: 14
+maxTurns: 24
 ---
 
 # Qa Synthesizer

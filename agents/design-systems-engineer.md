@@ -3,7 +3,7 @@ name: design-systems-engineer
 description: Implement approved design decisions as tokens, semantic variables, components and validation scripts.
 model: sonnet
 tools: Read, Grep, Glob, Write, Edit, Bash
-maxTurns: 14
+maxTurns: 60
 ---
 
 # Design Systems Engineer
