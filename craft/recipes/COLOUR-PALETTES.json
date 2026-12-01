@@ -20,7 +20,7 @@
             ],
             [
               "(?<![\\w/-])palette-generation\\.md",
-              "COLOUR-PALETTES.md"
+              "Palette generation, below"
             ],
             [
               "(?<![\\w/-])color-usage\\.md",
@@ -36,7 +36,7 @@
     },
     {
       "title": "Palette generation",
-      "when": "computing ramp values from a brand colour, matching several hues, deriving dark mode",
+      "when": "placing a brand colour on a ramp, computing ramp values with a colour library, matching several hues, deriving dark mode and choosing how it switches",
       "parts": [
         {
           "skill": "better-colors",
@@ -50,7 +50,7 @@
             ],
             [
               "(?<![\\w/-])palette-structure\\.md",
-              "COLOUR-PALETTES.md"
+              "Palette structure, above"
             ],
             [
               "(?<![\\w/-])color-usage\\.md",
@@ -66,7 +66,7 @@
     },
     {
       "title": "Colour formats and gamut",
-      "when": "choosing a notation, converting, P3, color-mix and relative colour",
+      "when": "choosing a notation, converting between notations, P3 and sRGB fallbacks, color-mix, relative colour and light-dark()",
       "parts": [
         {
           "skill": "better-colors",
@@ -80,7 +80,15 @@
             ],
             [
               "(?<![\\w/-])palette-generation\\.md",
-              "COLOUR-PALETTES.md"
+              "Dark mode under Palette generation, above"
+            ],
+            [
+              "Every other rule in this skill",
+              "Every other rule in the colour documents"
+            ],
+            [
+              "this skill happened to load",
+              "this document happened to load"
             ]
           ]
         }

@@ -5,21 +5,27 @@ Use at: step 5 (mockups), step 7 (final build and mobile recomposition), step 9 
 
 ## Contents
 
-- [Assessing and setting a layout](#assessing-and-setting-a-layout): diagnosing hierarchy, rhythm and density before moving boxes
-- [Adapting to another context](#adapting-to-another-context): taking a design to mobile, tablet, desktop or print
-- [Responsive reference](#responsive-reference): mobile-first CSS, breakpoints, input-method queries, safe areas, responsive images, testing
+- [Layout by visitor mode](#layout-by-visitor-mode): deciding how free or how predictable the composition should be for this kind of surface
+- [Assessing an existing layout](#assessing-an-existing-layout): diagnosing reading order, grouping, rhythm, structure, density and adaptation with evidence, before moving boxes
+- [Setting a layout](#setting-a-layout): naming the spatial thesis before editing, applying it, and the checks to finish on
+- [Adapting to another context](#adapting-to-another-context): taking an existing design to mobile, tablet, desktop or print: assessing the gap, the strategy per target, the techniques, and what to test, custom drag controls included
+- [Responsive reference](#responsive-reference): mobile-first CSS, content-driven breakpoints, pointer and hover queries, safe areas, srcset and picture, table and navigation patterns, real-device testing
 
-## Assessing and setting a layout
+## Layout by visitor mode
 
 Layout turns product priority into reading order, grouping, rhythm, and usable space. Diagnose the structural problem before moving boxes.
 
-### Visitor mode
-
 - **Persuade + Experience:** composition may be asymmetric, fluid, or intentionally disruptive when the selected world earns it.
 - **Operate + Read:** predictable structure, stable density, and navigable linearity are affordances.
-- **Native:** follow ios.md or android.md for navigation, insets, adaptation, and touch targets.
+- **Native:** follow PLATFORM-CONVENTIONS.md for navigation, insets, adaptation, and touch targets.
 
-1. **Layout assessment:** inspect representative states and viewports. Answer every question below with rendered or source evidence:
+> In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`.
+
+*Source: impeccable (pbakaus/impeccable)*
+
+## Assessing an existing layout
+
+**Layout assessment:** inspect representative states and viewports. Answer every question below with rendered or source evidence:
    - **Reading order:** Apply the squint test. With detail blurred, can you still identify the primary element, the secondary element, and the major groups in order?
    - **Grouping:** Are related items close and distinct groups separated, or are containers compensating for weak proximity?
    - **Rhythm:** Do tight and generous intervals create a deliberate cadence, or is one spacing value repeated until everything has equal weight?
@@ -27,6 +33,10 @@ Layout turns product priority into reading order, grouping, rhythm, and usable s
    - **Density:** Does the amount of information per region fit use frequency, decision complexity, and visitor mode?
    - **Adaptation:** At narrow, intermediate, wide, zoomed, and localized states, what reorders, collapses, wraps, scrolls, or remains fixed? Does DOM and focus order still agree with the visual order?
    - **Extremes:** Do long content, empty states, overlays, sticky elements, safe areas, and small touch targets expose structural failures?
+
+*Source: impeccable (pbakaus/impeccable)*
+
+## Setting a layout
 
 ### Set the spatial thesis
 
@@ -247,8 +257,6 @@ Test thoroughly across contexts:
 - **Scroll across it**: A swipe along the page's scroll axis across the control scrolls the page or container without activating it; a drag that starts on the control along its axis moves the control, not the page. Neither failure throws an error, so try both
 - **Evidence**: Say what produced the evidence: an emulated viewport, synthesized touch input through a browser tool, which engine ran it (Chromium is not Safari), or a physical device. Screenshots and resized viewports verify layout, never a gesture. Name what stayed untested and move on; unreachable hardware is a reported gap, not a blocker
 
----
-
 *Source: impeccable (pbakaus/impeccable)*
 
 ## Responsive reference
@@ -361,8 +369,6 @@ DevTools device emulation is useful for layout but misses:
 - Browser chrome/keyboard appearances
 
 **Test on at least**: One real iPhone, one real Android, a tablet if relevant. Cheap Android phones reveal performance issues you'll never see on simulators.
-
----
 
 **Avoid**: Desktop-first design. Device detection instead of feature detection. Separate mobile/desktop codebases. Ignoring tablet and landscape. Assuming all mobile devices are powerful.
 

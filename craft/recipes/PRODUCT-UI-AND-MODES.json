@@ -2,10 +2,10 @@
   "file": "PRODUCT-UI-AND-MODES.md",
   "title": "Product UI and surface modes",
   "useAt": "step 4 (concept), step 5 (mockups), step 7 (final build)",
-  "siblings": "Siblings: `FAILURE-PATTERNS.md` lists what goes wrong on marketing pages and dashboards; `DESIGN-CALIBRATION.md` holds the five dials.",
+  "siblings": "Siblings: `FAILURE-PATTERNS.md` lists what goes wrong on marketing pages and dashboards; `DESIGN-CALIBRATION.md` holds the five dials; `PLATFORM-CONVENTIONS.md` covers native iOS and Android.",
   "sections": [
     {
-      "title": "Modes",
+      "title": "The four modes: Persuade, Operate, Read, Experience",
       "when": "deciding how much expression a surface can carry: marketing, product, reading or showcase",
       "parts": [
         {
@@ -36,8 +36,8 @@
       ]
     },
     {
-      "title": "Product UI depth",
-      "when": "building app UI, dashboards, settings, tables or tools",
+      "title": "Product UI depth (Operate mode)",
+      "when": "building app UI, dashboards, settings, tables or tools: type scale, colour, component states, motion limits, what product UI may and may not do",
       "parts": [
         {
           "skill": "impeccable",
@@ -65,7 +65,8 @@
             "Re-run `/impeccable"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: \"Restrained\" and \"Committed\" are the source's colour strategies: Restrained is tinted neutrals plus one accent, Committed is one saturated colour carrying 30-60% of the surface."
     }
   ]
 }

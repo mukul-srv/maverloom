@@ -5,13 +5,13 @@ Use at: step 7 (final build), step 9 (verify). Read the section you need, not th
 
 ## Contents
 
-- [Colour usage](#colour-usage): meaning, emphasis, gradients, locale, light, dark and increased contrast
-- [Token naming](#token-naming): naming primitives and semantic tokens, the role inventory, Tailwind theme setup
-- [An oklch starting system](#an-oklch-starting-system): a quick tinted-neutral ramp is needed as a starting point
+- [Colour usage](#colour-usage): deploying colour once the system exists: one meaning per colour, tokens in their role, one filled action, gradient interpolation, locale meanings, dark and increased-contrast variants
+- [Token naming](#token-naming): naming primitives and semantic tokens, the role inventory, the naming grammar and its anti-patterns, Tailwind v4 theme setup
+- [An oklch starting system](#an-oklch-starting-system): a first oklch accent and tinted-neutral ramp is needed before real palette work
 
 ## Colour usage
 
-Deploying color once the system exists: meaning, emphasis, gradients and appearance variants. For picking values see COLOUR-PALETTES.md, for naming them COLOUR-USAGE-AND-TOKENS.md, for checking pairs COLOUR.md.
+Deploying color once the system exists: meaning, emphasis, gradients and appearance variants. For picking values see COLOUR-PALETTES.md, for naming them Token naming, below, for checking pairs COLOUR.md.
 
 ### One color, one meaning
 
@@ -41,7 +41,7 @@ A value that happens to work in two roles stops working in both at the next them
 .tag { background: var(--color-text-secondary); }
 ```
 
-The role inventory in COLOUR-USAGE-AND-TOKENS.md is the list of roles a system needs.
+The role inventory in Token naming, below is the list of roles a system needs.
 
 ### One colored action per view
 
@@ -245,8 +245,6 @@ Use oklch to define a harmonious color system:
 }
 ```
 
----
-
-> In Maverloom: the hue and values are an example; check any ramp against the properties in `COLOUR-PALETTES.md`.
+> In Maverloom: the hue and values are an example, and the `--primary` names do not follow the naming rules in Token naming above; check any ramp against the properties in `COLOUR-PALETTES.md`.
 
 *Source: web-design-engineer (ConardLi/garden-skills)*

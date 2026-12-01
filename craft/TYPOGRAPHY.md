@@ -5,8 +5,10 @@ Use at: step 5 (mockup type systems), step 7 (final build), step 9 (verify). Rea
 
 ## Contents
 
-- [Typography rules](#typography-rules): the working rules for any text: scale, leading, tracking, measure, wrapping, numerals, truncation, size floors, and the detection table
-- [Setting a type system](#setting-a-type-system): assessing existing typography and deciding roles, families and line breaks before editing
+- [Typography rules](#typography-rules): the working rules for any text: fonts and weights, scale, leading, tracking, measure, wrapping, numerals, truncation, punctuation, underlines, input size on mobile, size floors, bidi, and the pattern-to-fix table to finish on
+- [Type by visitor mode](#type-by-visitor-mode): deciding how expressive or how stable the type should be for this kind of surface
+- [Assessing existing typography](#assessing-existing-typography): reviewing a type system that already exists, before changing it: the questions to answer with evidence
+- [Setting a type system](#setting-a-type-system): stating roles, contrast and measure before editing, then applying them: line breaks, optical alignment of trimmed labels, and the checks to finish on
 - [Optical sizing, tracking and leading](#optical-sizing-tracking-and-leading): tuning display against body type, and respecting user text size
 - [Minimum sizes by context](#minimum-sizes-by-context): choosing a size floor for slides, mobile, print or web
 
@@ -26,7 +28,7 @@ Below `18px`, use weight `400` or heavier. Weights `100`–`300` belong at `28px
 
 ### Load the faces the design uses
 
-Browsers synthesize a weight or style the family doesn't ship, distorting the face. Load every face the design uses. Disable synthesis only after verifying the fallback stack, and only the unwanted mode. The synthesis longhands show how.
+Browsers synthesize a weight or style the family doesn't ship, distorting the face. Load every face the design uses. Disable synthesis only after verifying the fallback stack, and only the unwanted mode. The synthesis longhands (TYPOGRAPHY-REFERENCE.md) show how.
 
 ### Properties over raw tags
 
@@ -38,17 +40,17 @@ Leave `font-optical-sizing` at its default `auto`. Hard-code `"opsz"` only when 
 
 Define a small set of sizes and deviate from it as little as possible. Pair each size with its line-height and weight, so a role is one decision instead of three.
 
-Solo, default names like `text-sm` are fine when the usage rules are clear. On a team, name sizes by use (`text-body-sm`) so the rules survive other people. A role-based starting scale is in the reference.
+Solo, default names like `text-sm` are fine when the usage rules are clear. On a team, name sizes by use (`text-body-sm`) so the rules survive other people. A role-based starting scale (TYPOGRAPHY-REFERENCE.md) is in the reference.
 
 ### Heading sizes descend with level
 
-Map heading levels to descending steps of the scale, so a subordinate heading never overpowers its parent. Deep levels may share a size where the scale runs out of steps, as long as weight or letter-spacing keeps them distinct. A heading is never smaller than body text unless it is a deliberate overline. See the level mapping.
+Map heading levels to descending steps of the scale, so a subordinate heading never overpowers its parent. Deep levels may share a size where the scale runs out of steps, as long as weight or letter-spacing keeps them distinct. A heading is never smaller than body text unless it is a deliberate overline. See the level mapping (TYPOGRAPHY-REFERENCE.md).
 
 ### Line-height by role
 
 Display text `1.1`, headings `1.2`–`1.3`, body copy `1.5`–`1.6`. Use unitless values so line-height scales with the font size; a fixed `24px` does not.
 
-Tight line-height is for short text. Anything that wraps to three or more lines needs at least `1.4`, even in a height-constrained row. See the card description example.
+Tight line-height is for short text. Anything that wraps to three or more lines needs at least `1.4`, even in a height-constrained row. See the card description example (TYPOGRAPHY-REFERENCE.md).
 
 ### Letter-spacing by size
 
@@ -58,7 +60,7 @@ Kerning is built into the font and on by default. `font-kerning: none` is never 
 
 ### Cap the measure
 
-Cap long-form text at 60–75 characters per line. Any unit works, as long as a cap exists and the line length lands in range. See unit choices and the pixel equivalents.
+Cap long-form text at 60–75 characters per line. Any unit works, as long as a cap exists and the line length lands in range. See unit choices and the pixel equivalents (TYPOGRAPHY-REFERENCE.md).
 
 ### Wrap deliberately
 
@@ -83,11 +85,11 @@ A truncated value needs a way back to the full text, which `LAYOUT-AND-SPACING.m
 
 Store text in natural case and set case with `text-transform`, so a redesign never means rewriting copy.
 
-Rendered text uses typographic characters, never their keyboard stand-ins. Curly quotes, en dashes, the ellipsis character and non-breaking spaces are in the substitution table. Code keeps straight quotes.
+Rendered text uses typographic characters, never their keyboard stand-ins. Curly quotes, en dashes, the ellipsis character and non-breaking spaces are in the substitution table (TYPOGRAPHY-REFERENCE.md). Code keeps straight quotes.
 
 ### Underlines from the font
 
-Set `text-underline-position: from-font` and `text-decoration-thickness: from-font`, or tune `text-underline-offset` and thickness by hand. A dotted `text-decoration-style` hints that a word carries extra information, such as an abbreviation or a defined term. See the underline recipes.
+Set `text-underline-position: from-font` and `text-decoration-thickness: from-font`, or tune `text-underline-offset` and thickness by hand. A dotted `text-decoration-style` hints that a word carries extra information, such as an abbreviation or a defined term. See the underline recipes (TYPOGRAPHY-REFERENCE.md).
 
 Color is the only part of a real underline that animates reliably. Any other underline animation needs a separate element, and its motion is `MOTION-CRAFT.md`'s.
 
@@ -116,15 +118,15 @@ Set `lang` so browsers and assistive technology pick the right quotes, hyphenati
 
 ### Trim text boxes in tight containers
 
-In buttons and badges, the space a font reserves above and below its letters makes text sit low. `text-box: trim-both cap alphabetic` trims it as a progressive enhancement. See the edges, keywords and support.
+In buttons and badges, the space a font reserves above and below its letters makes text sit low. `text-box: trim-both cap alphabetic` trims it as a progressive enhancement. See the edges, keywords and support (TYPOGRAPHY-REFERENCE.md).
 
 ### Decorative text in CSS, not images
 
-Build drop caps, gradient text, outlines and text shadows in CSS so the text stays selectable and searchable. The properties and their support are in the reference.
+Build drop caps, gradient text, outlines and text shadows in CSS so the text stays selectable and searchable. The properties and their support (TYPOGRAPHY-REFERENCE.md) are in the reference.
 
 ### Keep useful text selectable
 
-Keep text selectable by default. `::selection` can carry brand into the reading experience, as long as the selected combination stays legible. Styling other ranges such as search matches is in the reference.
+Keep text selectable by default. `::selection` can carry brand into the reading experience, as long as the selected combination stays legible. Styling other ranges (TYPOGRAPHY-REFERENCE.md) such as search matches is in the reference.
 
 `user-select: none` belongs on a draggable or gesture-driven surface where accidental selection interferes. Never across the interface and never because a button label can be highlighted.
 
@@ -154,21 +156,31 @@ Keep text selectable by default. `::selection` can carry brand into the reading 
 
 *Source: better-typography (jakubkrehel/skills)*
 
-## Setting a type system
+## Type by visitor mode
 
 ### Visitor mode
 
 - **Persuade + Experience:** display type may carry the voice. Use decisive contrast and responsive scale when the composition benefits.
 - **Operate + Read:** stability, scanability, and measure come first. A single well-tuned family and fixed role scale are often right.
-- **Native:** follow ios.md or android.md, including platform scaling and accessibility behavior.
+- **Native:** follow PLATFORM-CONVENTIONS.md, including platform scaling and accessibility behavior.
 
-1. **Typographic assessment:** inspect representative pages and styles. Answer every question below with a file, selector, or computed value:
+> In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`.
+
+*Source: impeccable (pbakaus/impeccable)*
+
+## Assessing existing typography
+
+**Typographic assessment:** inspect representative pages and styles. Answer every question below with a file, selector, or computed value:
    - **Authority and fit:** Which faces, weights, and roles are established? Do they fit the product and selected world, or are they unexamined defaults? Is every family necessary?
    - **Hierarchy:** Can heading, body, label, metadata, and data roles be distinguished at a glance? Are adjacent sizes or weights too close to carry different jobs?
    - **Scale and consistency:** Is there a deliberate role scale, or a collection of arbitrary values? Do repeated roles stay identical across screens and states?
    - **Reading:** Does body copy stay within a comfortable 45–75 character measure? Are line height, paragraph rhythm, contrast, and tracking tuned to the actual face, width, language, and surface?
    - **Stress:** What happens with long headings, localization expansion, zoom, narrow containers, missing weights, and font fallback?
    - **Delivery:** Are only used assets loaded? Do fallback metrics, loading strategy, and variable-font settings avoid invisible text and disruptive reflow?
+
+*Source: impeccable (pbakaus/impeccable)*
+
+## Setting a type system
 
 ### Set the system
 

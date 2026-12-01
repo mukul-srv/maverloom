@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Colour usage",
-      "when": "meaning, emphasis, gradients, locale, light, dark and increased contrast",
+      "when": "deploying colour once the system exists: one meaning per colour, tokens in their role, one filled action, gradient interpolation, locale meanings, dark and increased-contrast variants",
       "parts": [
         {
           "skill": "better-colors",
@@ -24,7 +24,7 @@
             ],
             [
               "(?<![\\w/-])token-naming\\.md",
-              "COLOUR-USAGE-AND-TOKENS.md"
+              "Token naming, below"
             ],
             [
               "(?<![\\w/-])contrast\\.md",
@@ -36,7 +36,7 @@
     },
     {
       "title": "Token naming",
-      "when": "naming primitives and semantic tokens, the role inventory, Tailwind theme setup",
+      "when": "naming primitives and semantic tokens, the role inventory, the naming grammar and its anti-patterns, Tailwind v4 theme setup",
       "parts": [
         {
           "skill": "better-colors",
@@ -58,16 +58,19 @@
     },
     {
       "title": "An oklch starting system",
-      "when": "a quick tinted-neutral ramp is needed as a starting point",
+      "when": "a first oklch accent and tinted-neutral ramp is needed before real palette work",
       "parts": [
         {
           "skill": "web-design-engineer",
           "source": "web-design-engineer",
           "path": "references/advanced-patterns.md",
-          "from": "Color System Best Practices"
+          "from": "Color System Best Practices",
+          "drop": [
+            "^---\\s*$"
+          ]
         }
       ],
-      "note": "In Maverloom: the hue and values are an example; check any ramp against the properties in `COLOUR-PALETTES.md`."
+      "note": "In Maverloom: the hue and values are an example, and the `--primary` names do not follow the naming rules in Token naming above; check any ramp against the properties in `COLOUR-PALETTES.md`."
     }
   ]
 }

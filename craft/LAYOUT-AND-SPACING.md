@@ -5,9 +5,9 @@ Use at: step 5 (mockups), step 7 (final build), step 9 (verify). Read the sectio
 
 ## Contents
 
-- [Layout rules](#layout-rules): grouping, alignment, order, primary actions, hidden content, clearance, insets, breakpoints, growth, and the detection table
-- [Grouping and alignment recipes](#grouping-and-alignment-recipes): code for grouping, control distinction, shared edges, logical properties, ordering
-- [Spacing and adaptivity recipes](#spacing-and-adaptivity-recipes): code for control clearance, edge insets, peeking scrollers, safe areas, container queries, growth and clipping
+- [Layout rules](#layout-rules): the working rules: grouping, control distinction, alignment, logical properties, order, primary actions, hidden content, clearance, insets, bleed and safe areas, breakpoints, growth, and the pattern-to-fix table to finish on
+- [Grouping and alignment recipes](#grouping-and-alignment-recipes): code for a Layout rule: grouping with space, marking controls, shared edges, the physical-to-logical property table and RTL, ordering by importance
+- [Spacing and adaptivity recipes](#spacing-and-adaptivity-recipes): code for a Layout rule: control clearance, inset action bars, peeking scrollers and disclosure, full-bleed and safe areas, container queries, growth, clipping and dvh
 
 ## Layout rules
 
@@ -17,23 +17,23 @@ Hit areas and focus behavior belong to `ACCESSIBILITY.md`. Radius and shadows be
 
 ### Group with space, not lines
 
-Space groups first, background shapes second, separator lines last and only where space alone can't carry the structure. The gap between groups is at least 2× the gap within one, so `8px` inside a group means `16px` or more between groups. Recipes are in LAYOUT-AND-SPACING.md.
+Space groups first, background shapes second, separator lines last and only where space alone can't carry the structure. The gap between groups is at least 2× the gap within one, so `8px` inside a group means `16px` or more between groups. Recipes are in Grouping and alignment recipes, below.
 
 ### Keep controls distinct from content
 
-Give every interactive element a background shape, a border, an underline or a consistent placement zone such as a toolbar. A control styled like the static text beside it does not read as a control. See LAYOUT-AND-SPACING.md.
+Give every interactive element a background shape, a border, an underline or a consistent placement zone such as a toolbar. A control styled like the static text beside it does not read as a control. See Grouping and alignment recipes, below.
 
 ### Align to shared edges
 
-Pick a small set of alignment edges and put everything on them. Use one project spacing step per level of nesting, where `16px` is a useful default. See LAYOUT-AND-SPACING.md.
+Pick a small set of alignment edges and put everything on them. Use one project spacing step per level of nesting, where `16px` is a useful default. See Grouping and alignment recipes, below.
 
 ### Logical properties for anything that mirrors
 
-Write direction-dependent layout as leading and trailing: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`. Reserve physical left and right for physical geometry such as safe-area insets. The mapping table and the RTL progression rules are in LAYOUT-AND-SPACING.md.
+Write direction-dependent layout as leading and trailing: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start`. Reserve physical left and right for physical geometry such as safe-area insets. The mapping table and the RTL progression rules are in Grouping and alignment recipes, below.
 
 ### Order by importance
 
-The most important content sits near the top and the leading edge. Within a row, identifying content leads and metadata and actions trail. Visual order matches DOM order, so never move content out of source sequence with `order`, `row-reverse` or grid placement. See LAYOUT-AND-SPACING.md.
+The most important content sits near the top and the leading edge. Within a row, identifying content leads and metadata and actions trail. Visual order matches DOM order, so never move content out of source sequence with `order`, `row-reverse` or grid placement. See Grouping and alignment recipes, below.
 
 ### One primary action per view
 
@@ -43,31 +43,31 @@ Give each view one primary action. Once a view has more than 3 secondary actions
 
 Every piece of off-screen or collapsed content needs a visible cue. Use the project's established cue, let the next item peek `16–32px` past the scroll edge or show a disclosure control.
 
-A truncated value the user needs has a way to the full text: an expand control, a detail view or a tooltip that is also keyboard-reachable. Truncation mechanics are `TYPOGRAPHY.md`'s. Recipes are in LAYOUT-AND-SPACING.md.
+A truncated value the user needs has a way to the full text: an expand control, a detail view or a tooltip that is also keyboard-reachable. Truncation mechanics are `TYPOGRAPHY.md`'s. Recipes are in Spacing and adaptivity recipes, below.
 
 ### Borderless controls need more clearance
 
-Without an established density system, start with `12px` between adjacent bordered or filled controls. Leave `24px` between the visible glyphs of borderless text and icon controls, counting each button's own padding. Compact layouts may use less, as long as hit areas never overlap and the controls stay distinct. See LAYOUT-AND-SPACING.md.
+Without an established density system, start with `12px` between adjacent bordered or filled controls. Leave `24px` between the visible glyphs of borderless text and icon controls, counting each button's own padding. Compact layouts may use less, as long as hit areas never overlap and the controls stay distinct. See Spacing and adaptivity recipes, below.
 
 ### Inset buttons from the edges
 
-In content layouts, keep full-width buttons inside the layout margins, starting near `16px` inline on mobile. Edge-to-edge actions work when they follow established platform chrome, account for safe areas and stay distinguishable from system UI. See LAYOUT-AND-SPACING.md.
+In content layouts, keep full-width buttons inside the layout margins, starting near `16px` inline on mobile. Edge-to-edge actions work when they follow established platform chrome, account for safe areas and stay distinguishable from system UI. See Spacing and adaptivity recipes, below.
 
 ### Content bleeds, controls float
 
 Backgrounds and media extend to the viewport edges. Controls and text stay inside the layout margins and safe areas. `env(safe-area-inset-*)` is non-zero only when the viewport meta includes `viewport-fit=cover`.
 
-Content scrolls beneath sticky chrome. Set `scroll-padding-block-start` to the sticky header's height, so anchored targets and focused elements never land under it. See LAYOUT-AND-SPACING.md.
+Content scrolls beneath sticky chrome. Set `scroll-padding-block-start` to the sticky header's height, so anchored targets and focused elements never land under it. See Spacing and adaptivity recipes, below.
 
 ### Hold structure until it breaks
 
-Breakpoints come from the content, not device presets. Keep the expanded layout until it stops fitting, then collapse. Prefer container queries for component-level adaptation, and test the smallest and largest supported sizes first. See LAYOUT-AND-SPACING.md.
+Breakpoints come from the content, not device presets. Keep the expanded layout until it stops fitting, then collapse. Prefer container queries for component-level adaptation, and test the smallest and largest supported sizes first. See Spacing and adaptivity recipes, below.
 
 ### Plan for growth and clipping
 
 Translated strings grow, and short ones grow proportionally more, so a one-word button label is the riskiest thing on the screen. Size text containers with `max-width` and `min-height`, never a fixed width or height, and let rows wrap. Test with pseudo-localization and one long-string locale such as German.
 
-Never park a critical action where resizing, zoom or scrolling clips it. Keep it in the normal flow or in stable chrome. See LAYOUT-AND-SPACING.md.
+Never park a critical action where resizing, zoom or scrolling clips it. Keep it in the normal flow or in stable chrome. See Spacing and adaptivity recipes, below.
 
 ### Before you finish
 

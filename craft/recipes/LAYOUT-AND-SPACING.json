@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Layout rules",
-      "when": "grouping, alignment, order, primary actions, hidden content, clearance, insets, breakpoints, growth, and the detection table",
+      "when": "the working rules: grouping, control distinction, alignment, logical properties, order, primary actions, hidden content, clearance, insets, bleed and safe areas, breakpoints, growth, and the pattern-to-fix table to finish on",
       "parts": [
         {
           "skill": "better-layout",
@@ -20,11 +20,11 @@
             ],
             [
               "(?<![\\w/-])grouping-and-alignment\\.md",
-              "LAYOUT-AND-SPACING.md"
+              "Grouping and alignment recipes, below"
             ],
             [
               "(?<![\\w/-])spacing-and-adaptivity\\.md",
-              "LAYOUT-AND-SPACING.md"
+              "Spacing and adaptivity recipes, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -69,11 +69,11 @@
             ],
             [
               "(?<![\\w/-])grouping-and-alignment\\.md",
-              "LAYOUT-AND-SPACING.md"
+              "Grouping and alignment recipes, below"
             ],
             [
               "(?<![\\w/-])spacing-and-adaptivity\\.md",
-              "LAYOUT-AND-SPACING.md"
+              "Spacing and adaptivity recipes, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -109,7 +109,7 @@
     },
     {
       "title": "Grouping and alignment recipes",
-      "when": "code for grouping, control distinction, shared edges, logical properties, ordering",
+      "when": "code for a Layout rule: grouping with space, marking controls, shared edges, the physical-to-logical property table and RTL, ordering by importance",
       "parts": [
         {
           "skill": "better-layout",
@@ -127,7 +127,7 @@
     },
     {
       "title": "Spacing and adaptivity recipes",
-      "when": "code for control clearance, edge insets, peeking scrollers, safe areas, container queries, growth and clipping",
+      "when": "code for a Layout rule: control clearance, inset action bars, peeking scrollers and disclosure, full-bleed and safe areas, container queries, growth, clipping and dvh",
       "parts": [
         {
           "skill": "better-layout",

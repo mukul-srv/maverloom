@@ -5,9 +5,9 @@ Use at: step 5 (mockup palettes), step 7 (final build), step 9 (verify contrast)
 
 ## Contents
 
-- [Colour system rules](#colour-system-rules): the working rules for any colour decision, and the detection table
-- [Contrast](#contrast): measuring a pair, WCAG 2 and APCA thresholds, fixing a failing pair
-- [Colour strategy](#colour-strategy): introducing or rebalancing colour on a surface
+- [Colour system rules](#colour-system-rules): the working rules for any colour decision: ramps, roles, token tiers, one filled action, measuring pairs, and the pattern-to-fix table to finish on
+- [Contrast](#contrast): measuring a rendered pair, the WCAG 2 and APCA thresholds, fixing a failing pair, choosing black or white text, what to check
+- [Colour strategy](#colour-strategy): introducing or rebalancing colour on a surface: naming the strategy, building roles, applying at system scale, and the checks to finish on
 
 ## Colour system rules
 
@@ -51,7 +51,7 @@ Keep an established hierarchy that already signals emphasis another way. Several
 
 ### Measure the rendered pair, then report
 
-Measure a foreground against the background it actually renders on, not the page background. When a pair fails, report the pair, its measured value and the threshold it misses, then leave the colors alone. They are a design decision. Change them only when asked, and remeasure after (COLOUR.md).
+Measure a foreground against the background it actually renders on, not the page background. When a pair fails, report the pair, its measured value and the threshold it misses, then leave the colors alone. They are a design decision. Change them only when asked, and remeasure after (Contrast, below).
 
 ### Pick a gradient's interpolation space
 
@@ -81,13 +81,15 @@ The space is a look, not a correctness setting. Default to `in oklab`, and reach
 
 **Verification.** Without a browser: token values, the gamut of every declared color, both theme blocks present and contrast computed from the declared token pair. With one: the background actually rendered behind the text, including opacity and any image beneath it, measured in both light and dark. Report every check you could not run as `Not verified`.
 
+> In Maverloom: WCAG AA is a floor that never bends, so a body or control pair that fails AA is fixed (lightness first, see Contrast), not only reported; any other colour change is the owner's decision.
+
 *Source: better-colors (jakubkrehel/skills)*
 
 ## Contrast
 
 Contrast is measured between a **foreground color**, meaning text, an icon or a UI element, and the **background color** it actually renders against, usually the nearest ancestor that paints one. Identify that background first. Measuring against the page background when the element sits on a card gives the wrong answer.
 
-`ACCESSIBILITY.md` decides which requirement applies to a pair. The thresholds below are what a measured pair is reported against. Where neither that skill nor the project names a standard, report the WCAG 2 result and add the APCA value.
+`ACCESSIBILITY.md` decides which requirement applies to a pair. The thresholds below are what a measured pair is reported against. Where neither that document nor the project names a standard, report the WCAG 2 result and add the APCA value.
 
 ### WCAG 2 thresholds
 
@@ -152,7 +154,7 @@ WCAG 2's neutral crossover is near 56% OKLCH lightness. At `oklch(65% 0 0)`, bla
 - **Computed colors.** `color-mix()`, relative color syntax and opacity modifiers resolve at render time; measure the rendered result, not the declaration.
 - **Text over images.** There is no single background color. Measure the worst region, or guarantee one with a scrim.
 
-> In Maverloom: WCAG AA is a floor that never bends, so a failing body or control pair is fixed, not only reported.
+> In Maverloom: WCAG AA is a floor that never bends, so a failing body or control pair is fixed without waiting for a request, not only reported.
 
 *Source: better-colors (jakubkrehel/skills)*
 
@@ -215,5 +217,7 @@ When deriving OKLCH ramps, vary lightness and reduce chroma near white and black
 - Light and dark themes are each composed, not mechanically inverted.
 - Contrast and non-color cues pass in all relevant states.
 - The result is recognizably this product, not a generic “colorful” treatment.
+
+> In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`.
 
 *Source: impeccable (pbakaus/impeccable)*

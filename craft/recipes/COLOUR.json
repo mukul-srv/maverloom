@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Colour system rules",
-      "when": "the working rules for any colour decision, and the detection table",
+      "when": "the working rules for any colour decision: ramps, roles, token tiers, one filled action, measuring pairs, and the pattern-to-fix table to finish on",
       "parts": [
         {
           "skill": "better-colors",
@@ -40,7 +40,7 @@
             ],
             [
               "(?<![\\w/-])contrast\\.md",
-              "COLOUR.md"
+              "Contrast, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -89,7 +89,7 @@
             ],
             [
               "(?<![\\w/-])contrast\\.md",
-              "COLOUR.md"
+              "Contrast, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -137,7 +137,7 @@
             ],
             [
               "(?<![\\w/-])contrast\\.md",
-              "COLOUR.md"
+              "Contrast, below"
             ],
             [
               "(?<![\\w/-])reporting\\.md",
@@ -153,11 +153,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: WCAG AA is a floor that never bends, so a body or control pair that fails AA is fixed (lightness first, see Contrast), not only reported; any other colour change is the owner's decision."
     },
     {
       "title": "Contrast",
-      "when": "measuring a pair, WCAG 2 and APCA thresholds, fixing a failing pair",
+      "when": "measuring a rendered pair, the WCAG 2 and APCA thresholds, fixing a failing pair, choosing black or white text, what to check",
       "parts": [
         {
           "skill": "better-colors",
@@ -176,15 +177,19 @@
             [
               "`better-accessibility`",
               "`ACCESSIBILITY.md`"
+            ],
+            [
+              "that skill",
+              "that document"
             ]
           ]
         }
       ],
-      "note": "In Maverloom: WCAG AA is a floor that never bends, so a failing body or control pair is fixed, not only reported."
+      "note": "In Maverloom: WCAG AA is a floor that never bends, so a failing body or control pair is fixed without waiting for a request, not only reported."
     },
     {
       "title": "Colour strategy",
-      "when": "introducing or rebalancing colour on a surface",
+      "when": "introducing or rebalancing colour on a surface: naming the strategy, building roles, applying at system scale, and the checks to finish on",
       "parts": [
         {
           "skill": "impeccable",
@@ -244,7 +249,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`."
     }
   ]
 }

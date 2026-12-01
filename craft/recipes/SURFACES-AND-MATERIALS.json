@@ -2,11 +2,11 @@
   "file": "SURFACES-AND-MATERIALS.md",
   "title": "Surfaces and materials",
   "useAt": "step 5 (mockups), step 7 (final build)",
-  "siblings": "Siblings: `INTERFACE-DETAILS.md` holds the everyday shadow ring, radius and icon values; `TAILWIND-AND-LOGOS.md` covers logo rows.",
+  "siblings": "Siblings: `INTERFACE-DETAILS.md` holds the everyday shadow ring, radius and icon values; `COLOUR.md` covers measuring contrast on translucent surfaces.",
   "sections": [
     {
       "title": "Skeuomorphic surfaces",
-      "when": "the concept calls for raised, pressed or embossed physical controls",
+      "when": "the concept calls for tactile controls: the layering recipe, raised and pressed surfaces, embossed labels, micro texture, taste rules and quick checks",
       "parts": [
         {
           "skill": "skeuomorphic-ui",
@@ -14,11 +14,11 @@
           "from": "Skeuomorphic UI"
         }
       ],
-      "note": "In Maverloom: the token colours are an example of the layer structure; take the hues from the project palette."
+      "note": "In Maverloom: the `sk-` class and token names are the source's own and the token colours are an example of the layer structure; name them to the project and take the hues from the project palette."
     },
     {
       "title": "Translucent materials and depth",
-      "when": "building floating bars, sheets or glass layers",
+      "when": "building floating bars, sheets or glass layers with backdrop-filter: material weight, scrims, text legibility over blur, scroll edges",
       "parts": [
         {
           "skill": "apple-design",

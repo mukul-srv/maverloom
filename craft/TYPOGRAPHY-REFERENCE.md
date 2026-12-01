@@ -5,13 +5,13 @@ Use at: step 7 (final build), step 9 (verify). Read the section you need, not th
 
 ## Contents
 
-- [Type scale, heading mapping, wrapping leading and text trimming](#type-scale-heading-mapping-wrapping-leading-and-text-trimming): defining a role scale or using text-box trim
-- [Measure, punctuation and internationalisation](#measure-punctuation-and-internationalisation): capping line length, typographic characters, mixed-direction text
-- [Choosing fonts and formats](#choosing-fonts-and-formats): Display vs Text cuts, fallback stacks, file formats
+- [Type scale, heading mapping, wrapping leading and text trimming](#type-scale-heading-mapping-wrapping-leading-and-text-trimming): defining a role scale, mapping heading levels to it, setting leading on text that wraps, or using text-box trim
+- [Measure, punctuation and internationalisation](#measure-punctuation-and-internationalisation): capping line length, typographic characters, mixed-direction and right-to-left text
+- [Choosing fonts and formats](#choosing-fonts-and-formats): Display against Text cuts, fallback stacks for a type change, which file format to serve
 - [Variable fonts and OpenType](#variable-fonts-and-opentype): axes, features, synthesis, small caps, stylistic sets
-- [Underlines, selection, form text and decorative text](#underlines-selection-form-text-and-decorative-text): link underlines, the iOS input zoom recipes, drop caps and outlined text
-- [Tailwind equivalents](#tailwind-equivalents): writing any of the above as Tailwind 4 utilities
-- [Font and pairing suggestions](#font-and-pairing-suggestions): there is no brand or design context at all and a starting pair is needed
+- [Underlines, selection, form text and decorative text](#underlines-selection-form-text-and-decorative-text): link underlines, highlight styling, placeholder and caret, the two iOS input zoom recipes, drop caps, gradient and outlined text
+- [Tailwind equivalents](#tailwind-equivalents): writing any of the above as Tailwind 4 utilities where the utility is not the obvious one
+- [Font and pairing suggestions](#font-and-pairing-suggestions): there is no brand or design context at all and a starting face, pair or primary colour is needed
 
 ## Type scale, heading mapping, wrapping leading and text trimming
 
@@ -320,7 +320,7 @@ If `-webkit-text-stroke` draws lines inside the letters, the font has overlappin
 
 ## Tailwind equivalents
 
-Tailwind 4 equivalents for the declarations in this skill whose utility is not the obvious one. These are the compound utilities and the properties that only an arbitrary value reaches. Every other declaration here has a named utility.
+Tailwind 4 equivalents for the declarations in `TYPOGRAPHY.md` and this file whose utility is not the obvious one. These are the compound utilities and the properties that only an arbitrary value reaches. Every other declaration here has a named utility.
 
 ### One utility, several declarations
 
@@ -350,7 +350,7 @@ Tailwind 4 equivalents for the declarations in this skill whose utility is not t
 
 ## Font and pairing suggestions
 
->  **These are experience-based suggestions, not hard rules.**
+> Warning: **These are experience-based suggestions, not hard rules.**
 > - Always prefer fonts already specified by the brand or design system; only refer to this table when the user hasn't provided any font scheme.
 > - The only hard rule: **Avoid Inter / Roboto / Arial / Fraunces / system-ui — fonts overused by AI-generated content** that instantly signal "this was assembled by AI."
 > - When choosing fonts, focus on "personality fit" rather than "what's trendy." The table below lists common high-quality choices, not an exhaustive list.
@@ -365,9 +365,7 @@ Tailwind 4 equivalents for the declarations in this skill whose utility is not t
 | Handwritten style | Caveat | Caveat |
 | Monospace / code | JetBrains Mono | JetBrains+Mono |
 
----
-
->  **These are experience-based pairing suggestions, not hard rules.** When you have **absolutely no design context**, pick one as a starting point — it's far better than starting from Inter + #3b82f6.
+> Warning: **These are experience-based pairing suggestions, not hard rules.** When you have **absolutely no design context**, pick one as a starting point — it's far better than starting from Inter + #3b82f6.
 > Once the user provides a brand / design system / reference site, drop this table immediately and follow their materials.
 
 For quickly establishing a visual system with personality:
@@ -382,10 +380,10 @@ For quickly establishing a visual system with personality:
 | Artisan warmth | `oklch(0.55 0.15 80)` caramel | Caveat (decorative) + Newsreader | Food & beverage, education, creative |
 
 Avoid these combos:
--  Inter + Roboto + blue buttons (peak AI aesthetic)
--  Fraunces + purple-pink gradients (overused)
--  More than three font families (visual chaos)
+- No: Inter + Roboto + blue buttons (peak AI aesthetic)
+- No: Fraunces + purple-pink gradients (overused)
+- No: More than three font families (visual chaos)
 
-> In Maverloom: the named faces, palettes and looks above are examples. The look comes from the project's concept and the owner's profile. Fonts are self-hosted, not loaded from a font CDN.
+> In Maverloom: the named faces, palettes and looks above are examples, and the list of faces to avoid is this source's house rule, one option and not a ban. The look comes from the project's concept and the owner's profile. Fonts are self-hosted, not loaded from a font CDN.
 
 *Source: web-design-engineer (ConardLi/garden-skills)*

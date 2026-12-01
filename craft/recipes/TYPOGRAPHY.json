@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Typography rules",
-      "when": "the working rules for any text: scale, leading, tracking, measure, wrapping, numerals, truncation, size floors, and the detection table",
+      "when": "the working rules for any text: fonts and weights, scale, leading, tracking, measure, wrapping, numerals, truncation, punctuation, underlines, input size on mobile, size floors, bidi, and the pattern-to-fix table to finish on",
       "parts": [
         {
           "skill": "better-typography",
@@ -15,6 +15,14 @@
           "to": "Reporting",
           "keepHeading": true,
           "replace": [
+            [
+              "\\[[\\w-]+\\.md\\]\\((?:choosing-fonts|variable-fonts-and-opentype|wrapping-and-punctuation|details-and-accessibility|spacing-and-sizing)\\.md(#[^)]*)?\\)",
+              "TYPOGRAPHY-REFERENCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\((?:choosing-fonts|variable-fonts-and-opentype|wrapping-and-punctuation|details-and-accessibility|spacing-and-sizing)\\.md(#[^)]*)?\\)",
+              "$1 (TYPOGRAPHY-REFERENCE.md)"
+            ],
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
@@ -72,8 +80,8 @@
       ]
     },
     {
-      "title": "Setting a type system",
-      "when": "assessing existing typography and deciding roles, families and line breaks before editing",
+      "title": "Type by visitor mode",
+      "when": "deciding how expressive or how stable the type should be for this kind of surface",
       "parts": [
         {
           "skill": "impeccable",
@@ -82,29 +90,33 @@
           "from": "Visitor mode",
           "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "new-work\\.md"
           ],
           "replace": [
             [
+              "\\[ios\\.md\\]\\(ios\\.md\\) or \\[android\\.md\\]\\(android\\.md\\)",
+              "PLATFORM-CONVENTIONS.md"
+            ],
+            [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
             ]
-          ]
-        },
+          ],
+          "to": "Two isolated assessments"
+        }
+      ],
+      "note": "In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`."
+    },
+    {
+      "title": "Assessing existing typography",
+      "when": "reviewing a type system that already exists, before changing it: the questions to answer with evidence",
+      "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/typeset.md",
           "from": "Two isolated assessments",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^When a sub-agent tool"
           ],
           "dropBetween": [
@@ -115,11 +127,21 @@
           ],
           "replace": [
             [
+              "^1\\. \\*\\*Typographic assessment:\\*\\*",
+              "**Typographic assessment:**"
+            ],
+            [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
             ]
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Setting a type system",
+      "when": "stating roles, contrast and measure before editing, then applying them: line breaks, optical alignment of trimmed labels, and the checks to finish on",
+      "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
@@ -128,12 +150,9 @@
           "to": "Live-mode signature params",
           "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "mechanical scan",
-            "rerun the scan"
+            "rerun the scan",
+            "hand off to `/impeccable"
           ],
           "replace": [
             [

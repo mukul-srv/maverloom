@@ -5,8 +5,8 @@
   "siblings": "Siblings: `LAYOUT-AND-SPACING.md` holds the grouping, alignment and spacing rules; `PLATFORM-CONVENTIONS.md` covers native iOS and Android.",
   "sections": [
     {
-      "title": "Assessing and setting a layout",
-      "when": "diagnosing hierarchy, rhythm and density before moving boxes",
+      "title": "Layout by visitor mode",
+      "when": "deciding how free or how predictable the composition should be for this kind of surface",
       "parts": [
         {
           "skill": "impeccable",
@@ -14,12 +14,6 @@
           "path": "reference/layout.md",
           "start": "^Layout turns product priority",
           "end": "^---",
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
-          ],
           "replace": [
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
@@ -32,31 +26,33 @@
           "source": "impeccable",
           "path": "reference/layout.md",
           "from": "Visitor mode",
-          "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "new-work\\.md"
           ],
           "replace": [
+            [
+              "\\[ios\\.md\\]\\(ios\\.md\\) or \\[android\\.md\\]\\(android\\.md\\)",
+              "PLATFORM-CONVENTIONS.md"
+            ],
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
             ]
           ]
-        },
+        }
+      ],
+      "note": "In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`."
+    },
+    {
+      "title": "Assessing an existing layout",
+      "when": "diagnosing reading order, grouping, rhythm, structure, density and adaptation with evidence, before moving boxes",
+      "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/layout.md",
           "from": "Two isolated assessments",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^When a sub-agent tool"
           ],
           "dropBetween": [
@@ -67,11 +63,21 @@
           ],
           "replace": [
             [
+              "^1\\. \\*\\*Layout assessment:\\*\\*",
+              "**Layout assessment:**"
+            ],
+            [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
             ]
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Setting a layout",
+      "when": "naming the spatial thesis before editing, applying it, and the checks to finish on",
+      "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
@@ -80,12 +86,9 @@
           "to": "Live-mode signature params",
           "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "mechanical scan",
-            "rerun the scan"
+            "rerun the scan",
+            "hand off to `/impeccable"
           ],
           "replace": [
             [
@@ -98,7 +101,7 @@
     },
     {
       "title": "Adapting to another context",
-      "when": "taking a design to mobile, tablet, desktop or print",
+      "when": "taking an existing design to mobile, tablet, desktop or print: assessing the gap, the strategy per target, the techniques, and what to test, custom drag controls included",
       "parts": [
         {
           "skill": "impeccable",
@@ -107,10 +110,8 @@
           "start": "^Adapt an existing design to a different context",
           "end": "^\\*\\*Web only\\*\\*",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
             "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "^---\\s*$"
           ],
           "replace": [
             [
@@ -133,10 +134,8 @@
             ]
           ],
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
             "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "^---\\s*$"
           ],
           "replace": [
             [
@@ -153,10 +152,8 @@
           "to": "Reference Material",
           "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
             "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "^---\\s*$"
           ],
           "replace": [
             [
@@ -169,7 +166,7 @@
     },
     {
       "title": "Responsive reference",
-      "when": "mobile-first CSS, breakpoints, input-method queries, safe areas, responsive images, testing",
+      "when": "mobile-first CSS, content-driven breakpoints, pointer and hover queries, safe areas, srcset and picture, table and navigation patterns, real-device testing",
       "parts": [
         {
           "skill": "impeccable",
@@ -177,10 +174,7 @@
           "path": "reference/adapt.md",
           "from": "Responsive Design",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "^---\\s*$"
           ],
           "replace": [
             [

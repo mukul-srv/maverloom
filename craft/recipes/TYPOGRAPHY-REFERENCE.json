@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Type scale, heading mapping, wrapping leading and text trimming",
-      "when": "defining a role scale or using text-box trim",
+      "when": "defining a role scale, mapping heading levels to it, setting leading on text that wraps, or using text-box trim",
       "parts": [
         {
           "skill": "better-typography",
@@ -18,7 +18,7 @@
     },
     {
       "title": "Measure, punctuation and internationalisation",
-      "when": "capping line length, typographic characters, mixed-direction text",
+      "when": "capping line length, typographic characters, mixed-direction and right-to-left text",
       "parts": [
         {
           "skill": "better-typography",
@@ -30,7 +30,7 @@
     },
     {
       "title": "Choosing fonts and formats",
-      "when": "Display vs Text cuts, fallback stacks, file formats",
+      "when": "Display against Text cuts, fallback stacks for a type change, which file format to serve",
       "parts": [
         {
           "skill": "better-typography",
@@ -54,7 +54,7 @@
     },
     {
       "title": "Underlines, selection, form text and decorative text",
-      "when": "link underlines, the iOS input zoom recipes, drop caps and outlined text",
+      "when": "link underlines, highlight styling, placeholder and caret, the two iOS input zoom recipes, drop caps, gradient and outlined text",
       "parts": [
         {
           "skill": "better-typography",
@@ -66,19 +66,25 @@
     },
     {
       "title": "Tailwind equivalents",
-      "when": "writing any of the above as Tailwind 4 utilities",
+      "when": "writing any of the above as Tailwind 4 utilities where the utility is not the obvious one",
       "parts": [
         {
           "skill": "better-typography",
           "source": "jakub-krehel",
           "path": "css-cheat-sheet.md",
-          "from": "CSS cheat sheet"
+          "from": "CSS cheat sheet",
+          "replace": [
+            [
+              "declarations in this skill",
+              "declarations in `TYPOGRAPHY.md` and this file"
+            ]
+          ]
         }
       ]
     },
     {
       "title": "Font and pairing suggestions",
-      "when": "there is no brand or design context at all and a starting pair is needed",
+      "when": "there is no brand or design context at all and a starting face, pair or primary colour is needed",
       "parts": [
         {
           "skill": "web-design-engineer",
@@ -90,6 +96,9 @@
               "^```html",
               "^```\\s*$"
             ]
+          ],
+          "drop": [
+            "^---\\s*$"
           ]
         },
         {
@@ -99,7 +108,7 @@
           "from": "Color × Font Pairing Reference"
         }
       ],
-      "note": "In Maverloom: the named faces, palettes and looks above are examples. The look comes from the project's concept and the owner's profile. Fonts are self-hosted, not loaded from a font CDN."
+      "note": "In Maverloom: the named faces, palettes and looks above are examples, and the list of faces to avoid is this source's house rule, one option and not a ban. The look comes from the project's concept and the owner's profile. Fonts are self-hosted, not loaded from a font CDN."
     }
   ]
 }

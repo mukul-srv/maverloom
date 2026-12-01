@@ -2,11 +2,11 @@
   "file": "PLATFORM-CONVENTIONS.md",
   "title": "Platform conventions",
   "useAt": "step 5 (mockups), step 7 (final build) when the target is a native app or should feel like one",
-  "siblings": "Siblings: `RESPONSIVE-AND-COMPOSITION.md` covers the mobile web; `SURFACES-AND-MATERIALS.md` covers translucent materials.",
+  "siblings": "Siblings: `RESPONSIVE-AND-COMPOSITION.md` covers the mobile web; `SURFACES-AND-MATERIALS.md` covers translucent materials; `PRODUCT-UI-AND-MODES.md` defines the visitor modes named here.",
   "sections": [
     {
       "title": "iOS platform",
-      "when": "designing for iPhone or iPad",
+      "when": "designing for iPhone or iPad: safe areas, system navigation, Dynamic Type, system colours, platform controls, Simulator checks",
       "parts": [
         {
           "skill": "impeccable",
@@ -18,13 +18,19 @@
             "hand off to `/impeccable",
             "\\.claude/skills/impeccable",
             "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              ", and write the files where the review flow expects them.",
+              "."
+            ]
           ]
         }
       ]
     },
     {
       "title": "Android platform",
-      "when": "designing for Android",
+      "when": "designing for Android: Material 3 navigation, insets, type scale, colour roles, components, emulator checks",
       "parts": [
         {
           "skill": "impeccable",
@@ -36,13 +42,19 @@
             "hand off to `/impeccable",
             "\\.claude/skills/impeccable",
             "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              ", and write the files where the review flow expects them.",
+              "."
+            ]
           ]
         }
       ]
     },
     {
-      "title": "Design foundations",
-      "when": "reasoning about purpose, agency, familiarity, simplicity, feedback and wayfinding",
+      "title": "Design foundations and process",
+      "when": "reasoning about purpose, agency, familiarity, simplicity, feedback and wayfinding; prototyping and testing",
       "parts": [
         {
           "skill": "apple-design",
@@ -53,9 +65,16 @@
           "skill": "apple-design",
           "source": "emil-kowalski",
           "from": "17. Process",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "^(#+) 17. Process",
+              "$1 Process"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "In Maverloom: \"the motion and craft above\" refers to the source's earlier chapters, carried in `MOTION-SYSTEM.md`, `MOTION-GESTURES.md` and `SURFACES-AND-MATERIALS.md`."
     }
   ]
 }

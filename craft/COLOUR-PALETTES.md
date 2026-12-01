@@ -6,12 +6,12 @@ Use at: step 5 (mockup palettes), step 7 (final build tokens). Read the section 
 ## Contents
 
 - [Palette structure](#palette-structure): deciding which ramps exist, what each step is for, neutrals, status colours, auditing a palette
-- [Palette generation](#palette-generation): computing ramp values from a brand colour, matching several hues, deriving dark mode
-- [Colour formats and gamut](#colour-formats-and-gamut): choosing a notation, converting, P3, color-mix and relative colour
+- [Palette generation](#palette-generation): placing a brand colour on a ramp, computing ramp values with a colour library, matching several hues, deriving dark mode and choosing how it switches
+- [Colour formats and gamut](#colour-formats-and-gamut): choosing a notation, converting between notations, P3 and sRGB fallbacks, color-mix, relative colour and light-dark()
 
 ## Palette structure
 
-What a color system is made of, before any values exist. For computing the values see COLOUR-PALETTES.md; for what to call them see COLOUR-USAGE-AND-TOKENS.md.
+What a color system is made of, before any values exist. For computing the values see Palette generation, below; for what to call them see COLOUR-USAGE-AND-TOKENS.md.
 
 ### What a system needs
 
@@ -84,7 +84,7 @@ Report the inventory before changing anything. Consolidating a palette changes r
 
 ## Palette generation
 
-Producing the values once the structure is decided. For which ramps to build and what each step is for, see COLOUR-PALETTES.md.
+Producing the values once the structure is decided. For which ramps to build and what each step is for, see Palette structure, above.
 
 ### Start from the brand color
 
@@ -195,7 +195,7 @@ A media query setting some tokens and a class setting others gives a half-themed
 
 ## Colour formats and gamut
 
-Which notation to write colors in, how to convert between them and what happens at the edges of a display's gamut. Every other rule in this skill is stated perceptually and holds whatever notation you write.
+Which notation to write colors in, how to convert between them and what happens at the edges of a display's gamut. Every other rule in the colour documents is stated perceptually and holds whatever notation you write.
 
 ### Choosing a notation
 
@@ -213,7 +213,7 @@ oklch(L C H / alpha)  /* alpha uses a slash, never a comma */
 
 ### Converting
 
-Convert when the user asks, when an agreed migration is in scope or when the project is standardizing on a notation and this value is the straggler. Never convert an isolated value in a project that deliberately uses something else and never because this skill happened to load.
+Convert when the user asks, when an agreed migration is in scope or when the project is standardizing on a notation and this value is the straggler. Never convert an isolated value in a project that deliberately uses something else and never because this document happened to load.
 
 When conversion is in scope, change the values and nothing else:
 
@@ -276,7 +276,7 @@ Check the project's actual browser matrix before adding this. On a modern baseli
 
 - **`color-mix()`** derives one color from another, as in `color-mix(in oklab, var(--color-accent-solid) 15%, white)` for a tinted background. Useful for states, but keep generated values out of the token layer, since a mixed color cannot be inspected in a design tool.
 - **Relative color syntax** adjusts one channel of an existing color. `oklch(from var(--color-accent-solid) calc(l - 0.1) c h)` darkens the accent by hand. Powerful and easy to overuse, since a token defined by three chained derivations is unreadable.
-- **`light-dark()`** puts both appearances in one declaration. See COLOUR-PALETTES.md.
+- **`light-dark()`** puts both appearances in one declaration. See Dark mode under Palette generation, above.
 
 All three resolve at render time. Compute the resolved value with a color library, or measure the rendered result, before reporting contrast.
 
