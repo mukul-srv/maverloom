@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Maverloom CLI. Zero npm dependencies. Node 18+.
 //   maverloom install [--project] [--all]   link the skill and copy the agents into Claude Code (--project: this repo only; --all: also vendor)
-//   maverloom vendor                        fetch GSAP and Lenis into ~/.maverloom/vendor (needs npm and tar)
+//   maverloom vendor                        fetch GSAP, Lenis and the lottie-web light player into ~/.maverloom/vendor (needs npm and tar)
 //   maverloom train <folder> --name <name>  create a profile from your references and prepare it for training
 //   maverloom profile [use <name> | none | link <name> <folder>]   show, switch, or register an existing folder as a profile
 //   maverloom brand [none|low|medium|high|ask]   show or set the default Brand level (how much of your profile a design uses)
@@ -11,6 +11,7 @@
 //   maverloom models [think=<m>] [build=<m>] [small=<m>] [reset]   which model each kind of worker runs on (default opus / sonnet / haiku)
 //   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
 //   maverloom phone <folder> [--emulate]    serve pages to a real phone by QR code and record how the motion runs there
+//   maverloom lottie <search|get|inspect|recolor|preview> ...   find a small LottieFiles animation, download it with its licence, vet it, recolour it, preview it (scripts/lottie-find.mjs)
 //   maverloom library [--link]              maintainers: fetch the upstream skills craft/ was consolidated from (--link also installs them)
 //   maverloom weave [--seed n]              replay the installer's tapestry show; installs nothing
 //   maverloom update                        get the latest Maverloom (and with it the latest craft reference built from upstream)
@@ -34,7 +35,10 @@ const log = (...a) => console.log(...a);
 const AGENTS = () => readdirSync(join(HOME, 'agents')).filter(f => f.endsWith('.md'));
 
 const readConfig = () => (existsSync(CONFIG) ? JSON.parse(readFileSync(CONFIG, 'utf8')) : {});
-const writeConfig = patch => { mkdirSync(USER, { recursive: true }); const c = { ...readConfig(), ...patch, home: HOME }; writeFileSync(CONFIG, JSON.stringify(c, null, 2) + '\n'); return c; };
+// `home` is where the skill lives. A copy running from an npx or npm cache is temporary, so it never replaces a home that still exists
+// (running `npx maverloom doctor` must not repoint an installed skill at a cache folder).
+const TRANSIENT_HOME = /[\\/](_npx|node_modules|_cacache)[\\/]/.test(HOME);
+const writeConfig = patch => { mkdirSync(USER, { recursive: true }); const old = readConfig(); const c = { ...old, ...patch, home: TRANSIENT_HOME && old.home && existsSync(old.home) ? old.home : HOME }; writeFileSync(CONFIG, JSON.stringify(c, null, 2) + '\n'); return c; };
 const claudeDirs = () => {
   if (has('project')) return [join(process.cwd(), '.claude')];
   if (process.env.CLAUDE_CONFIG_DIR) return [process.env.CLAUDE_CONFIG_DIR];
@@ -118,18 +122,19 @@ function vendor() {
   if (!which('npm') || !which('tar')) throw new Error('vendor needs npm and tar on PATH');
   const tmp = join(tmpdir(), 'maverloom-vendor-' + Date.now());
   mkdirSync(tmp, { recursive: true });
-  execSync('npm pack gsap lenis --silent', { cwd: tmp, stdio: ['ignore', 'ignore', 'inherit'] });   // fixed command string: npm is a .cmd shim on Windows
+  execSync('npm pack gsap lenis lottie-web@5.13.0 --silent', { cwd: tmp, stdio: ['ignore', 'ignore', 'inherit'] });   // fixed command string: npm is a .cmd shim on Windows
   const out = join(USER, 'vendor');
   const versions = {};
   for (const tgz of readdirSync(tmp).filter(f => f.endsWith('.tgz'))) {
-    const name = tgz.startsWith('gsap') ? 'gsap' : 'lenis';
+    const name = tgz.startsWith('gsap') ? 'gsap' : tgz.startsWith('lottie-web') ? 'lottie' : 'lenis';
     const x = join(tmp, 'x-' + name);
     mkdirSync(x, { recursive: true });
     run('tar', ['-xzf', tgz, '-C', 'x-' + name], { cwd: tmp });
-    const dist = join(x, 'package', 'dist');
+    const dist = join(x, 'package', name === 'lottie' ? join('build', 'player') : 'dist');
     mkdirSync(join(out, name), { recursive: true });
-    const keep = name === 'gsap' ? f => /^(gsap|ScrollTrigger|SplitText|Flip|DrawSVGPlugin|MorphSVGPlugin|MotionPathPlugin|Draggable|InertiaPlugin|Observer|CustomEase|ScrambleTextPlugin)\.min\.js$/.test(f) : f => /^lenis\.(min\.js|css)$/.test(f);
+    const keep = name === 'gsap' ? f => /^(gsap|ScrollTrigger|SplitText|Flip|DrawSVGPlugin|MorphSVGPlugin|MotionPathPlugin|Draggable|InertiaPlugin|Observer|CustomEase|ScrambleTextPlugin)\.min\.js$/.test(f) : name === 'lottie' ? f => f === 'lottie_light.min.js' : f => /^lenis\.(min\.js|css)$/.test(f);
     for (const f of readdirSync(dist).filter(keep)) cpSync(join(dist, f), join(out, name, f));
+    if (name === 'lottie') { const lic = readdirSync(join(x, 'package')).find(f => /^licen[cs]e/i.test(f)); if (lic) cpSync(join(x, 'package', lic), join(out, name, 'LICENSE')); }
     const pkg = JSON.parse(readFileSync(join(x, 'package', 'package.json'), 'utf8'));
     versions[name] = { version: pkg.version, license: pkg.license };
   }
@@ -285,6 +290,10 @@ function phone() {
   run(process.execPath, [join(HOME, 'scripts', 'device-check.mjs'), folder, ...argv.slice(2)]);
 }
 
+function lottie() {
+  try { run(process.execPath, [join(HOME, 'scripts', 'lottie-find.mjs'), ...argv.slice(1)]); } catch (e) { process.exit(typeof e.status === 'number' ? e.status : 1); }   // keep the script's exit code (2 = rejected)
+}
+
 function kit() {
   const dossier = resolve(argv[1] || '.maverloom'), out = join(dossier, '_kit'), c = readConfig();
   mkdirSync(out, { recursive: true });
@@ -297,7 +306,7 @@ function kit() {
   const useProfile = ['medium', 'high'].includes(level) && c.activeProfile && existsSync(join(profileDir(c.activeProfile), 'tokens', 'tokens.css'));
   const tok = useProfile ? join(profileDir(c.activeProfile), 'tokens') : join(HOME, 'templates', 'profile', 'tokens');
   cpSync(join(tok, 'tokens.css'), join(out, 'tokens.css'));
-  log(`kit -> ${out}\n  tokens.css (${useProfile ? 'profile ' + c.activeProfile : 'starter tokens'}, Brand ${level}), motion/maverloom-motion.{js,css}${existsSync(v) ? ', vendor/gsap, vendor/lenis' : ''}`);
+  log(`kit -> ${out}\n  tokens.css (${useProfile ? 'profile ' + c.activeProfile : 'starter tokens'}, Brand ${level}), motion/maverloom-motion.{js,css}${existsSync(v) ? ', vendor/gsap, vendor/lenis, vendor/lottie' : ''}, motion/maverloom-lottie.js`);
 }
 
 function doctor() {
@@ -356,6 +365,6 @@ async function update() {
 
 async function weave() { await ui.weave(opt('seed'), readConfig().lastCloth); if (ui.cloth() && !opt('seed')) writeConfig({ lastCloth: ui.cloth() }); }
 
-const commands = { weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+const commands = { weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, lottie, doctor, uninstall };
 if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => all.slice(0, i + 1).every(x => x.startsWith('//'))).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { await commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
