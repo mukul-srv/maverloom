@@ -1,5 +1,7 @@
 # Step 6. Feedback loop: five, then three, one, or final
 
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `REFINE-DIRECTION.md` (bolder, quieter, distil, delight), `VARIANTS.md`, `TASTE-MEMORY.md`.
+
 
 ## 1. Record first, verbatim
 

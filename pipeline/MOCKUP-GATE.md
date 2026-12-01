@@ -1,11 +1,13 @@
 # Step 5. The five-mockup gate
 
+**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `TYPOGRAPHY.md`, `COLOUR.md`, `LAYOUT-AND-SPACING.md`, `RESPONSIVE-AND-COMPOSITION.md`, `COPY.md`, `ILLUSTRATION-STYLES.md`, `FAILURE-PATTERNS.md` and `SLOP-GATES.md` (before presenting), and the motion files named in `pipeline/MOTION-DIRECTION.md` section 5.
+
 
 **No new website or project is implemented until the owner has seen five distinct, fully visual mockup directions and approved one.** The agent never chooses the final direction.
 
 ## When it applies
 
-Any new website, app or experiment, in either voice. Not for fixing or extending an already-approved project, tokens, docs or tooling. If unsure, run the gate.
+Any new website, app or experiment, at any Brand level. Not for fixing or extending an already-approved project, tokens, docs or tooling. If unsure, run the gate.
 
 ## Steps
 
@@ -20,8 +22,8 @@ Any new website, app or experiment, in either voice. Not for fixing or extending
    - its **motion signature working in the first viewport** at the project's Motion level (a still mockup cannot be judged against a moving one), with libraries vendored locally,
    - a reduced-motion state that is a complete page,
    - placeholder content marked as placeholder; no invented claims.
-   Mockups follow the profile's invariants (`<profile>/PRINCIPLES.md`) when the voice is "mine" (full or light), and may adapt everything in `<profile>/PRINCIPLES.md`. A profile character, if there is one, appears at the presence level each direction needs.
-5. **Verify.** `node scripts/qa-browser.mjs` (screenshots, overflow, focus, reduced motion) and `python scripts/gate-check.py .maverloom`.
+   Mockups follow the profile's invariants (`<profile>/PRINCIPLES.md`) at Brand medium or high, and may adapt everything in `<profile>/PRINCIPLES.md`. A profile character, if there is one, appears at the presence level each direction needs.
+5. **Verify and self-correct.** `node scripts/qa-browser.mjs` (screenshots, overflow, focus, reduced motion, stuck reveals, empty visuals) and `node scripts/copy-lint.mjs .maverloom/mockups`; then the critique loop (`pipeline/CRITIQUE-LOOP.md`): each mockup read alone by a blind critic, at most two passes. Then `python scripts/gate-check.py .maverloom`.
 6. **Present** `.maverloom/compare.html` (all five side by side with screenshots, what each tests, cost, risks) plus a short chat summary. **No ranking and no pick.** Trade-offs only. Then stop.
 7. **the owner reacts; the loop routes it** (`pipeline/FEEDBACK-LOOP.md`): three syntheses, one refinement, or straight to final. Record their exact words in `STATE.md` and `GATE.md`.
 8. Only when `GATE.md` says `status: approved` may the final build begin (`gate-check.py --implementing` fails otherwise; `pipeline/FINAL-BUILD.md`). A change of direction after approval re-opens the gate for that part.
@@ -42,7 +44,7 @@ notes / open questions: ...
 
 ## Models
 
-Opus writes the five briefs and checks distinctness. Sonnet implements mockups and QA. Haiku only for file/path checks and summaries. No judge agents.
+Opus writes the five briefs and checks distinctness. Sonnet implements mockups and QA. Haiku only for file/path checks and summaries. No agent judges, scores or ranks directions; the blind critic reads one mockup at a time and only lists gaps.
 
 ## What counts as failure
 
