@@ -112,6 +112,7 @@ Record each learning in `<profile>/TASTE-MODEL.md` as `TM-<n> | principle | evid
 | Nearest reference | Name the closest reference, earlier mockup or known site, and three **structural** differences (composition, interaction, narrative; not colour or motif swaps). |
 | Template swap | Swap in an unrelated project (a recipe app, a band site). If the direction still works unchanged, it is a template: tie it to this project's premise or cut it. |
 | First-idea kill | The direction is not one of the killed obvious metaphors from B3. |
+| Bar test | Name the observation in the research board's "The bar" that this direction meets or beats, and the means (what is authored for it: a composition, an interaction, an asset, a sequence). "It is clean" and "it is well spaced" describe the ordinary version and do not pass. At Ambition 3 the direction also names its one moment as the sentence a visitor would say to someone else (`craft/SCROLLCRAFT-FEEL.md`, the tell-someone test). |
 | Borrowed versus derived | List each element: **derived** (from a principle card) or **borrowed** (a rung-1 copy). Borrowed elements need a reason or are removed. At most one per direction, never the defining moment. |
 
 ## F. Project identity
@@ -157,8 +158,8 @@ When depth is used it must be real: three or more planes at distinct depths, eac
 
 | Step | Model |
 |---|---|
-| Principle cards, concept, metaphors, deviation plan, carry-over, the five briefs, originality tests | Opus (the conductor or `brand-strategist`) |
-| Building mockups to the brief; visual inspection; mobile recomposition | Sonnet workers |
-| Familiarity counts, field checks, path checks | Haiku |
+| The bar, principle cards, concept, metaphors, deviation plan, carry-over, the five briefs, originality tests | think tier (the conductor or one `brand-strategist` call) |
+| Building mockups to the brief; visual inspection; mobile recomposition | build tier |
+| Familiarity counts, field checks, path checks | small tier |
 
 After the owner's decision, update the taste model (section C) and the familiarity ledger.

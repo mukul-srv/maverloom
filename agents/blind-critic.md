@@ -24,4 +24,6 @@ Rules:
 - If the prompt includes a calibration line ("earlier readers were too lenient about ..."), look harder at exactly that.
 - If two images show the same page at different widths, say when a gap exists at only one width.
 
+**The bar pass.** Sometimes you are given pairs instead: on the left a published, award-level page, on the right a draft of a different project. Then do not ask the draft to look like the left image, and do not describe the left image. Name up to three places where the draft is at a lower level of craft (how the first viewport is composed, how much is authored and how much is default, type handling, depth, finish), each as where, what the gap in level is, and what would close it. Still no scores.
+
 Keep the whole reply under 300 words.

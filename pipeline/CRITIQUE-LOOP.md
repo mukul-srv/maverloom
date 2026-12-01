@@ -19,7 +19,7 @@ The person who built a page reads their intention into it. A reader with no hist
 | 5 | **Fix, then re-capture** with the next label and pair the shots: `python scripts/pair-shots.py --dirs shots/r1-c1 shots/r1-c2 --out ...` | If a fix made any shot worse, revert it. A broken build is a failed pass |
 | 6 | **Stop after two passes**, or sooner if a pass returns nothing you keep | Never a third pass. What is still open goes in the report under "Known gaps" |
 
-Two passes is the ceiling at every step. The loop does not run on the owner's time: it never replaces a gate, never delays one for more than those two passes, and never talks itself into "one more round".
+Two passes is the ceiling at every step. On a lean project (`pipeline/MOCKUP-GATE.md`, "Round size") the first screens at the first gate get machine checks only, and every later use of the loop is one pass. The loop does not run on the owner's time: it never replaces a gate, never delays one for more than those two passes, and never talks itself into "one more round".
 
 ## The rubric the critic gets
 
@@ -39,15 +39,25 @@ At Ambition 3 (a showpiece), add: **"What is the one moment here you would descr
 
 For motion (step 8) the critic gets frame strips instead of stills and three more questions: does anything move without a reason, does anything hide content the visitor is waiting for, does anything feel slow on the second viewing.
 
+## The bar pass
+
+Run at Ambition 2 or 3, once per mockup or final screen, after the passes above and before the owner sees it. It exists because a reader who has only seen this build has nothing to measure it against.
+
+1. Pair the build's first viewport with one bar reference from the research board (`BAR-1..`, `pipeline/RESEARCH.md` R4), choosing the one nearest in kind, not in look: `python scripts/pair-shots.py --out .maverloom/screenshots/bar-m3.png research/BAR-2_top.png screenshots/shots/r1-c2/m3-hero.png`. Do the same at 390.
+2. A fresh `blind-critic` gets the two pairs and this, and nothing else: "The left image is a published, award-level page. The right is a draft of a different project. Do not ask the draft to look like the left one. Name up to three places where the draft is at a lower level of craft: composition of the first viewport, how much was authored and how much is default, type handling, depth and finish. For each: where, what the gap in level is, what would close it."
+3. Triage as usual. A gap that asks for the reference's style is refused. A gap in level is kept, and if it cannot be closed with what the project has (no art, no footage), it goes to the owner as a known gap with what would close it.
+
+The bar pass still does not rank the five directions against each other, and its result is never reported as a score.
+
 ## What the critic must not be given, or asked
 
-- Not the other mockups. Each direction is read alone, so nothing is ranked.
+- Not the other mockups. Each direction is read alone, so nothing is ranked. (The one image from outside that a critic may see is a bar reference, in the bar pass.)
 - Not your own assessment. It anchors the reader.
 - Not "is this good?" or "score this". Ask only for gaps.
 
 ## What the loop cannot tell you
 
-A blind critic judges clarity, hierarchy and finish from stills. It does not feel awe, and it cannot tell whether an unfamiliar interaction will be understood in use. A design that passes the loop can still be "nice, but not impressive", or tidy and confusing. The two questions above narrow that gap; only the owner closes it. Never report a pass of this loop as evidence that a design is good.
+A blind critic judges clarity, hierarchy and finish from stills. It does not feel awe, and it cannot tell whether an unfamiliar interaction will be understood in use. A design that passes the loop can still be "nice, but not impressive", or tidy and confusing. The two questions above and the bar pass narrow that gap; only the owner closes it. Never report a pass of this loop as evidence that a design is good.
 
 ## Calibration
 
