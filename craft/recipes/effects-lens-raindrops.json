@@ -1,0 +1,89 @@
+{
+  "file": "effects/lens-raindrops.md",
+  "title": "Effects: lens raindrops",
+  "useAt": "step 5 (mockup motion signatures), step 8 (effects pass)",
+  "siblings": "This file covers screen-space water beads and runners that refract a rendered scene (two complete WebGL 2 shaders and the wetness driver); rain, storm and wet ground inside the 3D scene are in ../THREE-SCENE-WEATHER.md, and a refractive glass panel is in glass.md. The index with one row per effect is ../EFFECTS.md; the other files in this folder each hold one family of effects.",
+  "sections": [
+    {
+      "title": "Lens raindrops: wire the two passes",
+      "when": "adding drops on the glass over a WebGL scene: what to judge, the render targets and the uniforms",
+      "parts": [
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "from": "Build lens raindrops",
+          "to": "Wire the two passes",
+          "drop": [
+            "^\\[Watch the lens comparison\\]"
+          ]
+        },
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "from": "Wire the two passes",
+          "replace": [
+            [
+              "\\[drop-field\\.frag\\]\\(assets/drop-field\\.frag\\)",
+              "`drop-field.frag` (the drop field shader below)"
+            ],
+            [
+              "\\[refract\\.frag\\]\\(assets/refract\\.frag\\)",
+              "`refract.frag` (the refraction shader below)"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: minimum Motion dial M3; technique WebGL 2 shader, two fullscreen passes over a rendered scene; cost moderate. It needs a scene to bend, so it sits on a Motion 3 set-piece; the page is complete without it, with a poster still for phones, reduced motion and no WebGL. The \"HUD\" is the page's own text and controls, which stay in the DOM above the canvas. three.js is the vendored copy."
+    },
+    {
+      "title": "The drop field shader",
+      "when": "the first pass: droplet height and slopes written to a half-resolution data target",
+      "parts": [
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "path": "assets/drop-field.frag",
+          "whole": true,
+          "fence": "glsl"
+        }
+      ]
+    },
+    {
+      "title": "The refraction shader",
+      "when": "the second pass: the scene colour looked up through the drop field",
+      "parts": [
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "path": "assets/refract.frag",
+          "whole": true,
+          "fence": "glsl"
+        }
+      ]
+    },
+    {
+      "title": "Drive wetness from weather and speed",
+      "when": "deciding how wet the glass is, how fast drops run, and what reduced motion gets",
+      "parts": [
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "from": "Drive it from weather and speed"
+        }
+      ],
+      "note": "In Maverloom: the source is a driving game. In a page, feed the speed input from camera or scroll velocity, or use the stationary-window path the text gives (rainfall and elapsed time). Stop both passes when the canvas is off-screen or the tab is hidden."
+    },
+    {
+      "title": "Test the glass",
+      "when": "final checks: local bending, screen attachment, aspect ratios, text legibility and GPU time",
+      "parts": [
+        {
+          "skill": "build-lens-raindrops",
+          "source": "meng-to",
+          "from": "Test the glass"
+        }
+      ],
+      "note": "In Maverloom: \"inspect the HUD\" means check that page text and controls over the canvas keep AA contrast at peak wetness."
+    }
+  ]
+}

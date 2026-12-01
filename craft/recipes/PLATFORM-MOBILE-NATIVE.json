@@ -1,0 +1,151 @@
+{
+  "file": "PLATFORM-MOBILE-NATIVE.md",
+  "title": "Platform: a web app that feels native on a phone",
+  "useAt": "step 5 (mockups), step 7 (final build) and verification on a real phone, whenever a page or web app is used by touch",
+  "siblings": "Siblings: `PLATFORM-CONVENTIONS.md` covers iOS and Android conventions for native apps; `RESPONSIVE-AND-COMPOSITION.md` covers mobile layout; `MOTION-GESTURES.md` covers drag, swipe and sheets; `MOTION-EXPO.md` covers React Native.",
+  "sections": [
+    {
+      "title": "Posture and the two failure modes",
+      "when": "before fixing anything that \"feels wrong on my phone\"",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "Operating Posture",
+          "replace": [
+            [
+              "The bugs in this skill",
+              "The bugs in this document"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hard rules",
+      "when": "the five rules every fix below obeys",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "Hard Rules"
+        }
+      ],
+      "note": "In Maverloom: rule 5 is the pipeline's real-phone check; a fix that was only read from code is reported as unverified."
+    },
+    {
+      "title": "The symptom table",
+      "when": "start here: match what is seen on the phone to its one-line fix",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "The Symptom Table"
+        }
+      ]
+    },
+    {
+      "title": "Sticky hover and the tap highlight flash",
+      "when": "a hover state stays on after a tap, or a grey or blue flash appears on tap",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "1. Hover state stuck after tap",
+          "to": "3. Layout has the wrong height",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Viewport height and input zoom",
+      "when": "a full-height layout overflows under the URL bar, or the page zooms when an input is focused",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "3. Layout has the wrong height",
+          "to": "5. Tap feels laggy",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Laggy taps and press feedback",
+      "when": "taps feel slow or buttons respond on release",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "5. Tap feels laggy",
+          "to": "6. Pull-to-refresh hijacks scroll",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: \"the `animate` skill's tokens\" are the project's motion tokens (MOTION-SYSTEM.md). Press feedback does not replace the 44px target floor."
+    },
+    {
+      "title": "Overscroll, pull-to-refresh and safe areas",
+      "when": "the page rubber-bands or refreshes behind a sheet, or content stops at or hides under the notch",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "6. Pull-to-refresh hijacks scroll",
+          "to": "8. Long-press selects button text",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Long-press selection and carousel axes",
+      "when": "a long press selects a button label, or a carousel swipe scrolls the page",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "8. Long-press selects button text",
+          "to": "10. Status bar color doesn't match",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Status bar colour and testing on hardware",
+      "when": "the browser chrome does not match the page, or it is right in Chrome and wrong on the phone",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "10. Status bar color doesn't match",
+          "to": "Baseline",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the hex values are examples; take the colour at the top of the page from the project tokens."
+    },
+    {
+      "title": "Baseline",
+      "when": "starting a mobile-facing page or app: the meta tags and CSS to ship before the first component",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "Baseline"
+        }
+      ],
+      "note": "In Maverloom: on a scrolling marketing page leave `overscroll-behavior: none` off the root, as the last line says; hover styles gated here still need a visible focus state for keyboards."
+    },
+    {
+      "title": "Never ship",
+      "when": "self-check before calling the mobile pass done",
+      "parts": [
+        {
+          "skill": "mobile-native",
+          "source": "emil-kowalski",
+          "from": "Never Ship"
+        }
+      ]
+    }
+  ]
+}
