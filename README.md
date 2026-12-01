@@ -109,7 +109,7 @@ To get the latest: `maverloom update` in a git checkout, or run the `npx` line a
 
 ## Status
 
-Version 0.2.0. Built and tested on Windows with Claude Code; CI runs the installer and checks on Linux, macOS and Windows. See [CHANGELOG.md](CHANGELOG.md) for what is known to be untested.
+Version 0.2.1. Built and tested on Windows with Claude Code; CI runs the installer and checks on Linux, macOS and Windows. See [CHANGELOG.md](CHANGELOG.md) for what is known to be untested.
 
 ## Credits
 
