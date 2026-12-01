@@ -1,7 +1,8 @@
 // Capture a reference page for study (pipeline/RESEARCH.md R3): one top-of-page shot plus frames down the scroll, tiled into a strip,
 // so scroll-driven motion can be read as a sequence. Study material only: output stays in the project's research/ folder and never ships.
 // Also takes a local .html file: the same strip of your own build, for the motion critique (pipeline/MOTION-DIRECTION.md section 7).
-// usage: node scripts/ref-shot.mjs <url | file.html> [--out dir=.maverloom/research] [--name R-01] [--frames 8] [--mobile]
+// usage: node scripts/ref-shot.mjs <url | file.html> [--out dir=.maverloom/research] [--name R-01] [--frames 8] [--mobile] [--text]
+//   --text   also save the page's rendered text as <name>.txt (for pages whose content is the reference: a design system, a case study)
 // Needs Playwright (scripts/lib/browser.mjs). One ordinary page load; no crawling.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -31,6 +32,7 @@ try {
 const meta = { url, name, status, viewport: [w, h], frames: [], title: '', fonts: [], libs: [] };
 if (!status.startsWith('failed')) {
   meta.title = await pg.title();
+  if (argv.includes('--text')) writeFileSync(join(out, name + '.txt'), (await pg.evaluate(() => document.body.innerText)).replace(/\n{3,}/g, '\n\n').slice(0, 200000));
   await pg.screenshot({ path: join(out, name + '_top.png') });
   const H = await pg.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight));
   const shots = [];
