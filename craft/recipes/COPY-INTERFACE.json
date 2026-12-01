@@ -1,0 +1,320 @@
+{
+  "file": "COPY-INTERFACE.md",
+  "title": "Interface copy: labels, errors, empty states, confirmations",
+  "useAt": "step 7 (final build: every state has its words), step 9 (verify)",
+  "siblings": "Siblings: `COPY.md`, `COPY-VOICE.md` and `COPY-MOVES.md` cover marketing-page copy. Names such as `better-accessibility`, `better-typography`, `better-colors` and `/impeccable polish` are sibling upstream skills; their subjects are in the other craft documents.",
+  "sections": [
+    {
+      "title": "Scope and brand voice",
+      "when": "deciding whether a wording is a finding",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "start": "^A deliberate brand voice",
+          "end": "^How copy renders"
+        }
+      ]
+    },
+    {
+      "title": "Inventory the existing strings first",
+      "when": "before writing or reviewing in an existing product",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Inventory the existing strings first"
+        }
+      ]
+    },
+    {
+      "title": "Audit the language",
+      "when": "reviewing a whole interaction path",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Audit the language"
+        }
+      ]
+    },
+    {
+      "title": "Set the message hierarchy",
+      "when": "deciding what one state must say",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Set the message hierarchy"
+        }
+      ]
+    },
+    {
+      "title": "One voice, one vocabulary",
+      "when": "terms across a flow, tone by stakes",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "One voice, one vocabulary"
+        }
+      ]
+    },
+    {
+      "title": "Address the reader directly",
+      "when": "you, we, possessives",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Address the reader directly"
+        }
+      ]
+    },
+    {
+      "title": "Plain words over clever ones",
+      "when": "word choice",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Plain words over clever ones"
+        }
+      ]
+    },
+    {
+      "title": "Build strings whole",
+      "when": "any string with a variable, plural, number or date",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Build strings whole"
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "patterns.md",
+          "from": "Plurals and placeholders",
+          "keepHeading": true
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "patterns.md",
+          "from": "Locale formatting",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Verb-first buttons",
+      "when": "button and icon-button labels",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Verb-first buttons"
+        }
+      ]
+    },
+    {
+      "title": "Links describe their destination",
+      "when": "link text",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Links describe their destination"
+        }
+      ]
+    },
+    {
+      "title": "One capitalization policy",
+      "when": "title case or sentence case",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "One capitalization policy"
+        }
+      ]
+    },
+    {
+      "title": "Settings describe the ON state",
+      "when": "toggles and settings",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Settings describe the ON state"
+        }
+      ]
+    },
+    {
+      "title": "Forms and placeholders",
+      "when": "labels, requirements, validation, placeholder text",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Forms"
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Placeholders show an example",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Errors say how to fix, next to where it broke",
+      "when": "error and permission messages",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Errors say how to fix, next to where it broke"
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Errors and permissions",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Undo beats confirmation",
+      "when": "destructive and reversible actions",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Undo beats confirmation"
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "patterns.md",
+          "from": "Destructive flows",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Empty, loading and success states",
+      "when": "any state that is not the full view",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Empty states point forward"
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Loading, empty, and success states",
+          "keepHeading": true
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "patterns.md",
+          "from": "Status copy",
+          "keepHeading": true
+        }
+      ],
+      "note": "the utility classes in the example are that source's dress, not a palette to reuse."
+    },
+    {
+      "title": "Help and instructional text",
+      "when": "helper text, disclosure, alt text",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Help and instructional text"
+        }
+      ]
+    },
+    {
+      "title": "Voice, accessibility and localization",
+      "when": "translation, expansion, screen-reader names",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Voice, accessibility, and localization"
+        }
+      ]
+    },
+    {
+      "title": "Before you finish",
+      "when": "a grep pass over the strings",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Before you finish"
+        }
+      ]
+    },
+    {
+      "title": "Verify",
+      "when": "reading the flow in context",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/clarify.md",
+          "from": "Verify",
+          "drop": [
+            "hand off to"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reporting",
+      "when": "writing up a copy review",
+      "parts": [
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Reporting"
+        },
+        {
+          "skill": "better-writing",
+          "source": "jakub-krehel",
+          "path": "reporting.md",
+          "start": "^\\*\\*Severity"
+        }
+      ]
+    }
+  ]
+}
