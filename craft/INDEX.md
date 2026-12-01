@@ -143,6 +143,21 @@ Find the row for the job in hand, open that one file, and read the section its C
 - `MOTION-TRANSITIONS.md`: Motion transitions
 - `MOTION-VOCABULARY.md`: Motion vocabulary
 
+## Scroll-driven pages as a whole (the scroll-craft method, with its engine in runtime/scroll-craft/) (steps 4, 5, 7 to 9)
+
+- `SCROLLCRAFT-ASSETS.md`: Scroll-craft: assets (stills, footage, camera moves, encoding for scrubbing)
+- `SCROLLCRAFT-DEVICES.md`: Scroll-craft: the device kit
+- `SCROLLCRAFT-FEEL.md`: Scroll-craft: the emotion axis (feeling curve, peak, feel check)
+- `SCROLLCRAFT-FINGERPRINTS.md`: Scroll-craft: the fingerprint registry
+- `SCROLLCRAFT-HERO-DEPTH.md`: Scroll-craft: premium hero depth (layered planes)
+- `SCROLLCRAFT-STANDARD.md`: Scroll-craft: the approved ten-site standard
+- `SCROLLCRAFT-STRUCTURE.md`: Scroll-craft: the structure axis (page grammars, signature move, fingerprint gate)
+- `SCROLLCRAFT-TASTE.md`: Scroll-craft: the taste floor
+- `SCROLLCRAFT-VERIFY.md`: Scroll-craft: verifying a scroll-driven page
+- `SCROLLCRAFT-WORLDFLIGHT.md`: Scroll-craft: worldflight (one continuous world)
+- `SCROLLCRAFT-WORLDS.md`: Scroll-craft: worlds (art direction for imagery)
+- `SCROLLCRAFT.md`: Scroll-craft: the method for a scroll-driven page
+
 ## GSAP, scroll, type and pointer recipes (steps 5, 8)
 
 - `GSAP-CORE.md`: GSAP core: tweens, easing, stagger, matchMedia
