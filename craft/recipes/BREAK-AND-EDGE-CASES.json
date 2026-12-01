@@ -5,8 +5,8 @@
   "siblings": "Siblings: `WORST-CASE-CATALOG.md` lists the realistic worst-case values; `HARDEN.md` covers errors, i18n and network conditions.",
   "sections": [
     {
-      "title": "Stress testing one component",
-      "when": "rendering a component under every scenario that can reach it",
+      "title": "Stress testing one component on a harness page",
+      "when": "rendering one component under every scenario that can reach it: scoping, inferring scenarios, building the harness page, looking once, reporting",
       "parts": [
         {
           "skill": "break",
@@ -52,6 +52,26 @@
             [
               "the scenario axes below holds",
               "The scenario axes below hold"
+            ],
+            [
+              "This skill takes",
+              "This stress test takes"
+            ],
+            [
+              "this skill isolates",
+              "this stress test isolates"
+            ],
+            [
+              "This skill owns",
+              "This stress test owns"
+            ],
+            [
+              "the domain skill that owns",
+              "the domain document that owns"
+            ],
+            [
+              "the owner skill's rules",
+              "the owner document's rules"
             ]
           ]
         }
@@ -59,7 +79,7 @@
     },
     {
       "title": "Scenario axes",
-      "when": "choosing which scenarios apply to a component",
+      "when": "choosing which scenarios apply to a component: content length, content shape, quantity, container, state, environment, and which document owns each break",
       "parts": [
         {
           "skill": "break",
@@ -104,8 +124,8 @@
       ]
     },
     {
-      "title": "Breaking UI with worst-case data",
-      "when": "feeding a screen realistic worst-case data, the failure signatures and their fixes, truncate vs wrap vs clamp",
+      "title": "Breaking UI with worst-case data behind a toggle",
+      "when": "feeding a screen realistic worst-case data through a dev-only Demo / Worst case toggle; the failure signatures with cause and fix; truncate vs wrap vs clamp; the report format",
       "parts": [
         {
           "skill": "break-ui",
@@ -121,6 +141,10 @@
             [
               "(?<![\\w/-])CATALOG\\.md",
               "WORST-CASE-CATALOG.md"
+            ],
+            [
+              "`fix all`, `fix 1, 3`, or a `+ fix` invocation",
+              "`fix all` or `fix 1, 3`"
             ]
           ]
         }

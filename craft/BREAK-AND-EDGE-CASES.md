@@ -5,17 +5,17 @@ Use at: step 7 (final build), step 9 (verify). Read the section you need, not th
 
 ## Contents
 
-- [Stress testing one component](#stress-testing-one-component): rendering a component under every scenario that can reach it
-- [Scenario axes](#scenario-axes): choosing which scenarios apply to a component
-- [Breaking UI with worst-case data](#breaking-ui-with-worst-case-data): feeding a screen realistic worst-case data, the failure signatures and their fixes, truncate vs wrap vs clamp
+- [Stress testing one component on a harness page](#stress-testing-one-component-on-a-harness-page): rendering one component under every scenario that can reach it: scoping, inferring scenarios, building the harness page, looking once, reporting
+- [Scenario axes](#scenario-axes): choosing which scenarios apply to a component: content length, content shape, quantity, container, state, environment, and which document owns each break
+- [Breaking UI with worst-case data behind a toggle](#breaking-ui-with-worst-case-data-behind-a-toggle): feeding a screen realistic worst-case data through a dev-only Demo / Worst case toggle; the failure signatures with cause and fix; truncate vs wrap vs clamp; the report format
 
-## Stress testing one component
+## Stress testing one component on a harness page
 
-This skill takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable: a visual report the user scrolls through, every scenario on one page, with the breaks marked.
+This stress test takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable: a visual report the user scrolls through, every scenario on one page, with the breaks marked.
 
-It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain skill that owns the fix. Reviewing code against a standard is `INTERFACE-REVIEW.md`; exploring design alternatives is `VARIANTS.md`.
+It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain document that owns the fix. Reviewing code against a standard is `INTERFACE-REVIEW.md`; exploring design alternatives is `VARIANTS.md`.
 
-Where `VARIANTS.md` insists on the real page, this skill isolates on purpose. You are not judging how the component looks in context. You are checking whether it defends itself when the content is worst-case.
+Where `VARIANTS.md` insists on the real page, this stress test isolates on purpose. You are not judging how the component looks in context. You are checking whether it defends itself when the content is worst-case.
 
 The whole run is build, look once, report: minutes, not a session. Nothing in it justifies instrumentation, browser debugging or a second pass.
 
@@ -62,11 +62,11 @@ Report findings as a table, broken scenarios first:
 | One unbreakable 60-character string | Overflows the card, no wrap and no truncation | `TYPOGRAPHY.md` |
 | Zero items | Blank region with no message | `UX-WRITING.md` |
 
-This skill owns no domain rules and issues no verdict.
+This stress test owns no domain rules and issues no verdict.
 
 "Everything survived" is a complete and useful report. Say which scenarios are on the page and where it is running, so the user can see every one themselves. End there rather than padding the result with preferences.
 
-Do not fix anything unasked. On a request to fix, follow the owner skill's rules, then re-render the failing scenarios to confirm.
+Do not fix anything unasked. On a request to fix, follow the owner document's rules, then re-render the failing scenarios to confirm.
 
 ### 6. Leave the page up, delete it on request
 
@@ -163,7 +163,7 @@ Dark-mode breaks land in `COLOUR.md`; zoom and motion land in `ACCESSIBILITY.md`
 
 *Source: break (jakubkrehel/skills)*
 
-## Breaking UI with worst-case data
+## Breaking UI with worst-case data behind a toggle
 
 ### Operating Posture
 

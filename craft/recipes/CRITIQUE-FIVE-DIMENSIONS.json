@@ -2,39 +2,32 @@
   "file": "CRITIQUE-FIVE-DIMENSIONS.md",
   "title": "Critique: five dimensions",
   "useAt": "step 5 and 6 (self-check of mockups), step 9 (verify)",
-  "siblings": "Siblings: `CRITIQUE.md` is the UX critique; `FAILURE-PATTERNS.md` lists recurring failure modes.",
+  "siblings": "Siblings: `CRITIQUE.md` is the UX critique (heuristics, personas, cognitive load); `FAILURE-PATTERNS.md` lists recurring failure modes; `DESIGN-DIRECTIONS.md` holds the design philosophies the first dimension checks against.",
   "sections": [
     {
       "title": "The five-dimension critique",
-      "when": "a quick scored visual-design review",
+      "when": "when to run it, the five dimensions and what to report",
       "parts": [
         {
           "skill": "web-design-engineer",
           "source": "web-design-engineer",
           "from": "Step 7: Critique on Request (or as Self-Check Before Delivery)",
-          "drop": [
-            "^When the user asks \"review this\""
-          ],
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
-            ],
-            [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
-            ],
-            [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
+              "Read `references/critique-guide.md` for",
+              "The next section has"
             ]
+          ],
+          "drop": [
+            "^---$"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the scores describe one design against its own brief; mockup directions are never scored or ranked against each other."
     },
     {
-      "title": "Rubrics, weighting, common issues and output template",
-      "when": "the detailed scoring bands, per-output weighting, the top ten issues and the report template",
+      "title": "Rubrics, weighting, common issues and report template",
+      "when": "the 0 to 10 bands for each dimension, which dimensions weigh most per output type, the ten most common issues, the report template, and how not to critique",
       "parts": [
         {
           "skill": "web-design-engineer",
@@ -45,6 +38,22 @@
             "^Read this when running Step 7"
           ],
           "replace": [
+            [
+              "⚠️ Critical",
+              "Critical"
+            ],
+            [
+              "⚡ Important",
+              "Important"
+            ],
+            [
+              "💡 Polish",
+              "Polish"
+            ],
+            [
+              "^❌ ",
+              ""
+            ],
             [
               "⚠️(?! Critical)",
               "Critical"

@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Focus and keyboard",
-      "when": "focus rings, skip links, tabindex, focus trapping, APG key maps, route changes",
+      "when": "focus rings, forced colours, sticky chrome, skip links, tabindex and roving tabindex, focus trapping and restoring, APG key maps, route changes",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -38,7 +38,7 @@
             ],
             [
               "(?<![\\w/-])screen-readers\\.md",
-              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+              "the Screen readers section below"
             ]
           ]
         }
@@ -46,7 +46,7 @@
     },
     {
       "title": "Screen readers",
-      "when": "visually hidden content, live regions, aria-hidden, alt text, SVG, media",
+      "when": "visually hidden content, choosing how to announce a change, live regions, aria-hidden, alt text, SVG, captions",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -60,7 +60,7 @@
             ],
             [
               "(?<![\\w/-])focus-and-keyboard\\.md",
-              "ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md"
+              "the Focus and keyboard section above"
             ]
           ]
         }

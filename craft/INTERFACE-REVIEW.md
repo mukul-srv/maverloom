@@ -5,8 +5,8 @@ Use at: step 9 (verify), and any review of a screen or flow. Read the section yo
 
 ## Contents
 
-- [Cross-domain review](#cross-domain-review): reviewing a screen or flow across all domains and ranking by user impact; holds the escalation triggers
-- [Review output format](#review-output-format): writing the report: scope and coverage, findings table, verification, verdict
+- [Cross-domain review](#cross-domain-review): reviewing a screen or flow across all domains: scope, recon, domain order, evidence, the HIGH/MEDIUM/LOW scale and escalation triggers, preferring the cheaper fix, the 15-finding cap
+- [Review output format](#review-output-format): writing the report: scope and coverage table, the single findings table with before and after, verification, the Block or Approve verdict
 
 ## Cross-domain review
 
@@ -24,9 +24,9 @@ Cover all of it in every domain, including the empty, loading, error and narrow-
 
 When the scope is too large to inspect credibly, narrow it to one complete flow. Take the one the request centers on, or failing that the entry path every user must pass through. State the boundary and what it excluded. Never imply uninspected surfaces were reviewed.
 
-### 2. Send a change to the change review in `CHANGE-REVIEW.md`
+### 2. Send a change to `CHANGE-REVIEW.md`
 
-A request naming a branch, pull request, commit range or uncommitted changes is a change review. Say so and ask the user to run the change review in `CHANGE-REVIEW.md`, which is user-invoked and cannot be started from here. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.
+A request naming a branch, pull request, commit range or uncommitted changes is a change review. Say so and use the change review in `CHANGE-REVIEW.md`. Never resolve a change scope yourself, because a guessed diff gives the report a scope nobody can check.
 
 When the change review in `CHANGE-REVIEW.md` hands a review back, apply everything below to it. The cap and the verdict cover `Introduced` and `Regression` findings only, so a change whose only findings are `Pre-existing` is an `Approve`.
 
@@ -126,11 +126,13 @@ Treat a review request as read-only. Do not edit source unless the user also ask
 | An **After** that adds a wrapper, token or ARIA attribute | Check whether a deletion or the native element fixes it first |
 | A fix written in a library or styling system the project does not use | Rewrite it in the project's own idiom |
 
+> In Maverloom: an "owning skill" or "domain skill" is the craft document named in the list; reading that document is loading it.
+
 *Source: better-interface (jakubkrehel/skills)*
 
 ## Review output format
 
-This is the format for a review the interface review in `INTERFACE-REVIEW.md` orchestrates.
+This is the format for the cross-domain review above.
 
 ### Scope and coverage
 
@@ -151,7 +153,7 @@ One table, ordered by severity, then by reach:
 | HIGH | Accessibility | `src/Dialog.tsx:42` | `<button><XIcon /></button>` | Add `aria-label="Close"` and hide the icon from the accessibility tree | The icon-only control has no accessible name |
 
 - **Severity** comes from **Rank by user impact**.
-- **Domain** is the owning skill without the `better-` prefix.
+- **Domain** is the owning domain.
 - **Location** is `path/to/file:line`, or the exact screen and component when the artifact has no source files.
 - **Before** and **After** show the current implementation and an actionable replacement, each in its own cell.
 - **Why** names the violated principle and its user impact.

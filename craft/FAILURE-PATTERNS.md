@@ -5,15 +5,15 @@ Use at: step 5 and 6 (before presenting mockups), step 7 (final build), step 9 (
 
 ## Contents
 
-- [Craft floor](#craft-floor): the checks on a built result and the category defaults to refuse
-- [AI-style cliches, emoji and placeholders](#ai-style-cliches-emoji-and-placeholders): checking for default-looking output and deciding what to do when an asset is missing
-- [Contextual failure patterns](#contextual-failure-patterns): checking a marketing page, layout, typography, imagery, motion or dashboard against recurring failures and their repairs
+- [Craft floor: verify and refuse](#craft-floor-verify-and-refuse): checking a built result (contrast, depth, spacing, type, motion, states, browser surfaces, copy, coverage) and the category defaults to refuse
+- [AI-style cliches, emoji and placeholders](#ai-style-cliches-emoji-and-placeholders): the table of default-looking patterns with why each is slop and when it is fine; when emoji are allowed; what to put in place of a missing icon, image, logo or data
+- [Contextual failure patterns](#contextual-failure-patterns): checking a marketing page, layout, typography, imagery, motion or dashboard against recurring failures: each with default, detection, exceptions and repair
 
-## Craft floor
+## Craft floor: verify and refuse
 
 ### Verify
 
-Each of these is a check on the built result, not an intention. Run them together in each batched look at the render (on the web, one `.pi/skills/impeccable/scripts/impeccable shot <page or url>`), not as separate screenshot trips; the checks share one render.
+Each of these is a check on the built result, not an intention. Run them together in each batched look at the render, not as separate screenshot trips; the checks share one render.
 
 - **Contrast:** body and placeholder text ≥4.5:1, large text ≥3:1. On colored surfaces tint secondary text from that hue or the foreground; never gray.
 - **Depth:** shadows carry an offset and a soft blur. A zero-offset colored halo is decoration.
@@ -45,7 +45,7 @@ Surface habits:
 - Hard offset shadows (`box-shadow: 4px 4px 0`) outside a world that is actually neobrutalist. The zero-blur block shadow is a costume, not a depth system; a world that did not choose it never earns it as a default.
 - Sparklines, progress rings, and soft-shadowed rounded rectangles standing in for content.
 - Monospace as a costume for "technical" rather than for code, data, or measurement.
-- A system display face (Impact, Arial Black, the platform sans) as the display voice of an own-world page. Source and self-host a face whose character matches the approved lettering (Google: `.pi/skills/impeccable/scripts/impeccable font-fetch <Family>`); the closest installed font is a failure, not a fallback.
+- A system display face (Impact, Arial Black, the platform sans) as the display voice of an own-world page. Source and self-host a face whose character matches the approved lettering; the closest installed font is a failure, not a fallback.
 - Unicode glyphs or emoji standing in for an icon system. Icons are drawn, from a real library or authored SVG, in one consistent stroke and weight.
 - Geometric masks standing in for organic contours. A circle, polygon, or radial-gradient cutout approximating a photographic subject's edge is the cheap version of the effect and reads worse than omitting it. Derive an alpha matte from the actual image, or produce a cut-out asset.
 - Light or dark picked by category. Pick it from the use scene: who, where, under what ambient light.
@@ -79,14 +79,16 @@ This is why the only legitimate exception to every anti-cliché rule below is **
 | Cyber-neon on `#0D1117` dark | GitHub-dark cosplay; baseline noise in dev-tool clones | The brand actually lives in this aesthetic |
 | Fabricated stats, fake logo walls, dummy testimonials | Damages credibility; users notice when numbers don't match reality | **Never** — use placeholders that say "real data needed" |
 
+These are baseline examples, not the whole taxonomy. When designing a multi-section marketing page, redesign, dashboard, or motion-heavy artifact, read only the matching parts of the Contextual failure patterns section below. Treat each pattern as **default → reason → exceptions → detection → repair**, not as an unconditional aesthetic ban.
+
 ### Emoji Rules
 
 **No emoji by default.** Only use emoji when the target design system/brand itself uses them (e.g., Notion, early Linear, certain consumer brands), and match their density and context precisely.
 
--  Using emoji as icon substitutes ("I don't have an icon library, so I'll use    as fillers")
--  Using emoji as decorative filler ("let's add an emoji before the heading to make it lively")
--  No icon available → use a placeholder (see "Placeholder Philosophy" below) to signal that a real icon is needed
--  The brand itself uses emoji → follow the brand
+- No: Using emoji as icon substitutes ("I don't have an icon library, so I'll use emoji as fillers")
+- No: Using emoji as decorative filler ("let's add an emoji before the heading to make it lively")
+- Yes: No icon available → use a placeholder (see "Placeholder Philosophy" below) to signal that a real icon is needed
+- Yes: The brand itself uses emoji → follow the brand
 
 ---
 
@@ -101,6 +103,8 @@ This is why the only legitimate exception to every anti-cliché rule below is **
 - Missing logo → **stop and ask the user**; never substitute "brand name in a colored box" for a logo on branded work
 
 A placeholder signals "real material needed here." A fake signals "I cut corners."
+
+> In Maverloom: the display-font and palette rows are defaults to question, not bans; the concept or the owner's profile can earn them.
 
 *Source: web-design-engineer (ConardLi/garden-skills)*
 

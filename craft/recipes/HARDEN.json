@@ -1,23 +1,83 @@
 {
   "file": "HARDEN.md",
-  "title": "Harden",
+  "title": "Harden: overflow, i18n, errors, edge cases and resilience",
   "useAt": "step 7 (final build), step 9 (verify)",
   "siblings": "Siblings: `BREAK-AND-EDGE-CASES.md` covers stress testing with worst-case data; `UI-PERFORMANCE.md` covers loading and rendering performance.",
   "sections": [
     {
-      "title": "Hardening an interface",
-      "when": "text overflow, i18n and RTL, error handling, empty and loading states, large data, concurrency, interrupted gestures, validation, slow networks",
+      "title": "Assessing hardening needs",
+      "when": "listing the extreme inputs, error scenarios and languages to test an interface against",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/harden.md",
-          "whole": true,
+          "start": "^Designs that only work with perfect data",
+          "end": "^## Hardening Dimensions"
+        }
+      ]
+    },
+    {
+      "title": "Text overflow and internationalisation",
+      "when": "truncation, clamping and wrapping; flex and grid overflow; translation expansion, RTL, Arabic-script specifics, CJK and emoji, Intl dates and numbers, plurals",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "from": "Text Overflow & Wrapping",
+          "to": "Error Handling",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Errors, edge cases and validation",
+      "when": "network, form and API errors; empty, loading and permission states; large datasets; double submission; interrupted gestures; client and server validation",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "from": "Error Handling",
+          "to": "Accessibility Resilience",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Accessibility and performance resilience",
+      "when": "keyboard, screen-reader and high-contrast checks; slow connections, memory leaks, throttling and debouncing",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "from": "Accessibility Resilience",
+          "to": "Testing Strategies",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Testing and verifying hardening",
+      "when": "the manual and automated test lists, what to avoid, and the final edge-case pass",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "from": "Testing Strategies",
+          "keepHeading": true
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/harden.md",
+          "from": "Verify Hardening",
+          "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+            "hand off to `/impeccable"
           ]
         }
       ]

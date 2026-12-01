@@ -2,43 +2,45 @@
   "file": "CRITIQUE.md",
   "title": "Critique",
   "useAt": "step 5 and 6 (self-critique of mockups), step 9 (verify)",
-  "siblings": "Siblings: `CRITIQUE-HEURISTICS.md` holds the scoring guide for the ten heuristics and the P0 to P3 severities; `CRITIQUE-PERSONAS.md` holds the persona walkthroughs; `CRITIQUE-FIVE-DIMENSIONS.md` is the visual-design critique.",
+  "siblings": "Siblings: `CRITIQUE-HEURISTICS.md` holds the scoring guide for the ten heuristics, the score bands and the P0 to P3 severities; `CRITIQUE-PERSONAS.md` holds the persona walkthroughs; `CRITIQUE-FIVE-DIMENSIONS.md` is the visual-design critique.",
   "sections": [
     {
       "title": "Design review",
-      "when": "running a UX critique of a page or flow",
+      "when": "running a UX critique of a page or flow: what to evaluate and what to return",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/critique.md",
           "from": "Assessment A: Design Review",
+          "drop": [
+            "^Read critique-rubric\\.md as part of Assessment A"
+          ],
           "replace": [
             [
               " Make this judgment before seeing detector output\\.",
               ""
             ],
             [
-              "\\[Cognitive Load Assessment\\]\\(#cognitive-load-assessment\\) section below",
-              "Cognitive load section below"
+              "the Cognitive Load Assessment in \\[critique-rubric\\.md\\]\\(critique-rubric\\.md\\)",
+              "the Cognitive load section below"
             ],
             [
-              "\\[Heuristics Scoring Guide\\]\\(#heuristics-scoring-guide\\) section below",
-              "Heuristics Scoring Guide in CRITIQUE-HEURISTICS.md"
+              "the Heuristics Scoring Guide in \\[critique-rubric\\.md\\]\\(critique-rubric\\.md\\)",
+              "the Heuristics Scoring Guide in CRITIQUE-HEURISTICS.md"
+            ],
+            [
+              "the Selecting Personas table in \\[critique-rubric\\.md\\]\\(critique-rubric\\.md\\)",
+              "the Selecting Personas table in CRITIQUE-PERSONAS.md"
             ]
-          ],
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: PRODUCT.md is the source's project brief; here use `.maverloom/FACTS.md` and `DIRECTION.md`. Heuristic scores are for one finished design; mockup directions are never scored or ranked against each other."
     },
     {
       "title": "Critique report",
-      "when": "writing up the findings",
+      "when": "writing up the findings: score table, specificity verdict, priority issues, persona red flags, questions",
       "parts": [
         {
           "skill": "impeccable",
@@ -46,10 +48,6 @@
           "path": "reference/critique.md",
           "from": "Generate Combined Critique Report",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^Synthesize both assessments",
             "^The chat response is the primary",
             "^\\*\\*Deterministic scan\\*\\*",
@@ -64,8 +62,8 @@
           ],
           "replace": [
             [
-              "> \\*Consult the \\[Heuristics Scoring Guide\\]\\(#heuristics-scoring-guide\\) section below\\.\\*",
-              "Consult the Heuristics Scoring Guide in CRITIQUE-HEURISTICS.md."
+              "under \\[Scoring the report\\]\\(#scoring-the-report\\) below",
+              "in CRITIQUE-HEURISTICS.md"
             ],
             [
               " The persisted snapshot must record the applicable maximum and which heuristics were scored n/a\\.",
@@ -76,36 +74,31 @@
               ""
             ],
             [
-              "> \\*Consult the \\[Personas reference\\]\\(#persona-based-design-testing\\) below\\.\\*",
-              "Consult CRITIQUE-PERSONAS.md."
-            ],
-            [
-              " If `CLAUDE\\.md` contains a `## Design Context` section from `impeccable init`, also generate 1-2 project-specific personas from the audience/brand info\\.",
-              ""
-            ],
-            [
               "\\(see \\[Issue Severity below\\]\\(#issue-severity-p0p3\\) for definitions\\)",
               "(definitions in CRITIQUE-HEURISTICS.md)"
+            ],
+            [
+              "\\[critique-rubric\\.md\\]\\(critique-rubric\\.md\\)",
+              "CRITIQUE-PERSONAS.md"
+            ],
+            [
+              "the selection table in critique-rubric\\.md",
+              "the selection table in CRITIQUE-PERSONAS.md"
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: Assessment A is the design review in the section above; PRODUCT.md is the source's project brief, here `.maverloom/FACTS.md` and `DIRECTION.md`."
     },
     {
       "title": "Cognitive load",
-      "when": "checking for overload: the checklist, the working memory rule, common violations",
+      "when": "checking for overload: the three types of load, the eight-item checklist, the working memory rule, common violations",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/critique-rubric.md",
-          "from": "Cognitive Load Assessment",
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
-          ]
+          "from": "Cognitive Load Assessment"
         }
       ]
     }

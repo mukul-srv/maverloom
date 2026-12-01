@@ -6,13 +6,25 @@
   "sections": [
     {
       "title": "Reviewing a change",
-      "when": "reviewing a branch, pull request or uncommitted work for what it introduced or regressed",
+      "when": "reviewing a branch, pull request or uncommitted work for what it introduced or regressed: resolving the scope, blast radius, removed lines, classifying findings, stated intent, read-only rules, the change-scoped report format",
       "parts": [
         {
           "skill": "interface-review",
           "source": "jakub-krehel",
           "start": "^## The change, not the codebase",
           "replace": [
+            [
+              "The whole invocation is the target, so `/interface-review pr 482` reviews pull request 482\\. ",
+              ""
+            ],
+            [
+              "in this skill and its references",
+              "in this document"
+            ],
+            [
+              "this skill's scope block",
+              "this review's scope block"
+            ],
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
@@ -33,13 +45,17 @@
               "`better-\\*`",
               "domain"
             ]
+          ],
+          "drop": [
+            "^If `better-interface` is unavailable"
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: a \"skill\" or \"owner\" here is the craft document of that name. The review is read-only: nothing is pushed, and nothing is posted to a pull request."
     },
     {
       "title": "Scope resolution",
-      "when": "resolving targets, pull requests, awkward repository states, excluded paths and consumers",
+      "when": "turning a target into a file list: default branch, accepted targets and ranges, pull requests, detached, shallow or mid-rebase states, renames, excluded paths, ordering consumers",
       "parts": [
         {
           "skill": "interface-review",
@@ -65,7 +81,7 @@
     },
     {
       "title": "Removed signals",
-      "when": "reading the removed side of a diff for regressions",
+      "when": "reading the removed side of a diff for regressions: which removals to look for, which document owns each, what counts as an equivalent replacement, the search command",
       "parts": [
         {
           "skill": "interface-review",
@@ -103,7 +119,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the owner is the craft document named in the table."
     }
   ]
 }

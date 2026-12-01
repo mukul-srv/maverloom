@@ -2,19 +2,23 @@
   "file": "WORST-CASE-CATALOG.md",
   "title": "Worst-case catalog",
   "useAt": "step 7 (final build), step 9 (verify)",
-  "siblings": "Sibling: `BREAK-AND-EDGE-CASES.md` holds the method this catalog feeds.",
+  "siblings": "Sibling: `BREAK-AND-EDGE-CASES.md` holds the method this catalog feeds; its Phase 1 table is the field list named below.",
   "sections": [
     {
       "title": "Worst-case values",
-      "when": "building a worst-case fixture: names, identifiers, labels, numbers, collections, time, media, states, environment",
+      "when": "building a worst-case fixture: people and names, emails and identifiers, labels and copy, numbers and money, collections, time, images, states, environment",
       "parts": [
         {
           "skill": "break-ui",
           "source": "emil-kowalski",
           "path": "CATALOG.md",
-          "from": "Worst-Case Catalog"
+          "from": "Worst-Case Catalog",
+          "drop": [
+            "^---$"
+          ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the build removes emoji from these documents, so the two name rows described as \"Emoji first\" and \"ZWJ emoji sequence\" show only the name; put an emoji, and a joined emoji sequence, in front of the name when you build the fixture."
     }
   ]
 }

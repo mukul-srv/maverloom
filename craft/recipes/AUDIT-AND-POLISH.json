@@ -2,30 +2,18 @@
   "file": "AUDIT-AND-POLISH.md",
   "title": "Audit and polish",
   "useAt": "step 9 (verify and hand over)",
-  "siblings": "Siblings: `CRITIQUE.md` is the design critique; `HARDEN.md` covers edge cases; `INTERFACE-REVIEW.md` is the evidence-ranked cross-domain review.",
+  "siblings": "Siblings: `CRITIQUE.md` is the design critique; `HARDEN.md` covers edge cases; `INTERFACE-REVIEW.md` is the evidence-ranked cross-domain review; `REFINE-DIRECTION.md` is for a design that needs more than polish.",
   "sections": [
     {
       "title": "Technical audit",
-      "when": "scoring accessibility, performance, theming, responsive design and implementation integrity, and reporting by P0 to P3",
+      "when": "a code-level audit that documents and does not fix: scoring accessibility, performance, theming, responsive design (touch, RTL) and implementation integrity 0 to 4, and the report layout with P0 to P3 findings",
       "parts": [
         {
           "skill": "impeccable",
           "source": "impeccable",
           "path": "reference/audit.md",
           "start": "^Run systematic \\*\\*technical\\*\\* quality checks",
-          "end": "^\\*\\*Web only\\.\\*\\*",
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
-          ],
-          "replace": [
-            [
-              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
-              "$1"
-            ]
-          ]
+          "end": "^\\*\\*Web only\\.\\*\\*"
         },
         {
           "skill": "impeccable",
@@ -35,18 +23,10 @@
           "to": "Recommended Actions",
           "keepHeading": true,
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^\\*\\*Desktop apps\\*\\*",
             "Suggested command"
           ],
           "replace": [
-            [
-              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
-              "$1"
-            ],
             [
               "Run the bundled detector and verify each finding in context\\. Look for",
               "Look for"
@@ -66,24 +46,13 @@
           "source": "impeccable",
           "path": "reference/audit.md",
           "start": "^Keep P3s few",
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
-          ],
-          "replace": [
-            [
-              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
-              "$1"
-            ]
-          ]
+          "end": "^## Save the Report"
         }
       ]
     },
     {
       "title": "Polish pass",
-      "when": "the final refinement before shipping: triage order, what to polish, how to verify",
+      "when": "the final refinement before handover: classifying drift, gathering evidence, triage order, what to polish across the whole path, how to verify and finish",
       "parts": [
         {
           "skill": "impeccable",
@@ -91,11 +60,11 @@
           "path": "reference/polish.md",
           "start": "^Polish is refinement, never concealed redesign",
           "end": "^A detector result",
-          "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable"
+          "replace": [
+            [
+              " or `bolder`",
+              " or a bolder pass (REFINE-DIRECTION.md)"
+            ]
           ]
         },
         {
@@ -104,10 +73,6 @@
           "path": "reference/polish.md",
           "start": "^## 1\\. Establish the system",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^Follow the quality guidance supplied by"
           ],
           "dropBetween": [
@@ -128,6 +93,14 @@
             [
               "agreement with DESIGN\\.md,",
               "agreement with the design documentation,"
+            ],
+            [
+              " \\(`[^`]*impeccable shot <page or url>` captures both\\)",
+              ""
+            ],
+            [
+              "per the platform reference's Verifying the build section",
+              "per the Verifying the build sections in PLATFORM-CONVENTIONS.md"
             ]
           ]
         }
@@ -135,15 +108,22 @@
     },
     {
       "title": "Executable browser acceptance",
-      "when": "verifying in a real browser: runtime, layout, interaction, motion, visual pass, repair loop, report",
+      "when": "verifying in a real browser: the acceptance contract and default viewports, starting a local server safely, runtime, layout, interaction and motion checks, the visual pass, the repair loop, the report",
       "parts": [
         {
           "skill": "web-design-engineer",
           "source": "web-design-engineer",
           "path": "references/browser-acceptance.md",
-          "start": "^## 1\\. Trigger Gate"
+          "start": "^## 1\\. Trigger Gate",
+          "replace": [
+            [
+              "`critique-guide\\.md`",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
         }
-      ]
+      ],
+      "note": "In Maverloom: step 9 always verifies in a real browser and on a real phone, so the trigger gate is already met there."
     }
   ]
 }

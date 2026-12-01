@@ -5,7 +5,7 @@ Use at: step 9 (verify). Read the section you need, not the whole file. Siblings
 
 ## Contents
 
-- [Persona-based design testing](#persona-based-design-testing): walking a flow as a power user, first-timer, assistive-tech user, stress tester or distracted mobile user
+- [Persona-based design testing](#persona-based-design-testing): walking a flow as a power user, first-timer, assistive-tech user, stress tester or distracted mobile user; which personas to pick per interface type; deriving a project-specific persona
 
 ## Persona-based design testing
 
@@ -168,7 +168,7 @@ Choose personas based on the interface type:
 
 ### Project-Specific Personas
 
-If PRODUCT.md has a `## Users` section (written by `impeccable init`), derive 1–2 additional personas from it and from `## Brand Commitments`:
+If PRODUCT.md has a `## Users` section, derive 1–2 additional personas from it and from `## Brand Commitments`:
 
 1. Read the target audience description
 2. Identify the primary user archetype not covered by the 5 predefined personas
@@ -185,5 +185,7 @@ If PRODUCT.md has a `## Users` section (written by `impeccable init`), derive 1�
 ```
 
 Only generate project-specific personas when PRODUCT.md describes real users. Don't invent audience details; use the 5 predefined personas when no context exists.
+
+> In Maverloom: PRODUCT.md is the source's project brief; here the audience is in `.maverloom/FACTS.md` and `DIRECTION.md`.
 
 *Source: impeccable (pbakaus/impeccable)*

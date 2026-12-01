@@ -5,8 +5,8 @@
   "siblings": "Siblings: `CRITIQUE-FIVE-DIMENSIONS.md` scores a design; `pipeline/ANTI-PATTERNS.md` holds the pipeline's own two tests.",
   "sections": [
     {
-      "title": "Craft floor",
-      "when": "the checks on a built result and the category defaults to refuse",
+      "title": "Craft floor: verify and refuse",
+      "when": "checking a built result (contrast, depth, spacing, type, motion, states, browser surfaces, copy, coverage) and the category defaults to refuse",
       "parts": [
         {
           "skill": "impeccable",
@@ -14,11 +14,17 @@
           "path": "reference/craft-floor.md",
           "from": "Craft floor",
           "drop": [
-            "^> \\*\\*Additional context needed\\*\\*",
-            "hand off to `/impeccable",
-            "\\.claude/skills/impeccable",
-            "Re-run `/impeccable",
             "^Load this after the direction is settled"
+          ],
+          "replace": [
+            [
+              " \\(on the web, one [^)]*impeccable shot <page or url>`\\)",
+              ""
+            ],
+            [
+              " \\(Google: [^)]*impeccable font-fetch <Family>`\\)",
+              ""
+            ]
           ]
         }
       ],
@@ -26,28 +32,17 @@
     },
     {
       "title": "AI-style cliches, emoji and placeholders",
-      "when": "checking for default-looking output and deciding what to do when an asset is missing",
+      "when": "the table of default-looking patterns with why each is slop and when it is fine; when emoji are allowed; what to put in place of a missing icon, image, logo or data",
       "parts": [
         {
           "skill": "web-design-engineer",
           "source": "web-design-engineer",
           "from": "Avoid AI-Style Clichés (the WHY matters)",
           "keepHeading": true,
-          "drop": [
-            "^These are baseline examples, not the whole taxonomy"
-          ],
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
-            ],
-            [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
-            ],
-            [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
+              "`references/failure-patterns.md`",
+              "the Contextual failure patterns section below"
             ]
           ]
         },
@@ -58,16 +53,16 @@
           "keepHeading": true,
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
+              "^- ❌ ",
+              "- No: "
             ],
             [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
+              "^- ✅ ",
+              "- Yes: "
             ],
             [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
+              "I'll use .* as fillers",
+              "I'll use emoji as fillers"
             ]
           ]
         },
@@ -78,28 +73,17 @@
           "keepHeading": true,
           "replace": [
             [
-              "(?<![\\w/-])references/failure-patterns\\.md",
-              "FAILURE-PATTERNS.md"
-            ],
-            [
-              "(?<![\\w/-])references/design-calibration\\.md",
-              "DESIGN-CALIBRATION.md"
-            ],
-            [
-              "(?<![\\w/-])references/critique-guide\\.md",
-              "CRITIQUE-FIVE-DIMENSIONS.md"
-            ],
-            [
               " \\(see Asset Protocol\\)",
               ""
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: the display-font and palette rows are defaults to question, not bans; the concept or the owner's profile can earn them."
     },
     {
       "title": "Contextual failure patterns",
-      "when": "checking a marketing page, layout, typography, imagery, motion or dashboard against recurring failures and their repairs",
+      "when": "checking a marketing page, layout, typography, imagery, motion or dashboard against recurring failures: each with default, detection, exceptions and repair",
       "parts": [
         {
           "skill": "web-design-engineer",

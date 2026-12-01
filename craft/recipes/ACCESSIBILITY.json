@@ -2,11 +2,11 @@
   "file": "ACCESSIBILITY.md",
   "title": "Accessibility",
   "useAt": "step 7 (final build), step 9 (verify)",
-  "siblings": "Sibling: `ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md` holds the focus, keyboard, form and screen-reader recipes.",
+  "siblings": "Siblings: `ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md` holds the focus, keyboard, form and screen-reader recipes; `INTERFACE-REVIEW.md` holds the severity ladder (`HIGH`, `MEDIUM`, `LOW`) and escalation triggers the rules cite.",
   "sections": [
     {
       "title": "Accessibility rules",
-      "when": "the working rules: native elements, focus, keyboard, hit areas, labels, errors, names, colour cues, motion, timers, announcements, alt text, zoom",
+      "when": "the working rules and the end-of-work pattern table: native elements, focus, keyboard, hit areas, labels, errors, names, colour cues and contrast criteria, motion, timers, announcements, alt text, zoom",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -69,6 +69,10 @@
             [
               "`better-motion`",
               "`MOTION-CRAFT.md`"
+            ],
+            [
+              "This skill decides",
+              "This document decides"
             ]
           ]
         },
@@ -134,6 +138,10 @@
             [
               "`better-motion`",
               "`MOTION-CRAFT.md`"
+            ],
+            [
+              "This skill decides",
+              "This document decides"
             ]
           ]
         }
@@ -142,7 +150,7 @@
     },
     {
       "title": "Semantics and ARIA",
-      "when": "button vs link, landmarks, accessible names, common ARIA mistakes, disabled states",
+      "when": "the rules of ARIA, button vs link, landmarks and headings, accessible names, common ARIA mistakes, disabled states",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -168,7 +176,7 @@
     },
     {
       "title": "Hit areas",
-      "when": "target sizes, expanding a hit area, decorative layers, drag alternatives",
+      "when": "target sizes and exceptions, expanding a hit area with a pseudo-element, collisions, decorative layers, drag and gesture alternatives",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -180,7 +188,7 @@
     },
     {
       "title": "Motion, timed UI and zoom",
-      "when": "reduced motion, autoplay and toasts, reflow at 320px",
+      "when": "reduced motion (what to disable, replace, keep), autoplay and toasts, zoom and reflow at 320px",
       "parts": [
         {
           "skill": "better-accessibility",
@@ -199,7 +207,7 @@
     },
     {
       "title": "Reduced motion, transparency and contrast preferences",
-      "when": "responding to the three user preference signals",
+      "when": "responding to prefers-reduced-motion, prefers-reduced-transparency and prefers-contrast",
       "parts": [
         {
           "skill": "apple-design",

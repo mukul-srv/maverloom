@@ -5,9 +5,9 @@ Use at: step 7 (final build), step 9 (verify). Read the section you need, not th
 
 ## Contents
 
-- [Focus and keyboard](#focus-and-keyboard): focus rings, skip links, tabindex, focus trapping, APG key maps, route changes
+- [Focus and keyboard](#focus-and-keyboard): focus rings, forced colours, sticky chrome, skip links, tabindex and roving tabindex, focus trapping and restoring, APG key maps, route changes
 - [Forms](#forms): labels, error messaging, autocomplete tokens, input types, submit behaviour
-- [Screen readers](#screen-readers): visually hidden content, live regions, aria-hidden, alt text, SVG, media
+- [Screen readers](#screen-readers): visually hidden content, choosing how to announce a change, live regions, aria-hidden, alt text, SVG, captions
 
 ## Focus and keyboard
 
@@ -229,7 +229,7 @@ Disable spellcheck on emails, codes and usernames: `spellcheck="false"`.
 
 - Keep submit enabled until the request starts. While it runs, show a spinner *beside the original label*: "Save" with a spinner, not a bare spinner. The label is what tells assistive tech which button is busy.
 - Mark the pending button `aria-disabled="true"` and ignore repeat clicks in the handler. Native `disabled` on the focused button drops focus to `<body>`.
-- Announce results. Success goes through a polite live region. On failure, focus the first invalid field, which is itself the announcement. Reserve `role="alert"` for form-level errors not tied to a field (ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md).
+- Announce results. Success goes through a polite live region. On failure, focus the first invalid field, which is itself the announcement. Reserve `role="alert"` for form-level errors not tied to a field (the Screen readers section below).
 - Warn on unsaved changes before navigation. A re-render or hydration must never reset a field's typed value or move focus out of it.
 
 *Source: better-accessibility (jakubkrehel/skills)*
@@ -259,7 +259,7 @@ The canonical `.sr-only` pattern hides content visually while keeping it in the 
 
 Use `1px` boxes, not `0`, because some screen readers skip zero-sized elements. `white-space: nowrap` stops words being read as one run-together string. Never `display: none` or `visibility: hidden`, which remove the content from assistive tech entirely.
 
-Tailwind ships this as `sr-only`. The skip-link recipe is in ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md.
+Tailwind ships this as `sr-only`. The skip-link recipe is in the Focus and keyboard section above.
 
 Use it for context sighted users get visually: `<span class="sr-only">Opens in new tab</span>`, table captions or an icon-only control's label where `aria-label` isn't an option.
 

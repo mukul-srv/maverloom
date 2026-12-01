@@ -6,7 +6,7 @@
   "sections": [
     {
       "title": "Cross-domain review",
-      "when": "reviewing a screen or flow across all domains and ranking by user impact; holds the escalation triggers",
+      "when": "reviewing a screen or flow across all domains: scope, recon, domain order, evidence, the HIGH/MEDIUM/LOW scale and escalation triggers, preferring the cheaper fix, the 15-finding cap",
       "parts": [
         {
           "skill": "better-interface",
@@ -15,6 +15,14 @@
           "to": "Review output format",
           "keepHeading": true,
           "replace": [
+            [
+              "Send a change to `interface-review`",
+              "Send a change to `CHANGE-REVIEW.md`"
+            ],
+            [
+              "Say so and ask the user to run `interface-review`, which is user-invoked and cannot be started from here\\.",
+              "Say so and use the change review in `CHANGE-REVIEW.md`."
+            ],
             [
               "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
               "$1"
@@ -61,11 +69,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "note": "In Maverloom: an \"owning skill\" or \"domain skill\" is the craft document named in the list; reading that document is loading it."
     },
     {
       "title": "Review output format",
-      "when": "writing the report: scope and coverage, findings table, verification, verdict",
+      "when": "writing the report: scope and coverage table, the single findings table with before and after, verification, the Block or Approve verdict",
       "parts": [
         {
           "skill": "better-interface",
@@ -73,6 +82,14 @@
           "path": "review-format.md",
           "from": "Review output format",
           "replace": [
+            [
+              "a review `better-interface` orchestrates",
+              "the cross-domain review above"
+            ],
+            [
+              "is the owning skill without the `better-` prefix",
+              "is the owning domain"
+            ],
             [
               "`better-interface`",
               "the interface review in `INTERFACE-REVIEW.md`"

@@ -5,9 +5,9 @@ Use at: step 9 (verify), and any review of a branch, pull request or uncommitted
 
 ## Contents
 
-- [Reviewing a change](#reviewing-a-change): reviewing a branch, pull request or uncommitted work for what it introduced or regressed
-- [Scope resolution](#scope-resolution): resolving targets, pull requests, awkward repository states, excluded paths and consumers
-- [Removed signals](#removed-signals): reading the removed side of a diff for regressions
+- [Reviewing a change](#reviewing-a-change): reviewing a branch, pull request or uncommitted work for what it introduced or regressed: resolving the scope, blast radius, removed lines, classifying findings, stated intent, read-only rules, the change-scoped report format
+- [Scope resolution](#scope-resolution): turning a target into a file list: default branch, accepted targets and ranges, pull requests, detached, shallow or mid-rebase states, renames, excluded paths, ordering consumers
+- [Removed signals](#removed-signals): reading the removed side of a diff for regressions: which removals to look for, which document owns each, what counts as an equivalent replacement, the search command
 
 ## Reviewing a change
 
@@ -19,7 +19,7 @@ Read the whole diff before forming an opinion of it. A skimmed diff produces fin
 
 ### 1. Resolve the change scope first
 
-The whole invocation is the target, so `/interface-review pr 482` reviews pull request 482. Scope resolution holds the accepted targets and how each resolves.
+Scope resolution holds the accepted targets and how each resolves.
 
 With no target supplied, resolve in this order and stop at the first match:
 
@@ -27,7 +27,7 @@ With no target supplied, resolve in this order and stop at the first match:
 2. The working tree is dirty. Review the uncommitted changes.
 3. Neither. There is no change to review, so follow **With no change, ask rather than invent one**.
 
-Record the base commit of the resolved range as `$BASE` and name it in the scope block. Every command in this skill and its references uses it.
+Record the base commit of the resolved range as `$BASE` and name it in the scope block. Every command in this document uses it.
 
 Exclude lockfiles, snapshots, generated output, vendored code and binaries per Excluded paths, and name what you excluded. If nothing survives the exclusions, treat it as no change.
 
@@ -40,7 +40,7 @@ Gather the facts in Nothing to review, state them, then offer these routes and w
 - **The open pull request** on the current branch, first when there is one. A branch whose commits already landed resolves to no change, while its pull request is still exactly what the user meant.
 - **The last commit**, `HEAD~1..HEAD`, named by short SHA and subject so the user sees what they would get.
 - **A target they name**, such as `pr <n>`, a branch, a ref or a range.
-- **A whole-repository interface audit**, which is not a change review. Hand it to the interface review in `INTERFACE-REVIEW.md` as a repository-scope review, without this skill's scope block, statuses or pre-existing section.
+- **A whole-repository interface audit**, which is not a change review. Hand it to the interface review in `INTERFACE-REVIEW.md` as a repository-scope review, without this review's scope block, statuses or pre-existing section.
 
 Where exclusions emptied the scope, name the excluded files in the offer. Never report a review of nothing as `Approve`.
 
@@ -93,8 +93,6 @@ Do not report scope creep. Whether a change does too much is a process question,
 
 Hand the interface review in `INTERFACE-REVIEW.md` the scope block and the affected surfaces. Give every finding its domain reviews return a status per **Classify every finding**, and report in the format below.
 
-If the interface review in `INTERFACE-REVIEW.md` is unavailable, report the scope block and the files in scope, name it as the missing skill and stop. Do not invent a severity scale, a cap or a verdict.
-
 ### Never mutate the working tree
 
 A change review is read-only, including the checkout. `git fetch` writes only to `.git` and is permitted. `gh pr checkout`, `git checkout`, `git switch` and `git stash` rewrite the files the author has open, so they are never permitted. Fetch pull request refs and read them in place.
@@ -146,6 +144,8 @@ Then `Pre-existing` findings, at most three, highest severity first, stated plai
 | MEDIUM | Typography | `src/Toolbar.tsx:7` | Numeric badges use proportional figures; predates this change |
 
 Verification and the verdict follow in the interface review in `INTERFACE-REVIEW.md`'s format.
+
+> In Maverloom: a "skill" or "owner" here is the craft document of that name. The review is read-only: nothing is pushed, and nothing is posted to a pull request.
 
 *Source: interface-review (jakubkrehel/skills)*
 
@@ -292,5 +292,7 @@ git diff -U0 "$BASE" <head-ref> -- . <exclusions> \
 Leave `<head-ref>` off for a target that includes uncommitted work, so the diff runs against the working tree. Removed strings and swapped color tokens have no pattern; read those hunks.
 
 Read the surrounding hunk before deciding. A removed attribute is meaningless without the element it came from, and `-U0` deliberately hides that context.
+
+> In Maverloom: the owner is the craft document named in the table.
 
 *Source: interface-review (jakubkrehel/skills)*
