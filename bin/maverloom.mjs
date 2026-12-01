@@ -96,7 +96,7 @@ async function install() {
   if (transient && !has('project')) return settle();
   const dirs = claudeDirs();
   const craftDocs = () => { try { return readdirSync(join(HOME, 'craft'), { recursive: true }).filter(f => String(f).endsWith('.md')).length; } catch { return 0; } };
-  const loom = await ui.loom(dirs.length * 2 + 2, { intro: true, woven: !!readConfig().woven, settled: process.env.MAVERLOOM_SETTLED });
+  const loom = await ui.loom(dirs.length * 2 + 2, { intro: true, woven: !!readConfig().woven, last: readConfig().lastCloth, settled: process.env.MAVERLOOM_SETTLED });
   writeConfig({});
   for (const c of dirs) {
     const skill = join(c, 'skills', 'maverloom'), agents = join(c, 'agents');
@@ -107,6 +107,7 @@ async function install() {
   await loom.row('craft reference', () => ({ label: 'craft reference', detail: `${craftDocs()} documents`, aside: process.env.MAVERLOOM_SETTLED ? ui.say('npx') : null, plain: null }));
   await loom.row('profile', () => { const p = readConfig().activeProfile; return { label: 'profile', detail: p || 'none yet', aside: ui.say(p ? 'profile' : 'noprofile'), plain: null }; });
   const shown = await loom.end();
+  if (ui.cloth()) writeConfig({ lastCloth: ui.cloth() });                         // so the next cloth is never the same colourway or border
   if (shown === 'full' && !readConfig().woven) writeConfig({ woven: true });       // the first full show has been seen: later runs play the short one
   if (has('all')) vendor();
   if (ui.plain) log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
@@ -353,7 +354,7 @@ async function update() {
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
 }
 
-async function weave() { await ui.weave(opt('seed')); }
+async function weave() { await ui.weave(opt('seed'), readConfig().lastCloth); if (ui.cloth() && !opt('seed')) writeConfig({ lastCloth: ui.cloth() }); }
 
 const commands = { weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
 if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => all.slice(0, i + 1).every(x => x.startsWith('//'))).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }

@@ -45,7 +45,11 @@ const UNICODE = process.platform === 'win32' || !LOCALE || /utf-?8/i.test(LOCALE
 const DEPTH = env.MAVERLOOM_COLORS === '256' ? 8 : FRAMES || /truecolor|24bit/i.test(env.COLORTERM || '') || env.WT_SESSION ? 24
   : /256color/.test(env.TERM || '') || env.TERM_PROGRAM || process.platform === 'win32' ? 8 : 0;
 
-let seed = (parseInt(env.MAVERLOOM_SEED, 10) || Date.now()) >>> 0, SEED0 = seed;
+// With no seed given, each run is seeded from the clock and the system's random source, and never repeats the colourway or the border of
+// the run before it (the caller hands the last cloth in and stores the new one: see lastCloth below).
+let FIXED = !!parseInt(env.MAVERLOOM_SEED, 10);
+let seed = (parseInt(env.MAVERLOOM_SEED, 10) || ((Date.now() ^ Math.floor(Math.random() * 0x100000000)) >>> 0) || 1) >>> 0, SEED0 = seed;
+let lastCloth = null;                                                           // { colourway, border, no } of the cloth this run wove
 const rng = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const pick = a => a[Math.floor(rng() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -263,7 +267,13 @@ async function tapestry(count, { woven = false, replay = false, settled = null }
   const kind = CALM ? 'calm' : woven && !replay ? 'short' : 'full';
   const plan = PLANS[kind];
   const W = Math.min(96, COLS - 4), { H } = tapestryRoom(count);
-  const cloth = new Cloth({ W, H, seed: SEED0, kind, depth: TAPESTRY_DEPTH });
+  let cloth = new Cloth({ W, H, seed: SEED0, kind, depth: TAPESTRY_DEPTH });
+  const before = arguments[1] && arguments[1].last;
+  if (!FIXED && before) for (let k = 0; k < 32 && (cloth.cw.name === before.colourway || cloth.lay.family === before.border); k++) {
+    SEED0 = (SEED0 + 0x9E3779B1) >>> 0; seed = SEED0;
+    cloth = new Cloth({ W, H, seed: SEED0, kind, depth: TAPESTRY_DEPTH });
+  }
+  lastCloth = { colourway: cloth.cw.name, border: cloth.lay.family, no: cloth.no };
   const xe = 2 + W;                                                               // the column where the escaped thread runs
   const hasThread = !!plan.mav;
   // layout: one line each
@@ -419,11 +429,12 @@ const ui = {
   loom: async (count, o = {}) => (PLAIN ? { row: async (p, run) => { const res = run(); if (res && res.plain) console.log(res.plain); }, end: async () => {} }
     : o.intro && canTapestry(count) ? tapestry(count, o) : bandLoom(count, o)),
   // `maverloom weave`: the full show, nothing installed.
-  async weave(seedArg) {
+  cloth: () => lastCloth,
+  async weave(seedArg, last = null) {
     const n = parseInt(seedArg, 10);
-    if (n) { SEED0 = n >>> 0; seed = SEED0; }
+    if (n) { SEED0 = n >>> 0; seed = SEED0; FIXED = true; }
     if (!canTapestry(0)) { console.log('weave needs a colour terminal at least 60 columns wide with unicode and room to draw (about 30 rows).'); return; }
-    const l = await tapestry(0, { replay: true });
+    const l = await tapestry(0, { replay: true, last });
     await l.end();
   },
   // The closing block of an install: the one thing to do next, the last thing the shuttle says, then three quiet follow-ups.
