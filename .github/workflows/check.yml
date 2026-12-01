@@ -48,6 +48,11 @@ jobs:
           test -f "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
           test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/craft/INDEX.md"
           node bin/maverloom.mjs brand medium
+          node bin/maverloom.mjs models think=sonnet
+          grep -q "^model: sonnet" "$CLAUDE_CONFIG_DIR/agents/brand-strategist.md"
+          grep -q "^model: haiku" "$CLAUDE_CONFIG_DIR/agents/task-runner.md"
+          node bin/maverloom.mjs models reset
+          grep -q "^model: opus" "$CLAUDE_CONFIG_DIR/agents/brand-strategist.md"
           node bin/maverloom.mjs brand | grep -q medium
           node bin/maverloom.mjs profile
       - name: No personal or bundled content

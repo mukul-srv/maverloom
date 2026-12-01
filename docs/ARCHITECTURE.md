@@ -44,6 +44,10 @@ The scan exists because text that enters a skill is read by an agent as guidance
 
 Users get the result with `maverloom update` (a git checkout) or by running the `npx` install again.
 
+## Model tiers
+
+Each worker agent belongs to one of three tiers: think (concept, briefs, triage), build (everything that produces or reads a page) and small (script runs, file chores, lookups). The agent files carry the defaults (opus, sonnet, haiku). `maverloom models` stores an override in `~/.maverloom/config.json` and rewrites the `model:` line of the installed copies; `install` and `update` apply it again. The conductor's rules in `SKILL.md` forbid the think tier from writing page code and require implementation and chores to be handed to the lower tiers, so cost follows the kind of work and not the model the session happens to be on.
+
 ## Tokens
 
 `design-tokens.json` has raw `primitive` values and `semantic` roles: a `common` block plus one block per theme with identical keys. `accent-sets` are per-project accents, each marked `ui` (may be a border, large text or focus ring) or `ground` (a fill with a label on it, never text). `ease-families` remap the two main easing roles. `validate-tokens.py` checks the structure and generates `tokens.css` with `[data-theme]`, `[data-accent]` and `[data-ease]` selectors; `check-contrast.py` measures every declared pair and every accent set.

@@ -19,6 +19,11 @@ Found and fixed by the first complete project runs and by reading every craft do
 - Motion choreography and gesture rules as their own documents.
 - Project interview and fact sheet at intake; the Brand question shows a recommended level with what each level would mean for the project; profile principles are fitted to the job instead of capped at two.
 
+### Added after the first owner review
+
+- **Model tiers, explicit and configurable.** think (opus by default) only plans and never writes page code; build (sonnet) implements; small (haiku) runs checks and chores, with a new `task-runner` agent. `maverloom models think=... build=... small=...` changes them.
+- Critique loop: the critic first says what each screen is for and what it would press first; at Ambition 3 it names the one moment worth retelling. The loop's limits are stated: passing it is not evidence that a design is good.
+
 ### Still not tested
 
 - `device-check` with a real phone.

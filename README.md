@@ -32,7 +32,7 @@ cd maverloom
 node bin/maverloom.mjs install
 ```
 
-Either way it links one skill and copies ten worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
+Either way it links one skill and copies eleven worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
 
 ```
 maverloom doctor                      # what is installed and what is missing
@@ -70,6 +70,24 @@ Once you have a profile, every project has a Brand level. You set it; it is neve
 
 The full contract, part by part (tokens, colour, type, imagery, motion, research, how the five mockups differ, what is checked, what is written back), is [`pipeline/BRAND-DIAL.md`](pipeline/BRAND-DIAL.md). Set a default with `maverloom brand medium`; without one, it asks once per project, with the level it recommends for that project listed first and each option described in that project's terms. `--motion 0|1|2|3` works the same way for motion.
 
+## What it costs to run: three model tiers
+
+The largest model is used only for thinking. By default:
+
+| Tier | Model | Does |
+|---|---|---|
+| think | Opus | the concept, the five briefs, triage. Never writes page code |
+| build | Sonnet | mockups, the final build, motion, research, critique |
+| small | Haiku | running checks, screenshots, file chores, lookups, summaries |
+
+```
+maverloom models                      # show the tiers and which workers are on each
+maverloom models think=sonnet         # for example: run everything without the largest model
+maverloom models reset
+```
+
+The tiers are written into the installed worker agents, so they hold whatever model your own session is on.
+
 ## It keeps itself current
 
 The craft reference is built from open-source skills by other authors (credits below), with their text carried over as written. A scheduled job checks those repositories every day. When one changes, it rebuilds the affected craft files from recipes and commits the result here. An update that adds something a person should read first (a new upstream skill, a restructured file, a line that tells an agent to act without asking) is opened as a pull request instead of being merged.
@@ -83,7 +101,7 @@ To get the latest: `maverloom update` in a git checkout, or run the `npx` line a
 | `SKILL.md` | the conductor: pipeline, flags, rules, workers |
 | `pipeline/` | one document per step: intake, research, creative engine, mockup gate, critique loop, feedback loop, final build, motion direction; plus the Brand dial, mobile recomposition, assets, anti-patterns and taste training |
 | `craft/` | the working reference, about 200 documents, opened one section at a time: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from |
-| `agents/` | ten workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer |
+| `agents/` | eleven workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer, task runner |
 | `scripts/` | browser QA, copy lint, real-device check, shot pairing, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser, and the craft builder and upstream sync |
 | `runtime/motion/` | an attribute-driven GSAP motion kit |
 | `templates/` | project dossier and profile templates, and neutral starter tokens |
