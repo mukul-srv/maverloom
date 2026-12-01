@@ -1,0 +1,116 @@
+{
+  "file": "LAYOUT-SHELLS.md",
+  "title": "Layout skeletons: centred shells with rails",
+  "useAt": "step 4 (concept, choosing a skeleton), step 5 (mockups), step 7 (final build grid and phone recomposition)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-FRAMED.md` covers framed grids and nested containers; `LAYOUT-TECHNICAL.md` covers split, console and instrument layouts; `LAYOUT-MESH-SHELL.md` holds the hero shell with a mesh field, with code; `LAYOUT-EDITORIAL.md` covers editorial, index, ledger and field-guide layouts; `SURFACE-TREATMENTS.md` covers the treatments layered on top.",
+  "sections": [
+    {
+      "title": "Framed shell with asymmetrical panels",
+      "when": "edge rails, overshooting guides, uneven panel grid",
+      "parts": [
+        {
+          "skill": "framed-tech-dark-border-gradient",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Stacked zones with one contrast block",
+      "when": "a framed shell whose hero or CTA band carries the contrast",
+      "parts": [
+        {
+          "skill": "dark-blue-contrasting-clean",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Container-led shell with a focal object",
+      "when": "layered rounded containers plus one expressive anchor",
+      "parts": [
+        {
+          "skill": "funky-purple-container-tech",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Minimal rails over an atmospheric field",
+      "when": "thin rails and corner squares over a full-viewport background",
+      "parts": [
+        {
+          "skill": "blue-cloudy-clean-modern",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Centred hero over a modular process grid",
+      "when": "quiet shell, equal-column lower grid",
+      "parts": [
+        {
+          "skill": "clean-minimal-beige-light-mode",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Split onboarding card in a master container",
+      "when": "form panel beside a product-illustration panel",
+      "parts": [
+        {
+          "skill": "orange-clean-paper-saas",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    }
+  ]
+}

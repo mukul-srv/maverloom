@@ -1,0 +1,98 @@
+{
+  "file": "LAYOUT-TECHNICAL.md",
+  "title": "Layout skeletons: split, console and instrument layouts",
+  "useAt": "step 4 (concept, choosing a skeleton), step 5 (mockups), step 7 (final build grid and phone recomposition)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-FRAMED.md` covers framed grids and nested containers; `LAYOUT-SHELLS.md` covers centred shells with rails; `LAYOUT-MESH-SHELL.md` holds the hero shell with a mesh field; `LAYOUT-EDITORIAL.md` covers editorial, index, ledger and field-guide layouts; `SURFACE-TREATMENTS.md` covers glass, border gradients, dither and the other treatments.",
+  "sections": [
+    {
+      "title": "Split layout with two technical panels",
+      "when": "two halves with distinct roles, framed and labelled",
+      "parts": [
+        {
+          "skill": "split-layout-technical",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Split layout with a live visualization zone",
+      "when": "content on one side, a WebGL viewport on the other",
+      "parts": [
+        {
+          "skill": "bright-green-tech-system-webgl",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only. A WebGL viewport is an M3 moment: it needs a static poster for reduced motion, no WebGL and no JavaScript, and three.js is vendored locally."
+    },
+    {
+      "title": "Annotated wireframe object layout",
+      "when": "an exploded line-drawn object with connector labels and sparse widgets; also the wireframe-overlay treatment",
+      "parts": [
+        {
+          "skill": "technical-wireframe-info-layout",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Multi-column workspace of glass shells",
+      "when": "left navigation, central stage, right operations rail",
+      "parts": [
+        {
+          "skill": "dark-glass-clean-layout",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Instrument panel with a circular dial",
+      "when": "sparse copy beside one layered dial on a beam grid",
+      "parts": [
+        {
+          "skill": "glass-dark-mode-clock",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only. Continuously rotating rings and drifting beams run only at M2 or above, inside `prefers-reduced-motion: no-preference`, and pause offscreen."
+    }
+  ]
+}

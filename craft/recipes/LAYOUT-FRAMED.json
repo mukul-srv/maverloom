@@ -1,0 +1,91 @@
+{
+  "file": "LAYOUT-FRAMED.md",
+  "title": "Layout skeletons: framed grids and nested containers",
+  "useAt": "step 4 (concept, choosing a skeleton), step 5 (mockups), step 7 (final build grid and phone recomposition)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-SHELLS.md` covers centred shells with rails; `LAYOUT-TECHNICAL.md` covers split, console and instrument layouts; `LAYOUT-EDITORIAL.md` covers editorial, index, ledger and field-guide layouts; `SURFACE-TREATMENTS.md` covers the treatments layered on top.",
+  "sections": [
+    {
+      "title": "Framed grid with guide borders",
+      "when": "a 12-column grid of bordered boxes with corner brackets; includes the CSS",
+      "parts": [
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Framed Grid Layout"
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colour values in Base Tokens. The grid, gap, padding, bracket and breakpoint numbers are the transferable part."
+    },
+    {
+      "title": "Nested container frames",
+      "when": "the short rule set for container-in-container structure",
+      "parts": [
+        {
+          "skill": "nested-container-frames",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# "
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Nested containers for a clean agency page",
+      "when": "outer shell, inset feature block, inner cards",
+      "parts": [
+        {
+          "skill": "nested-container-clean-agency",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Light framed shell with technical framing",
+      "when": "a light interior held inside a contrasting outer field",
+      "parts": [
+        {
+          "skill": "light-mode-paper-technical",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Moulded master container",
+      "when": "one dominant shell on a contrasting page, tactile modules inside",
+      "parts": [
+        {
+          "skill": "high-contrast-skeuomorphic-clean",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    }
+  ]
+}

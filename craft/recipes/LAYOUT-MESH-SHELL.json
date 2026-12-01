@@ -1,0 +1,23 @@
+{
+  "file": "LAYOUT-MESH-SHELL.md",
+  "title": "Layout skeleton: hero shell with a mesh field",
+  "useAt": "step 5 (mockups), step 7 (final build), step 8 (the mesh drift)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-SHELLS.md` covers other centred shells; `SURFACE-TREATMENTS.md` covers glass and border gradients on their own.",
+  "sections": [
+    {
+      "title": "Hero shell with a mesh field",
+      "when": "the whole recipe: shell CSS with a gradient border, a 2D canvas mesh fallback, pill navigation, node pills, rails, corner squares, CTA pair, motion defaults and checks",
+      "parts": [
+        {
+          "skill": "mesh-gradient-dark-blue-clean",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Mesh Gradient"
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the Color Tokens and every hue named in Direction, Avoid and Quick Checks; the shell, field, rail and node structure carries over. The canvas loop starts from script only under `prefers-reduced-motion: no-preference` and pauses offscreen."
+    }
+  ]
+}

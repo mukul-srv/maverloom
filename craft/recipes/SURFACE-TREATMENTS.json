@@ -1,0 +1,137 @@
+{
+  "file": "SURFACE-TREATMENTS.md",
+  "title": "Surface treatments",
+  "useAt": "step 5 (mockups), step 7 (final build), step 8 (pointer-driven lighting)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: the `LAYOUT-*.md` files hold the skeletons these treatments sit on. Rails, corner squares, node pills and a gradient-border shell with a canvas mesh are in `LAYOUT-MESH-SHELL.md`; wireframe objects with connector annotations are in `LAYOUT-TECHNICAL.md` (annotated wireframe object layout).",
+  "sections": [
+    {
+      "title": "Hairline frames, corner brackets and diagonal texture",
+      "when": "1px frames, L-shaped brackets from background layers, low-opacity hatch",
+      "parts": [
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "from": "Base Tokens",
+          "keepHeading": true
+        },
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "from": "Parent Grid",
+          "keepHeading": true
+        },
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "from": "Framed Section",
+          "keepHeading": true
+        },
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "from": "L-Shaped Corner Brackets",
+          "keepHeading": true
+        },
+        {
+          "skill": "framed-grid-layout",
+          "source": "meng-to",
+          "from": "Taste Rules",
+          "keepHeading": true
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colour values in Base Tokens. The diagonal texture is the `repeating-linear-gradient` layer in Parent Grid; the grid rules themselves are in `LAYOUT-FRAMED.md`."
+    },
+    {
+      "title": "Glass panels and masked gradient borders",
+      "when": "frosted panel CSS, the pseudo-element border mask, contrast checklist",
+      "parts": [
+        {
+          "skill": "glass-dark-ui",
+          "source": "meng-to",
+          "from": "Workflow",
+          "keepHeading": true,
+          "to": "Common Requests This Skill Should Handle"
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: every colour value, including the `#cbd5e1` body-text floor. What carries over is AA contrast for body text against the lightest content that can pass behind the glass, and the solid-fill fallback where `backdrop-filter` is unsupported."
+    },
+    {
+      "title": "Paper grain and ink",
+      "when": "grain under content, where to keep paper clean, how to test it",
+      "parts": [
+        {
+          "skill": "neoclassical-ledger-ui",
+          "source": "meng-to",
+          "from": "Establish the paper",
+          "keepHeading": true
+        },
+        {
+          "skill": "neoclassical-ledger-ui",
+          "source": "meng-to",
+          "from": "Check paper and ink",
+          "keepHeading": true
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the paper and ink colour values. The grain-disabled reading test is the rule to keep."
+    },
+    {
+      "title": "Dither texture and a thin laser atmosphere",
+      "when": "ordered dither on low-priority layers, a narrow beam with a separate halo",
+      "parts": [
+        {
+          "skill": "dither-laser-dark-mode",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only. A canvas or shader laser is an M3 moment with a static fallback; beam and dither never lower text contrast below AA."
+    },
+    {
+      "title": "Duotone icons",
+      "when": "one icon family, intentional secondary fills",
+      "parts": [
+        {
+          "skill": "solar-duotone-bold",
+          "source": "meng-to",
+          "from": "Workflow",
+          "keepHeading": true
+        },
+        {
+          "skill": "solar-duotone-bold",
+          "source": "meng-to",
+          "from": "Guardrails",
+          "keepHeading": true
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the named icon family. One family per control set, consistent sizes, labels beside icons and deliberate secondary-fill opacity carry over; icons are vendored locally, not loaded from a CDN."
+    },
+    {
+      "title": "Pointer-driven relighting of a painted surface",
+      "when": "depth, normal and roughness maps under a 2D painting",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^Extracted from"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?!https?:|#)[^)]*\\)",
+              "$1"
+            ]
+          ]
+        }
+      ],
+      "note": "The source's modules and its `bake_maps.py` helper are not bundled, so the `createPaintLighting` call shows the intended interface, not an available import; rebuild from the map conventions and values, and see `THREE-MATERIALS.md` and `THREE-TEXTURES.md` for the 3D material skills it names. This is an M3 moment: touch, reduced motion and no-WebGL views keep the plain painting."
+    }
+  ]
+}

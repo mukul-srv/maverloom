@@ -1,0 +1,167 @@
+{
+  "file": "LAYOUT-EDITORIAL.md",
+  "title": "Layout skeletons: editorial, index, ledger, field guide and showcase",
+  "useAt": "step 4 (concept, choosing a skeleton), step 5 (mockups), step 7 (final build grid and phone recomposition)",
+  "siblings": "Every entry is a skeleton to be dressed by the project's concept; a source's palette or fonts are never used as-is. Siblings: `LAYOUT-ARCHETYPES.md` is the index of all skeletons; `LAYOUT-FRAMED.md`, `LAYOUT-SHELLS.md` and `LAYOUT-TECHNICAL.md` cover the framed, shell and technical skeletons; `PAGE-EDITORIAL.md` holds the chapter-based portfolio, documentary agency and service-booking pages with their grids; `SURFACE-TREATMENTS.md` covers paper grain and the other treatments.",
+  "sections": [
+    {
+      "title": "Minimal agency grid",
+      "when": "oversized headline across the grid, copy in a narrow side column",
+      "parts": [
+        {
+          "skill": "agency-grid-layout-minimal",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Editorial composition with technical detailing",
+      "when": "asymmetrical columns, cinematic media bands, mono utility labels",
+      "parts": [
+        {
+          "skill": "editorial-tech",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Image-first grid",
+      "when": "full-bleed media as the stage, content anchored as overlay blocks",
+      "parts": [
+        {
+          "skill": "image-first-grid-layout",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Book reader with an index rail",
+      "when": "a reading surface inside an outer catalogue frame",
+      "parts": [
+        {
+          "skill": "book-serif-index",
+          "source": "meng-to",
+          "whole": true,
+          "dropBetween": [
+            [
+              "^# ",
+              "^## Workflow"
+            ]
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the colours, accent hues and typefaces named here are this source's look; carry over the structure only."
+    },
+    {
+      "title": "Illustrated ledger spread",
+      "when": "a two-column folio of entries, each coupled to an object",
+      "parts": [
+        {
+          "skill": "neoclassical-ledger-ui",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^Extracted from"
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the paper and ink colour values and the named typefaces. The \"Painted Product Showcase skill\" it mentions is the painted product showcase section of this file."
+    },
+    {
+      "title": "Logo register",
+      "when": "a family of marks typeset as an ordered ledger list",
+      "parts": [
+        {
+          "skill": "generate-ledger-logo-register",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^Extracted from"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]*)\\]\\((?!https?:|#)[^)]*\\)",
+              "$1"
+            ]
+          ]
+        }
+      ],
+      "note": "The extraction script, the sample generation prompt and the named image provider are not bundled; the sheet layout, the checks and the register typesetting rules carry over. Generated marks are only for fictional or owner-approved identities, never presented as real customer proof."
+    },
+    {
+      "title": "Field guide layout",
+      "when": "continuous vertical guides, light display type, figure and caption alignment",
+      "parts": [
+        {
+          "skill": "sylva-field-guide-layout",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^Open \\["
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the named typeface. The inset, guide opacity, type scale and phone rules carry over."
+    },
+    {
+      "title": "Botanical specimen plate",
+      "when": "a 3D specimen framed as an editorial plate",
+      "parts": [
+        {
+          "skill": "forest-floor-specimen",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# ",
+            "^Open \\["
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the fern subject. A live 3D plate is an M3 moment with a still pose as its fallback."
+    },
+    {
+      "title": "Painted product showcase",
+      "when": "a small working interface inside a much larger painting",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "start": "^# Painted Product Showcase",
+          "end": "^## Source walkthrough",
+          "drop": [
+            "^# ",
+            "^Extracted from"
+          ]
+        }
+      ],
+      "note": "Example dress, not to be reused as-is: the painted harbour and the charcoal panel. The placement method, the real local data model and the playback controls carry over."
+    }
+  ]
+}
