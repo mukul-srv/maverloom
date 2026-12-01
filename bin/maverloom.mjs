@@ -5,6 +5,8 @@
 //   maverloom train <folder> --name <name>  create a profile from your references and prepare it for training
 //   maverloom profile [use <name> | none | link <name> <folder>]   show, switch, or register an existing folder as a profile
 //   maverloom brand [none|low|medium|high|ask]   show or set the default Brand level (how much of your profile a design uses)
+//   maverloom ambition [1|2|3|ask]          show or set the default Ambition (1 solid, 2 distinct, 3 showpiece: research depth and how far a design reaches)
+//   maverloom mcp [add <name> <url> [--header "K: v"] | remove <name> | list]   attach a remote connector to the research scout only (off everywhere else)
 //   maverloom lean [on|off]                 show or set the default round size (lean: five first screens, then develop the one you pick)
 //   maverloom models [think=<m>] [build=<m>] [small=<m>] [reset]   which model each kind of worker runs on (default opus / sonnet / haiku)
 //   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
@@ -18,6 +20,7 @@ import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, re
 import { homedir, platform, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ui } from './ui.mjs';
 
 const HOME = resolve(dirname(fileURLToPath(import.meta.url)), '..');           // the skill home (this repository)
 const USER = process.env.MAVERLOOM_HOME || join(homedir(), '.maverloom');        // profiles, vendor, library, config
@@ -50,7 +53,18 @@ const modelsNow = () => ({ ...TIER_DEFAULT, ...(readConfig().models || {}) });
 function copyAgents(c) {
   const m = modelsNow();
   mkdirSync(join(c, 'agents'), { recursive: true });
-  for (const a of AGENTS()) writeFileSync(join(c, 'agents', a), readFileSync(join(HOME, 'agents', a), 'utf8').replace(/^model:.*$/m, 'model: ' + m[tierOf(a)]));
+  for (const a of AGENTS()) writeFileSync(join(c, 'agents', a), withConnectors(a, readFileSync(join(HOME, 'agents', a), 'utf8').replace(/^model:.*$/m, 'model: ' + m[tierOf(a)])));
+}
+// Connectors (remote MCP servers) are attached to the research scout only, in its own frontmatter: Claude Code connects them when that
+// agent starts and disconnects them when it finishes, so their tools cost nothing in any other session. Never registered globally.
+const SCOUT = 'inspiration-scout.md';
+const yamlStr = v => JSON.stringify(String(v));
+function withConnectors(file, text) {
+  const servers = readConfig().scoutMcp || {}, names = Object.keys(servers);
+  if (file !== SCOUT || !names.length) return text;
+  const block = 'mcpServers:\n' + names.map(n => `  - ${n}:\n      type: http\n      url: ${yamlStr(servers[n].url)}` +
+    (Object.keys(servers[n].headers || {}).length ? '\n      headers:\n' + Object.entries(servers[n].headers).map(([k, v]) => `        ${yamlStr(k)}: ${yamlStr(v)}`).join('\n') : '')).join('\n');
+  return text.replace(/^tools:(.*)$/m, (_, t) => 'tools:' + t + names.map(n => `, mcp__${n}__*`).join('')).replace(/^maxTurns:/m, block + '\nmaxTurns:');
 }
 const OURS = t => t && (t === HOME || t.startsWith(USER) || t.startsWith(HOME));
 
@@ -73,20 +87,28 @@ function settle() {
   const app = join(USER, 'app');
   rmSync(app, { recursive: true, force: true });
   cpSync(HOME, app, { recursive: true, filter: f => !/[\\/](\.git|node_modules|\.upstream)$/.test(f) });
-  log('installed a durable copy to', app);
-  run(process.execPath, [join(app, 'bin', 'maverloom.mjs'), ...argv]);
+  if (ui.plain) log('installed a durable copy to', app);
+  run(process.execPath, [join(app, 'bin', 'maverloom.mjs'), ...argv], { env: { ...process.env, MAVERLOOM_SETTLED: app } });   // the child says where it settled
 }
 
-function install() {
+async function install() {
   if (transient && !has('project')) return settle();
+  const dirs = claudeDirs();
+  const craftDocs = () => { try { return readdirSync(join(HOME, 'craft'), { recursive: true }).filter(f => String(f).endsWith('.md')).length; } catch { return 0; } };
+  await ui.intro();
+  const loom = ui.loom(dirs.length * 2 + 2);
   writeConfig({});
-  for (const c of claudeDirs()) {
-    const r = link(join(c, 'skills', 'maverloom'), HOME);
-    copyAgents(c);
-    log(`skill ${r}: ${join(c, 'skills', 'maverloom')}\nagents: ${AGENTS().length} copied to ${join(c, 'agents')}`);
+  for (const c of dirs) {
+    const skill = join(c, 'skills', 'maverloom'), agents = join(c, 'agents');
+    await loom.row('skill', () => { const r = link(skill, HOME); return { label: `skill ${r}`, detail: skill, plain: `skill ${r}: ${skill}` }; });
+    await loom.row('agents', () => { copyAgents(c); const n = AGENTS().length; return { label: `${n} agents copied`, detail: agents, plain: `agents: ${n} copied to ${agents}` }; });
   }
+  await loom.row('craft reference', () => ({ label: 'craft reference', detail: `${craftDocs()} documents`, plain: null }));
+  await loom.row('profile', () => ({ label: 'profile', detail: readConfig().activeProfile || 'none yet', plain: null }));
+  loom.end();
   if (has('all')) vendor();
-  log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
+  if (ui.plain) log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
+  else ui.next({ settled: process.env.MAVERLOOM_SETTLED });
 }
 
 function vendor() {
@@ -185,6 +207,40 @@ function profile() {
 }
 
 const LEVELS = ['none', 'low', 'medium', 'high'];
+function ambition() {
+  const v = argv[1];
+  if (v && !['1', '2', '3', 'ask'].includes(v)) throw new Error('usage: maverloom ambition [1|2|3|ask]');
+  if (v) writeConfig({ defaultAmbition: v === 'ask' ? null : +v });
+  const a = readConfig().defaultAmbition;
+  log(`default Ambition: ${a || 'ask (intake asks once per project, with a recommended level)'}`);
+  log('  1 solid       clear, correct, well finished. Research: 30 sites listed, 12 opened, 4 studied.');
+  log('  2 distinct    not mistakable for another site of its kind. 45 listed, 20 opened, 6 studied; a critic reads the build beside an award-level reference.');
+  log('  3 showpiece   one moment a visitor retells. 60 listed, 30 opened (10 award winners), 8 studied; two directions outside your usual taste; motion at least 2.');
+  log(`Per request: /maverloom --ambition 3 ...        Set the default: maverloom ambition 1|2|3|ask\nPart by part: ${join(HOME, 'pipeline', 'INTAKE.md')} ("The Ambition question")`);
+}
+
+function mcp() {
+  const sub = argv[1] || 'list', servers = { ...(readConfig().scoutMcp || {}) };
+  const usage = 'usage: maverloom mcp add <name> <https url> [--header "Key: value"] ... | maverloom mcp remove <name> | maverloom mcp list';
+  if (sub === 'add') {
+    const [name, url] = [argv[2], argv[3]];
+    if (!/^[a-z][a-z0-9-]{0,30}$/.test(name || '') || !/^https:\/\/[^\s"']+$/.test(url || '')) throw new Error(usage + '\n(name: lower-case letters, digits, dashes; url: https only)');
+    const headers = {};
+    argv.forEach((a, i) => { if (a === '--header') { const m = /^([A-Za-z0-9-]+):\s*(.+)$/.exec(argv[i + 1] || ''); if (!m) throw new Error('a header is written "Key: value"'); headers[m[1]] = m[2]; } });
+    servers[name] = { url, headers };
+  } else if (sub === 'remove') {
+    if (!servers[argv[2]]) throw new Error('no connector named ' + argv[2]);
+    delete servers[argv[2]];
+  } else if (sub !== 'list') throw new Error(usage);
+  if (sub !== 'list') { writeConfig({ scoutMcp: servers }); for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) copyAgents(c); }
+  const names = Object.keys(servers);
+  log(names.length ? 'Connectors attached to the research scout (inspiration-scout) only:' : 'No connectors. The research scout uses web search, fetch and a real browser.');
+  for (const n of names) log(`  ${n}  ${servers[n].url}${Object.keys(servers[n].headers || {}).length ? '  (' + Object.keys(servers[n].headers).length + ' header)' : ''}`);
+  if (sub !== 'list') log('\nApplied to the installed agent. It connects only while that agent runs; nothing is added to your sessions. Restart Claude Code to pick it up.' +
+    (names.some(n => Object.keys(servers[n].headers || {}).length) ? `\nNote: header values are stored as plain text in ${CONFIG} and in the installed agent file.` : ''));
+  else log('\nAdd: maverloom mcp add <name> <https url> [--header "Key: value"]');
+}
+
 function lean() {
   const v = argv[1];
   if (v && !['on', 'off'].includes(v)) throw new Error('usage: maverloom lean [on|off]');
@@ -242,11 +298,11 @@ function kit() {
 }
 
 function doctor() {
-  const c = readConfig(), ok = (b, yes, no) => log(`${b ? ' ok  ' : ' --  '} ${b ? yes : no}`);
+  const c = readConfig(), ok = (b, yes, no) => ui.check(b, yes, no);
   const ver = bin => { try { return execSync(bin + ' --version', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n')[0]; } catch { return null; } };
   const py = which('python') ? 'python' : which('python3') ? 'python3' : null;
   const pymod = m => { try { execSync(`${py} -c "import ${m}"`, { stdio: 'ignore' }); return true; } catch { return false; } };
-  log('Maverloom', JSON.parse(readFileSync(join(HOME, 'package.json'), 'utf8')).version, '\n skill home:', HOME, '\n user home: ', USER, '\n');
+  ui.header(JSON.parse(readFileSync(join(HOME, 'package.json'), 'utf8')).version, HOME, USER);
   ok(+process.versions.node.split('.')[0] >= 18, 'node ' + process.versions.node, 'node 18 or newer is required');
   for (const d of claudeDirs()) ok(exists(join(d, 'skills', 'maverloom')), 'skill installed in ' + d, 'skill not installed in ' + d + ': run `maverloom install`');
   ok(existsSync(CONFIG), 'config ' + CONFIG, 'no config yet: run `maverloom install`');
@@ -260,8 +316,8 @@ function doctor() {
   const craft = join(HOME, 'craft');
   ok(existsSync(join(craft, 'INDEX.md')), 'craft reference: ' + (existsSync(craft) ? readdirSync(craft, { recursive: true }).filter(f => String(f).endsWith('.md')).length : 0) + ' documents', 'craft/ is missing: re-clone the repository');
   ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: every design is built at Brand none. Train one: maverloom train <folder> --name <name>');
-  if (c.activeProfile) log('       default Brand level: ' + (c.defaultBrand || 'ask'));
-  log('       default round size: ' + (c.defaultSize || 'full'));
+  if (c.activeProfile) ui.detail('default Brand level: ' + (c.defaultBrand || 'ask'));
+  ui.detail('default round size: ' + (c.defaultSize || 'full') + '   default Ambition: ' + (c.defaultAmbition || 'ask') + '   scout connectors: ' + (Object.keys(c.scoutMcp || {}).join(', ') || 'none'));
 }
 
 function uninstall() {
@@ -269,24 +325,31 @@ function uninstall() {
     const skills = join(c, 'skills');
     let n = 0;
     if (existsSync(skills)) for (const e of readdirSync(skills)) { const p = join(skills, e); if (isLink(p) && OURS(linkTarget(p))) { try { unlinkSync(p); } catch { rmdirSync(p); } n++; } }
-    for (const a of AGENTS()) { const p = join(c, 'agents', a); if (existsSync(p) && readFileSync(p, 'utf8').replace(/^model:.*$/m, '') === readFileSync(join(HOME, 'agents', a), 'utf8').replace(/^model:.*$/m, '')) rmSync(p); }
+    for (const a of AGENTS()) { const p = join(c, 'agents', a); if (existsSync(p) && readFileSync(p, 'utf8').replace(/^model:.*$/m, '') === withConnectors(a, readFileSync(join(HOME, 'agents', a), 'utf8')).replace(/^model:.*$/m, '')) rmSync(p); }
     log(`removed ${n} skill links and the unmodified agents from ${c}`);
   }
   log(`Profiles, vendor and library are kept in ${USER}. Delete that folder to remove them.`);
 }
 
-function update() {
+async function update() {
   if (existsSync(join(HOME, '.git'))) {
-    const before = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
-    run('git', ['pull', '--ff-only', '-q'], { cwd: HOME });
-    const after = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
-    log(before === after ? 'already up to date (' + after + ')' : `updated ${before} -> ${after}`);
-    for (const c of claudeDirs()) if (existsSync(join(c, 'agents'))) copyAgents(c);
+    const rev = () => execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
+    const dirs = claudeDirs().filter(c => existsSync(join(c, 'agents')));
+    const loom = ui.loom(1 + dirs.length);
+    await loom.row('source', () => {
+      const before = rev();
+      run('git', ['pull', '--ff-only', '-q'], ui.plain ? { cwd: HOME } : { cwd: HOME, stdio: ['ignore', 'ignore', 'inherit'] });
+      const after = rev();
+      return before === after ? { label: 'already up to date', detail: after, plain: 'already up to date (' + after + ')' }
+        : { label: 'updated', detail: `${before} -> ${after}`, plain: `updated ${before} -> ${after}` };
+    });
+    for (const c of dirs) await loom.row('agents', () => { copyAgents(c); return { label: `${AGENTS().length} agents refreshed`, detail: join(c, 'agents'), plain: null }; });
+    loom.end();
     return;
   }
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
 }
 
-const commands = { lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
-if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
-try { commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
+const commands = { ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => all.slice(0, i + 1).every(x => x.startsWith('//'))).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
+try { await commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }
