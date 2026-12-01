@@ -10,3 +10,7 @@ Thumbs.db
 /qa-screenshots/
 /examples/brand-kit/screenshots/
 /.tmp/
+/.tmp-device/
+/.tmp-qa/
+/.upstream/
+/craft/_prev/

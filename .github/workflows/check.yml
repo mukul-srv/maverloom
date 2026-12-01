@@ -26,12 +26,19 @@ jobs:
           node --check scripts/qa-browser.mjs
           node --check scripts/ref-shot.mjs
           node --check scripts/lib/browser.mjs
+          node --check scripts/copy-lint.mjs
+          node --check scripts/device-check.mjs
+          node --check scripts/build-craft.mjs
+          node --check scripts/sync-upstream.mjs
+          node --check scripts/check-craft.mjs
           node --check runtime/motion/maverloom-motion.js
           python -m compileall -q scripts
       - name: Starter tokens validate and pass contrast
         run: |
           python scripts/validate-tokens.py templates/profile/tokens/design-tokens.json
           python scripts/check-contrast.py templates/profile/tokens/design-tokens.json
+      - name: Craft reference is consistent
+        run: node scripts/check-craft.mjs
       - name: Install into a throwaway home and link the skill
         shell: bash
         run: |
@@ -39,6 +46,9 @@ jobs:
           node bin/maverloom.mjs install
           test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/SKILL.md"
           test -f "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
+          test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/craft/INDEX.md"
+          node bin/maverloom.mjs brand medium
+          node bin/maverloom.mjs brand | grep -q medium
           node bin/maverloom.mjs profile
       - name: No personal or bundled content
         shell: bash
