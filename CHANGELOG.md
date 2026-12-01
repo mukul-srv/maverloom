@@ -7,6 +7,7 @@
 - **Refero Styles** is read in a real browser, one style page at a time, with the page text saved (`ref-shot.mjs --text`). No crawling.
 - **Imagery without paying**: the assets step lists the routes in order (the owner's own, free stock with a licence, rendered in the page, generated locally, and only then a paid service with approval).
 - An animated installer (a shuttle weaving a band of cloth as each step completes), with a plain fallback for pipes, CI and `NO_COLOR`.
+- The installer's character: the maverick thread. One warp thread arrives late, the weave goes the other way wherever it meets that thread, and the diagonal it leaves is the pattern. The shuttle overshoots, pauses or hurries, differently each run, and comments drily on what it really found. `MAVERLOOM_CALM=1` turns the voice off; `MAVERLOOM_SEED` fixes a run.
 - npm publishing workflow, issue templates, README flags table.
 
 

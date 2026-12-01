@@ -50,19 +50,22 @@ cd maverloom
 node bin/maverloom.mjs install
 ```
 
-The installer weaves a small band of cloth as it works, one row per step (plain lines when piped, in CI, or with `NO_COLOR` or `--plain`):
+The installer has a character of its own. Maverloom is maverick plus loom, so it is the one thread that will not follow the pattern: it arrives late, weaves the first row by the book, then goes its own way through every row after, and the diagonal it leaves is the pattern. It has a few dry things to say about what it found, different each run.
 
 ```
   m a v e r l o o m
   a trainable design system for Claude Code
 
   ━│━│━│━│━│━│━│━│━│━│━│━│━│━│  ✓  skill linked     ~/.claude/skills/maverloom
-  │━│━│━│━│━│━│━│━│━│━│━│━│━│━  ✓  11 agents copied ~/.claude/agents
-  ━│━│━│━│━│━│━│━│━│━│━│━│━│━│  ✓  craft reference  220 documents
-  │━│━│━│━│━│━│━│━│━│━│━│━│━│━  ✓  profile          none yet
+  │━│━│━│━│━│━│━│━╋━│━│━│━│━│━  ✓  11 agents copied ~/.claude/agents
+  ━│━│━│━│━│━│━│━╋━│━│━│━│━│━│  ✓  craft reference  220 documents
+  │━│━│━│━│━│━│╋│━│━│━│━│━│━│━◆ ✓  profile          none yet
+        five directions next. none of them the obvious one.
 
   next  /maverloom in Claude Code
 ```
+
+Plain lines when piped, in CI, or with `NO_COLOR` or `--plain`. `MAVERLOOM_CALM=1` keeps the weave and drops the voice.
 
 Either way it links one skill and copies eleven worker agents into `~/.claude`. Everything the pipeline needs to know about typography, colour, layout, copy, GSAP, scroll effects, three.js and review is already inside it, in `craft/`. No other skills are installed. Then:
 

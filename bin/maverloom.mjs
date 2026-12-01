@@ -95,17 +95,17 @@ async function install() {
   if (transient && !has('project')) return settle();
   const dirs = claudeDirs();
   const craftDocs = () => { try { return readdirSync(join(HOME, 'craft'), { recursive: true }).filter(f => String(f).endsWith('.md')).length; } catch { return 0; } };
-  await ui.intro();
-  const loom = ui.loom(dirs.length * 2 + 2);
+  const loom = await ui.loom(dirs.length * 2 + 2, { intro: true });
   writeConfig({});
   for (const c of dirs) {
     const skill = join(c, 'skills', 'maverloom'), agents = join(c, 'agents');
-    await loom.row('skill', () => { const r = link(skill, HOME); return { label: `skill ${r}`, detail: skill, plain: `skill ${r}: ${skill}` }; });
-    await loom.row('agents', () => { copyAgents(c); const n = AGENTS().length; return { label: `${n} agents copied`, detail: agents, plain: `agents: ${n} copied to ${agents}` }; });
+    let again = false;                                                             // a reinstall where everything was already there
+    await loom.row('skill', () => { again = isLink(skill) && OURS(linkTarget(skill)) && AGENTS().every(a => existsSync(join(agents, a))); const r = link(skill, HOME); return { label: `skill ${r}`, detail: skill, plain: `skill ${r}: ${skill}` }; });
+    await loom.row('agents', () => { copyAgents(c); const n = AGENTS().length; return { label: `${n} agents copied`, detail: agents, aside: ui.say(again ? 'again' : 'agents', { n }), plain: `agents: ${n} copied to ${agents}` }; });
   }
-  await loom.row('craft reference', () => ({ label: 'craft reference', detail: `${craftDocs()} documents`, plain: null }));
-  await loom.row('profile', () => ({ label: 'profile', detail: readConfig().activeProfile || 'none yet', plain: null }));
-  loom.end();
+  await loom.row('craft reference', () => ({ label: 'craft reference', detail: `${craftDocs()} documents`, aside: process.env.MAVERLOOM_SETTLED ? ui.say('npx') : null, plain: null }));
+  await loom.row('profile', () => { const p = readConfig().activeProfile; return { label: 'profile', detail: p || 'none yet', aside: ui.say(p ? 'profile' : 'noprofile'), plain: null }; });
+  await loom.end();
   if (has('all')) vendor();
   if (ui.plain) log(`\nDone. In Claude Code, run /maverloom (restart the session if it was open).\nNext: maverloom doctor   |   maverloom vendor   |   maverloom train <folder> --name <you>`);
   else ui.next({ settled: process.env.MAVERLOOM_SETTLED });
@@ -298,14 +298,14 @@ function kit() {
 }
 
 function doctor() {
-  const c = readConfig(), ok = (b, yes, no) => ui.check(b, yes, no);
+  const c = readConfig(), ok = (b, yes, no, req) => ui.check(b, yes, no, req);
   const ver = bin => { try { return execSync(bin + ' --version', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim().split('\n')[0]; } catch { return null; } };
   const py = which('python') ? 'python' : which('python3') ? 'python3' : null;
   const pymod = m => { try { execSync(`${py} -c "import ${m}"`, { stdio: 'ignore' }); return true; } catch { return false; } };
   ui.header(JSON.parse(readFileSync(join(HOME, 'package.json'), 'utf8')).version, HOME, USER);
-  ok(+process.versions.node.split('.')[0] >= 18, 'node ' + process.versions.node, 'node 18 or newer is required');
-  for (const d of claudeDirs()) ok(exists(join(d, 'skills', 'maverloom')), 'skill installed in ' + d, 'skill not installed in ' + d + ': run `maverloom install`');
-  ok(existsSync(CONFIG), 'config ' + CONFIG, 'no config yet: run `maverloom install`');
+  ok(+process.versions.node.split('.')[0] >= 18, 'node ' + process.versions.node, 'node 18 or newer is required', true);
+  for (const d of claudeDirs()) ok(exists(join(d, 'skills', 'maverloom')), 'skill installed in ' + d, 'skill not installed in ' + d + ': run `maverloom install`', true);
+  ok(existsSync(CONFIG), 'config ' + CONFIG, 'no config yet: run `maverloom install`', true);
   ok(!!py, ver(py || 'python') || 'python', 'python 3 not found (token, gate, compare and training scripts need it)');
   if (py) { ok(pymod('PIL'), 'pillow', 'pip install pillow   (training, brand kit)'); ok(pymod('vtracer'), 'vtracer', 'pip install vtracer   (optional: vectorize.py)'); }
   ok(which('ffmpeg') && which('ffprobe'), 'ffmpeg and ffprobe', 'ffmpeg not found (optional: video references are skipped in training)');
@@ -318,6 +318,7 @@ function doctor() {
   ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: every design is built at Brand none. Train one: maverloom train <folder> --name <name>');
   if (c.activeProfile) ui.detail('default Brand level: ' + (c.defaultBrand || 'ask'));
   ui.detail('default round size: ' + (c.defaultSize || 'full') + '   default Ambition: ' + (c.defaultAmbition || 'ask') + '   scout connectors: ' + (Object.keys(c.scoutMcp || {}).join(', ') || 'none'));
+  ui.verdict();
 }
 
 function uninstall() {
@@ -335,7 +336,7 @@ async function update() {
   if (existsSync(join(HOME, '.git'))) {
     const rev = () => execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: HOME }).toString().trim();
     const dirs = claudeDirs().filter(c => existsSync(join(c, 'agents')));
-    const loom = ui.loom(1 + dirs.length);
+    const loom = await ui.loom(1 + dirs.length);
     await loom.row('source', () => {
       const before = rev();
       run('git', ['pull', '--ff-only', '-q'], ui.plain ? { cwd: HOME } : { cwd: HOME, stdio: ['ignore', 'ignore', 'inherit'] });
@@ -344,7 +345,7 @@ async function update() {
         : { label: 'updated', detail: `${before} -> ${after}`, plain: `updated ${before} -> ${after}` };
     });
     for (const c of dirs) await loom.row('agents', () => { copyAgents(c); return { label: `${AGENTS().length} agents refreshed`, detail: join(c, 'agents'), plain: null }; });
-    loom.end();
+    await loom.end();
     return;
   }
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
