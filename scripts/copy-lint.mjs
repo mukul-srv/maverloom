@@ -163,7 +163,9 @@ function lint(src, kind) {
   }
   const h1 = blocks.filter(b => b.tag === 'h1');
   if (h1.length > 1) for (const b of h1.slice(1)) add(fails, 'h1', b, `${h1.length} h1 headings on the page (one at most)`);
-  for (const b of h1) if (words(b.text).length > LIMIT.h1Words) add(fails, 'h1', b, `h1 has ${words(b.text).length} words (${LIMIT.h1Words} at most)`);
+  // Numbers and one-letter units ("8.80 m x 5.80 m") are data, not words: a heading that states a measurement is not long.
+  const prose = t => words(t).filter(w => (w.match(/\p{L}/gu) || []).length > 1);
+  for (const b of h1) if (prose(b.text).length > LIMIT.h1Words) add(fails, 'h1', b, `h1 has ${prose(b.text).length} words (${LIMIT.h1Words} at most)`);
   const actions = blocks.filter(b => isAction(b.node));
   const hero = h1[0] ? sectionOf(h1[0].node) : null;
   if (hero && hero !== root) {
