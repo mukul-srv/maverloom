@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.1
+
+Found and fixed by the first complete project runs and by reading every craft document end to end.
+
+### Fixed
+
+- **Agents.** `brand-strategist` could not write its own documents (no Write tool); the mockup builder and motion agents stopped at a 30-turn limit before finishing. Both corrected.
+- **Craft, read in full.** All craft documents were read first line to last and repaired through their recipes: leftover machinery from the sources' own kits (scripts, slash commands, checker ids, state folders, other products' tools) dropped or noted; broken ends, dead references and duplicated sections fixed; code excerpts fenced properly, one function that had been cut mid-way restored; instructions to keep going, to skip approval, or to spend generation credits without asking removed; every loop carries the two-pass limit; every prescribed look is marked as an example.
+- **Builder** no longer deletes the do and don't marks along with other emoji; they become "Yes:" and "No:".
+- **QA** now warns when axe-core is missing instead of silently skipping the accessibility rules.
+- **Sync** review path tested on GitHub. Where a repository does not let Actions open pull requests, the branch is pushed and the fallback issue links it.
+
+### Added
+
+- `craft/CONFLICTS.md`: rulings for the places where the upstream authors contradict each other (exit easing, bounce, press scale, scroll reveals, font and colour bans, logos, environment lighting, how long to iterate).
+- Four more upstream skills carried: lens raindrops, point-cloud scan, retrofuturistic worlds, native mobile conventions. Nothing is parked as a candidate.
+- Motion choreography and gesture rules as their own documents.
+- Project interview and fact sheet at intake; the Brand question shows a recommended level with what each level would mean for the project; profile principles are fitted to the job instead of capped at two.
+
+### Still not tested
+
+- `device-check` with a real phone.
+- The pull-request form of the sync (the issue fallback is what ran; it needs the repository setting that lets Actions create pull requests).
+- Safari and Firefox.
+
 ## 0.2.0
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "name": "maverloom",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A trainable design system for Claude Code: direction questions, references, web research, five mockups, feedback rounds, final build and site-wide motion. Learns your taste from your own references.",
   "type": "module",
   "repository": { "type": "git", "url": "git+https://github.com/mukul-srv/maverloom.git" },
