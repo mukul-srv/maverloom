@@ -1,0 +1,123 @@
+{
+  "file": "GSAP-PLUGINS.md",
+  "title": "GSAP plugins: text, layout, SVG, input, easing",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Licensing, install and registration",
+      "when": "before using any plugin",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Licensing & Install (important)",
+          "to": "Scroll",
+          "keepHeading": true
+        }
+      ],
+      "note": "GSAP 3.13+ and its plugins are vendored locally; no CDN script tags."
+    },
+    {
+      "title": "SplitText",
+      "when": "chars, words, lines, mask, autoSplit, onSplit",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "SplitText"
+        }
+      ]
+    },
+    {
+      "title": "Flip",
+      "when": "animating between two layout states",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Flip"
+        }
+      ]
+    },
+    {
+      "title": "DrawSVG",
+      "when": "drawing and erasing strokes",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "DrawSVG (DrawSVGPlugin)"
+        }
+      ]
+    },
+    {
+      "title": "MorphSVG",
+      "when": "morphing one shape into another",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "MorphSVG (MorphSVGPlugin)"
+        }
+      ]
+    },
+    {
+      "title": "MotionPath",
+      "when": "moving an element along a path",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "MotionPath (MotionPathPlugin)",
+          "to": "Easing"
+        }
+      ]
+    },
+    {
+      "title": "Observer",
+      "when": "swipe, wheel and pointer direction without scroll position",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Observer"
+        }
+      ]
+    },
+    {
+      "title": "CustomEase and ease plugins",
+      "when": "custom curves, EasePack, CustomWiggle, CustomBounce",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Easing"
+        }
+      ]
+    },
+    {
+      "title": "Best practices and do-nots",
+      "when": "review list",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        }
+      ]
+    }
+  ]
+}

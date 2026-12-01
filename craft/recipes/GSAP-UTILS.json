@@ -1,0 +1,86 @@
+{
+  "file": "GSAP-UTILS.md",
+  "title": "GSAP utils",
+  "useAt": "step 8 (motion)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Overview and the function form",
+      "when": "how most utils can return a reusable function",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Overview"
+        }
+      ]
+    },
+    {
+      "title": "Clamping and ranges",
+      "when": "clamp, mapRange, normalize, interpolate",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Clamping and Ranges"
+        }
+      ]
+    },
+    {
+      "title": "Random and snap",
+      "when": "random, snap, shuffle, distribute",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Random and Snap"
+        }
+      ]
+    },
+    {
+      "title": "Units and parsing",
+      "when": "getUnit, unitize, splitColor",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Units and Parsing"
+        }
+      ]
+    },
+    {
+      "title": "Arrays and collections",
+      "when": "selector, toArray, pipe, wrap, wrapYoyo",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Arrays and Collections"
+        }
+      ]
+    },
+    {
+      "title": "Best practices and do-nots",
+      "when": "review list",
+      "parts": [
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-utils",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        }
+      ]
+    }
+  ]
+}

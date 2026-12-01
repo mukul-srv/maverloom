@@ -1,0 +1,31 @@
+{
+  "file": "GSAP-SMOOTH-SCROLL.md",
+  "title": "Smooth scroll with GSAP: Lenis wiring and scrollerProxy",
+  "useAt": "step 8 (motion), M3 only",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Lenis wiring",
+      "when": "Lenis driven by the GSAP ticker and synced to ScrollTrigger",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Setup"
+        }
+      ],
+      "note": "GSAP and Lenis are vendored locally (no `npm i` step, no CDN script tags), smooth scroll is an M3 feature, and project defaults for ease and duration come from the project's motion tokens rather than the values above."
+    },
+    {
+      "title": "ScrollTrigger.scrollerProxy",
+      "when": "third-party scrollers that do not use native scroll",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "ScrollTrigger.scrollerProxy()"
+        }
+      ]
+    }
+  ]
+}

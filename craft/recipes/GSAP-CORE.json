@@ -1,0 +1,110 @@
+{
+  "file": "GSAP-CORE.md",
+  "title": "GSAP core: tweens, easing, stagger, matchMedia",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Tween methods and common vars",
+      "when": "writing any to/from/fromTo/set tween",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Core Tween Methods",
+          "to": "Transforms and CSS properties",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Transforms and CSS properties",
+      "when": "transform aliases, autoAlpha, clearProps, svgOrigin, directional rotation",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Transforms and CSS properties"
+        }
+      ]
+    },
+    {
+      "title": "Targets, stagger and easing",
+      "when": "choosing targets, stagger options, ease names, CustomEase basics",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Targets",
+          "to": "Returning and Controlling Tweens",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Controlling tweens, function-based and relative values, defaults",
+      "when": "playback control, per-target values, project defaults",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Returning and Controlling Tweens",
+          "to": "Accessibility and responsive (gsap.matchMedia())",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Responsive and reduced motion with gsap.matchMedia",
+      "when": "breakpoints and prefers-reduced-motion",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Accessibility and responsive (gsap.matchMedia())"
+        }
+      ],
+      "note": "build motion only inside a `(prefers-reduced-motion: no-preference)` condition rather than running tweens with `duration: 0`; hidden-until-animated start states are set by script inside `prefers-reduced-motion: no-preference`, never by a stylesheet, so with reduced motion, no JavaScript or a failed script the page is complete."
+    },
+    {
+      "title": "Quick recipes",
+      "when": "hero entrance and a sequenced intro timeline",
+      "parts": [
+        {
+          "skill": "gsap",
+          "source": "meng-to",
+          "from": "Quick recipes",
+          "dropBetween": [
+            [
+              "^### 3\\) Scroll-scrub pinned section",
+              "^```$"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Best practices and do-nots",
+      "when": "review list for tweens",
+      "parts": [
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Official GSAP best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-core",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        }
+      ]
+    }
+  ]
+}

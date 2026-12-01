@@ -1,0 +1,71 @@
+{
+  "file": "GSAP-PLUGINS-MORE.md",
+  "title": "GSAP plugins: scroll-to, smoother, drag, text scramble, physics, dev tools",
+  "useAt": "step 8 (motion)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists. Register every plugin before use; see \"Licensing, install and registration\" in `GSAP-PLUGINS.md`.",
+  "sections": [
+    {
+      "title": "ScrollToPlugin and ScrollSmoother",
+      "when": "animated scroll position, GSAP's own smooth scroller",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Scroll"
+        }
+      ],
+      "note": "the pipeline's smooth scroll is Lenis (see `GSAP-SMOOTH-SCROLL.md`); do not run ScrollSmoother and Lenis on the same page."
+    },
+    {
+      "title": "Draggable and Inertia",
+      "when": "drag, throw, velocity tracking",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Draggable",
+          "to": "Observer",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "ScrambleText",
+      "when": "scramble text transitions",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "ScrambleText"
+        }
+      ]
+    },
+    {
+      "title": "Physics plugins",
+      "when": "Physics2D and PhysicsProps",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Physics"
+        }
+      ]
+    },
+    {
+      "title": "GSDevTools and Pixi",
+      "when": "development scrubber, PixiJS targets",
+      "parts": [
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Development"
+        },
+        {
+          "skill": "gsap-plugins",
+          "source": "gsap-skills",
+          "from": "Other"
+        }
+      ]
+    }
+  ]
+}

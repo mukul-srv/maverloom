@@ -1,0 +1,108 @@
+{
+  "file": "GSAP-SCROLLTRIGGER.md",
+  "title": "GSAP ScrollTrigger",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Registering and the basic trigger",
+      "when": "start/end syntax, toggleActions",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Registering the Plugin",
+          "to": "Key config options",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Key config options",
+      "when": "the full option table, standalone ScrollTrigger.create",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Key config options"
+        }
+      ]
+    },
+    {
+      "title": "ScrollTrigger.batch",
+      "when": "staggering elements that enter together",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "ScrollTrigger.batch()"
+        }
+      ]
+    },
+    {
+      "title": "Scrub, pinning, markers and timelines",
+      "when": "scroll-linked progress and pinned sections",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Scrub",
+          "to": "Horizontal scroll (containerAnimation)",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Horizontal scroll with containerAnimation",
+      "when": "fake horizontal sections and triggers inside them",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Horizontal scroll (containerAnimation)"
+        }
+      ],
+      "note": "the example's `xPercent: () => Max.max(...)` line is kept as the source wrote it but does not run as written (`Max` is undefined). The horizontal gallery in `SCROLL-RECIPES.md` uses `x: () => -(track.scrollWidth - window.innerWidth)`."
+    },
+    {
+      "title": "Refresh and cleanup",
+      "when": "stale positions, killing triggers",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Refresh and Cleanup"
+        }
+      ]
+    },
+    {
+      "title": "Best practices, do-nots and common pitfalls",
+      "when": "review list",
+      "parts": [
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Official GSAP best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-scrolltrigger",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        },
+        {
+          "skill": "gsap",
+          "source": "meng-to",
+          "from": "Common pitfalls (and fixes)",
+          "keepHeading": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "file": "GSAP-PERFORMANCE.md",
+  "title": "GSAP performance",
+  "useAt": "step 8 (motion), and whenever motion drops frames",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Performance rules",
+      "when": "transforms, will-change, batching, many elements, quickTo, ScrollTrigger, reducing work",
+      "parts": [
+        {
+          "skill": "gsap-performance",
+          "source": "gsap-skills",
+          "start": "^## Prefer Transform and Opacity"
+        }
+      ]
+    },
+    {
+      "title": "Motion-system performance rules",
+      "when": "extra rules for a full scroll motion system",
+      "parts": [
+        {
+          "skill": "cinematic-gsap-lenis-motion-system",
+          "source": "meng-to",
+          "from": "Performance Rules"
+        }
+      ]
+    }
+  ]
+}

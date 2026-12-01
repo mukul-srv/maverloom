@@ -1,0 +1,70 @@
+{
+  "file": "GSAP-TIMELINE.md",
+  "title": "GSAP timelines",
+  "useAt": "step 8 (motion), step 5 (mockup motion signatures)",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Creating a timeline and the position parameter",
+      "when": "placing tweens in sequence or in parallel",
+      "parts": [
+        {
+          "skill": "gsap-timeline",
+          "source": "gsap-skills",
+          "from": "Creating a Timeline",
+          "to": "Timeline Defaults",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Defaults, options and labels",
+      "when": "shared vars, constructor options, labels",
+      "parts": [
+        {
+          "skill": "gsap-timeline",
+          "source": "gsap-skills",
+          "from": "Timeline Defaults",
+          "to": "Nesting Timelines",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Nesting and controlling playback",
+      "when": "child timelines, play, reverse, seek, kill",
+      "parts": [
+        {
+          "skill": "gsap-timeline",
+          "source": "gsap-skills",
+          "from": "Nesting Timelines",
+          "to": "Official GSAP Best practices",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Best practices and do-nots",
+      "when": "review list for timelines",
+      "parts": [
+        {
+          "skill": "gsap-timeline",
+          "source": "gsap-skills",
+          "from": "Official GSAP Best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-timeline",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        }
+      ]
+    }
+  ]
+}

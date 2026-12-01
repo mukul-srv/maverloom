@@ -1,0 +1,82 @@
+{
+  "file": "GSAP-FRAMEWORKS.md",
+  "title": "GSAP in Vue, Nuxt, Svelte and other frameworks: context and cleanup",
+  "useAt": "step 8 (motion), when the build uses a component framework other than React",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "Principles for all frameworks",
+      "when": "the three rules that apply everywhere",
+      "parts": [
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Principles (All Frameworks)"
+        }
+      ]
+    },
+    {
+      "title": "Vue 3",
+      "when": "onMounted, onUnmounted, scoped gsap.context",
+      "parts": [
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Vue 3 (Composition API)",
+          "drop": [
+            "^See `examples/vue/`"
+          ],
+          "dropBetween": [
+            [
+              "^```javascript",
+              "^```$"
+            ]
+          ]
+        },
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Vue 3 (script setup)"
+        }
+      ]
+    },
+    {
+      "title": "Nuxt 4",
+      "when": "plugin registration composable and lazy loading",
+      "parts": [
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Nuxt 4",
+          "drop": [
+            "^> See `examples/nuxt/`"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Svelte",
+      "when": "onMount and its cleanup return",
+      "parts": [
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Svelte"
+        }
+      ]
+    },
+    {
+      "title": "Scoping selectors, ScrollTrigger cleanup, when to create and kill",
+      "when": "cleanup rules and do-nots",
+      "parts": [
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Scoping Selectors",
+          "to": "Learn More",
+          "keepHeading": true
+        }
+      ]
+    }
+  ]
+}

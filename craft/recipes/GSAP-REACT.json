@@ -1,0 +1,77 @@
+{
+  "file": "GSAP-REACT.md",
+  "title": "GSAP in React",
+  "useAt": "step 8 (motion), when the build uses React or Next.js",
+  "siblings": "Sibling files: `GSAP-CORE.md` (tweens, easing, stagger, matchMedia), `GSAP-TIMELINE.md` (timelines and the position parameter), `GSAP-SCROLLTRIGGER.md` (ScrollTrigger, pinning, scrub, batch, containerAnimation), `GSAP-SMOOTH-SCROLL.md` (Lenis wiring, scrollerProxy), `GSAP-PLUGINS.md` (SplitText, Flip, DrawSVG, MorphSVG, MotionPath, Observer, CustomEase), `GSAP-PLUGINS-MORE.md` (ScrollTo, ScrollSmoother, Draggable, Inertia, ScrambleText, physics, Pixi, GSDevTools), `GSAP-UTILS.md` (gsap.utils helpers), `GSAP-REACT.md` (useGSAP, contextSafe, SSR), `GSAP-FRAMEWORKS.md` (Vue, Nuxt, Svelte, context and cleanup), `GSAP-PERFORMANCE.md` (performance rules). Named effects built on this API: `SCROLL-RECIPES.md` and the recipe files it lists.",
+  "sections": [
+    {
+      "title": "The useGSAP hook",
+      "when": "setup, refs, scope, dependencies, revertOnUpdate",
+      "parts": [
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "Installation",
+          "to": "gsap.context() in useEffect (when useGSAP isn't used)",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "gsap.context in useEffect",
+      "when": "when @gsap/react is not used",
+      "parts": [
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "gsap.context() in useEffect (when useGSAP isn't used)"
+        }
+      ]
+    },
+    {
+      "title": "Context-safe callbacks",
+      "when": "animations created in event handlers",
+      "parts": [
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "Context-Safe Callbacks"
+        }
+      ]
+    },
+    {
+      "title": "Server-side rendering",
+      "when": "Next.js and other SSR",
+      "parts": [
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "Server-Side Rendering (Next.js, etc.)"
+        }
+      ]
+    },
+    {
+      "title": "Best practices and do-nots",
+      "when": "review list",
+      "parts": [
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "Best practices",
+          "keepHeading": true
+        },
+        {
+          "skill": "gsap-react",
+          "source": "gsap-skills",
+          "from": "Do Not",
+          "keepHeading": true,
+          "drop": [
+            "^### Learn More",
+            "^https://gsap\\.com/",
+            "^- \\*\\*gsap-react\\*\\* skill"
+          ]
+        }
+      ]
+    }
+  ]
+}
