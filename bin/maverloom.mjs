@@ -5,6 +5,7 @@
 //   maverloom train <folder> --name <name>  create a profile from your references and prepare it for training
 //   maverloom profile [use <name> | none | link <name> <folder>]   show, switch, or register an existing folder as a profile
 //   maverloom brand [none|low|medium|high|ask]   show or set the default Brand level (how much of your profile a design uses)
+//   maverloom lean [on|off]                 show or set the default round size (lean: five first screens, then develop the one you pick)
 //   maverloom models [think=<m>] [build=<m>] [small=<m>] [reset]   which model each kind of worker runs on (default opus / sonnet / haiku)
 //   maverloom kit <dossier dir>             copy the motion kit, vendored libraries and tokens into <dossier>/_kit
 //   maverloom phone <folder> [--emulate]    serve pages to a real phone by QR code and record how the motion runs there
@@ -184,6 +185,18 @@ function profile() {
 }
 
 const LEVELS = ['none', 'low', 'medium', 'high'];
+function lean() {
+  const v = argv[1];
+  if (v && !['on', 'off'].includes(v)) throw new Error('usage: maverloom lean [on|off]');
+  if (v) writeConfig({ defaultSize: v === 'on' ? 'lean' : null });
+  const size = readConfig().defaultSize || 'full';
+  log(`default round size: ${size}`);
+  log(size === 'lean'
+    ? 'lean: research at the lean quota (20 listed, 8 opened, 3 studied); the five directions are built as first screens with machine checks only;\n      the one you pick is developed into a full mockup with one critique pass; later critique loops run one pass.'
+    : 'full: research sized by the Ambition dial; five full mockups, each read by a blind critic (up to two passes) before you see them.');
+  log(`Per request: /maverloom --lean ...  or  --full        Set the default: maverloom lean on|off\nPart by part: ${join(HOME, 'pipeline', 'MOCKUP-GATE.md')} ("Round size")`);
+}
+
 function brand() {
   const c = readConfig(), v = argv[1];
   if (!v) return log(`default Brand level: ${c.defaultBrand || 'ask (intake asks once per project)'}\nSet it: maverloom brand none|low|medium|high|ask     Per request: /maverloom --brand <level> ...\nWhat each level does: ${join(HOME, 'pipeline', 'BRAND-DIAL.md')}`);
@@ -248,6 +261,7 @@ function doctor() {
   ok(existsSync(join(craft, 'INDEX.md')), 'craft reference: ' + (existsSync(craft) ? readdirSync(craft, { recursive: true }).filter(f => String(f).endsWith('.md')).length : 0) + ' documents', 'craft/ is missing: re-clone the repository');
   ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: every design is built at Brand none. Train one: maverloom train <folder> --name <name>');
   if (c.activeProfile) log('       default Brand level: ' + (c.defaultBrand || 'ask'));
+  log('       default round size: ' + (c.defaultSize || 'full'));
 }
 
 function uninstall() {
@@ -273,6 +287,6 @@ function update() {
   log(`This copy was not installed with git. To update it, run:\n  npx --yes github:${REPO} install`);
 }
 
-const commands = { models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
+const commands = { lean, models, update, install, vendor, library, train, profile, brand, kit, phone, doctor, uninstall };
 if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 14).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }

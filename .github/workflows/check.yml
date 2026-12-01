@@ -48,6 +48,8 @@ jobs:
           test -f "$CLAUDE_CONFIG_DIR/agents/inspiration-scout.md"
           test -f "$CLAUDE_CONFIG_DIR/skills/maverloom/craft/INDEX.md"
           node bin/maverloom.mjs brand medium
+          node bin/maverloom.mjs lean on | grep -q "default round size: lean"
+          node bin/maverloom.mjs lean off | grep -q "default round size: full"
           node bin/maverloom.mjs models think=sonnet
           grep -q "^model: sonnet" "$CLAUDE_CONFIG_DIR/agents/brand-strategist.md"
           grep -q "^model: haiku" "$CLAUDE_CONFIG_DIR/agents/task-runner.md"
