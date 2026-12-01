@@ -47,7 +47,7 @@ These four axes are adapted from [TASTE](https://arxiv.org/abs/2605.20731) (Zhu 
 
 Close Pass 2 with one more number that isn't an axis to fix, just a gut-check: **Preference (1-5)** — stepping back from the individual axes, would a real design panel prefer this over a competent-but-generic alternative? This is TASTE's own `preference` dimension, the one their model was ultimately trained to predict; treat a low score here as a signal to re-scan the other ten axes for what's actually dragging it down, not as its own separate fix.
 
-> In Maverloom: the 1 to 5 axis scores are a private check on one direction. They never rank design directions against each other, at most two revision passes run between owner gates, and the owner decides.
+> In Maverloom: the 1 to 5 axis scores are a private check on one direction. They never rank design directions against each other, at most two revision passes run between owner gates, and the owner decides. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -68,7 +68,7 @@ Run through these before handing back any generated UI. Every answer must land o
 5. **No generic-template chrome tells.** Nav isn't the reflexive wordmark-left + inline-links + button-right minimal bar unless the page genuinely has ≤2 destinations (reach for a real product bar instead); footer isn't the reflexive 4-column Product/Company/Resources/Legal + social-row unless it's a genuine docs root; no eyebrow-left/heading-right two-column section head (stack the eyebrow above the heading); no hand-drawn fake browser/phone/IDE chrome (use a real screenshot or omit — the environment already supplies real chrome). See `references/component-catalog.md`'s cross-cutting rules.
 6. **One intentional rule-break exists.** The hardest gate, and the most important. A design where everything sits on the grid, evenly spaced and perfectly safe, reads as generated even when every token is right. Human-authored work usually has one deliberate break: an element that bleeds past its column, an oversized number, an asymmetric moment, a bit of tension or delight the system didn't require. Find the one intentional break that makes this feel made by a person. If there isn't one, the page is probably too safe.
 
-> In Maverloom: structure differs between the five directions of one project as well as from earlier builds.
+> In Maverloom: structure differs between the five directions of one project as well as from earlier builds; the CSS stamp, the log entry and the rotation rule in gate 3 are the upstream skill's bookkeeping. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -82,7 +82,7 @@ Run through these before handing back any generated UI. Every answer must land o
 12. **Logo is a real mark, not a letter in a box.** A single letter set inside a rounded/colored square or circle is the logo equivalent of the indigo gradient — the instant "AI generated this" tell. The mark is a simple, memorable geometric symbol (or a recolored library symbol per `references/logo-sourcing.md`), recognizable at 16px, paired with a wordmark in the locked heading font — not a monospace/system letterform dropped in a colored tile.
 13. **Existing brand assets were preserved.** If the repository or brief already contained a logo/favicon/brand kit, the build reuses it unchanged unless the user explicitly requested a rebrand. Visual mismatch is a styling problem, not automatic permission to replace a distributed identity.
 
-> In Maverloom: centred heroes and headline scale are decided by the concept; the tests (five seconds, subtraction, fits the fold) always apply.
+> In Maverloom: centred heroes and headline scale are decided by the concept; the tests (five seconds, subtraction, fits the fold) always apply. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -95,7 +95,7 @@ Run through these before handing back any generated UI. Every answer must land o
 18. **Accent stays an accent (~≤5% of any viewport).** If the accent covers more than ~5% of a screen by area (solid fills, large accent headings, full-bleed accent bands), retreat — accent is for emphasis, not filling. *Mood note: playful may run a higher accent footprint when the color energy is the point.*
 19. **Nothing contradicts the "Do not" list** in `.tastemaker/style-lock.md`, if the project has accumulated specific rejections.
 
-> In Maverloom: WCAG AA contrast is a floor that never bends; gradient, neutral tint and accent share are looks set by the concept and the owner's profile, flagged only when reached for by reflex.
+> In Maverloom: WCAG AA contrast is a floor that never bends; gradient, neutral tint and accent share are looks set by the concept and the owner's profile, flagged only when reached for by reflex. The 'Do not' list in gate 19 is the project's recorded rejections. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -109,7 +109,7 @@ Run through these before handing back any generated UI. Every answer must land o
 25. **No horizontal scroll at any width 320-1920px.** `overflow-x: clip` (not `hidden`, which breaks `position: sticky`) on both `html` and `body`; any `grid-template-columns` track holding an image uses `minmax(0, 1fr)`, never bare `1fr` (bare `1fr` takes the image's intrinsic width as its floor and blows past the viewport on phones); display headers set `overflow-wrap: anywhere; min-width: 0` so long compound words break instead of overflowing.
 26. **No two-line clickable text.** No button label, primary nav link, footer link, tab label, breadcrumb, or CTA wraps to two lines at any width 320-1920px — it reads as a styling error, not intent. Fix by shortening the label, `white-space: nowrap` + parent reflow, or collapsing the nav into a menu. Hit targets ≥44×44px below 40rem.
 
-> In Maverloom: no horizontal overflow at 320px and 44px touch targets are floors.
+> In Maverloom: no horizontal overflow at 320px and 44px touch targets are floors. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -124,7 +124,7 @@ Run through these before handing back any generated UI. Every answer must land o
 33. **Motion carries information, and there's not too much of it.** Prefer silent success over a celebratory toast for an effect the user can already see; prefer optimistic update + Undo over a confirmation dialog; hover-tooltips delay ~800ms, focus-tooltips 0ms. If removing an animation wouldn't lose the user any information, remove it — most pages have too much motion, not too little.
 34. **Motion passes the executable audit.** Run `python3 scripts/audit_motion.py <paths>` and review the findings. No `transition: all`, `ease-in` on UI, `scale(0)`, layout-property animation, ungated hover motion, or missing reduced-motion handling. UI motion over 300ms has a reason: modal, drawer, marketing story, or deliberate confirmation.
 
-> In Maverloom: "not static" follows the project's motion dial: M0 is hover and focus only and is a valid choice. Motion uses GSAP 3.13+, Lenis and three.js vendored locally; with reduced motion, no JavaScript or a failed script the page is complete.
+> In Maverloom: "not static" follows the project's motion dial: M0 is hover and focus only and is a valid choice. Motion uses GSAP 3.13+, Lenis and three.js vendored locally; with reduced motion, no JavaScript or a failed script the page is complete. `gsap-starter.js` and `audit_motion.py` are the upstream skill's starter and scanner, not carried here: gate 34's list is the check to make by reading the code.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -136,7 +136,7 @@ Run through these before handing back any generated UI. Every answer must land o
 38. **No italic headers.** Headings and display type are roman (`font-style: normal`). An italicized emphasis word inside an upright heading (`Built to <em>think</em>`) is one of the most reliable AI tells; so is an all-italic display face. Carry emphasis with weight, accent color, or a drawn underline. Italic survives only as body-copy emphasis inside running paragraphs.
 39. **At most three font families on the page.** Display + body + at most one outlier (wordmark / hero stat / pull quote), and the outlier appears in at most two slots. Same family at different weights counts once. A fourth family — or an outlier used as a third body font — is slop.
 
-> In Maverloom: the italic-header and family-count rules are upstream house looks; type choices come from the concept, and these gates flag a reflex, not a deliberate choice.
+> In Maverloom: the italic-header and family-count rules are upstream house looks; type choices come from the concept, and these gates flag a reflex, not a deliberate choice. The 'fetched Iconify set' is the upstream default; icons are saved into the project. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -151,6 +151,8 @@ Run through these before handing back any generated UI. Every answer must land o
 46. **Real content, not lorem-ipsum-adjacent placeholders**, wherever the PRD gives enough to write real copy. "Lorem ipsum," "Sample text," and placeholder names ("Jane Doe," "Acme," "Nexus") read as unfinished even in a first draft.
 47. **No invented metrics or fabricated proof.** Any quantitative claim — "10× faster," "trusted by 50,000+ teams," "+47% conversion," "99.9% uptime" — that the user didn't supply and the model made up to fill a stat-led layout or proof bar is slop the moment it's invented. Replace with a real number, an honest `—` + "metric to confirm" placeholder, or a section that doesn't need the proof slot. Same rule for testimonials, logos, and case-study counts.
 
+> In Maverloom: `validate_assets.py` is the upstream skill's SVG well-formedness check; parse each SVG with any XML parser instead. Placeholders are allowed in mockups when labelled as such.
+
 *Source: tastemaker (codeswithroh/tastemaker)*
 
 ## Token & honesty discipline
@@ -160,7 +162,7 @@ Run through these before handing back any generated UI. Every answer must land o
 50. **Honest about fallbacks.** If asset generation fell back to curated icons + code-native visuals because no image-gen tool was available, that's stated plainly, not implied to be custom-generated.
 51. **No caption that just narrates what the visual already shows.** Before writing a caption under a proof visual, check whether the visual already labels itself (tags, headers, on-image text). If it does, a caption restating the same fact in prose is redundant chrome, not clarification — cut it rather than trim it. This is a stricter case of the show-don't-tell rule (item set above), applied specifically to captions: the failure isn't just "worded defensively," it's that a caption exists at all where the visual already speaks for itself. When a caption genuinely adds information the visual can't carry, state it directly and stop — never as a defense of its own authenticity ("this is the real X, not a mockup," "genuinely Y, not staged"). Real, confirmed instance: a compare-slider hero visual already tagged "no skill" / "tastemaker" on the image itself did not need "Same prompt, both times" underneath it — the user flagged the caption twice, first for the defensive wording, then for existing at all, before the fix was to delete it, not further edit it.
 
----
+> In Maverloom: gate 49 is an upstream house rule and its default sources (Openverse, ideagram, Iconify, `fetch_photos.py`) are the upstream skill's own. Here every asset's source, licence and attribution go in the asset ledger, and a credit that a licence requires is shown.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 

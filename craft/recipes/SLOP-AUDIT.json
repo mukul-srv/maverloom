@@ -14,10 +14,16 @@
           "from": "Apply Passively",
           "drop": [
             "separate `audit-ai-design-slop` workflow"
+          ],
+          "replace": [
+            [
+              "\\[ARTICLE\\.md\\]\\(ARTICLE\\.md\\)",
+              "`SLOP-PATTERN-LIBRARY.md`"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: the catalog is SLOP-PATTERN-LIBRARY.md; a formal review uses the audit sections below and does not edit."
+      "note": "In Maverloom: 'the compact gates below' are in ORIGINALITY-AND-SLOP.md (core judgment, compact gates, removal test); a formal review uses the audit sections of this file and does not edit."
     },
     {
       "title": "Design principles",
@@ -73,7 +79,13 @@
           "skill": "audit-ai-design-slop",
           "source": "meng-to",
           "from": "Audit the Evidence",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[\\.\\./no-ai-design-slop/ARTICLE\\.md\\]\\(\\.\\./no-ai-design-slop/ARTICLE\\.md\\)",
+              "`SLOP-PATTERN-LIBRARY.md`"
+            ]
+          ]
         },
         {
           "skill": "audit-ai-design-slop",
@@ -82,7 +94,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: no numeric slop score, as upstream says; the catalog it points to is SLOP-PATTERN-LIBRARY.md."
+      "note": "In Maverloom: no numeric slop score, as upstream says."
     },
     {
       "title": "Audit: what to flag",
@@ -128,7 +140,7 @@
     },
     {
       "title": "Audit against numbered gates",
-      "when": "grading existing UI without editing it, with severity and structural checks",
+      "when": "grading existing UI against the numbered gates without editing it: what to read, severity, mood-aware grading, structural checks",
       "parts": [
         {
           "skill": "tastemaker",
@@ -136,11 +148,18 @@
           "path": "references/verbs/audit.md",
           "whole": true,
           "drop": [
-            "^# `audit`"
+            "^# `audit`",
+            "^3\\. \\*\\*Stamp-vs-page"
+          ],
+          "replace": [
+            [
+              "`references/anti-slop-checklist\\.md`",
+              "`SLOP-GATES.md`"
+            ]
           ]
         }
       ],
-      "note": "In Maverloom: the gate list is SLOP-GATES.md; the build stamp, mood names and narrative-arc file are the upstream skill's own conventions."
+      "note": "In Maverloom: `audit`, `study` and `redesign` are the upstream skill's commands, and the build stamp, the mood names and `references/narrative-arc.md` are its own conventions, not carried here. 'Score' means grade each finding by severity; no number is produced and nothing here ranks design directions. The punch list goes into the decision packet and the owner decides what is fixed."
     }
   ]
 }

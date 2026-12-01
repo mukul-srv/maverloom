@@ -20,6 +20,16 @@
           "from": "Start correctly",
           "drop": [
             "imagegen"
+          ],
+          "replace": [
+            [
+              "^4\\. Treat",
+              "3. Treat"
+            ],
+            [
+              "^5\\. Keep",
+              "4. Keep"
+            ]
           ]
         }
       ]
@@ -67,7 +77,8 @@
           "source": "meng-to",
           "from": "Write one prompt per brand"
         }
-      ]
+      ],
+      "note": "In Maverloom: every image-generation call spends credits; tell the owner how many images the set needs and generate only after the owner agrees."
     },
     {
       "title": "Revise without losing the concept",
@@ -121,7 +132,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: the tapestry medium, palette and wordmark style in this example belong to that example; the look comes from the project concept."
+      "note": "In Maverloom: the upstream example set has five brands, of which one is carried; its tapestry medium, palette and wordmark style belong to that example, and the look comes from the project concept."
     }
   ]
 }

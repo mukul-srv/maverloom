@@ -10,7 +10,7 @@ Use at: step 1 (direction questions: the design read and dials), step 2 (owner r
 - [Build a reference board](#build-a-reference-board): five lanes, the sourcing rule, the board format, what not to do
 - [Turn references into a direction](#turn-references-into-a-direction): what to extract from references, the implementation foundation, and what to do with no references
 - [Study a reference: DNA, not pixels](#study-a-reference-dna-not-pixels): the study procedure, refuse-or-proceed, URL and image extraction, the diagnosis report, limits
-- [Using an archive of real sites as evidence](#using-an-archive-of-real-sites-as-evidence): budget for lookups, consensus as gravity, never the exemplar's pixels or copy
+- [Using an archive of real sites as evidence](#using-an-archive-of-real-sites-as-evidence): when a reference-archive tool is connected: how few lookups to make, consensus as gravity to take a position on, never the exemplar's pixels or copy
 
 ## Why references are read from pixels and remembered
 
@@ -123,7 +123,7 @@ Sourcing: <viewed via search/fetch on <date> | inferred, tools unavailable | inf
 - Do not invent customer logos, metrics, quotes, or public proof while building a reference-led surface.
 - Do not skip the search/fetch step because an inferred board is faster to write — if the tools are on the tool list this session, reaching for "inferred" without trying them first is the exact failure this file exists to close, not a neutral shortcut.
 
-> In Maverloom: the board is the project's research board, filled lane by lane at step 3 (the file names here are the upstream skill's own). The owner picks the direction at the gate, so a direction contract is a proposal per mockup, not a decision.
+> In Maverloom: the board is the project's research board, filled lane by lane at step 3; `.tastemaker/reference-board.md`, `references/hero-guidelines.md` and the `inspo` MCP are the upstream skill's own file names and optional tool. The owner picks the direction at the gate, so a direction contract is a proposal per mockup, not a decision.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -162,6 +162,8 @@ When the brief is an aesthetic rather than a system, build with the project's st
 ### If no user references exist
 
 You still need a quality bar. **Search current sources — this is the default path when tools allow it, not the option to skip.** Use the reference board lanes above. When search or fetch is genuinely not available this session, derive the board from the product's world and mark it as inferred. This keeps the work grounded without blocking the build — but grounded-via-search is the intended common case in a tool-enabled session, and inferred should be the exception you can point to a reason for, not the default outcome.
+
+> In Maverloom: the direction contract goes into the direction's brief; `.tastemaker/style-lock.md` and the build stamp are the upstream skill's own. A missing package is added only after the owner agrees, and libraries are vendored locally.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -215,14 +217,6 @@ Return a one-page "here's what you're looking at" before any code:
 - **Rhythm** — generous / templated / dense (image mode only; state "unknown — URL mode" otherwise).
 - **Don't carry these over** — anti-patterns in the reference the user should *not* adopt (a centered-everything hero, a 4-column footer, an invented-metric proof bar). Studying something you admire doesn't mean inheriting its tells; name them so the rebuild drops them.
 
-### Then — one confirmation question, and branch
-
-Ask: *"Adopt this DNA wholesale, or change one axis? (e.g. keep the macrostructure but pick a mood that fits your content better.)"* Also surface the lock option: *"Or say 'lock this DNA' and I'll write it into `.tastemaker/style-lock.md` as this project's system."* Wait for the answer.
-
-- **"Build with this DNA"** → hand to the normal Design flow (SKILL.md Step 2.5 onward). The macrostructure + archetypes come from the diagnosis; the palette comes from the extracted anchor (image mode: the `extract_palette.py` result, re-verified through the contrast matrix; URL mode: the exact colors, matrix-checked). Diversification is *suspended* — you're following an external DNA, not rotating the catalog — and the build stamp records `dna-source: <url|image>` instead of a rotation. The user's own content goes in; the source's content never does.
-- **"Lock this DNA"** → write it into `.tastemaker/style-lock.md` (Structure + Palette + Typography sections). **URL mode requires attestation first** — confirm the source is (a) the user's own or (b) a public reference for the user's own brand; anything else refuses the lock (diagnosis was still fine, but don't persist someone else's live-site DNA as this project's system). Image mode locks without asking — the user owns the screenshot.
-- **"The diagnosis was enough"** / silence → stop. The diagnosis is a complete deliverable.
-
 ### Limits to state every time
 
 - **Fonts:** image mode names a role + candidates (visual ID is unreliable); URL mode names exact loaded fonts, but the rebuild may still pick a different face for the user's content.
@@ -230,7 +224,7 @@ Ask: *"Adopt this DNA wholesale, or change one axis? (e.g. keep the macrostructu
 - **Rhythm is the URL-mode blind spot** — HTML can't reveal whether the spacing reads generous or templated; offer a screenshot fallback if it matters.
 - **Theme drift is allowed and often correct** — the DNA is the shape and the anchor, not the source's exact brand.
 
-> In Maverloom: a single reference's DNA is never adopted wholesale or locked; it becomes principle cards that feed five distinct mockup directions at step 5, and the owner decides which survive. Gallery and marketplace pages remain valid places to find references at step 3: follow the listing to the live site and study that. The scripts and file names are the upstream skill's own; the method is measured colour from the image, contrast checked on the roles assigned.
+> In Maverloom: a single reference's DNA is never adopted wholesale or locked; it becomes principle cards that feed five distinct mockup directions at step 5, and the owner decides which survive. Gallery and marketplace pages remain valid places to find references at step 3: follow the listing to the live site and study that. `study`, the step numbers, the scripts and the `references/...` catalogue files are the upstream skill's own and are not carried here; the method is measured colour from the image, contrast checked on the roles assigned, and structure named in plain words.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
@@ -258,6 +252,6 @@ Everything `inspo` returns is a **real, captured, third-party site** — real sc
 
 supahero.io is a human-curated directory of real hero sections (Linear, Stripe, Raycast, Resend, Ramp, Figma, and hundreds more, each linking to the live site) — not an MCP, no structured data, just a fast way to browse to a specific real reference when `inspo` isn't available this session. It's narrower than `inspo` (hero sections only, no measured evidence, no palette/font extraction) but useful specifically for `references/hero-guidelines.md`'s mandatory "real reference check" — open 2-3 entries in the project's category, then study the live site the same way `inspo`'s exemplars are meant to be studied: extract the specific device or restraint, never the pixels or copy (same DNA-not-pixels rule as everywhere else in this file).
 
-> In Maverloom: the archive tool named here is optional and may not be connected; the rules hold for any gallery or archive used at step 3.
+> In Maverloom: `inspo` is a third-party reference-archive MCP that may not be connected, and the numbered steps are its calls; `.tastemaker/reference-board.md` is the research board and the `references/...` files are the upstream skill's own. The DNA-not-pixels rule holds for any gallery or archive used at step 3.
 
 *Source: tastemaker (codeswithroh/tastemaker)*

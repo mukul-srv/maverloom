@@ -22,8 +22,8 @@ Create brand concepts that feel intentionally related to a reference while chang
 2. Label each input explicitly:
    - `Image 1: primary visual-language reference`
    - `Image 2: current concept/content anchor` when revising an existing result
-4. Treat a style reference as guidance, not an edit target, unless the user asks to preserve specific pixels.
-5. Keep the reference image out of reusable skill assets unless the user owns it and explicitly authorizes redistribution.
+3. Treat a style reference as guidance, not an edit target, unless the user asks to preserve specific pixels.
+4. Keep the reference image out of reusable skill assets unless the user owns it and explicitly authorizes redistribution.
 
 *Source: generate-reference-inspired-brand-worlds (MengTo/Skills)*
 
@@ -125,6 +125,8 @@ Avoid: exact source poses, objects, layout, motif arrangement, marks, slogans, a
 
 For an unusual name, spell it once in the prompt, for example `M-O-S-S-W-E-F-T`, then require the normal wordmark exactly once.
 
+> In Maverloom: every image-generation call spends credits; tell the owner how many images the set needs and generate only after the owner agrees.
+
 *Source: generate-reference-inspired-brand-worlds (MengTo/Skills)*
 
 ## Revise without losing the concept
@@ -209,6 +211,6 @@ Constraints: render the brand name exactly once; no extra text; no watermark; sa
 
 Before accepting the result, confirm that at least four signature elements differ from the source and that the five brands still differ from one another in meaning, ritual, environment, and motif.
 
-> In Maverloom: the tapestry medium, palette and wordmark style in this example belong to that example; the look comes from the project concept.
+> In Maverloom: the upstream example set has five brands, of which one is carried; its tapestry medium, palette and wordmark style belong to that example, and the look comes from the project concept.
 
 *Source: generate-reference-inspired-brand-worlds (MengTo/Skills)*

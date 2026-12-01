@@ -8,17 +8,54 @@
       "title": "Layers, log format, capture, promotion and reuse",
       "when": "writing or reading any stored preference",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/taste-memory.md", "whole": true, "drop": ["^# Taste memory"], "dropBetween": [["^Examples:", "^```$"]] }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/taste-memory.md",
+          "whole": true,
+          "drop": [
+            "^# Taste memory",
+            "^When `axis` is `structure` or `copy`"
+          ],
+          "dropBetween": [
+            [
+              "^Examples:",
+              "^```$"
+            ]
+          ]
+        }
       ],
-      "note": "In Maverloom: the project layer is the project's state and research files and the personal layer is the owner's profile; the file names here are the upstream skill's own. Only the owner's verdict at a gate is logged as kept or rejected, and nothing is promoted to the profile without the owner saying so."
+      "note": "In Maverloom: the project layer is the project's state and research files and the personal layer is the owner's profile; `.tastemaker/...` paths and step numbers are the upstream skill's own. Only the owner's verdict at a gate is logged as kept or rejected, and nothing is promoted to the profile without the owner saying so."
     },
     {
       "title": "Closing the loop after a design pass",
       "when": "the question to ask, and what to do when nobody can answer",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "start": "^### Step 5 ", "end": "^## Reference files", "drop": ["^### Step 5 ", "structure-history", "^At handoff"] }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "start": "^### Step 5 ",
+          "end": "^## Reference files",
+          "drop": [
+            "^### Step 5 ",
+            "structure-history",
+            "^At handoff"
+          ],
+          "dropBetween": [
+            [
+              "^Use three memory layers:",
+              "^Promote a decision into"
+            ]
+          ],
+          "replace": [
+            [
+              "`references/taste-memory\\.md`",
+              "the section above"
+            ]
+          ]
+        }
       ],
-      "note": "In Maverloom: nothing runs unattended, so a pending-review entry is the exception; the owner decides at every gate."
+      "note": "In Maverloom: nothing runs unattended, so a pending-review entry is the exception; the owner decides at every gate. `.tastemaker/decisions.log` is the upstream skill's file name for the decision log."
     }
   ]
 }

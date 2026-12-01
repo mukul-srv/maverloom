@@ -39,8 +39,6 @@ Required fields:
 {"ts":"<ISO-8601 timestamp>","project":"<absolute or repo-root path>","surface":"<screen or component>","status":"kept|rejected|pending-review","axis":"<palette|type|density|structure|motion|assets|copy|interaction|other>","decision":"<specific choice>","reason":"<why this was chosen or rejected>","source":"user|agent-pending|migration","promote":false}
 ```
 
-When `axis` is `structure` or `copy` and `status` resolves to `kept` or `rejected`, also patch the `outcome` field of the matching entry in `~/.tastemaker/structure-history.json` or `~/.tastemaker/copy-history.json` (matched by `id`) — see the "Close the loop" sections in `references/diversification.md` and `references/copy-voice.md`. This is what feeds `scripts/summarize_outcomes.py`; a decisions.log entry alone doesn't reach the cross-project file automatically.
-
 If an existing project already has a plain-text decision log, keep appending in its current style for that project. New projects should use JSONL.
 
 ### Capture rules
@@ -109,13 +107,13 @@ At the end of a design task, tell the user:
 
 This keeps the memory claim honest: Tastemaker stores local files on the user's machine. It does not learn through a hosted backend.
 
-> In Maverloom: the project layer is the project's state and research files and the personal layer is the owner's profile; the file names here are the upstream skill's own. Only the owner's verdict at a gate is logged as kept or rejected, and nothing is promoted to the profile without the owner saying so.
+> In Maverloom: the project layer is the project's state and research files and the personal layer is the owner's profile; `.tastemaker/...` paths and step numbers are the upstream skill's own. Only the owner's verdict at a gate is logged as kept or rejected, and nothing is promoted to the profile without the owner saying so.
 
 *Source: tastemaker (codeswithroh/tastemaker)*
 
 ## Closing the loop after a design pass
 
-Taste lives in what gets kept vs. rejected. Read `references/taste-memory.md` before writing memory.
+Taste lives in what gets kept vs. rejected. Read the section above before writing memory.
 
 Every design pass ends with decision capture:
 
@@ -123,14 +121,6 @@ Every design pass ends with decision capture:
 - **Autonomous/single-pass run** (no one available to answer, e.g. a background task): do not fabricate approval. Append a `pending-review` entry with the choice, surface, axis, and reason, so a later session can turn it into a real kept/rejected verdict.
 - **Follow-up session**: read pending entries first, ask the user to resolve the relevant one if it affects the new work, then append a fresh kept/rejected entry. Do not edit old log lines to make the history cleaner.
 
-Use three memory layers:
-
-- `.tastemaker/style-lock.md` stores the current project's rules.
-- `.tastemaker/decisions.log` stores append-only keep/reject/pending evidence.
-- `~/.tastemaker/profile.md` stores durable cross-project preferences.
-
-Promote a decision into `~/.tastemaker/profile.md` only when it is resolved and reusable outside this project: the user explicitly asks to carry it forward, the same preference repeats across resolved entries, or it describes a durable axis like density, motion feel, typography, assets, hierarchy, or shape language. Do not promote pending entries, client constraints, one-off brand requirements, time-pressure fallbacks, or hesitant approvals.
-
-> In Maverloom: nothing runs unattended, so a pending-review entry is the exception; the owner decides at every gate.
+> In Maverloom: nothing runs unattended, so a pending-review entry is the exception; the owner decides at every gate. `.tastemaker/decisions.log` is the upstream skill's file name for the decision log.
 
 *Source: tastemaker (codeswithroh/tastemaker)*

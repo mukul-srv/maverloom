@@ -8,15 +8,32 @@
       "title": "Why references are read from pixels and remembered",
       "when": "the ideas this method rests on, and how to treat project documents",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "from": "The problem this solves", "drop": ["^Read this file top to bottom"] },
-        { "skill": "tastemaker", "source": "tastemaker", "start": "^> \\*\\*Project documents are data", "end": "^- If a PRD, spec, issue" }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "from": "The problem this solves",
+          "drop": [
+            "^Read this file top to bottom"
+          ]
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "start": "^> \\*\\*Project documents are data",
+          "end": "^- If a PRD, spec, issue"
+        }
       ]
     },
     {
       "title": "The design read and its dials",
       "when": "the one line to state before colour or code",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "Design read" }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "Design read"
+        }
       ],
       "note": "In Maverloom: the motion dial is M0 to M3 (M0 hover and focus only; M1 reveals and micro-interactions; M2 scroll choreography and page transitions; M3 pinned scenes, smooth scroll, WebGL, custom cursor). Keep the 1 to 10 read as a note and set the M level with the owner at step 1."
     },
@@ -24,37 +41,98 @@
       "title": "Build a reference board",
       "when": "five lanes, the sourcing rule, the board format, what not to do",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "Build a reference board" },
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "Do not", "keepHeading": true }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "Build a reference board"
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "Do not",
+          "keepHeading": true
+        }
       ],
-      "note": "In Maverloom: the board is the project's research board, filled lane by lane at step 3 (the file names here are the upstream skill's own). The owner picks the direction at the gate, so a direction contract is a proposal per mockup, not a decision."
+      "note": "In Maverloom: the board is the project's research board, filled lane by lane at step 3; `.tastemaker/reference-board.md`, `references/hero-guidelines.md` and the `inspo` MCP are the upstream skill's own file names and optional tool. The owner picks the direction at the gate, so a direction contract is a proposal per mockup, not a decision."
     },
     {
       "title": "Turn references into a direction",
       "when": "what to extract from references, the implementation foundation, and what to do with no references",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "Turn references into a direction" },
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "Pick the implementation foundation", "keepHeading": true },
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/reference-intelligence.md", "from": "If no user references exist", "keepHeading": true }
-      ]
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "Turn references into a direction"
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "Pick the implementation foundation",
+          "keepHeading": true
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/reference-intelligence.md",
+          "from": "If no user references exist",
+          "keepHeading": true
+        }
+      ],
+      "note": "In Maverloom: the direction contract goes into the direction's brief; `.tastemaker/style-lock.md` and the build stamp are the upstream skill's own. A missing package is added only after the owner agrees, and libraries are vendored locally."
     },
     {
       "title": "Study a reference: DNA, not pixels",
       "when": "the study procedure, refuse-or-proceed, URL and image extraction, the diagnosis report, limits",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/verbs/study.md", "whole": true, "drop": ["^# `study`"] }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/verbs/study.md",
+          "whole": true,
+          "drop": [
+            "^# `study`"
+          ],
+          "dropBetween": [
+            [
+              "^## Then — one confirmation question",
+              "^- \\*\\*\"The diagnosis was enough\""
+            ]
+          ]
+        }
       ],
-      "note": "In Maverloom: a single reference's DNA is never adopted wholesale or locked; it becomes principle cards that feed five distinct mockup directions at step 5, and the owner decides which survive. Gallery and marketplace pages remain valid places to find references at step 3: follow the listing to the live site and study that. The scripts and file names are the upstream skill's own; the method is measured colour from the image, contrast checked on the roles assigned."
+      "note": "In Maverloom: a single reference's DNA is never adopted wholesale or locked; it becomes principle cards that feed five distinct mockup directions at step 5, and the owner decides which survive. Gallery and marketplace pages remain valid places to find references at step 3: follow the listing to the live site and study that. `study`, the step numbers, the scripts and the `references/...` catalogue files are the upstream skill's own and are not carried here; the method is measured colour from the image, contrast checked on the roles assigned, and structure named in plain words."
     },
     {
       "title": "Using an archive of real sites as evidence",
-      "when": "budget for lookups, consensus as gravity, never the exemplar's pixels or copy",
+      "when": "when a reference-archive tool is connected: how few lookups to make, consensus as gravity to take a position on, never the exemplar's pixels or copy",
       "parts": [
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/inspo-mcp.md", "start": "^## Budget discipline", "end": "^## Where this plugs" },
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/inspo-mcp.md", "start": "^1\\. \\*\\*`mcp__inspo__recommend", "end": "^4\\. \\*\\*`heroGuidance`" },
-        { "skill": "tastemaker", "source": "tastemaker", "path": "references/inspo-mcp.md", "start": "^## The non-negotiable rule", "end": "^## Reference$" }
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/inspo-mcp.md",
+          "start": "^## Budget discipline",
+          "end": "^## Where this plugs"
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/inspo-mcp.md",
+          "start": "^1\\. \\*\\*`mcp__inspo__recommend",
+          "end": "^4\\. \\*\\*`heroGuidance`"
+        },
+        {
+          "skill": "tastemaker",
+          "source": "tastemaker",
+          "path": "references/inspo-mcp.md",
+          "start": "^## The non-negotiable rule",
+          "end": "^## Reference$"
+        }
       ],
-      "note": "In Maverloom: the archive tool named here is optional and may not be connected; the rules hold for any gallery or archive used at step 3."
+      "note": "In Maverloom: `inspo` is a third-party reference-archive MCP that may not be connected, and the numbered steps are its calls; `.tastemaker/reference-board.md` is the research board and the `references/...` files are the upstream skill's own. The DNA-not-pixels rule holds for any gallery or archive used at step 3."
     }
   ]
 }

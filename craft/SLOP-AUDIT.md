@@ -12,7 +12,7 @@ Use at: step 5 (mockups), step 7 (build: passive quality gate), step 9 (verify: 
 - [Audit: boundaries and evidence](#audit-boundaries-and-evidence): starting a diagnostic audit
 - [Audit: what to flag](#audit-what-to-flag): the six groups of findings
 - [Audit: removal test, priority and output](#audit-removal-test-priority-and-output): ranking findings and writing the report
-- [Audit against numbered gates](#audit-against-numbered-gates): grading existing UI without editing it, with severity and structural checks
+- [Audit against numbered gates](#audit-against-numbered-gates): grading existing UI against the numbered gates without editing it: what to read, severity, mood-aware grading, structural checks
 
 ## Apply passively while building
 
@@ -25,9 +25,9 @@ For every applicable design task:
 5. Render the result at relevant viewports and inspect the actual interface, not only the source.
 6. Remove or correct the highest-impact problem created or exposed by the work.
 
-For a narrow edit, do not widen the task into a site audit. Fix the requested surface and avoid introducing new slop. For a full page, redesign, anti-slop pass, or detailed review, read [ARTICLE.md](ARTICLE.md) and use the relevant catalog sections.
+For a narrow edit, do not widen the task into a site audit. Fix the requested surface and avoid introducing new slop. For a full page, redesign, anti-slop pass, or detailed review, read `SLOP-PATTERN-LIBRARY.md` and use the relevant catalog sections.
 
-> In Maverloom: the catalog is SLOP-PATTERN-LIBRARY.md; a formal review uses the audit sections below and does not edit.
+> In Maverloom: 'the compact gates below' are in ORIGINALITY-AND-SLOP.md (core judgment, compact gates, removal test); a formal review uses the audit sections of this file and does not edit.
 
 *Source: no-ai-design-slop (MengTo/Skills)*
 
@@ -122,7 +122,7 @@ Inspect the artifact available in the request:
 
 For every finding, cite a concrete location, component, behavior, or line of copy. Do not report a generic tendency without evidence in the artifact.
 
-For a full-page or full-site review, read [../no-ai-design-slop/ARTICLE.md](../no-ai-design-slop/ARTICLE.md) and use only the catalog sections relevant to the inspected artifact. Do not turn every checklist match into a finding. Group symptoms by root cause and report the highest-impact evidence.
+For a full-page or full-site review, read `SLOP-PATTERN-LIBRARY.md` and use only the catalog sections relevant to the inspected artifact. Do not turn every checklist match into a finding. Group symptoms by root cause and report the highest-impact evidence.
 
 ### Classify Findings
 
@@ -131,7 +131,7 @@ Use one of these classes:
 - **Quality defect:** an established usability, accessibility, content, responsive, or runtime problem.
 - **Slop pattern:** a repeated default, decorative layer, or generated-looking convention with no useful role.
 
-> In Maverloom: no numeric slop score, as upstream says; the catalog it points to is SLOP-PATTERN-LIBRARY.md.
+> In Maverloom: no numeric slop score, as upstream says.
 
 *Source: audit-ai-design-slop (MengTo/Skills)*
 
@@ -260,7 +260,7 @@ The user says "audit this," "why does this look AI-generated," "what's wrong wit
 
 ### How to score
 
-Grade against `references/anti-slop-checklist.md` — the 50 numbered gates and the six pre-emit axes. For each finding, return:
+Grade against `SLOP-GATES.md` — the 50 numbered gates and the six pre-emit axes. For each finding, return:
 
 - **Gate** — the numbered gate (or critique axis) it fails, by number.
 - **Where** — file path + line range (code), or the section (rendered/screenshot).
@@ -280,12 +280,11 @@ The gate list is mood-scoped — several gates loosen or tighten per mood (zero-
 
 1. **Structural fingerprint.** Even if every visual token is clean, if the page is the generic AI template — centered hero, three equal feature cards, testimonial, CTA, footer, with no asymmetry or surprise — flag it `critical: generic template` (gate 2). A technically-clean page that's structurally the default still reads as generated.
 2. **Narrative coherence (gate 4).** Independent of the structural fingerprint check: read the page top to bottom and name what each section is doing in the argument (hook/problem/solution/how-it-works/proof/close per `references/narrative-arc.md`). A page can have a real, varied macrostructure and still fail this — flag `major: no throughline` if sections read as an unconnected sequence, `major: thin arc` if fewer than four real beats are present, or `major: generic problem beat` if the problem/stakes section is a placeholder sentence rather than something specific to the actual product.
-3. **Stamp-vs-page (the "stamp lies" check).** If the target carries a `/* tastemaker · macrostructure: <name> · ... */` stamp, verify the page *actually matches it*. If the stamp says `Bento Showcase` but the page is a centered single-column hero + CTA, flag `critical: stamp lies` — the stamp must reflect what shipped or be removed. This catches drift where an earlier build stamped one shape and a later edit pulled the page back toward the template. Likewise, if the stamp claims `contrast: pass` but a pairing on the page fails the matrix, or claims an `arc:` sequence the page doesn't actually deliver, that's a `critical: stamp lies` too.
 
 ### After the audit
 
 The audit ends at the punch list — it's a diagnosis, not a change. If the user then says "fix it" / "apply these" / "redesign it," *that's* the point you switch to building: re-enter the normal Design flow (or a `redesign`) to apply the fixes, non-destructively (in-place edits or additive components; never delete production files without an explicit, listed plan the user approves). Keep the two separate — grading and changing are different acts, and conflating them is how an "audit" quietly rewrites a file the user only wanted critiqued.
 
-> In Maverloom: the gate list is SLOP-GATES.md; the build stamp, mood names and narrative-arc file are the upstream skill's own conventions.
+> In Maverloom: `audit`, `study` and `redesign` are the upstream skill's commands, and the build stamp, the mood names and `references/narrative-arc.md` are its own conventions, not carried here. 'Score' means grade each finding by severity; no number is produced and nothing here ranks design directions. The punch list goes into the decision packet and the owner decides what is fixed.
 
 *Source: tastemaker (codeswithroh/tastemaker)*

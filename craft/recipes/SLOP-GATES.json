@@ -27,7 +27,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: the 1 to 5 axis scores are a private check on one direction. They never rank design directions against each other, at most two revision passes run between owner gates, and the owner decides."
+      "note": "In Maverloom: the 1 to 5 axis scores are a private check on one direction. They never rank design directions against each other, at most two revision passes run between owner gates, and the owner decides. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Running the gate list",
@@ -63,7 +63,7 @@
           "from": "Show, don't tell & structure"
         }
       ],
-      "note": "In Maverloom: structure differs between the five directions of one project as well as from earlier builds."
+      "note": "In Maverloom: structure differs between the five directions of one project as well as from earlier builds; the CSS stamp, the log entry and the rotation rule in gate 3 are the upstream skill's bookkeeping. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Hero & logo",
@@ -76,7 +76,7 @@
           "from": "Hero & logo"
         }
       ],
-      "note": "In Maverloom: centred heroes and headline scale are decided by the concept; the tests (five seconds, subtraction, fits the fold) always apply."
+      "note": "In Maverloom: centred heroes and headline scale are decided by the concept; the tests (five seconds, subtraction, fits the fold) always apply. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Color & contrast",
@@ -89,7 +89,7 @@
           "from": "Color & contrast"
         }
       ],
-      "note": "In Maverloom: WCAG AA contrast is a floor that never bends; gradient, neutral tint and accent share are looks set by the concept and the owner's profile, flagged only when reached for by reflex."
+      "note": "In Maverloom: WCAG AA contrast is a floor that never bends; gradient, neutral tint and accent share are looks set by the concept and the owner's profile, flagged only when reached for by reflex. The 'Do not' list in gate 19 is the project's recorded rejections. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Spacing & layout",
@@ -102,7 +102,7 @@
           "from": "Spacing & layout"
         }
       ],
-      "note": "In Maverloom: no horizontal overflow at 320px and 44px touch targets are floors."
+      "note": "In Maverloom: no horizontal overflow at 320px and 44px touch targets are floors. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Motion & microinteractions",
@@ -115,7 +115,7 @@
           "from": "Motion & microinteractions"
         }
       ],
-      "note": "In Maverloom: \"not static\" follows the project's motion dial: M0 is hover and focus only and is a valid choice. Motion uses GSAP 3.13+, Lenis and three.js vendored locally; with reduced motion, no JavaScript or a failed script the page is complete."
+      "note": "In Maverloom: \"not static\" follows the project's motion dial: M0 is hover and focus only and is a valid choice. Motion uses GSAP 3.13+, Lenis and three.js vendored locally; with reduced motion, no JavaScript or a failed script the page is complete. `gsap-starter.js` and `audit_motion.py` are the upstream skill's starter and scanner, not carried here: gate 34's list is the check to make by reading the code."
     },
     {
       "title": "Typography",
@@ -128,7 +128,7 @@
           "from": "Typography"
         }
       ],
-      "note": "In Maverloom: the italic-header and family-count rules are upstream house looks; type choices come from the concept, and these gates flag a reflex, not a deliberate choice."
+      "note": "In Maverloom: the italic-header and family-count rules are upstream house looks; type choices come from the concept, and these gates flag a reflex, not a deliberate choice. The 'fetched Iconify set' is the upstream default; icons are saved into the project. The `references/...` files, `scripts/...` and `.tastemaker/...` paths a gate cites are the upstream skill's own and are not carried here; apply the rule the gate states."
     },
     {
       "title": "Assets, states & honesty",
@@ -140,7 +140,8 @@
           "path": "references/anti-slop-checklist.md",
           "from": "Assets, states & honesty"
         }
-      ]
+      ],
+      "note": "In Maverloom: `validate_assets.py` is the upstream skill's SVG well-formedness check; parse each SVG with any XML parser instead. Placeholders are allowed in mockups when labelled as such."
     },
     {
       "title": "Token & honesty discipline",
@@ -150,9 +151,13 @@
           "skill": "tastemaker",
           "source": "tastemaker",
           "path": "references/anti-slop-checklist.md",
-          "from": "Token & honesty discipline"
+          "from": "Token & honesty discipline",
+          "drop": [
+            "^---$"
+          ]
         }
-      ]
+      ],
+      "note": "In Maverloom: gate 49 is an upstream house rule and its default sources (Openverse, ideagram, Iconify, `fetch_photos.py`) are the upstream skill's own. Here every asset's source, licence and attribution go in the asset ledger, and a credit that a licence requires is shown."
     },
     {
       "title": "Generic aesthetic tells",

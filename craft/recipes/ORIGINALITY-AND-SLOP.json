@@ -22,11 +22,7 @@
         {
           "skill": "build-daily-inspiration-sites",
           "source": "meng-to",
-          "from": "2. Create the originality matrix",
-          "keepHeading": true,
-          "drop": [
-            "Before creating tasks"
-          ]
+          "from": "2. Create the originality matrix"
         },
         {
           "skill": "build-daily-inspiration-sites",
@@ -36,7 +32,7 @@
           "end": "^## Evidence block"
         }
       ],
-      "note": "In Maverloom: the upstream workflow turns five captured references into five sites; here the matrix applies to each mockup direction built from researched references. Preserve only high-level visual grammar; everything visible is the project's own."
+      "note": "In Maverloom: the upstream workflow turns five captured references into five sites built as separate tasks; here the matrix applies to each mockup direction built from researched references, and 'before creating tasks' reads as before building. Preserve only high-level visual grammar; everything visible is the project's own."
     },
     {
       "title": "The audit boundary",
@@ -113,7 +109,8 @@
           "source": "meng-to",
           "from": "5. Propose fixes"
         }
-      ]
+      ],
+      "note": "In Maverloom: fixes are proposals. Removing material from repository history or from anything published is irreversible and is done only by the owner's decision."
     },
     {
       "title": "Report the result",

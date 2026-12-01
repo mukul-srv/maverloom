@@ -10,7 +10,7 @@ Use at: step 2 (owner references), step 3 (research: capturing each reference fo
 - [Stitched full-page capture](#stitched-full-page-capture): a one-shot full-page screenshot is blank, grey, sparse or disagrees with the scroll video
 - [Evidence for each interaction, section crops and scroll video](#evidence-for-each-interaction-section-crops-and-scroll-video): screenshots per interaction, cutting the full page into sections, recording a live page
 - [The capture record](#the-capture-record): the fields to keep for each reference
-- [Recording a browser session as a video](#recording-a-browser-session-as-a-video): a 60 fps recording-style clip from real screenshots, a cursor path and a calm camera
+- [Recording a browser session as a video](#recording-a-browser-session-as-a-video): a 60 fps recording-style clip made from real screenshots, a cursor path and a calm camera
 - [Verify a capture](#verify-a-capture): before a capture counts as evidence
 
 ## Choose what to capture
@@ -68,15 +68,6 @@ Use settled viewport screenshots instead of trusting one-shot browser `fullPage`
 
 Reject a full-page candidate when it has blank/gray/white bands, very low visual content, missing lazy-loaded sections, an extremely narrow content column, or obvious disagreement with the scroll video.
 
-The script:
-
-- reads `items[].pageUrl`, `fullPageImage`, and `sectionImages`;
-- opens each live page in Playwright Chromium;
-- warms lazy content by scrolling once;
-- captures settled viewport slices;
-- stitches slices into `fullPageImage`;
-- regenerates each existing section crop from the stitched image;
-
 Useful options:
 
 ```bash
@@ -92,13 +83,13 @@ Useful options:
 - The scroll video is evidence that the page can render during real scrolling, but it is not a substitute for full-page still evidence.
 - Native `fullPage` screenshots can still be saved as comparison candidates, but do not use them as source of truth unless they visually match the stitched capture.
 
-> In Maverloom: 'the script' is the upstream helper; the steps it lists are the method, and the options are the settings that worked (viewport 1440x1100, step 950, wait 2000 ms).
+> In Maverloom: the options are flags of the upstream author's stitching script, which is not carried here; they are kept as the settings that worked (viewport 1440x1100, step 950, wait 2000 ms). Follow the core workflow with the browser automation available in the session.
 
 *Source: stitched-full-page-capture (MengTo/Skills)*
 
 ## Evidence for each interaction, section crops and scroll video
 
-4. Capture screenshots for each prompt.
+1. Capture screenshots for each prompt.
    - For live websites, capture the first viewport plus later scroll states from the website itself. Do not reuse a marketplace cover image as the motion-frame source.
    - After every scroll to a capture position, wait 2 seconds before taking the screenshot or frame so lazy-loaded media, reveal animations, sticky state changes, and scroll-triggered transitions can settle.
    - For live websites, capture one full-page scroll screenshot as a single tall image, then crop it section by section. The full-page image is the source of truth for section crops.
@@ -109,7 +100,7 @@ Useful options:
    - Save images inside the target article folder with descriptive filenames such as `reference-01-hero-particles.png`.
    - Insert each screenshot immediately below its matching prompt heading.
 
-5. Capture videos when requested.
+2. Capture videos when requested.
    - Record one short local MP4 per inspiration or interaction when the user asks for video, motion study, or daily inspiration capture.
    - For Framer/live websites, record a slow scroll through the actual `pageUrl`: first viewport, section reveals, sticky navigation, parallax, marquee/carousel loops, hover states when obvious, and lower-page content.
    - Do not create a Ken Burns pan, zoom, or slideshow from the cover image and present it as website motion.
@@ -117,7 +108,7 @@ Useful options:
    - Extract representative frames from the video so the article can be scanned without playing it.
    - If live video is blocked, document the attempted URL and reason. For Framer/live websites, replace the candidate when possible instead of silently falling back to a cover image.
 
-> In Maverloom: 'the article' is the study write-up for the research board; keep every image and video in the project's private reference folder.
+> In Maverloom: a 'prompt' is a study note on one interaction idea (REFERENCE-STUDY.md) and 'the article' is the study write-up for the research board; keep every image and video in the project's private reference folder. Capture runs on the owner's request, not daily.
 
 *Source: html-to-interaction-prompts (MengTo/Skills)*
 
@@ -157,24 +148,12 @@ For each item, include fields such as:
 
 ## Recording a browser session as a video
 
-### Dependency Model
-
-Separate the workflow into three layers:
-
-1. **Browser control and source frames**: Use the Codex in-app browser through the Browser skill/MCP. Do not use Chrome when the user asks for Codex browser or the project says not to. The browser layer supplies real screenshots and real click/scroll/navigation states.
-2. **Local video renderer**: Use the bundled Python script to render screenshots into an MP4 with a natural macOS cursor, subtle click scale, and calm zoom-follow framing. This does not require a screen-recording MCP.
-3. **Optional native recorder integration**: Use a native recording MCP (DreamCut is one option) only when callable and explicitly useful for starting/stopping an actual app recording or opening a generated project. If unavailable, blocked, or unable to capture the Codex browser surface, fall back to the screenshot-to-video renderer and explain the fallback.
-
 ### Capture Workflow
-
-Use `browser:control-in-app-browser` first. After loading its docs, drive the in-app browser with the Node/browser API:
 
 - Set viewport to `1920x1440` for 4:3 4K output, then reset it before finishing.
 - Navigate to the requested page and perform actual clicks, backs, searches, and scrolls.
 - Save browser-only screenshots after each important state change. Use names like `01-results-top.png`, `02-after-card-click.png`, `03-back-results.png`.
 - Record the viewport coordinates of each click/scroll target. The final cursor path should land on those points, pause, click, then move to the next meaningful point.
-
-Avoid desktop coordinate automation unless the user explicitly needs system UI. Codex browser visibility may not expose a capturable macOS surface; screenshots from the browser API are the reliable source.
 
 ### Motion Rules
 
@@ -195,20 +174,6 @@ Default visual target:
 - Rotation strength up to `8deg`, only from horizontal velocity.
 
 ### Render Script
-
-Use `scripts/render_browser_demo.py` for deterministic 60 fps 4:3 4K output:
-
-```bash
-python3 /path/to/browser-video-recording/scripts/render_browser_demo.py \
-  --config /tmp/browser-demo-config.json \
-  --output /tmp/browser-demo-4x3-4k-60fps.mp4
-```
-
-Generate a starter config:
-
-```bash
-python3 /path/to/browser-video-recording/scripts/render_browser_demo.py --write-template
-```
 
 The config supplies:
 
@@ -257,7 +222,7 @@ Confirm:
 - The video is cropped to browser content, not the desktop.
 - The browser viewport override has been reset.
 
-> In Maverloom: the in-app browser and the render script named here are the upstream author's tools; use the browser automation available in the session for the screenshots, and treat the config fields as the specification of what a renderer needs. Use this for a case-study clip at step 9, on the owner's request. For a live HTML window that only looks recorded, see HTML-MOTION-PIECES.md.
+> In Maverloom: the upstream skill drives another coding agent's in-app browser and renders with its own Python script; neither is carried here. Take the screenshots with the browser automation available in the session; 'the config' lists what any renderer needs, and 'the script' and its macOS cursor fallback are the upstream renderer's. Use this for a case-study clip at step 9, on the owner's request. For a live HTML window that only looks recorded, see HTML-MOTION-PIECES.md.
 
 *Source: browser-video-recording (MengTo/Skills)*
 

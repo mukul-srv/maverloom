@@ -27,7 +27,7 @@ Use at: step 5 (mockups: before a direction is shown), step 7 (build), step 9 (v
 - Do not reuse the reference brand, logo, wordmark, copy, people, companies, testimonials, figures, dates, plans, prices, URLs, legal text, interface screenshots, photography, or proprietary marks.
 - Preserve only high-level visual grammar visible in the full-page image: hierarchy, pacing, section logic, contrast, spacing, and image treatment.
 
-### 2. Create the originality matrix
+Before creating tasks, define five distinct replacement identities. For each item, choose:
 
 - a new brand name and slug
 - a new category-specific positioning statement
@@ -42,7 +42,7 @@ The transformation must be coherent. A new statistic must agree everywhere it ap
 
 The new identity must be original and internally coherent. Create fresh navigation labels, headlines, body copy, names, testimonials, companies, locations, service or feature names, statistics, percentages, dates, pricing, packages, claims, URLs, legal text, interface examples, photography, and decorative words. Do not lightly paraphrase the reference.
 
-> In Maverloom: the upstream workflow turns five captured references into five sites; here the matrix applies to each mockup direction built from researched references. Preserve only high-level visual grammar; everything visible is the project's own.
+> In Maverloom: the upstream workflow turns five captured references into five sites built as separate tasks; here the matrix applies to each mockup direction built from researched references, and 'before creating tasks' reads as before building. Preserve only high-level visual grammar; everything visible is the project's own.
 
 *Source: build-daily-inspiration-sites (MengTo/Skills)*
 
@@ -138,6 +138,8 @@ Prefer concrete replacements:
 - remove stale source material from current output and, when required, repository history or published artifacts
 
 Do not recommend cosmetic recoloring as a fix for copied identity, copy, media, or composition.
+
+> In Maverloom: fixes are proposals. Removing material from repository history or from anything published is irreversible and is done only by the owner's decision.
 
 *Source: audit-reference-originality (MengTo/Skills)*
 

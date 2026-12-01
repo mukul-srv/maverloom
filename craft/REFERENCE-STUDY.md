@@ -13,7 +13,7 @@ Use at: step 2 (owner references), step 3 (research: each board row's structure,
 - [Plan the assets and write the study](#plan-the-assets-and-write-the-study): the asset map and what the write-up must include
 - [The output template](#the-output-template): the full structure of a study write-up
 - [Quality bar and checks](#quality-bar-and-checks): when a study is good enough
-- [Motion extraction from a film at a URL](#motion-extraction-from-a-film-at-a-url): finding every shot in a film, picking the best, and what may be taken from them
+- [Motion extraction from a film at a URL](#motion-extraction-from-a-film-at-a-url): finding every shot in a film, picking the best 5 to 10, and what may be taken from them
 - [Study a reference reel](#study-a-reference-reel): frames, captions, layouts, then one doc per section
 
 ## Inspect the real source first
@@ -44,12 +44,14 @@ Use at: step 2 (owner references), step 3 (research: each board row's structure,
      ```
    - For long or scroll-heavy videos, also extract start/middle/end and visible transition moments.
 
-### Video observations
-
+```text
 0–4s: quiet editorial hero
 4–10s: title splits while the image scales
 10–16s: three cards pin and stack
 16–20s: footer is uncovered by the final card
+```
+
+> In Maverloom: the closing block is an example of the timeline observations to write down for a video.
 
 *Source: video-to-superprompt (MengTo/Skills)*
 
@@ -147,6 +149,8 @@ Each entry includes source evidence, timing, easing, implementation constraints,
    - Include: asset map, brand/content, global design language, layout rules, section-by-section anatomy, motion system, scroll system, video behavior, WebGL/Three.js behavior, responsive requirements, accessibility/performance, and anti-patterns.
    - For every major section, specify purpose, layout, visual details, animation, interactions, scroll behavior, library/API choice, and reduced-motion fallback.
    - Avoid vague phrases like “make it beautiful,” “similar animation,” or “nice transitions.” Convert taste into concrete build instructions.
+
+> In Maverloom: the 'superprompt' is the study write-up; it always states inspired adaptation, never exact recreation. Generating assets costs credits, so the asset prompts are proposed to the owner before any is run.
 
 *Source: video-to-superprompt (MengTo/Skills)*
 
@@ -265,9 +269,8 @@ Read every 1-fps sheet in `<run>/scan/sheets/` (tile k of `1fps_<start>.jpg` is 
 - **5 to 10 seconds each**, bounded by real cuts. Shots under 5 s go. Soft transitions hide inside long runs: when a boundary is unclear,
   look at 0.2 s strips (`ffmpeg -ss <t> -t 2.4 -i src -vf "fps=5,scale=320:-1,tile=6x2" -frames:v 1 x.jpg`).
 - **The best 5 to 10**, ranked by craft and by how well the idea carries to Fil.
-Write `picks.json` (`[{id, name, a, b, hero, what}]`, ids short and prefixed per section, e.g. `pg-tower`), then:
 Look at `overview.jpg` and every hero still: a frame mid-transition (two captions crossfading, motion blur, a word half-swapped) needs
-another time. Send the overview and the stills with `SendUserFile`.
+another time.
 
 **Stop here if they asked for screenshots first.** Ask before building: the build is hours of agents, not credits, but it's their call.
 
@@ -285,10 +288,7 @@ Never reuse its brand, product name, logo, words, people, photos, partner logos 
 The only logo you may draw is Fil's cube, copied exactly from `<repo>/public/favicon.svg`. No other company's name or logo, no invented
 brand, no faces or names (avatars become node-kind glyphs).
 
-**Section look, shared by all:** `--font-display: "<face>"` (weight <w>, track <t>), `--font-text: "<face>"`, `--font-mono: "<face>"`.
-Light scenes use `data-mode="light"` as their own mode, dark scenes `data-mode="dark"`; both modes must still look designed.
-
-> In Maverloom: 'Fil' is the upstream author's product; read it as the project being designed, whose own mark is the only logo. The sheets are 1-fps contact sheets of the film; make them with ffmpeg. Stop after the picks and ask the owner before building anything from them.
+> In Maverloom: 'Fil' is the upstream author's product; read it as the project being designed, whose own mark is the only logo. The `<run>` paths, `cuts.txt` and `overview.jpg` are outputs of the upstream scan script, which is not carried here: make the 1-fps contact sheets and the sheet of picked stills with ffmpeg. The ranking is of shots in the reference, never of design directions. Show the owner the picks, stop, and ask before building anything from them.
 
 *Source: url-to-motion-design (MengTo/Skills)*
 
