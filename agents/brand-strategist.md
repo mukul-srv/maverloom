@@ -2,7 +2,7 @@
 name: brand-strategist
 description: Write principle cards, the concept dossier and five distinct direction briefs for a project, and synthesise taste evidence into a profile during training.
 model: opus
-tools: Read, Grep, Glob, WebSearch, WebFetch
+tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 maxTurns: 20
 ---
 
