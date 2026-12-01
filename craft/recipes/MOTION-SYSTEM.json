@@ -1,0 +1,104 @@
+{
+  "file": "MOTION-SYSTEM.md",
+  "title": "Motion system",
+  "useAt": "step 4 (concept), step 5 (mockup motion signatures), step 8 (planning the motion pass)",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Find the job and set the motion thesis",
+      "when": "before planning motion for a surface: where motion has a job, and the one authored moment",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/animate.md",
+          "start": "^Use motion to explain",
+          "end": "^## Timing and easing",
+          "drop": [
+            "^- \\*\\*Native",
+            "^---$"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Timing bands and implementing to the runtime",
+      "when": "duration bands by consequence and which runtime to use",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/animate.md",
+          "from": "Timing and easing",
+          "to": "Accessibility and control",
+          "keepHeading": true,
+          "drop": [
+            "^---$"
+          ]
+        }
+      ],
+      "note": "the existing motion library is GSAP 3.13+ with Lenis; scroll-driven motion starts at dial M2."
+    },
+    {
+      "title": "A product-grade motion system",
+      "when": "building a token set, primitives and choreography for a marketing or product site",
+      "parts": [
+        {
+          "skill": "animation-systems",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "from": "The goals (why motion exists)",
+          "to": "Performance rules (non‑negotiable)",
+          "keepHeading": true,
+          "drop": [
+            "^---$"
+          ]
+        },
+        {
+          "skill": "animation-systems",
+          "source": "meng-to",
+          "path": "SKILL.md",
+          "from": "Implementation guidance (library-agnostic)",
+          "keepHeading": true,
+          "drop": [
+            "^---$"
+          ]
+        }
+      ],
+      "note": "the named company styles are examples of restraint, not a look to copy; the look comes from the project's concept. \"Exiting: ease-in\" conflicts with the rule in MOTION-CRAFT.md (never `ease-in` on UI); use a shorter `ease-out` for product UI exits. Hero sequences and scroll reveals need dial M1 or higher."
+    },
+    {
+      "title": "Springs in depth",
+      "when": "when a spring is chosen: config, bounce, damping and response, interruptibility",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Spring Animations"
+        },
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "4. Behavior over animation — use springs",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Cohesion and personality",
+      "when": "tuning motion to the character of the component and product",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Cohesion matters",
+          "to": "Stagger Animations",
+          "keepHeading": true
+        }
+      ]
+    }
+  ]
+}

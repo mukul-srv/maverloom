@@ -1,0 +1,23 @@
+{
+  "file": "MOTION-VOCABULARY.md",
+  "title": "Motion vocabulary",
+  "useAt": "any step where an effect is described loosely and needs its proper name (research, concept, motion score)",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Glossary",
+      "when": "turn a description of an effect into its term; grouped by kind",
+      "parts": [
+        {
+          "skill": "animation-vocabulary",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Glossary",
+          "drop": [
+            "^_A curated snapshot"
+          ]
+        }
+      ]
+    }
+  ]
+}

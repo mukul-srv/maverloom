@@ -1,0 +1,210 @@
+{
+  "file": "MOTION-GESTURES.md",
+  "title": "Motion gestures",
+  "useAt": "step 8 (motion and effects pass), any drag, swipe, sheet or slider",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Response, direct manipulation and interruptibility",
+      "when": "the three principles every touchable element follows",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "1. Response — kill latency",
+          "to": "4. Behavior over animation — use springs",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Velocity, momentum, boundaries and gesture details",
+      "when": "handing a gesture to an animation: formulas and thresholds",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "5. Velocity handoff — the seam between drag and animation",
+          "to": "12. Materials & depth — translucency conveys hierarchy",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Drag details",
+      "when": "dismissal velocity, damping, pointer capture, multi-touch",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Gesture and Drag Interactions"
+        }
+      ]
+    },
+    {
+      "title": "A drag that snaps",
+      "when": "snap rows, revealed actions and Motion gesture props",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "A drag ends where you decide",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        },
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "drag.md",
+          "start": "^## A row that snaps",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quick reference",
+      "when": "one-table lookup of techniques and values",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Quick Reference"
+        }
+      ]
+    }
+  ]
+}

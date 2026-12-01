@@ -1,0 +1,322 @@
+{
+  "file": "MOTION-LAYOUT.md",
+  "title": "Motion layout",
+  "useAt": "step 8 (motion and effects pass), React projects using Motion for shared layout, view swaps or animated height",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Rules for shared elements, presence and height",
+      "when": "the three rules before writing any of the recipes",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "One layoutId per shared element",
+          "to": "A drag ends where you decide",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Shared layout animation",
+      "when": "layoutId, tab indicator, card to dialog",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "layout-animation.md",
+          "from": "Shared layout animation",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Presence modes",
+      "when": "cross-fading children in the same place",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "layout-animation.md",
+          "from": "Presence modes",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Animated height",
+      "when": "a container whose content changes size",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "layout-animation.md",
+          "from": "Animated height",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

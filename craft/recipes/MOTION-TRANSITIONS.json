@@ -1,0 +1,655 @@
+{
+  "file": "MOTION-TRANSITIONS.md",
+  "title": "Motion transitions",
+  "useAt": "step 8 (motion and effects pass), any component build with interactive state",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Interruptible animations",
+      "when": "choosing a transition over a keyframe for toggled state",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "Interruptible animations",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scale on press",
+      "when": "press feedback in CSS, Tailwind and Motion, with an opt-out",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "Scale on press",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "One transition for the surface",
+      "when": "sharing one spring across a surface",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "One transition for the surface",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Skip animation on page load",
+      "when": "default states that animate on mount",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "Skip animation on page load",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Suppress transitions on theme switch",
+      "when": "theme toggles that smear",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Suppress transitions on theme switch",
+          "replace": [
+            [
+              " See the \\[recipe\\]\\([^)]*\\)\\.",
+              ""
+            ],
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        },
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "Suppress transitions on theme switch",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "High-frequency motion",
+      "when": "hover and other constantly repeated motion",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "High-frequency motion",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reduced-motion fallback",
+      "when": "the additive reduced-motion pattern",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "transitions.md",
+          "from": "Reduced-motion fallback",
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "CSS transform mastery",
+      "when": "percent translates, scaling children, 3D",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "CSS Transform Mastery"
+        }
+      ]
+    },
+    {
+      "title": "clip-path for animation",
+      "when": "reveals, hold to delete, tab clips, comparison sliders",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "clip-path for Animation"
+        }
+      ],
+      "note": "for image reveals on scroll the clipped start state is set by script inside `prefers-reduced-motion: no-preference`."
+    }
+  ]
+}

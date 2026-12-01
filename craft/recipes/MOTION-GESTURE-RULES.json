@@ -1,0 +1,11 @@
+{
+  "file": "MOTION-GESTURE-RULES.md",
+  "title": "Gesture-driven UI: track, release, interrupt",
+  "useAt": "step 8 (motion: any drag, swipe, sheet, pull or hold interaction), step 5 when a mockup's signature interaction is a gesture",
+  "siblings": "Gesture patterns and drag code: MOTION-GESTURES.md. Draggable and Inertia in GSAP: GSAP-PLUGINS-MORE.md.",
+  "sections": [
+    { "title": "Gesture rules", "when": "building or reviewing anything the visitor drags, swipes, pulls or holds",
+      "parts": [ { "skill": "gestures", "source": "emil-kowalski", "from": "Gesture-Driven UI" } ],
+      "note": "In Maverloom: every gesture keeps a keyboard and non-pointer path, and touch targets stay at 44px or more." }
+  ]
+}

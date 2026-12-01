@@ -1,0 +1,259 @@
+{
+  "file": "MOTION-CRAFT.md",
+  "title": "Motion craft",
+  "useAt": "step 5 (mockup motion signatures), step 8 (motion and effects pass), any component build that moves",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files.",
+  "sections": [
+    {
+      "title": "Should it animate, and for what purpose",
+      "when": "first, before any motion is written: the frequency gate and the purpose",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "1. Should this animate at all?",
+          "to": "3. Pick the tool — cheapest that works",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Pick the tool",
+      "when": "choosing CSS, WAAPI or a library",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "3. Pick the tool — cheapest that works",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ],
+      "note": "the scripted tool is GSAP 3.13+ (vendored); read \"Motion\" here as \"the project's motion library\", and keep the Motion-specific lines for React projects that already use it."
+    },
+    {
+      "title": "Pick the properties",
+      "when": "choosing which properties move",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "4. Pick the properties",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Easing and duration, or a spring",
+      "when": "choosing a curve, a duration or a spring",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "5. Easing and duration — or a spring",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Interruption and exit",
+      "when": "anything that can be re-triggered or closed",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "6. Interruption and exit",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Reduced motion and pointer gating",
+      "when": "every time; ships with the animation",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "7. Reduced motion and pointer gating",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ],
+      "note": "any hidden-until-animated state is set by script inside `prefers-reduced-motion: no-preference`, never by a stylesheet, so the page is complete with reduced motion, no JavaScript or a failed script."
+    },
+    {
+      "title": "Exact values by element size",
+      "when": "duration, scale and distance by size; press, stagger, exit defaults",
+      "parts": [
+        {
+          "skill": "better-motion",
+          "source": "jakub-krehel",
+          "path": "SKILL.md",
+          "from": "Less motion, exact values",
+          "to": "Cross-fade contextual icons with exact values",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[transitions\\.md\\]\\(transitions\\.md[^)]*\\)",
+              "MOTION-TRANSITIONS.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(transitions\\.md[^)]*\\)",
+              "$1 (MOTION-TRANSITIONS.md)"
+            ],
+            [
+              "\\[enter-exit\\.md\\]\\(enter-exit\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(enter-exit\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[icon-transitions\\.md\\]\\(icon-transitions\\.md[^)]*\\)",
+              "MOTION-ENTER-EXIT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(icon-transitions\\.md[^)]*\\)",
+              "$1 (MOTION-ENTER-EXIT.md)"
+            ],
+            [
+              "\\[layout-animation\\.md\\]\\(layout-animation\\.md[^)]*\\)",
+              "MOTION-LAYOUT.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(layout-animation\\.md[^)]*\\)",
+              "$1 (MOTION-LAYOUT.md)"
+            ],
+            [
+              "\\[drag\\.md\\]\\(drag\\.md[^)]*\\)",
+              "MOTION-GESTURES.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(drag\\.md[^)]*\\)",
+              "$1 (MOTION-GESTURES.md)"
+            ],
+            [
+              "\\[performance\\.md\\]\\(performance\\.md[^)]*\\)",
+              "MOTION-PERFORMANCE.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(performance\\.md[^)]*\\)",
+              "$1 (MOTION-PERFORMANCE.md)"
+            ],
+            [
+              "\\[slow-motion\\.md\\]\\(slow-motion\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(slow-motion\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ],
+            [
+              "\\[reporting\\.md\\]\\(reporting\\.md[^)]*\\)",
+              "MOTION-REVIEW.md"
+            ],
+            [
+              "\\[([^\\]]+)\\]\\(reporting\\.md[^)]*\\)",
+              "$1 (MOTION-REVIEW.md)"
+            ]
+          ]
+        }
+      ],
+      "note": "this second source gives values that scale with the element. Where its numbers differ from the tables above (press `0.96` against `0.97`, bounce always `0` against `0.1`-`0.3` on drags, longer modal durations), pick one per project and hold it."
+    },
+    {
+      "title": "Perceived performance",
+      "when": "when speed of feel matters more than actual speed",
+      "parts": [
+        {
+          "skill": "emil-design-eng",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Perceived performance"
+        }
+      ]
+    },
+    {
+      "title": "Never ship",
+      "when": "self-check before finishing",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "SKILL.md",
+          "from": "Never Ship",
+          "replace": [
+            [
+              "\\[RECIPES\\.md\\]\\(RECIPES\\.md\\)",
+              "MOTION-PATTERNS.md"
+            ],
+            [
+              "see RECIPES\\.md",
+              "see MOTION-PATTERNS.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "file": "MOTION-PATTERNS.md",
+  "title": "Motion patterns",
+  "useAt": "step 8 (motion and effects pass), any component build",
+  "siblings": "Sibling files: MOTION-CRAFT.md (decide and build one animation), MOTION-SYSTEM.md (motion thesis, system defaults, springs, cohesion), MOTION-PATTERNS.md (component recipes), MOTION-TRANSITIONS.md (interruptible transitions, press, theme switch, transforms, clip-path), MOTION-ENTER-EXIT.md (entrances, exits, icon swaps), MOTION-GESTURES.md (drag, velocity, momentum), MOTION-LAYOUT.md (shared layout, presence, height), MOTION-VOCABULARY.md (effect names), MOTION-REVIEW.md (review bar, slow motion, accessibility), MOTION-AUDIT.md (codebase audit, finding opportunities), MOTION-REMOVE.md (removing motion), MOTION-PERFORMANCE.md (frame budget, property cost, will-change), MOTION-OFFSCREEN.md (offscreen pausing, leaks, profiling scripts), MOTION-EXPO.md and MOTION-EXPO-RECIPES.md (React Native and Expo). Skill names inside the text (`animate`, `review-animations` and so on) are the upstream sources; their content lives in these files. Curves are the `--ease-out`, `--ease-in-out` and `--ease-drawer` tokens defined in MOTION-CRAFT.md.",
+  "sections": [
+    {
+      "title": "Button press",
+      "when": "any pressable element",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Button press",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dropdown, popover, menu, select",
+      "when": "anchored panels",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Dropdown, popover, menu, select",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tooltip",
+      "when": "tooltips, including instant neighbours",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Tooltip",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Modal",
+      "when": "centred dialogs",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Modal",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Drawer or sheet",
+      "when": "edge sheets",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Drawer / sheet",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Toast",
+      "when": "toasts and stacking",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Toast",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Accordion or collapse",
+      "when": "disclosure height",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Accordion / collapse",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stagger a group entrance",
+      "when": "a list or grid seen occasionally",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Stagger a group entrance",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ],
+      "note": "do not put `opacity: 0` in the base rule. Keep the hidden state in the `from` keyframe with `animation-fill-mode: both` (see MOTION-ENTER-EXIT.md), or set it by script inside `prefers-reduced-motion: no-preference`."
+    },
+    {
+      "title": "Hold to confirm",
+      "when": "destructive actions",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Hold to confirm",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tab indicator with a color transition",
+      "when": "tab highlight in perfect sync",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Tab indicator with a color transition",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scroll reveal",
+      "when": "marketing surfaces only",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Scroll reveal",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ],
+      "note": "the clipped start state is applied by script inside `prefers-reduced-motion: no-preference`, not by the stylesheet; without script the element is fully visible. Dial M1 or higher."
+    },
+    {
+      "title": "Drag to dismiss",
+      "when": "the gesture recipe",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Drag to dismiss",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Masking a crossfade that will not settle",
+      "when": "two states visibly overlapping",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Masking a crossfade that won't settle",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Programmatic, without a library",
+      "when": "JS control without a dependency",
+      "parts": [
+        {
+          "skill": "animate",
+          "source": "emil-kowalski",
+          "path": "RECIPES.md",
+          "from": "Programmatic, without a library",
+          "drop": [
+            "^---$"
+          ],
+          "replace": [
+            [
+              "defined in SKILL\\.md",
+              "defined in MOTION-CRAFT.md"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

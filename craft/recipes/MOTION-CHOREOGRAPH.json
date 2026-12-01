@@ -1,0 +1,30 @@
+{
+  "file": "MOTION-CHOREOGRAPH.md",
+  "title": "Motion choreography: several elements moving as one",
+  "useAt": "step 5 (mockup motion signatures), step 8 (motion: hero entrances, list staggers, view swaps, any moment where more than one thing moves)",
+  "siblings": "Single-element decisions: MOTION-CRAFT.md. Timelines in GSAP: GSAP-TIMELINE.md.",
+  "sections": [
+    { "title": "Hard rules", "when": "before planning any multi-element moment",
+      "parts": [ { "skill": "choreograph", "source": "emil-kowalski", "from": "Hard Rules" } ] },
+    { "title": "Cast the elements", "when": "deciding which elements move at all",
+      "parts": [ { "skill": "choreograph", "source": "emil-kowalski", "from": "Step 1 — Cast the Elements" } ] },
+    { "title": "Pick the relationship for each pair", "when": "together, overlapped (stagger) or in sequence",
+      "parts": [ { "skill": "choreograph", "source": "emil-kowalski", "from": "Step 2 — Pick the Relationship for Each Pair" } ] },
+    { "title": "Sync, adapt timing, direction and exits", "when": "tying secondary motion to the moment that matters",
+      "parts": [
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Step 3 — Sync Secondary Motion to the Moment That Matters", "keepHeading": true },
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Step 4 — Adapt Timing to What Changed", "keepHeading": true },
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Step 5 — Direction and Exits", "keepHeading": true } ] },
+    { "title": "Interruption, loops and reduced motion", "when": "the sequence can be interrupted or repeats",
+      "parts": [
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Interruption", "keepHeading": true },
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Attention Loops", "keepHeading": true },
+        { "skill": "choreograph", "source": "emil-kowalski", "from": "Reduced Motion", "keepHeading": true } ],
+      "note": "In Maverloom: under reduced motion the page is complete with no sequence at all; hidden start states are set by script, never in the stylesheet." },
+    { "title": "Implementation", "when": "choosing how to build the sequence",
+      "parts": [ { "skill": "choreograph", "source": "emil-kowalski", "from": "Implementation" } ],
+      "note": "In Maverloom: GSAP timelines are the default tool for sequences at Motion 2 and 3 (GSAP-TIMELINE.md)." },
+    { "title": "Recipes", "when": "a worked sequence for a common moment",
+      "parts": [ { "skill": "choreograph", "source": "emil-kowalski", "path": "RECIPES.md", "whole": true } ] }
+  ]
+}
