@@ -21,7 +21,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: gates are pass/fail checks on one build (contrast, focus, keyboard, 320px, console clean, matches the approved direction). They are never used to choose between design directions; the owner does that."
+      "note": "In Maverloom: gates are pass/fail checks on one build (contrast, focus, keyboard, 320px, console clean, matches the approved direction). They are never used to choose between design directions; the owner does that, and a question about direction always goes to the owner instead of being assumed."
     },
     {
       "title": "Separate making from judging, and match proof to the work",
@@ -45,7 +45,8 @@
           "from": "5. Match proof to the work",
           "keepHeading": true
         }
-      ]
+      ],
+      "note": "In Maverloom: a verifier checks one build against its gates. Blind comparison is for a build against its benchmark or its own earlier pass, never for ranking design directions. External actions (posting, publishing, deploying, pushing) are the owner's and are not taken here."
     },
     {
       "title": "Run the loop and stop honestly",
@@ -70,7 +71,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: the loop is bounded to two passes between owner gates. After the second pass, stop, report every gate as pass, fail or blocked with its evidence, and let the owner decide what happens next. Nothing runs unattended for hours."
+      "note": "In Maverloom: the loop is bounded to two passes between owner gates. After the second pass, stop, report every gate as pass, fail or blocked with its evidence, and let the owner decide what happens next. Gate results describe one build and never rank design directions. Nothing runs unattended for hours."
     },
     {
       "title": "Score to a target",
@@ -98,7 +99,13 @@
           "skill": "workflow-score-to-target",
           "source": "meng-to",
           "from": "3. Score honestly from real evidence",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "see the `workflow-progress-screenshots` skill",
+              "see the Progress screenshots section below"
+            ]
+          ]
         },
         {
           "skill": "workflow-score-to-target",
@@ -116,10 +123,16 @@
           "skill": "workflow-score-to-target",
           "source": "meng-to",
           "from": "Report",
-          "keepHeading": true
+          "keepHeading": true,
+          "replace": [
+            [
+              "See `templates/scorecard\\.md`\\.",
+              "See the scorecard in `VERIFY-TEMPLATES.md`."
+            ]
+          ]
         }
       ],
-      "note": "In Maverloom: scores never rank design directions and never pick between mockups; they measure execution of a direction the owner already chose, against a bar the owner named. At most two improvement rounds between owner gates, then the scorecard and pictures go to the owner, who decides."
+      "note": "In Maverloom: scores never rank design directions and never pick between mockups; they measure execution of a direction the owner already chose, against a bar the owner named. At most two improvement rounds between owner gates, then the scorecard and pictures go to the owner, who decides. The game examples (skills, weapons, win rates) are the upstream author's; the items here are screens, sections and components."
     },
     {
       "title": "Progress screenshots",
@@ -144,7 +157,7 @@
           "keepHeading": true
         }
       ],
-      "note": "In Maverloom: screenshots come from a real browser and, at step 9, a real phone; a 390x844 viewport is labelled as a browser check. A picture per pass lets the owner redirect early; it does not replace the owner gate."
+      "note": "In Maverloom: screenshots come from a real browser and, at step 9, a real phone; a 390x844 viewport is labelled as a browser check. A picture per pass lets the owner redirect early; it does not replace the owner gate. `SendUserFile` is one host's file-sending tool and `compare.py` is the upstream skill's side-by-side script: use whatever the session has to put the image in front of the owner (capture settings: VERIFY-TEMPLATES.md)."
     },
     {
       "title": "Audit, verify, explain simply",

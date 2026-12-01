@@ -15,10 +15,11 @@
           "whole": true,
           "drop": [
             "^# Independent critic prompt"
-          ]
+          ],
+          "fence": "text"
         }
       ],
-      "note": "In Maverloom: a critic judges one build against its rubric. It is never asked to rank directions."
+      "note": "In Maverloom: a critic judges one build against its rubric. It is never asked to rank directions, and its scores never rank design directions."
     },
     {
       "title": "Scorecard",
@@ -34,7 +35,7 @@
           ]
         }
       ],
-      "note": "In Maverloom: the Rounds table has at most two rows between owner gates."
+      "note": "In Maverloom: the Rounds table has at most two rows between owner gates: loops are bounded to two passes, then the owner sees the scorecard. Scores record the execution of one chosen direction and never rank design directions."
     },
     {
       "title": "How to capture",
@@ -43,14 +44,17 @@
         {
           "skill": "workflow-progress-screenshots",
           "source": "meng-to",
-          "from": "How to capture"
+          "from": "How to capture",
+          "drop": [
+            "use the Codex browser"
+          ]
         }
       ],
-      "note": "In Maverloom: the capture and compare scripts named are the upstream skill's own; the settings (1600x900 desktop, 390x844 phone viewport, 3000 to 5000 ms settle for WebGL, one capture at a time, same framing for before and after) are what carries over."
+      "note": "In Maverloom: the capture and compare scripts named are the upstream skill's own and are not carried here, and 'the in-app browser pane' is any embedded preview pane; the settings (1600x900 desktop, 390x844 phone viewport, 3000 to 5000 ms settle for WebGL, one capture at a time, same framing for before and after) are what carries over."
     },
     {
       "title": "Explanation standards",
-      "when": "translating technical terms for the owner",
+      "when": "translating technical terms for the owner, with an example of a short verified report",
       "parts": [
         {
           "skill": "audit-verify-explain-grade-5",
@@ -64,9 +68,11 @@
           "whole": true,
           "drop": [
             "^# Verification result"
-          ]
+          ],
+          "fence": "text"
         }
-      ]
+      ],
+      "note": "In Maverloom: the closing block is an example of a short report in this standard."
     }
   ]
 }

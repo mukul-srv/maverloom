@@ -8,10 +8,11 @@ Use at: step 9 (verify) and any scoring or screenshot pass at steps 7 and 8. Rea
 - [Independent critic prompt](#independent-critic-prompt): handing captures to a judge that did not do the work
 - [Scorecard](#scorecard): recording before and after scores with evidence
 - [How to capture](#how-to-capture): headless capture settings, side-by-side comparison, motion
-- [Explanation standards](#explanation-standards): translating technical terms for the owner
+- [Explanation standards](#explanation-standards): translating technical terms for the owner, with an example of a short verified report
 
 ## Independent critic prompt
 
+```text
 You are judging <what> for a <project type>. You did not build it; judge only what you see.
 
 Benchmark: <the games, sites or products this is compared to>.
@@ -39,8 +40,9 @@ For each item, return:
 - anything you could not judge from the evidence.
 
 Do not round up. Do not assume anything the evidence doesn't show. Keep each item to five lines or fewer.
+```
 
-> In Maverloom: a critic judges one build against its rubric. It is never asked to rank directions.
+> In Maverloom: a critic judges one build against its rubric. It is never asked to rank directions, and its scores never rank design directions.
 
 *Source: workflow-score-to-target (MengTo/Skills)*
 
@@ -82,7 +84,7 @@ Result: <k> of <n> at or above <N>. Average <before> → <after>.
 
 - <item>: <small remaining flaw, when it shows>
 
-> In Maverloom: the Rounds table has at most two rows between owner gates.
+> In Maverloom: the Rounds table has at most two rows between owner gates: loops are bounded to two passes, then the owner sees the scorecard. Scores record the execution of one chosen direction and never rank design directions.
 
 *Source: workflow-score-to-target (MengTo/Skills)*
 
@@ -95,10 +97,9 @@ Result: <k> of <n> at or above <N>. Average <before> → <after>.
   - Run captures one at a time. Parallel headless Chrome on a busy machine gives protocol errors and missed frames.
 - **Side by side:** `scripts/compare.py out.jpg before.png "Before" after.png "After"`, or three panels for start, key moment and result.
 - **Motion:** a still misses what moves. Take a short burst of frames through the effect, and slow the page clock if the app exposes one. Or send a strip of frames.
-- If the project names a specific capture tool (for example "use the Codex browser"), use it.
 - Keep capture scripts and output in a gitignored folder inside the project (such as `qa/captures/`), not a scratchpad the app wipes on restart.
 
-> In Maverloom: the capture and compare scripts named are the upstream skill's own; the settings (1600x900 desktop, 390x844 phone viewport, 3000 to 5000 ms settle for WebGL, one capture at a time, same framing for before and after) are what carries over.
+> In Maverloom: the capture and compare scripts named are the upstream skill's own and are not carried here, and 'the in-app browser pane' is any embedded preview pane; the settings (1600x900 desktop, 390x844 phone viewport, 3000 to 5000 ms settle for WebGL, one capture at a time, same framing for before and after) are what carries over.
 
 *Source: workflow-progress-screenshots (MengTo/Skills)*
 
@@ -114,11 +115,15 @@ Translate technical ideas like this:
 
 Do not say "everything works" unless the full workflow was tested. Say "the checked parts work" when verification covered only part of the system.
 
+```text
 Status: PASS
 
 The button now locks after the first click, so a second order is not created.
 The focused test passed and the browser recording shows one network request.
 
 Remaining risk: retry behavior after a failed payment was not exercised.
+```
+
+> In Maverloom: the closing block is an example of a short report in this standard.
 
 *Source: audit-verify-explain-grade-5 (MengTo/Skills)*

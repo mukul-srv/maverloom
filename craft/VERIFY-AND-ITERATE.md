@@ -49,7 +49,7 @@ Create a compact acceptance matrix:
 
 Prefer pass/fail conditions over vague scores. A strong reaction such as “wow” may be a useful signal, but it is never the only gate.
 
-> In Maverloom: gates are pass/fail checks on one build (contrast, focus, keyboard, 320px, console clean, matches the approved direction). They are never used to choose between design directions; the owner does that.
+> In Maverloom: gates are pass/fail checks on one build (contrast, focus, keyboard, 320px, console clean, matches the approved direction). They are never used to choose between design directions; the owner does that, and a question about direction always goes to the owner instead of being assumed.
 
 *Source: iterate-until-verified (MengTo/Skills)*
 
@@ -100,6 +100,8 @@ Use the strongest verification surface available:
 
 Never substitute a self-rating for evidence. Never invent a benchmark, source, test result, screenshot, or blind verdict.
 
+> In Maverloom: a verifier checks one build against its gates. Blind comparison is for a build against its benchmark or its own earlier pass, never for ranking design directions. External actions (posting, publishing, deploying, pushing) are the owner's and are not taken here.
+
 *Source: iterate-until-verified (MengTo/Skills)*
 
 ## Run the loop and stop honestly
@@ -140,7 +142,7 @@ Stop as blocked when a required gate depends on missing access, unavailable inpu
 - Failed gates drove revisions.
 - The final claims match the collected evidence.
 
-> In Maverloom: the loop is bounded to two passes between owner gates. After the second pass, stop, report every gate as pass, fail or blocked with its evidence, and let the owner decide what happens next. Nothing runs unattended for hours.
+> In Maverloom: the loop is bounded to two passes between owner gates. After the second pass, stop, report every gate as pass, fail or blocked with its evidence, and let the owner decide what happens next. Gate results describe one build and never rank design directions. Nothing runs unattended for hours.
 
 *Source: iterate-until-verified (MengTo/Skills)*
 
@@ -192,7 +194,7 @@ Numbers stop the score drifting with mood.
 
 ### 3. Score honestly from real evidence
 
-- Score from renders, recordings or measurements of the actual thing, never from the code or from memory. Capture the state first; see the `workflow-progress-screenshots` skill.
+- Score from renders, recordings or measurements of the actual thing, never from the code or from memory. Capture the state first; see the Progress screenshots section below.
 - Score the baseline before changing anything. The before→after is the proof.
 - **Judge independently when it matters.** Hand the captures to a fresh subagent that didn't do the work. Give it the rubric and benchmark, but not your hopes or the previous scores. Use two blind judges per item if you can, and take the lower score or reconcile the difference.
 - Never round up to reach the bar. A 7.5 on an 8 bar is below the bar.
@@ -216,13 +218,13 @@ Lead with the result: "All 49 now score 8 or better; 38 started below 8; the ave
 
 Then:
 
-- **A table:** item, before → after, and the main fault fixed (or the reason it's still short). See `templates/scorecard.md`.
+- **A table:** item, before → after, and the main fault fixed (or the reason it's still short). See the scorecard in `VERIFY-TEMPLATES.md`.
 - **How it was scored:** the rubric, the benchmark, who judged (you, an independent subagent, or blind judges), and from what evidence.
 - **Where it isn't perfect:** items at or just over the bar with known nits, and anything still below.
 - **The pictures:** before and after per item, or per round.
 - Say that scores are judgements. Say which criteria were measured, and label captures honestly.
 
-> In Maverloom: scores never rank design directions and never pick between mockups; they measure execution of a direction the owner already chose, against a bar the owner named. At most two improvement rounds between owner gates, then the scorecard and pictures go to the owner, who decides.
+> In Maverloom: scores never rank design directions and never pick between mockups; they measure execution of a direction the owner already chose, against a bar the owner named. At most two improvement rounds between owner gates, then the scorecard and pictures go to the owner, who decides. The game examples (skills, weapons, win rates) are the upstream author's; the items here are screens, sections and components.
 
 *Source: workflow-score-to-target (MengTo/Skills)*
 
@@ -257,7 +259,7 @@ Describing a change is not showing it. **A screenshot mentioned but not sent doe
 - Say which were headless captures, and which viewport a phone check used.
 - If something couldn't be captured, say so and why. Don't substitute a description.
 
-> In Maverloom: screenshots come from a real browser and, at step 9, a real phone; a 390x844 viewport is labelled as a browser check. A picture per pass lets the owner redirect early; it does not replace the owner gate.
+> In Maverloom: screenshots come from a real browser and, at step 9, a real phone; a 390x844 viewport is labelled as a browser check. A picture per pass lets the owner redirect early; it does not replace the owner gate. `SendUserFile` is one host's file-sending tool and `compare.py` is the upstream skill's side-by-side script: use whatever the session has to put the image in front of the owner (capture settings: VERIFY-TEMPLATES.md).
 
 *Source: workflow-progress-screenshots (MengTo/Skills)*
 
