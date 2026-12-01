@@ -27,7 +27,7 @@ Found and fixed by the first complete project runs and by reading every craft do
 ### Still not tested
 
 - `device-check` with a real phone.
-- The pull-request form of the sync (the issue fallback is what ran; it needs the repository setting that lets Actions create pull requests).
+- Nothing further on the sync: both its paths have run on GitHub (auto-commit, and a pull request for an update that needs review).
 - Safari and Firefox.
 
 ## 0.2.0
