@@ -15,7 +15,8 @@
           "to": "gsap.context() in useEffect (when useGSAP isn't used)",
           "keepHeading": true
         }
-      ]
+      ],
+      "note": "in a bundled React build `gsap` and `@gsap/react` are project dependencies shipped in the bundle; no CDN script tags."
     },
     {
       "title": "gsap.context in useEffect",

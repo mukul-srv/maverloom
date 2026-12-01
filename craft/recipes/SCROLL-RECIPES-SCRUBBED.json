@@ -51,6 +51,12 @@
               "^## Provenance",
               "^Extracted from"
             ]
+          ],
+          "replace": [
+            [
+              "; see the `kibori-60fps` notes.",
+              "."
+            ]
           ]
         }
       ],

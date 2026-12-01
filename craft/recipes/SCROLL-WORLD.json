@@ -14,7 +14,8 @@
           "start": "^Turn source material",
           "end": "^## Start with the contract"
         }
-      ]
+      ],
+      "note": "\"the skill\" is the source's name for this technique."
     },
     {
       "title": "Start with the contract",
@@ -87,7 +88,8 @@
             "^Use \\[demo/"
           ]
         }
-      ]
+      ],
+      "note": "generating footage costs money and is approved by the owner at a gate before any clip is made; the named video tool is the source's example, not a requirement."
     },
     {
       "title": "Mode 2: three.js world",
@@ -135,7 +137,10 @@
         {
           "skill": "scroll-world-storytelling",
           "source": "meng-to",
-          "from": "Verify with a fresh pass"
+          "from": "Verify with a fresh pass",
+          "drop": [
+            "^Repeat: build, verify"
+          ]
         }
       ]
     }

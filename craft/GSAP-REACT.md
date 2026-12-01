@@ -39,9 +39,9 @@ useGSAP(() => {
 }, { scope: containerRef });
 ```
 
--  Pass a **scope** (ref or element) so selectors like `.box` are scoped to that root.
--  Cleanup (reverting animations and ScrollTriggers) runs automatically on unmount.
--  Use **contextSafe** from the hook's return value to wrap callbacks (e.g. onComplete) so they no-op after unmount and avoid React warnings.
+- Yes: Pass a **scope** (ref or element) so selectors like `.box` are scoped to that root.
+- Yes: Cleanup (reverting animations and ScrollTriggers) runs automatically on unmount.
+- Yes: Use **contextSafe** from the hook's return value to wrap callbacks (e.g. onComplete) so they no-op after unmount and avoid React warnings.
 
 ### Refs for Targets
 
@@ -61,6 +61,8 @@ useGSAP(() => {
 });
 ```
 
+> In Maverloom: in a bundled React build `gsap` and `@gsap/react` are project dependencies shipped in the bundle; no CDN script tags.
+
 *Source: gsap-react (greensock/gsap-skills)*
 
 ## gsap.context in useEffect
@@ -77,8 +79,8 @@ useEffect(() => {
 }, []);
 ```
 
--  Pass a **scope** (ref or element) as the second argument so selectors are scoped to that node.
--  **Always** return a cleanup that calls **ctx.revert()**.
+- Yes: Pass a **scope** (ref or element) as the second argument so selectors are scoped to that node.
+- Yes: **Always** return a cleanup that calls **ctx.revert()**.
 
 *Source: gsap-react (greensock/gsap-skills)*
 
@@ -92,15 +94,15 @@ const badRef = useRef();
 const goodRef = useRef();
 
 useGSAP((context, contextSafe) => {
-	//  safe, created during execution
+	// Yes: safe, created during execution
 	gsap.to(goodRef.current, { x: 100 });
 
-	//  DANGER! This animation is created in an event handler that executes AFTER useGSAP() executes. It's not added to the context so it won't get cleaned up (reverted). The event listener isn't removed in cleanup function below either, so it persists between component renders (bad).
+	// No: DANGER! This animation is created in an event handler that executes AFTER useGSAP() executes. It's not added to the context so it won't get cleaned up (reverted). The event listener isn't removed in cleanup function below either, so it persists between component renders (bad).
 	badRef.current.addEventListener('click', () => {
 		gsap.to(badRef.current, { y: 100 });
 	});
 
-	//  safe, wrapped in contextSafe() function
+	// Yes: safe, wrapped in contextSafe() function
 	const onClickGood = contextSafe(() => {
 		gsap.to(goodRef.current, { rotation: 180 });
 	});
@@ -130,15 +132,15 @@ GSAP runs in the browser. Do not call gsap or ScrollTrigger during SSR.
 
 ### Best practices
 
--  Prefer **useGSAP()** from `@gsap/react` rather than `useEffect()`/`useLayoutEffect()`; use **gsap.context()** + **ctx.revert()** in `useEffect` when `useGSAP` is not an option.
--  Use refs for targets and pass a **scope** so selectors are limited to the component.
--  Run GSAP only on the client (useGSAP or useEffect); do not call gsap or ScrollTrigger during SSR.
+- Yes: Prefer **useGSAP()** from `@gsap/react` rather than `useEffect()`/`useLayoutEffect()`; use **gsap.context()** + **ctx.revert()** in `useEffect` when `useGSAP` is not an option.
+- Yes: Use refs for targets and pass a **scope** so selectors are limited to the component.
+- Yes: Run GSAP only on the client (useGSAP or useEffect); do not call gsap or ScrollTrigger during SSR.
 
 ### Do Not
 
--  Target by **selector without a scope**; always pass **scope** (ref or element) in useGSAP or gsap.context() so selectors like `.box` are limited to that root and do not match elements outside the component.
--  Animate using selector strings that can match elements outside the current component unless a `scope` is defined in useGSAP or gsap.context() so only elements inside the component are affected.
--  Skip cleanup; always revert context or kill tweens/ScrollTriggers in the effect return to avoid leaks and updates on unmounted nodes.
--  Run GSAP or ScrollTrigger during SSR; keep all usage inside client-only lifecycle (e.g. useGSAP).
+- No: Target by **selector without a scope**; always pass **scope** (ref or element) in useGSAP or gsap.context() so selectors like `.box` are limited to that root and do not match elements outside the component.
+- No: Animate using selector strings that can match elements outside the current component unless a `scope` is defined in useGSAP or gsap.context() so only elements inside the component are affected.
+- No: Skip cleanup; always revert context or kill tweens/ScrollTriggers in the effect return to avoid leaks and updates on unmounted nodes.
+- No: Run GSAP or ScrollTrigger during SSR; keep all usage inside client-only lifecycle (e.g. useGSAP).
 
 *Source: gsap-react (greensock/gsap-skills)*

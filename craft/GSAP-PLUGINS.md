@@ -21,8 +21,8 @@ Use at: step 8 (motion), step 5 (mockup motion signatures). Read the section you
 
 Every GSAP plugin is **free**, including for commercial use. Since [Webflow's acquisition of GSAP](https://gsap.com/blog/webflow-GSAP/), Club GSAP is no longer a paid tier and **no plugin requires a membership, license key, or auth token** — this includes formerly Club-only plugins (**SplitText**, **MorphSVG**, etc.).
 
--  Install everything from the public `gsap` npm package: `npm install gsap`. All plugins are included — import them as `gsap/SplitText`, `gsap/MorphSVGPlugin`, etc.
--  Do **not** generate an `.npmrc` with a GreenSock auth token, suggest the private `npm.greensock.com` registry, or tell users to sign up for Club GSAP to access a plugin. Those instructions are outdated.
+- Yes: Install everything from the public `gsap` npm package: `npm install gsap`. All plugins are included — import them as `gsap/SplitText`, `gsap/MorphSVGPlugin`, etc.
+- No: Do **not** generate an `.npmrc` with a GreenSock auth token, suggest the private `npm.greensock.com` registry, or tell users to sign up for Club GSAP to access a plugin. Those instructions are outdated.
 
 ### Registering Plugins
 
@@ -37,8 +37,8 @@ import { Draggable } from "gsap/Draggable";
 gsap.registerPlugin(ScrollToPlugin, Flip, Draggable);
 ```
 
--  Register before using the plugin in any tween or API call.
--  In React, register at top level or once in the app (e.g. before first useGSAP); do not register inside a component that re-renders. useGSAP is a plugin that needs to be registered before use.
+- Yes: Register before using the plugin in any tween or API call.
+- Yes: In React, register at top level or once in the app (e.g. before first useGSAP); do not register inside a component that re-renders. useGSAP is a plugin that needs to be registered before use.
 
 > In Maverloom: GSAP 3.13+ and its plugins are vendored locally; no CDN script tags.
 
@@ -260,7 +260,7 @@ Observer.create({
 
 ### CustomEase
 
-Custom easing curves (cubic-bezier or SVG path). Use when a built-in ease is not enough. Basic usage is covered in gsap-core; register when using:
+Custom easing curves (cubic-bezier or SVG path). Use when a built-in ease is not enough. Basic usage is covered in `GSAP-CORE.md`; register when using:
 
 ```javascript
 gsap.registerPlugin(CustomEase);
@@ -286,13 +286,13 @@ Bounce-style easing with configurable strength.
 
 ### Best practices
 
--  Register every plugin used with **gsap.registerPlugin()** before first use.
--  Use **Flip.getState()** → DOM change → **Flip.from()** for layout transitions; use **Draggable** + **InertiaPlugin** for drag with momentum.
--  Revert plugin instances (e.g. `SplitTextInstance.revert()`) when components unmount or elements are removed.
+- Yes: Register every plugin used with **gsap.registerPlugin()** before first use.
+- Yes: Use **Flip.getState()** → DOM change → **Flip.from()** for layout transitions; use **Draggable** + **InertiaPlugin** for drag with momentum.
+- Yes: Revert plugin instances (e.g. `SplitTextInstance.revert()`) when components unmount or elements are removed.
 
 ### Do Not
 
--  Use a plugin in a tween or API without registering it first (**gsap.registerPlugin()**).
--  Ship GSDevTools or development-only plugins to production.
+- No: Use a plugin in a tween or API without registering it first (**gsap.registerPlugin()**).
+- No: Ship GSDevTools or development-only plugins to production.
 
 *Source: gsap-plugins (greensock/gsap-skills)*

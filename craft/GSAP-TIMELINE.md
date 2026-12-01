@@ -105,17 +105,17 @@ master.to(".c", { opacity: 0 }, "+=0.2");
 
 ### Official GSAP Best practices
 
--  Prefer timelines for sequencing
--  Use the **position parameter** (third argument) to place tweens at specific times or relative to labels.
--  Add **labels** with `addLabel()` for readable, maintainable sequencing.
--  Pass **defaults** into the timeline constructor so child tweens inherit duration, ease, etc.
--  Put ScrollTrigger on the timeline (or top-level tween), not on tweens inside a timeline.
+- Yes: Prefer timelines for sequencing
+- Yes: Use the **position parameter** (third argument) to place tweens at specific times or relative to labels.
+- Yes: Add **labels** with `addLabel()` for readable, maintainable sequencing.
+- Yes: Pass **defaults** into the timeline constructor so child tweens inherit duration, ease, etc.
+- Yes: Put ScrollTrigger on the timeline (or top-level tween), not on tweens inside a timeline.
 
 ### Do Not
 
--  Chain animations with **delay** when a **timeline** can sequence them; prefer `gsap.timeline()` and the position parameter for multi-step animation.
--  Forget to pass **defaults** (e.g. `defaults: { duration: 0.5, ease: "power2.out" }`) when many child tweens share the same duration or ease.
--  Forget that **duration** on the timeline constructor is not the same as tween duration; timeline “duration” is determined by its children.
--  Nest animations that contain a ScrollTrigger; ScrollTriggers should only be on top-level Tweens/Timelines.
+- No: Chain animations with **delay** when a **timeline** can sequence them; prefer `gsap.timeline()` and the position parameter for multi-step animation.
+- No: Forget to pass **defaults** (e.g. `defaults: { duration: 0.5, ease: "power2.out" }`) when many child tweens share the same duration or ease.
+- No: Forget that **duration** on the timeline constructor is not the same as tween duration; timeline “duration” is determined by its children.
+- No: Nest animations that contain a ScrollTrigger; ScrollTriggers should only be on top-level Tweens/Timelines.
 
 *Source: gsap-timeline (greensock/gsap-skills)*

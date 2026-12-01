@@ -47,7 +47,7 @@ Hover recipes:
 - Animated arrows: move icon `x: 0` to `x: 6`, fade the duplicate arrow in.
 - Directional hover: calculate pointer entry side, but keep movement under `16px`.
 
-> In Maverloom: magnetic movement must not take a control below a 44px target or away from the pointer; focus-visible styling carries the affordance for keyboard users.
+> In Maverloom: magnetic movement must not take a control below a 44px target or away from the pointer; focus-visible styling carries the affordance for keyboard users. `reduceMotion` in this file's snippets is the flag defined in the Lenis wiring in `GSAP-SMOOTH-SCROLL.md` (`window.matchMedia("(prefers-reduced-motion: reduce)").matches`).
 
 *Source: cinematic-gsap-lenis-motion-system (MengTo/Skills)*
 

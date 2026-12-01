@@ -92,7 +92,13 @@
         {
           "skill": "gsap-plugins",
           "source": "gsap-skills",
-          "from": "Easing"
+          "from": "Easing",
+          "replace": [
+            [
+              "covered in gsap-core",
+              "covered in `GSAP-CORE.md`"
+            ]
+          ]
         }
       ]
     },

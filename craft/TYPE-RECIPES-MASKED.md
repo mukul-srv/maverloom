@@ -296,7 +296,7 @@ Line markup when exact line breaks matter:
 </h2>
 ```
 
-> In Maverloom: for lines that wrap on their own, SplitText `type: "lines"`, `mask: "lines"`, `autoSplit: true` with the tween built in `onSplit` (`GSAP-PLUGINS.md`) replaces `splitLines`, which only splits on authored newlines. Start states are set by the `fromTo` calls, not by a stylesheet.
+> In Maverloom: for lines that wrap on their own, SplitText `type: "lines"`, `mask: "lines"`, `autoSplit: true` with the tween built in `onSplit` (`GSAP-PLUGINS.md`) replaces `splitLines`, which only splits on authored newlines. Start states are set by the `fromTo` calls, not by a stylesheet. `reduceMotion` in this file's snippets is the flag defined in the Lenis wiring in `GSAP-SMOOTH-SCROLL.md` (`window.matchMedia("(prefers-reduced-motion: reduce)").matches`).
 
 *Source: cinematic-gsap-lenis-motion-system (MengTo/Skills)*
 

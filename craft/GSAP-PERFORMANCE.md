@@ -14,8 +14,8 @@ Use at: step 8 (motion), and whenever motion drops frames. Read the section you 
 
 Animating **transform** (`x`, `y`, `scaleX`, `scaleY`, `rotation`, `rotationX`, `rotationY`, `skewX`, `skewY`) and **opacity** keeps work on the compositor and avoids layout and most paint. Avoid animating layout-heavy properties when a transform can achieve the same effect.
 
--  Prefer: **x**, **y**, **scale**, **rotation**, **opacity**.
--  Avoid when possible: **width**, **height**, **top**, **left**, **margin**, **padding** (they trigger layout and can cause jank).
+- Yes: Prefer: **x**, **y**, **scale**, **rotation**, **opacity**.
+- No: Avoid when possible: **width**, **height**, **top**, **left**, **margin**, **padding** (they trigger layout and can cause jank).
 
 GSAP’s **x** and **y** use transforms (translate) by default; use them instead of **left**/**top** for movement.
 
@@ -64,17 +64,17 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 
 ### Best practices
 
--  Animate **transform** and **opacity**; use **will-change** in CSS only on elements that animate.
--  Use **stagger** instead of many separate tweens with manual delays when the animation is the same.
--  Use **gsap.quickTo()** for frequently updated properties (e.g. mouse followers).
--  Clean up or kill off-screen animations; call **ScrollTrigger.refresh()** when layout changes, debounced when possible.
+- Yes: Animate **transform** and **opacity**; use **will-change** in CSS only on elements that animate.
+- Yes: Use **stagger** instead of many separate tweens with manual delays when the animation is the same.
+- Yes: Use **gsap.quickTo()** for frequently updated properties (e.g. mouse followers).
+- Yes: Clean up or kill off-screen animations; call **ScrollTrigger.refresh()** when layout changes, debounced when possible.
 
 ### Do Not
 
--  Animate **width**/ **height**/ **top**/ **left** for movement when **x**/ **y**/ **scale** can achieve the same look.
--  Set **will-change** or **force3D** on every element “just in case”; use for elements that are actually animating.
--  Create hundreds of overlapping tweens or ScrollTriggers without testing on low-end devices.
--  Ignore cleanup; stray tweens and ScrollTriggers keep running and can hurt performance and correctness.
+- No: Animate **width**/ **height**/ **top**/ **left** for movement when **x**/ **y**/ **scale** can achieve the same look.
+- No: Set **will-change** or **force3D** on every element “just in case”; use for elements that are actually animating.
+- No: Create hundreds of overlapping tweens or ScrollTriggers without testing on low-end devices.
+- No: Ignore cleanup; stray tweens and ScrollTriggers keep running and can hurt performance and correctness.
 
 *Source: gsap-performance (greensock/gsap-skills)*
 

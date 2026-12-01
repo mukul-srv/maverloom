@@ -22,21 +22,22 @@
         {
           "skill": "gsap-frameworks",
           "source": "gsap-skills",
-          "from": "Vue 3 (Composition API)",
+          "start": "^Use [*][*]onMounted[*][*] to run GSAP",
+          "end": "^```javascript"
+        },
+        {
+          "skill": "gsap-frameworks",
+          "source": "gsap-skills",
+          "from": "Vue 3 (script setup)",
           "drop": [
-            "^See `examples/vue/`"
-          ],
-          "dropBetween": [
-            [
-              "^```javascript",
-              "^```$"
-            ]
+            "^Same idea with `<script setup>`"
           ]
         },
         {
           "skill": "gsap-frameworks",
           "source": "gsap-skills",
-          "from": "Vue 3 (script setup)"
+          "start": "^- .*[*][*]gsap.context[(]scope[)][*][*]",
+          "end": "^## Vue 3 [(]script setup[)]"
         }
       ]
     },

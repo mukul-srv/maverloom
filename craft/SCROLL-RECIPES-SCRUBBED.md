@@ -226,7 +226,7 @@ Normalise by `scrollHeight - innerHeight`, never a hard-coded pixel height: a ph
 
 ### Cost, measured
 
-The state machine is free: `render()` sits at the 0.1 ms timer floor (p50 0, p90 0.1) over a 400-step sweep, and 8.3 ms p50 (120 Hz cap) with 9.2 ms max during a 2.6 s glide in the demo. The cost is whatever the scenes draw. In Kibori a dwell frame was slower than a transition until a 4096² shadow map stopped redrawing every frame, and a scissored live scene did the rest; see the `kibori-60fps` notes. Never spend effort optimising `travel()`.
+The state machine is free: `render()` sits at the 0.1 ms timer floor (p50 0, p90 0.1) over a 400-step sweep, and 8.3 ms p50 (120 Hz cap) with 9.2 ms max during a 2.6 s glide in the demo. The cost is whatever the scenes draw. In Kibori a dwell frame was slower than a transition until a 4096² shadow map stopped redrawing every frame, and a scissored live scene did the rest. Never spend effort optimising `travel()`.
 
 ### Failure signatures
 

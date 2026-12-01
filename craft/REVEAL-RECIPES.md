@@ -13,11 +13,6 @@ Use at: step 8 (motion), step 5 (mockup motion signatures). Read the section you
 
 ## Animation on scroll with IntersectionObserver
 
-### Workflow
-1. Confirm animation style, timing, and whether animations should run once or repeat.
-2. Provide the keyframes + JS observer snippet and the exact Tailwind class to apply.
-3. Offer focused tweaks only (threshold, rootMargin, duration, delay, transform/blur values).
-
 ### Usage checklist
 - Insert the JS snippet in the `<head>` after the keyframes.
 - Add the animation class and `animate-on-scroll` to elements.
@@ -112,7 +107,7 @@ Use at: step 8 (motion), step 5 (mockup motion signatures). Read the section you
 - Using a different keyframe name than in the Tailwind animation.
 - Animations not running because the element is already in view before observer init.
 
-> In Maverloom: run the observer setup only inside `prefers-reduced-motion: no-preference` (the source has no reduced-motion branch), and attach the animation class from that script so the keyframe's hidden first frame never applies without it.
+> In Maverloom: run the observer setup only inside `prefers-reduced-motion: no-preference` (the source has no reduced-motion branch), and attach the animation class from that script so the keyframe's hidden first frame never applies without it. The Tailwind arbitrary-value class is the source's stack; in plain CSS the same `animation:` declaration goes on the element's own class.
 
 *Source: animation-on-scroll (MengTo/Skills)*
 
@@ -175,7 +170,7 @@ function initScrollReveals() {
 }
 ```
 
-> In Maverloom: the hidden start state comes from the `fromTo` calls; do not pair them with a stylesheet rule that hides `[data-reveal]` elements. The attribute names are the source's own and can be renamed.
+> In Maverloom: the hidden start state comes from the `fromTo` calls; do not pair them with a stylesheet rule that hides `[data-reveal]` elements. The attribute names are the source's own and can be renamed. `reduceMotion` in this file's snippets is the flag defined in the Lenis wiring in `GSAP-SMOOTH-SCROLL.md` (`window.matchMedia("(prefers-reduced-motion: reduce)").matches`).
 
 *Source: cinematic-gsap-lenis-motion-system (MengTo/Skills)*
 

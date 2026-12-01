@@ -29,6 +29,8 @@ The skill has exactly three production modes. Choose one primary mode before bui
 
 Do not mix modes by default. A focused renderer produces a clearer concept, smaller test surface, and more reliable fallback.
 
+> In Maverloom: "the skill" is the source's name for this technique.
+
 *Source: scroll-world-storytelling (MengTo/Skills)*
 
 ## Start with the contract
@@ -168,6 +170,8 @@ ffmpeg -i source.mp4 -an \
 - Map one normalized scroll value to `currentTime`; coalesce seeks in `requestAnimationFrame`.
 - Reduced motion uses the poster or ordered stills with ordinary document flow.
 
+> In Maverloom: generating footage costs money and is approved by the owner at a gate before any clip is made; the named video tool is the source's example, not a requirement.
+
 *Source: scroll-world-storytelling (MengTo/Skills)*
 
 ## Mode 2: three.js world
@@ -250,7 +254,5 @@ Check:
 8. **Integrity** — every fact matches the source and the CTA works.
 9. **Console** — no errors or failed local assets.
 10. **Mode proof** — confirm the result actually uses the selected renderer.
-
-Repeat: build, verify, close the largest gap. Stop when no material gap remains against the bar.
 
 *Source: scroll-world-storytelling (MengTo/Skills)*

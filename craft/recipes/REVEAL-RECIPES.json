@@ -11,11 +11,11 @@
         {
           "skill": "animation-on-scroll",
           "source": "meng-to",
-          "start": "^## Workflow",
+          "start": "^## Usage checklist",
           "end": "^## Questions to ask"
         }
       ],
-      "note": "run the observer setup only inside `prefers-reduced-motion: no-preference` (the source has no reduced-motion branch), and attach the animation class from that script so the keyframe's hidden first frame never applies without it."
+      "note": "run the observer setup only inside `prefers-reduced-motion: no-preference` (the source has no reduced-motion branch), and attach the animation class from that script so the keyframe's hidden first frame never applies without it. The Tailwind arbitrary-value class is the source's stack; in plain CSS the same `animation:` declaration goes on the element's own class."
     },
     {
       "title": "Scroll reveals with GSAP presets",
@@ -27,7 +27,7 @@
           "from": "Scroll Reveals"
         }
       ],
-      "note": "the hidden start state comes from the `fromTo` calls; do not pair them with a stylesheet rule that hides `[data-reveal]` elements. The attribute names are the source's own and can be renamed."
+      "note": "the hidden start state comes from the `fromTo` calls; do not pair them with a stylesheet rule that hides `[data-reveal]` elements. The attribute names are the source's own and can be renamed. `reduceMotion` in this file's snippets is the flag defined in the Lenis wiring in `GSAP-SMOOTH-SCROLL.md` (`window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches`)."
     },
     {
       "title": "Clip image reveals",

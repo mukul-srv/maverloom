@@ -23,11 +23,6 @@ Use at: step 8 (motion), when the build uses a component framework other than Re
 
 Use **onMounted** to run GSAP after the component is in the DOM. Use **onUnmounted** to clean up.
 
--  **gsap.context(scope)** — pass the container ref (e.g. `container.value`) as the second argument so selectors like `.item` are scoped to that root. All animations and ScrollTriggers created inside the callback are tracked and reverted when **ctx.revert()** is called.
--  **onUnmounted** — always call **ctx.revert()** so tweens and ScrollTriggers are killed and inline styles reverted.
-
-Same idea with `<script setup>` and refs:
-
 ```javascript
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
@@ -57,6 +52,9 @@ onUnmounted(() => {
   </div>
 </template>
 ```
+
+- Yes: **gsap.context(scope)** — pass the container ref (e.g. `container.value`) as the second argument so selectors like `.item` are scoped to that root. All animations and ScrollTriggers created inside the callback are tracked and reverted when **ctx.revert()** is called.
+- Yes: **onUnmounted** — always call **ctx.revert()** so tweens and ScrollTriggers are killed and inline styles reverted.
 
 *Source: gsap-frameworks (greensock/gsap-skills)*
 
@@ -165,9 +163,9 @@ Access in components via `useGSAP()`:
 const { gsap, ScrollTrigger, lazyLoadPlugin } = useGSAP();
 ```
 
--  **`useGSAP()`** provides typed access to the gsap instance and lazy load method.
--  **Lazy-load any plugin** (SplitText, MorphSVG, etc.) that is not widely used in your app to reduce initial bundle size.
--  Use **gsap.context(scope)** and **onUnmounted → ctx.revert()** in components, same as Vue 3.
+- Yes: **`useGSAP()`** provides typed access to the gsap instance and lazy load method.
+- Yes: **Lazy-load any plugin** (SplitText, MorphSVG, etc.) that is not widely used in your app to reduce initial bundle size.
+- Yes: Use **gsap.context(scope)** and **onUnmounted → ctx.revert()** in components, same as Vue 3.
 
 *Source: gsap-frameworks (greensock/gsap-skills)*
 
@@ -199,8 +197,8 @@ Use **onMount** to run GSAP after the DOM is ready. Use the **returned cleanup f
 </div>
 ```
 
--  **bind:this={container}** — get a reference to the root element so you can pass it to **gsap.context(scope)**.
--  **return () => ctx.revert()** — Svelte’s onMount can return a cleanup function; call **ctx.revert()** there so cleanup runs when the component is destroyed.
+- Yes: **bind:this={container}** — get a reference to the root element so you can pass it to **gsap.context(scope)**.
+- Yes: **return () => ctx.revert()** — Svelte’s onMount can return a cleanup function; call **ctx.revert()** there so cleanup runs when the component is destroyed.
 
 *Source: gsap-frameworks (greensock/gsap-skills)*
 
@@ -210,8 +208,8 @@ Use **onMount** to run GSAP after the DOM is ready. Use the **returned cleanup f
 
 Do not use global selectors that can match elements outside the current component. Always pass the **scope** (container element or ref) as the second argument to **gsap.context(callback, scope)** so that any selector run inside the callback is limited to that subtree.
 
--  **gsap.context(() => { gsap.to(".box", ...) }, containerRef)** — `.box` is only searched inside `containerRef`.
--  Running **gsap.to(".box", ...)** without a context scope in a component can affect other instances or the rest of the page.
+- Yes: **gsap.context(() => { gsap.to(".box", ...) }, containerRef)** — `.box` is only searched inside `containerRef`.
+- No: Running **gsap.to(".box", ...)** without a context scope in a component can affect other instances or the rest of the page.
 
 ### ScrollTrigger Cleanup
 
@@ -231,9 +229,9 @@ Do not create GSAP animations in the component’s setup or in a synchronous top
 
 ### Do Not
 
--  Create tweens or ScrollTriggers before the component is mounted (e.g. in setup without onMounted); the DOM nodes may not exist yet.
--  Use selector strings without a **scope** (pass the container to gsap.context() as the second argument) so selectors don’t match elements outside the component.
--  Skip cleanup; always call **ctx.revert()** in onUnmounted / onMount’s return so animations and ScrollTriggers are killed when the component is destroyed.
--  Register plugins inside a component body that runs every render (it doesn't hurt anything, it's just wasteful); register once at app level.
+- No: Create tweens or ScrollTriggers before the component is mounted (e.g. in setup without onMounted); the DOM nodes may not exist yet.
+- No: Use selector strings without a **scope** (pass the container to gsap.context() as the second argument) so selectors don’t match elements outside the component.
+- No: Skip cleanup; always call **ctx.revert()** in onUnmounted / onMount’s return so animations and ScrollTriggers are killed when the component is destroyed.
+- No: Register plugins inside a component body that runs every render (it doesn't hurt anything, it's just wasteful); register once at app level.
 
 *Source: gsap-frameworks (greensock/gsap-skills)*

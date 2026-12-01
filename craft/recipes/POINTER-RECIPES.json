@@ -14,7 +14,7 @@
           "from": "Premium Hover Interactions"
         }
       ],
-      "note": "magnetic movement must not take a control below a 44px target or away from the pointer; focus-visible styling carries the affordance for keyboard users."
+      "note": "magnetic movement must not take a control below a 44px target or away from the pointer; focus-visible styling carries the affordance for keyboard users. `reduceMotion` in this file's snippets is the flag defined in the Lenis wiring in `GSAP-SMOOTH-SCROLL.md` (`window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches`)."
     },
     {
       "title": "Custom cursor",

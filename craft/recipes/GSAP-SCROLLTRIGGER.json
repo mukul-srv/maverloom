@@ -37,7 +37,8 @@
           "source": "gsap-skills",
           "from": "ScrollTrigger.batch()"
         }
-      ]
+      ],
+      "note": "the hidden state these callbacks animate from (`opacity: 0`, the `y` offset) is set by script with `gsap.set` inside `prefers-reduced-motion: no-preference`, never by a stylesheet."
     },
     {
       "title": "Scrub, pinning, markers and timelines",
