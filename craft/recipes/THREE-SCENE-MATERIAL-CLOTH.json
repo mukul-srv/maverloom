@@ -1,0 +1,144 @@
+{
+  "file": "THREE-SCENE-MATERIAL-CLOTH.md",
+  "title": "Three.js scene materials: woven cloth",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Cloth: mechanism and scope",
+      "when": "before building any woven or sewn fabric",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "from": "3D Cloth Material",
+          "to": "The rules, each with the failure it prevents",
+          "drop": [
+            "^Extracted from KIBORI"
+          ],
+          "replace": [
+            [
+              "^Nearest neighbours:.*(It is not a cloth \\*simulation\\*.*)$",
+              "$1"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example."
+    },
+    {
+      "title": "Cloth rules, each with the failure it prevents",
+      "when": "building the folds, weave, sheen, hems, stitches and transmission",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "from": "The rules, each with the failure it prevents"
+        }
+      ]
+    },
+    {
+      "title": "Cloth constants",
+      "when": "the numbers for linen, silk and wool, and the light rig",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "from": "Constants"
+        }
+      ]
+    },
+    {
+      "title": "Fold and wind formulas",
+      "when": "writing the fold curve and the wind terms",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "path": "PROMPT.md",
+          "from": "Cloth"
+        }
+      ]
+    },
+    {
+      "title": "Cloth reference code: weave bake, fold curve, light through the gaps",
+      "when": "you want the working code for the three core pieces",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^function bakeWeave",
+          "end": "^/\\* =+ \\*$",
+          "replace": [
+            [
+              "^function bakeWeave.*$",
+              "```js\n$&"
+            ],
+            [
+              "^}$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^function updateCloth",
+          "end": "^  /\\* normals: dP/dj",
+          "replace": [
+            [
+              "^function updateCloth.*$",
+              "```js\n$&"
+            ],
+            [
+              "^  \\}$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^      \\.replace\\('#include <emissivemap_fragment>'",
+          "end": "^  \\};$",
+          "replace": [
+            [
+              "^      \\.replace\\('#include <emissivemap_fragment>'.*$",
+              "```js\n$&"
+            ],
+            [
+              "^      `\\);$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+    },
+    {
+      "title": "Cloth gotchas, symptom first",
+      "when": "the weave crawls, folds go flat, the cloth glows orange or the hem is lit inside-out",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "from": "Gotchas, symptom first"
+        }
+      ]
+    },
+    {
+      "title": "Cloth lifecycle, cost and score",
+      "when": "reduced motion, pausing, frame budget and what the result honestly reaches",
+      "parts": [
+        {
+          "skill": "3d-cloth-material",
+          "source": "meng-to",
+          "start": "^## Lifecycle"
+        }
+      ]
+    }
+  ]
+}

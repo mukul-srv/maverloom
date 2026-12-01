@@ -1,0 +1,102 @@
+{
+  "file": "THREE-SCENE-PAGES.md",
+  "title": "Three.js scenes in pages: woodland landing page and painted product panel",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Compose a landing page around a woodland scene",
+      "when": "structuring a six-chapter page that returns to one live landscape",
+      "parts": [
+        {
+          "skill": "compose-a-woodland-landing-page",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Compose a Woodland Landing Page",
+            "^Open \\[the interactive study\\]"
+          ]
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example. The botanical field-guide look is the source's example."
+    },
+    {
+      "title": "Product panel over a painting: find the quiet part of the image",
+      "when": "placing a working interface inside a large landscape image",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "from": "Painted Product Showcase",
+          "to": "Find the quiet part of the image",
+          "drop": [
+            "^Extracted from the Folvra"
+          ]
+        },
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "from": "Find the quiet part of the image"
+        }
+      ]
+    },
+    {
+      "title": "Build a neutral panel surface",
+      "when": "styling the panel over the image",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "from": "Build a neutral surface"
+        }
+      ],
+      "note": "In Maverloom: translucent charcoal is the source's example; whatever the surface, text over the image holds WCAG AA contrast."
+    },
+    {
+      "title": "Give each scene real data",
+      "when": "making the demo panel stateful",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "from": "Give each scene real data"
+        }
+      ]
+    },
+    {
+      "title": "Control playback",
+      "when": "auto-demonstration, pause and reduced motion",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "from": "Control playback"
+        }
+      ]
+    },
+    {
+      "title": "Moving water inside the painting",
+      "when": "you want the working shader that animates only the water of a still image",
+      "parts": [
+        {
+          "skill": "painted-product-showcase",
+          "source": "meng-to",
+          "path": "references/water.js",
+          "start": "^  const fragment = ",
+          "end": "^  function makeRenderer",
+          "replace": [
+            [
+              "^  const fragment = .*$",
+              "```js\n$&"
+            ],
+            [
+              "^    \\}`;$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+    }
+  ]
+}

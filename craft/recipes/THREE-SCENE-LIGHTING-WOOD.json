@@ -1,0 +1,149 @@
+{
+  "file": "THREE-SCENE-LIGHTING-WOOD.md",
+  "title": "Three.js scene lighting: carved wood in a dark room",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Lit wood: principle and stack",
+      "when": "before lighting timber, joinery or a workshop interior",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "3D Wood Lighting Scorecard",
+          "to": "Build order",
+          "drop": [
+            "^Boundaries\\.",
+            "^Extracted from Kibori"
+          ],
+          "replace": [
+            [
+              " The demo is .demo\\.html.; the numbers are .references/.\\.",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example."
+    },
+    {
+      "title": "Lighting build order",
+      "when": "setting up the renderer, the one window, key, fill, wood, shafts and dust",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "Build order"
+        }
+      ],
+      "note": "In Maverloom: the headless scorecard script is not carried; score the frame against THREE-SCENE-LIGHTING-RUBRIC.md."
+    },
+    {
+      "title": "Lighting rules, each with the failure it prevents",
+      "when": "grain vanishes, volumetrics wash the blacks, shadows float, rays clip, gradients band",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "Rules, each with the failure it prevents"
+        }
+      ]
+    },
+    {
+      "title": "Lighting constants",
+      "when": "camera, light direction, intensities, shaft and dust numbers",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "Constants"
+        }
+      ]
+    },
+    {
+      "title": "Lighting reference code: shafts, dust and the final pass",
+      "when": "you want the working shaft plane, dust points and tone-map pass",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^function shaftMaterial",
+          "end": "^const shaftMat = ",
+          "replace": [
+            [
+              "^function shaftMaterial.*$",
+              "```js\n$&"
+            ],
+            [
+              "^}$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^const dustMat = new THREE\\.ShaderMaterial",
+          "end": "^const dust = new THREE\\.Points",
+          "replace": [
+            [
+              "^const dustMat = new THREE\\.ShaderMaterial.*$",
+              "```js\n$&"
+            ],
+            [
+              "^  transparent:true, blending:THREE\\.AdditiveBlending, depthWrite:false, depthTest:true\\}\\);$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^const finalMat = ",
+          "end": "^/\\* -+ layers",
+          "replace": [
+            [
+              "^const finalMat = .*$",
+              "```js\n$&"
+            ],
+            [
+              "^  depthTest:false, depthWrite:false\\}\\);$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+    },
+    {
+      "title": "Lighting cost",
+      "when": "what each layer costs and the cheap lever",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "start": "^## Cost",
+          "end": "^## Scoring loop",
+          "drop": [
+            "^## Cost"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lighting accessibility and lifecycle",
+      "when": "reduced motion, pausing, resize and the controls",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "Accessibility and lifecycle"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "file": "THREE-SCENE-MATERIAL-WOOD.md",
+  "title": "Three.js scene materials: wood",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Wood: mechanism",
+      "when": "before building any timber surface",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "from": "3D Wood Material",
+          "to": "Recipe",
+          "drop": [
+            "^Boundary\\.",
+            "^Run `demo"
+          ]
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example."
+    },
+    {
+      "title": "Wood recipe",
+      "when": "building the patched material, the field, rings, detail layers and finishes",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "from": "Recipe"
+        }
+      ]
+    },
+    {
+      "title": "Wood species constants",
+      "when": "colours, roughness and ring frequency per species",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "start": "^## Species constants",
+          "end": "^## Anchored failures",
+          "drop": [
+            "^## Species constants"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wood anchored failures",
+      "when": "tiles show, wood looks plastic, grain ignores the form, detail shimmers",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "from": "Anchored failures"
+        }
+      ]
+    },
+    {
+      "title": "Wood reference code: the grain shader and the material patch",
+      "when": "you want the working GLSL and where it hooks into the material",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^const WOOD_GLSL",
+          "end": "^function woodMat",
+          "replace": [
+            [
+              "^const WOOD_GLSL.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "path": "demo.html",
+          "start": "^function woodMat",
+          "end": "^function buildEnvironment",
+          "replace": [
+            [
+              "^function woodMat.*$",
+              "```js\n$&"
+            ],
+            [
+              "^}$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+    },
+    {
+      "title": "Wood budgets",
+      "when": "bake size, frame cost, DPR and reduced motion",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "from": "Budgets"
+        }
+      ]
+    },
+    {
+      "title": "Wood self-score",
+      "when": "judging how far the result is from a scanned species",
+      "parts": [
+        {
+          "skill": "3d-wood-material",
+          "source": "meng-to",
+          "start": "^## Self-score",
+          "end": "^## Provenance",
+          "drop": [
+            "^## Self-score"
+          ]
+        }
+      ]
+    }
+  ]
+}

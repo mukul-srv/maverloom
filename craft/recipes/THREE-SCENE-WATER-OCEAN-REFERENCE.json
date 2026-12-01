@@ -1,0 +1,189 @@
+{
+  "file": "THREE-SCENE-WATER-OCEAN-REFERENCE.md",
+  "title": "Three.js scenes: open ocean integration reference",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Ocean module API",
+      "when": "the shape of the waves, ocean, wake and reflection objects",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Ocean integration reference",
+          "to": "Module API (`assets/ocean.mjs`)"
+        },
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Module API (`assets/ocean.mjs`)",
+          "replace": [
+            [
+              "described in SKILL.md",
+              "described in THREE-SCENE-WATER-OCEAN.md"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example. The module itself is not carried; rebuild it from this reference and the excerpts at the end."
+    },
+    {
+      "title": "Ocean frame order",
+      "when": "ordering updates and passes each frame",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Frame order"
+        }
+      ]
+    },
+    {
+      "title": "Buoyancy",
+      "when": "floating a hull on the waves",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Buoyancy (reference constants)"
+        }
+      ]
+    },
+    {
+      "title": "Floating-origin rebase",
+      "when": "the ship travels far from the origin",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Floating-origin rebase"
+        }
+      ]
+    },
+    {
+      "title": "Hull interaction",
+      "when": "bow hump, trough and hull foam",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Hull interaction"
+        }
+      ]
+    },
+    {
+      "title": "Wake field",
+      "when": "building the Kelvin wake texture",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Wake field"
+        }
+      ]
+    },
+    {
+      "title": "Ocean post-processing",
+      "when": "bloom, light shafts and the composite",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Post (reference)"
+        }
+      ]
+    },
+    {
+      "title": "Sunset palette and a daylight starting point",
+      "when": "choosing the linear colours",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "references/ocean.md",
+          "from": "Sunset palette (linear)"
+        }
+      ]
+    },
+    {
+      "title": "Ocean reference code: spectrum, Gerstner sum and surface shader",
+      "when": "you want the working wave table, derivative sum and fragment shader",
+      "parts": [
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "assets/ocean.mjs",
+          "start": "^// \\[wavelength m, amplitude m",
+          "end": "^// -+$",
+          "replace": [
+            [
+              "^// \\[wavelength m, amplitude m.*$",
+              "```js\n$&"
+            ],
+            [
+              "^\\];$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "assets/ocean.mjs",
+          "start": "^const gerstnerGLSL",
+          "end": "^const hullGLSL",
+          "replace": [
+            [
+              "^const gerstnerGLSL.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-ultra-realistic-water",
+          "source": "meng-to",
+          "path": "assets/ocean.mjs",
+          "start": "^  const fragmentShader = GERSTNER",
+          "end": "^  const material = new THREE\\.ShaderMaterial\\(\\{ name: 'ocean'",
+          "dropBetween": [
+            [
+              "#ifdef OCEAN_HULL",
+              "#endif"
+            ],
+            [
+              "#ifdef OCEAN_WAKE",
+              "#else"
+            ]
+          ],
+          "drop": [
+            "^    #endif$"
+          ],
+          "replace": [
+            [
+              "^  const fragmentShader = GERSTNER.*$",
+              "```js\n$&"
+            ],
+            [
+              "^    \\}`;$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: excerpts only; the hull-foam block and the wake-sampling block are left out of the fragment shader here (their constants are in the sections above)."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "file": "THREE-SCENE-WATER-UNDERWATER.md",
+  "title": "Three.js scenes: underwater god rays",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Underwater god rays: when to use them and the mechanism",
+      "when": "the camera is under water and light comes down through it",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "3D Underwater God Rays",
+          "to": "The mechanism",
+          "drop": [
+            "^Source: extracted from"
+          ],
+          "replace": [
+            [
+              "`3d-sky-rays`",
+              "THREE-SCENE-SKY.md"
+            ],
+            [
+              "`3d-ultra-realistic-water`",
+              "THREE-SCENE-WATER-OCEAN.md"
+            ],
+            [
+              "`3d-wood-lighting-scorecard`",
+              "THREE-SCENE-LIGHTING-WOOD.md"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "The mechanism"
+        }
+      ],
+      "note": "In Maverloom: a 3D scene is a Motion 3 set-piece over a page that is complete without it. Keep a poster still in the markup for phones, reduced motion and no WebGL, and load the vendored three.js, not unpkg; colours and type named here are the demo's example."
+    },
+    {
+      "title": "Reuse the working underwater light",
+      "when": "wiring the shared uniforms, the march and the water shader",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "Reuse the working effect",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:)[^)]*\\)",
+              "$1"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the module is not carried whole; its three GLSL chunks are in the reference code section below."
+    },
+    {
+      "title": "Underwater numbers that shipped",
+      "when": "the constants for swell, march, phase, gain and the surface underside",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "The numbers that shipped"
+        }
+      ]
+    },
+    {
+      "title": "Underwater rules, each with the failure it prevents",
+      "when": "shafts turn to haze, a wedge fills the frame, the sun has a dark hole",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "Rules, each with the failure it prevents"
+        }
+      ]
+    },
+    {
+      "title": "Underwater reference code: light model, surface underside and the march",
+      "when": "you want the working GLSL",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "path": "assets/underwater-light.mjs",
+          "start": "^export const LIGHT_GLSL",
+          "end": "^// Surface underside and the composite",
+          "replace": [
+            [
+              "^export const LIGHT_GLSL.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "path": "assets/underwater-light.mjs",
+          "start": "^export const WATER_GLSL",
+          "end": "^export const FULLSCREEN_VERTEX",
+          "replace": [
+            [
+              "^export const WATER_GLSL.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "path": "assets/underwater-light.mjs",
+          "start": "^export const SHAFT_FRAGMENT",
+          "end": "^const REQUIRED",
+          "replace": [
+            [
+              "^export const SHAFT_FRAGMENT.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the source ships this as a longer reference file; these excerpts are its core, not the whole module."
+    },
+    {
+      "title": "Underwater cost, lifecycle and accessibility",
+      "when": "frame cost, fixed canvas size, reduced motion and pausing",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "Cost",
+          "keepHeading": true
+        },
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "Lifecycle and accessibility",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "Verify the underwater light",
+      "when": "final checks",
+      "parts": [
+        {
+          "skill": "3d-underwater-god-rays",
+          "source": "meng-to",
+          "from": "Verify"
+        }
+      ]
+    }
+  ]
+}

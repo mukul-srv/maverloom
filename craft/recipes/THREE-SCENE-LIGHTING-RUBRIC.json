@@ -1,0 +1,82 @@
+{
+  "file": "THREE-SCENE-LIGHTING-RUBRIC.md",
+  "title": "Three.js scene lighting: the scored rubric for lit wood",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-PAINTED.md (pointer light on a flat painting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "How the rubric scores",
+      "when": "before scoring a lit-wood render out of 10",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "references/rubric.md",
+          "from": "Rubric: lit wood in a dark room, scored out of 10",
+          "to": "1. Materials and grain"
+        }
+      ],
+      "note": "In Maverloom: the metrics module and headless scorecard are not carried, only the anchors and the mapping function below; use the items as a review checklist, or measure them yourself."
+    },
+    {
+      "title": "The eight rubric items and their anchors",
+      "when": "scoring grain, key and fill, shadows, shafts, rays, tone, texture and specular",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "references/rubric.md",
+          "start": "^## 1\\. Materials and grain",
+          "end": "^## Reading a scorecard honestly"
+        }
+      ]
+    },
+    {
+      "title": "Reading a scorecard honestly",
+      "when": "deciding what a number means and when to stop",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "references/rubric.md",
+          "from": "Reading a scorecard honestly"
+        }
+      ]
+    },
+    {
+      "title": "Scoring loop",
+      "when": "iterating a render toward a target score",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "from": "Scoring loop"
+        }
+      ],
+      "note": "In Maverloom: the owner sets the target and reviews each round at the gate; nothing iterates unattended."
+    },
+    {
+      "title": "Anchor mapping code",
+      "when": "turning a measured value into a 0 to 10 score",
+      "parts": [
+        {
+          "skill": "3d-wood-lighting-scorecard",
+          "source": "meng-to",
+          "path": "references/metrics.js",
+          "start": "^  function anchor",
+          "end": "^  const mean",
+          "replace": [
+            [
+              "^  function anchor.*$",
+              "```js\n$&"
+            ],
+            [
+              "^  \\}$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

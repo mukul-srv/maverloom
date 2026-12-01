@@ -1,0 +1,120 @@
+{
+  "file": "THREE-SCENE-LIGHTING-PAINTED.md",
+  "title": "Three.js scene lighting: relight a flat painting",
+  "useAt": "step 8 (motion and effects, M3 WebGL set-pieces), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-SCENE-MATERIAL-CLOTH.md (woven cloth); THREE-SCENE-MATERIAL-METAL.md (conductor metal and its card environment); THREE-SCENE-MATERIAL-PAPER.md (paper sheet with torn edge and back-light); THREE-SCENE-MATERIAL-WOOD.md (procedural timber); THREE-SCENE-LIGHTING-WOOD.md (one-window lit interior with shafts and dust); THREE-SCENE-LIGHTING-RUBRIC.md (the scored rubric for that lighting); THREE-SCENE-SKY.md (sky background and sun rays); THREE-SCENE-SEASONS-LEAVES.md (four seasons and falling leaves); THREE-SCENE-WEATHER.md (rain, storm, lightning, snow, wet ground); THREE-SCENE-WATER-HARBOUR.md (sheltered water and a shallow creek); THREE-SCENE-WATER-OCEAN.md (open ocean); THREE-SCENE-WATER-OCEAN-REFERENCE.md (ocean integration reference and shader excerpts); THREE-SCENE-WATER-UNDERWATER.md (underwater god rays); THREE-SCENE-WORLD-LANDSCAPE.md (terrain, grass, sky dome, stars, time of day); THREE-SCENE-WORLD-ARCHITECTURE.md (procedural towers and modular buildings); THREE-SCENE-WORLD-ASSETS.md (high-poly models and high-resolution textures); THREE-SCENE-WORLD-PAINTERLY.md (painterly realism style guide for walkable environments); THREE-SCENE-WORLD-LIFE.md (procedural birds and a fern specimen); THREE-SCENE-PAGES.md (a landing page around a woodland scene, a product panel over a painting). For three.js API reference start at THREE-SETUP.md.",
+  "sections": [
+    {
+      "title": "Relight a painting: what the light does",
+      "when": "before adding pointer-driven light to a 2D painting, sprite or card",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "from": "Relight painted surfaces",
+          "to": "Prepare the surface",
+          "drop": [
+            "^Extracted from the articulated"
+          ],
+          "replace": [
+            [
+              "use the 3D Metal Material skill",
+              "see THREE-SCENE-MATERIAL-METAL.md"
+            ],
+            [
+              "see 3D High-Resolution Textures",
+              "see THREE-SCENE-WORLD-ASSETS.md"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: this is an M3 pointer effect; the painted image is in the markup and stays complete on touch, under reduced motion and without WebGL."
+    },
+    {
+      "title": "Prepare the paint, depth, normal and roughness maps",
+      "when": "authoring or baking the four textures",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "from": "Prepare the surface"
+        }
+      ],
+      "note": "In Maverloom: the baking helper script is not carried; author the maps or derive normals from a depth image with your own tool."
+    },
+    {
+      "title": "Wire the light",
+      "when": "connecting the pointer to the shader and compositing over the painting",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "from": "Wire the light",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:)[^)]*\\)",
+              "$1"
+            ]
+          ]
+        }
+      ],
+      "note": "In Maverloom: the three modules are not carried whole; the studio light and the fragment shader follow in the next section."
+    },
+    {
+      "title": "Relight reference code: studio light and fragment shader",
+      "when": "you want the working lighting function and the difference composite",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "path": "assets/paint-shader.js",
+          "start": "^export const paintLighting",
+          "replace": [
+            [
+              "^export const paintLighting.*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        },
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "path": "assets/paint-renderer.js",
+          "start": "^const fragmentShader = ",
+          "end": "^export function makePaintRenderer",
+          "replace": [
+            [
+              "^const fragmentShader = .*$",
+              "```js\n$&"
+            ],
+            [
+              "^`;$",
+              "$&\n```"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Verify the relight effect",
+      "when": "checking that normals, depth and roughness each do their job",
+      "parts": [
+        {
+          "skill": "relight-painted-surfaces",
+          "source": "meng-to",
+          "from": "Verify the effect",
+          "replace": [
+            [
+              " The \\[demo prompt\\].*$",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
