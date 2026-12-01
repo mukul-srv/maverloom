@@ -1,0 +1,111 @@
+{
+  "file": "THREE-IN-PAGES.md",
+  "title": "Three.js in pages: lanes, hero object, feature objects, icons",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Every recipe here is an M3 moment (WebGL) and an enhancement over a page that is already complete without it.",
+  "sections": [
+    {
+      "title": "Choose the WebGL lane for the page",
+      "when": "deciding how much WebGL a page can carry, quality gates, common failures",
+      "parts": [
+        {
+          "skill": "webgl-landing-steering",
+          "source": "meng-to",
+          "from": "Use this skill to steer outcomes",
+          "to": "6) Prompting template for Codex-style execution"
+        },
+        {
+          "skill": "webgl-landing-steering",
+          "source": "meng-to",
+          "from": "7) Common failure patterns and corrections",
+          "keepHeading": true
+        }
+      ],
+      "note": "the palette and brand signal come from the project's concept; the owner chooses the lane at the direction gate. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+    },
+    {
+      "title": "When three.js is the right tool, pitfalls, questions to ask",
+      "when": "scoping a 3D moment before building it",
+      "parts": [
+        {
+          "skill": "threejs",
+          "source": "meng-to",
+          "from": "When to use",
+          "keepHeading": true
+        },
+        {
+          "skill": "threejs",
+          "source": "meng-to",
+          "from": "Common pitfalls",
+          "keepHeading": true
+        },
+        {
+          "skill": "threejs",
+          "source": "meng-to",
+          "from": "What to ask the user",
+          "keepHeading": true
+        }
+      ]
+    },
+    {
+      "title": "A 3D hero object with real lighting",
+      "when": "one faceted or product-like object floating in a hero or feature block",
+      "parts": [
+        {
+          "skill": "webgl-3d-object",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# WebGL 3D Object$"
+          ]
+        }
+      ],
+      "note": "the colours in the recipe are an example. on current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). Under reduced motion or without WebGL the poster still stands in. the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+    },
+    {
+      "title": "Feature-card objects that turn on hover",
+      "when": "a feature grid with one small lit 3D object per card",
+      "parts": [
+        {
+          "skill": "3d-feature-objects",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# 3D feature objects$"
+          ],
+          "replace": [
+            [
+              " This \\[working shelf\\]\\(demo/index\\.html\\) models a gauge, a flow meter and a probe\\. Hover a card, move left and right, then leave it\\.",
+              ""
+            ],
+            [
+              " \\[Saltmere feature section\\]\\(https://threeui\\.com/saltmere\\#features\\)",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "every card keeps a still image fallback and its turn control meets the 44px target with visible focus."
+    },
+    {
+      "title": "Modelled 3D icons for small controls",
+      "when": "miniature lit objects rendered into an icon atlas",
+      "parts": [
+        {
+          "skill": "model-threejs-control-icons",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Model Three\\.js control icons$"
+          ],
+          "replace": [
+            [
+              "The \\[instrument tray\\]\\(demo/index\\.html\\) shows how a turned pen, a microphone and an hourglass respond to the same rig\\. ",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "file": "THREE-SCROLL-WORLDS-QA.md",
+  "title": "Three.js scroll worlds: visual, interaction and runtime QA",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers). For three.js API reference start at THREE-SETUP.md. Use after the graybox route works and again before delivery. A build, lint pass, or DOM inspection does not prove a live Three.js journey.",
+  "sections": [
+    {
+      "title": "Evidence matrix",
+      "when": "one row per chapter and viewport",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "1. Evidence matrix",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Endpoint composition",
+      "when": "checking each authored camera endpoint",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "2. Endpoint composition",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Transition paths",
+      "when": "the ten scroll paths to exercise and what to look for",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "3. Transition paths",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Geometry and scale",
+      "when": "silhouette, structure, world scale",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "4. Geometry and scale",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Materials and textures",
+      "when": "colour space, UV density, physical response, compression",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "5. Materials and textures",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Lighting and atmosphere",
+      "when": "toggling systems one at a time",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "6. Lighting and atmosphere",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Interactions",
+      "when": "per-interaction checks",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "7. Interactions",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "DOM and accessibility",
+      "when": "headings, focus, contrast, reduced motion",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "8. DOM and accessibility",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Loading and failure",
+      "when": "cold cache, throttled network, failed assets",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "9. Loading and failure",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Performance",
+      "when": "what to record and how to find the bottleneck",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "10. Performance",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Responsive behavior",
+      "when": "viewports and what must survive",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "11. Responsive behavior",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    },
+    {
+      "title": "Release evidence",
+      "when": "what to hand over",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "12. Release evidence",
+          "path": "references/quality-and-qa.md"
+        }
+      ]
+    }
+  ]
+}

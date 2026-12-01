@@ -1,0 +1,205 @@
+{
+  "file": "THREE-SCROLL-WORLDS-RUNTIME.md",
+  "title": "Three.js scroll worlds: interaction, DOM sync, quality, lifecycle, worked example",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. The second half of the runtime architecture, followed by the anatomy of one finished scroll world as a worked example.",
+  "sections": [
+    {
+      "title": "Interaction system",
+      "when": "proxy raycasting and the interaction state machine",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "9. Interaction system",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "DOM synchronization",
+      "when": "which state drives which DOM update",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "10. DOM synchronization",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Responsive composition",
+      "when": "mobile as a second composition",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "11. Responsive composition",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Quality governor",
+      "when": "tiers and when to downgrade",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "12. Quality governor",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Lifecycle and failure",
+      "when": "pause, context loss, disposal",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "13. Lifecycle and failure",
+          "path": "references/realtime-architecture.md"
+        }
+      ],
+      "note": "the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+    },
+    {
+      "title": "Debug surfaces",
+      "when": "the development overlay",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "14. Debug surfaces",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Acceptance frame",
+      "when": "what the example looks like, layer by layer",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Acceptance frame",
+          "path": "references/kage-anatomy.md"
+        }
+      ],
+      "note": "this look (dark sanctuary, vermilion accent, film grain) is one example; the look of a project comes from its concept."
+    },
+    {
+      "title": "Worked example: Detail and surface implementation",
+      "when": "how the example reaches depth, with transferable lessons",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Detail and surface implementation",
+          "path": "references/kage-anatomy.md",
+          "drop": [
+            "^The procedural texture functions and material constants"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Interaction hierarchy",
+      "when": "scroll owns the route, pointer owns local detail",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Interaction hierarchy",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Chapter topology",
+      "when": "six anchors over one fixed canvas",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Chapter topology",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Camera table",
+      "when": "reference waypoints and how they are interpolated",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Camera table",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Foreground ownership",
+      "when": "fixed near-plane cut-outs that hand over per chapter",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Foreground ownership",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Text and interface state",
+      "when": "word reveals and which state the rail reads",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Text and interface state",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: World-state rules",
+      "when": "keeping one scene and stable ambient density",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "World-state rules",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Failure signatures",
+      "when": "symptom to cause table for scroll worlds",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Failure signatures",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    },
+    {
+      "title": "Worked example: Verification sequence",
+      "when": "the order to verify a scroll world",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Verification sequence",
+          "path": "references/kage-anatomy.md"
+        }
+      ]
+    }
+  ]
+}

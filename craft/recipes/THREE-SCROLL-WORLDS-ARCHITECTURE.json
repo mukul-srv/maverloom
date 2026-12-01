@@ -1,0 +1,94 @@
+{
+  "file": "THREE-SCROLL-WORLDS-ARCHITECTURE.md",
+  "title": "Three.js scroll worlds: runtime architecture",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Use when implementing the persistent renderer, scene graph, camera path, world-state interpolation and asset streaming of a scroll world.",
+  "sections": [
+    {
+      "title": "Runtime contract",
+      "when": "the single configuration and progress object",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "1. Runtime contract",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Scene graph",
+      "when": "named groups and registries",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "2. Scene graph",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Renderer and color pipeline",
+      "when": "renderer configuration, texture roles, PBR setup checks",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "3. Renderer and color pipeline",
+          "path": "references/realtime-architecture.md"
+        }
+      ],
+      "note": "on current three.js use `THREE.PCFShadowMap`; `PCFSoftShadowMap` is deprecated from r182 (see THREE-LIGHTING.md). On current three.js an AO map samples `uv` unless `texture.channel` is set, and an equirect HDR can be assigned directly with `mapping` set (see THREE-TEXTURES.md and THREE-LIGHTING.md)."
+    },
+    {
+      "title": "Asset pipeline",
+      "when": "loaders, asset groups, compile before reveal, texture residency",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "4. Asset pipeline",
+          "path": "references/realtime-architecture.md"
+        }
+      ],
+      "note": "the decoder and transcoder paths point at locally vendored copies from the same three.js release."
+    },
+    {
+      "title": "Camera rig",
+      "when": "rig hierarchy, position and target curves, responsive camera, collision guard",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "6. Camera rig",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "World-state interpolation",
+      "when": "state channels, interpolation types, update order",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "7. World-state interpolation",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    },
+    {
+      "title": "Chapter streaming and culling",
+      "when": "prefetch window and culling strategies",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "8. Chapter streaming and culling",
+          "path": "references/realtime-architecture.md"
+        }
+      ]
+    }
+  ]
+}

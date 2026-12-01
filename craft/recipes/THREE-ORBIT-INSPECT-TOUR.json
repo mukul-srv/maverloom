@@ -1,0 +1,71 @@
+{
+  "file": "THREE-ORBIT-INSPECT-TOUR.md",
+  "title": "Three.js in pages: pointer orbit, hover lean and inspect, virtual tours",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Every recipe here is an M3 moment (WebGL) and an enhancement over a page that is already complete without it.",
+  "sections": [
+    {
+      "title": "Mouse-driven orbit and parallax depth",
+      "when": "a passive hero that turns slightly toward the pointer without becoming a draggable viewer",
+      "parts": [
+        {
+          "skill": "add-mouse-driven-orbit",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Add Mouse\\-Driven Orbit$",
+            "^Extracted from `inner-green-3d",
+            "^Use \\[demo/index\\.html\\]"
+          ],
+          "replace": [
+            [
+              "Reach for `threejs` with `OrbitControls` when the user must inspect a product directly; reach for `build\\-game\\-camera\\-controls` for drag, zoom, occlusion, or gameplay cameras\\.",
+              "Reach for `OrbitControls` when the user must inspect a product directly."
+            ],
+            [
+              "This Skill is passive cinematic depth",
+              "This is passive cinematic depth"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hover lean and click to inspect",
+      "when": "one object with two gestures: a damped lean on hover, a full inspect view on click",
+      "parts": [
+        {
+          "skill": "3d-orbit-inspect-demo",
+          "source": "meng-to",
+          "start": "^Three\\.js · WebGL",
+          "end": "^## What is and is not in the source",
+          "drop": [
+            "^Nearest skills:",
+            "^Reuse `demo\\.html`"
+          ]
+        },
+        {
+          "skill": "3d-orbit-inspect-demo",
+          "source": "meng-to",
+          "start": "^## Rules, each with the failure it prevents",
+          "drop": [
+            "^Extracted from KIBORI"
+          ]
+        }
+      ],
+      "note": "the room colours and accent under \"Room\" are an example; the look comes from the project's concept."
+    },
+    {
+      "title": "Virtual tours through a 3D environment",
+      "when": "guided camera routes, room and floor-plan navigation, orbit inspection",
+      "parts": [
+        {
+          "skill": "3d-virtual-tour",
+          "source": "meng-to",
+          "start": "^Help the viewer understand a place",
+          "end": "^## Reference"
+        }
+      ]
+    }
+  ]
+}

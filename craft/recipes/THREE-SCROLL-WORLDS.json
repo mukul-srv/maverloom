@@ -1,0 +1,208 @@
+{
+  "file": "THREE-SCROLL-WORLDS.md",
+  "title": "Three.js scroll worlds: the method",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Every recipe here is an M3 moment (WebGL) and an enhancement over a page that is already complete without it.",
+  "sections": [
+    {
+      "title": "Start with the output, not the template",
+      "when": "intake: what the world is for and what is unknown",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Start with the output, not the template"
+        }
+      ],
+      "note": "these are questions for the owner at the brief and direction gates."
+    },
+    {
+      "title": "Write the world bible before code",
+      "when": "fixing one visual grammar before modelling",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Write the world bible before code"
+        }
+      ]
+    },
+    {
+      "title": "Author a scene ledger",
+      "when": "the per-chapter data contract",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Author a scene ledger"
+        }
+      ]
+    },
+    {
+      "title": "Build one persistent spatial architecture",
+      "when": "scene graph, DOM layers, topology choices",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Build one persistent spatial architecture"
+        }
+      ]
+    },
+    {
+      "title": "Give the world real detail",
+      "when": "geometry, materials and textures, lighting and atmosphere",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Give the world real detail",
+          "replace": [
+            [
+              "\\[references/world\\-bible\\.md\\]\\(references/world\\-bible\\.md\\)",
+              "THREE-SCROLL-WORLDS-LEDGERS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Map native scroll to deterministic state",
+      "when": "exact versus smoothed progress",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Map native scroll to deterministic state",
+          "replace": [
+            [
+              "\\[references/scroll\\-conductor\\.js\\]\\(references/scroll\\-conductor\\.js\\)",
+              "THREE-SCROLL-CONDUCTOR.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Author the camera as cinematography",
+      "when": "composing endpoints and paths",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Author the camera as cinematography"
+        }
+      ]
+    },
+    {
+      "title": "Interpolate world state from the same conductor",
+      "when": "light, fog and state between chapters",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Interpolate world state from the same conductor"
+        }
+      ]
+    },
+    {
+      "title": "Add interactions without fighting scroll",
+      "when": "local interactions and DOM mirrors",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Add interactions without fighting scroll",
+          "replace": [
+            [
+              "\\[references/world\\-bible\\.md\\]\\(references/world\\-bible\\.md\\)",
+              "THREE-SCROLL-WORLDS-LEDGERS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Keep the DOM story semantic",
+      "when": "what stays in HTML",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Keep the DOM story semantic"
+        }
+      ]
+    },
+    {
+      "title": "Load progressively",
+      "when": "first frame first, then chapters",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Load progressively"
+        }
+      ]
+    },
+    {
+      "title": "Hold a measurable performance budget",
+      "when": "budget table for phone and desktop",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Hold a measurable performance budget"
+        }
+      ]
+    },
+    {
+      "title": "Respect motion, access, and failure",
+      "when": "reduced motion, fallback, contrast",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Respect motion, access, and failure"
+        }
+      ],
+      "note": "the poster or still and the full HTML content are in the markup and visible by default; the script adds the canvas and hides the poster only after the first rendered frame. No stylesheet hides content."
+    },
+    {
+      "title": "Verify the whole journey",
+      "when": "the minimum verification list",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "Verify the whole journey",
+          "replace": [
+            [
+              "\\[references/quality\\-and\\-qa\\.md\\]\\(references/quality\\-and\\-qa\\.md\\)",
+              "THREE-SCROLL-WORLDS-QA.md"
+            ],
+            [
+              "Use the Codex browser for visual and interaction verification\\. Build/DOM checks are not visual proof\\.",
+              "Build/DOM checks are not visual proof."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chapter cameras over one live scene",
+      "when": "one environment behind a hero, a story chapter and a footer, each with its own camera pose",
+      "parts": [
+        {
+          "skill": "woodland-chapter-cameras",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Woodland Chapter Cameras$",
+            "^Open \\[the interactive study\\]"
+          ]
+        }
+      ],
+      "note": "the woodland subject is an example; the technique is one seeded world, one renderer, and one authored pose per chapter."
+    }
+  ]
+}

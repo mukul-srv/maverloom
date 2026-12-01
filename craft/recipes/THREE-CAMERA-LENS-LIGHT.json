@@ -1,0 +1,98 @@
+{
+  "file": "THREE-CAMERA-LENS-LIGHT.md",
+  "title": "Three.js in pages: lenses, dolly zoom, Retina resolution, lit interiors",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Every recipe here is an M3 moment (WebGL) and an enhancement over a page that is already complete without it.",
+  "sections": [
+    {
+      "title": "Control camera lenses",
+      "when": "focal length, sensor fit, subject tracking and depth-aware shallow focus",
+      "parts": [
+        {
+          "skill": "control-camera-lenses",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Control camera lenses in Three\\.js$"
+          ],
+          "replace": [
+            [
+              "The \\[lens helper\\]\\(demo/assets/lens\\.js\\) returns",
+              "The lens helper below returns"
+            ],
+            [
+              "\\[Open the lens study\\]\\(demo/index\\.html\\)\\. ",
+              ""
+            ],
+            [
+              " Run `node references/check\\-lens\\.cjs` for the projection and blur checks\\.",
+              ""
+            ]
+          ]
+        },
+        {
+          "skill": "control-camera-lenses",
+          "source": "meng-to",
+          "path": "demo/assets/lens.js",
+          "whole": true,
+          "replace": [
+            [
+              "^/\\* Sensor and lens in millimetres",
+              "```js\n/* Sensor and lens in millimetres"
+            ],
+            [
+              "^(if\\(typeof module.*)$",
+              "$1\n```"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scroll dolly zoom with a mild fisheye",
+      "when": "a lens that widens while the subject stays framed",
+      "parts": [
+        {
+          "skill": "scroll-fisheye-dolly-zoom",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Scroll a rider\\-locked fisheye lens$",
+            "^Run `node examples/check\\.mjs`"
+          ]
+        }
+      ],
+      "note": "native page scroll is never captured. Use the wheel as the lens control only in a full-viewport scene the owner has approved; otherwise drive the width control from a section's scroll progress or an explicit control. Under reduced motion hold the normal lens."
+    },
+    {
+      "title": "Render sharply on Retina and HiDPI displays",
+      "when": "blurry WebGL output, 2x rendering, composer and target sizes, pointer coordinates",
+      "parts": [
+        {
+          "skill": "3d-retina-resolution",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# 3D Retina Resolution$",
+            "^Read \\[REFERENCES\\.md\\]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Light an interior with window light and shafts",
+      "when": "a procedural interior with a window, blinds, volumetric daylight and lighting presets",
+      "parts": [
+        {
+          "skill": "light-a-threejs-workspace",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Light a Three\\.js workspace$",
+            "^The \\[desk study\\]"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "file": "THREE-SCANS-AND-REVEALS.md",
+  "title": "Three.js in pages: scans, wireframe reveals, construction sequences",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Every recipe here is an M3 moment (WebGL) and an enhancement over a page that is already complete without it.",
+  "sections": [
+    {
+      "title": "Scroll mesh survey",
+      "when": "scrubbing a narrow topology scan across a visible object with scroll, in both directions",
+      "parts": [
+        {
+          "skill": "scroll-mesh-survey",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Scroll Mesh Survey$",
+            "^Open \\[the interactive study\\]"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Survey scan pulse",
+      "when": "a replayable world-space pulse that traces mesh edges over existing solids",
+      "parts": [
+        {
+          "skill": "3d-survey-scan",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# 3D survey scan$"
+          ],
+          "replace": [
+            [
+              " Open the \\[working survey\\]\\(demo/index\\.html\\) and scrub the front past the end of the building\\.",
+              ""
+            ]
+          ]
+        }
+      ],
+      "note": "the cyan colour is an example. Replay is a real button; reduced motion gets the scrubbed still or the resting scene."
+    },
+    {
+      "title": "Wireframe scan reveal",
+      "when": "an entrance where the wire cage leads the solid surface and then burns away",
+      "parts": [
+        {
+          "skill": "build-wireframe-scan-reveal",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# Build a Wireframe Scan Reveal$",
+            "^Extracted from `inner-green-3d",
+            "^Keep the demo's scene recognisable",
+            "^Use \\[demo/index\\.html\\]"
+          ],
+          "replace": [
+            [
+              " Reach for `technical\\-wireframe\\-info\\-layout` when wireframe is the page's permanent visual language; reach for `animation\\-on\\-scroll` when the conductor is DOM scroll rather than a 3D wave\\.",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Construction sequence",
+      "when": "architecture or equipment assembling from a structural wireframe into finished solids",
+      "parts": [
+        {
+          "skill": "3d-construction-sequence",
+          "source": "meng-to",
+          "whole": true,
+          "drop": [
+            "^# 3D construction sequence$"
+          ],
+          "replace": [
+            [
+              " Scrub the \\[working assembly\\]\\(demo/index\\.html\\) to inspect the handoff\\.",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

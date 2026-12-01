@@ -1,0 +1,61 @@
+{
+  "file": "THREE-SCROLL-CONDUCTOR.md",
+  "title": "Three.js scroll worlds: the scroll conductor",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-LEDGERS.md (world bible and production ledgers); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. The conductor maps native scroll to an exact and a damped chapter progress. It has no three.js dependency.",
+  "sections": [
+    {
+      "title": "Scroll conductor contract",
+      "when": "measuring anchors, damping, clamping dt, when exact state must update",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "path": "references/realtime-architecture.md",
+          "from": "5. Scroll conductor",
+          "replace": [
+            [
+              "Copy \\[scroll\\-conductor\\.js\\]\\(scroll\\-conductor\\.js\\) or implement the same contract\\.",
+              "Use the conductor below or implement the same contract."
+            ]
+          ]
+        }
+      ],
+      "note": "Lenis moves the real scroll position, so the same read works under it; native scroll stays the source of truth."
+    },
+    {
+      "title": "Exact and damped progress in practice",
+      "when": "why interface state reads exact progress and the camera reads the damped value",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "path": "references/kage-anatomy.md",
+          "from": "Scroll conductor"
+        }
+      ]
+    },
+    {
+      "title": "Conductor source",
+      "when": "the portable implementation to copy into a project",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "path": "references/scroll-conductor.js",
+          "whole": true,
+          "replace": [
+            [
+              "^/\\* Portable native-scroll conductor",
+              "```js\n/* Portable native-scroll conductor"
+            ],
+            [
+              "^\\}\\);$",
+              "});\n```"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

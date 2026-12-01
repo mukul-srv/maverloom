@@ -1,0 +1,142 @@
+{
+  "file": "THREE-SCROLL-WORLDS-LEDGERS.md",
+  "title": "Three.js scroll worlds: world bible and production ledgers",
+  "useAt": "step 8 (motion and effects, M3 WebGL moments), step 5 (mockups with a 3D signature) and build verification",
+  "siblings": "Sibling files: THREE-IN-PAGES.md (choosing a WebGL lane, hero object, feature-card objects, 3D icons); THREE-ORBIT-INSPECT-TOUR.md (pointer-driven orbit, hover lean and click-to-inspect, virtual tours); THREE-CAMERA-LENS-LIGHT.md (camera lenses, dolly zoom, Retina resolution, lit interiors with light shafts); THREE-SCANS-AND-REVEALS.md (scroll mesh survey, survey pulse, wireframe-to-solid reveal, construction sequence); THREE-SCROLL-WORLDS.md (scroll-driven worlds and chapter cameras, the method); THREE-SCROLL-CONDUCTOR.md (the native-scroll conductor code); THREE-SCROLL-WORLDS-ARCHITECTURE.md (scene graph, renderer, assets, camera rig, state, streaming); THREE-SCROLL-WORLDS-RUNTIME.md (interaction, DOM sync, quality governor, lifecycle, a worked example); THREE-SCROLL-WORLDS-QA.md (visual, interaction and runtime QA). For three.js API reference start at THREE-SETUP.md. Use before building a new scroll world. Keep the decisions in data or Markdown beside the project so geometry, surfaces, lighting, interactions and responsive behaviour stay coherent as chapters multiply.",
+  "sections": [
+    {
+      "title": "Intake",
+      "when": "what to capture before starting",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "1. Intake",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "World sentence",
+      "when": "one sentence that implies a spatial journey",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "2. World sentence",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Visual bible",
+      "when": "scale, palette roles, lens, motion ranges",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "3. Visual bible",
+          "path": "references/world-bible.md"
+        }
+      ],
+      "note": "the palette values are an example of role naming; the project's own palette fills the roles."
+    },
+    {
+      "title": "Chapter ledger",
+      "when": "one row per authored state",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "4. Chapter ledger",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Camera ledger",
+      "when": "endpoints and per-segment inspection",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "5. Camera ledger",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Material and texture ledger",
+      "when": "material families, colour-space and resolution contracts",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "6. Material and texture ledger",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Lighting and atmosphere ledger",
+      "when": "light systems per chapter and their fallbacks",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "7. Lighting and atmosphere ledger",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Interaction matrix",
+      "when": "every interactive with its states and DOM proxy",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "8. Interaction matrix",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Asset and loading ledger",
+      "when": "groups, sizes, memory, prefetch points",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "9. Asset and loading ledger",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Performance budget",
+      "when": "the written budget and the order of quality cuts",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "10. Performance budget",
+          "path": "references/world-bible.md"
+        }
+      ]
+    },
+    {
+      "title": "Approval gates",
+      "when": "where to stop for review",
+      "parts": [
+        {
+          "skill": "build-threejs-scroll-worlds",
+          "source": "meng-to",
+          "from": "11. Approval gates",
+          "path": "references/world-bible.md"
+        }
+      ],
+      "note": "these map onto the pipeline's owner gates; the owner decides at each one."
+    }
+  ]
+}
