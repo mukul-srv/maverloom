@@ -1,0 +1,109 @@
+{
+  "file": "CHANGE-REVIEW.md",
+  "title": "Change review",
+  "useAt": "step 9 (verify), and any review of a branch, pull request or uncommitted change",
+  "siblings": "Sibling: `INTERFACE-REVIEW.md` holds the severity scale, escalation triggers, cap, verdict and report format this review hands over to.",
+  "sections": [
+    {
+      "title": "Reviewing a change",
+      "when": "reviewing a branch, pull request or uncommitted work for what it introduced or regressed",
+      "parts": [
+        {
+          "skill": "interface-review",
+          "source": "jakub-krehel",
+          "start": "^## The change, not the codebase",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])removed-signals\\.md",
+              "CHANGE-REVIEW.md"
+            ],
+            [
+              "(?<![\\w/-])scope-resolution\\.md",
+              "the scope resolution section below"
+            ],
+            [
+              "`better-interface`",
+              "the interface review in `INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`better-\\*`",
+              "domain"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Scope resolution",
+      "when": "resolving targets, pull requests, awkward repository states, excluded paths and consumers",
+      "parts": [
+        {
+          "skill": "interface-review",
+          "source": "jakub-krehel",
+          "path": "scope-resolution.md",
+          "from": "Scope resolution",
+          "replace": [
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Removed signals",
+      "when": "reading the removed side of a diff for regressions",
+      "parts": [
+        {
+          "skill": "interface-review",
+          "source": "jakub-krehel",
+          "path": "removed-signals.md",
+          "from": "Removed signals",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])scope-resolution\\.md",
+              "the scope resolution section below"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

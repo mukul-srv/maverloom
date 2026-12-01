@@ -1,0 +1,89 @@
+{
+  "file": "INTERFACE-REVIEW.md",
+  "title": "Interface review",
+  "useAt": "step 9 (verify), and any review of a screen or flow",
+  "siblings": "Siblings: `CHANGE-REVIEW.md` reviews a branch or pull request; `AUDIT-AND-POLISH.md` and `CRITIQUE.md` are the scored passes; the domain rules live in `ACCESSIBILITY.md`, `LAYOUT-AND-SPACING.md`, `UX-WRITING.md`, `TYPOGRAPHY.md`, `COLOUR.md`, `INTERFACE-DETAILS.md` and `MOTION-CRAFT.md`.",
+  "sections": [
+    {
+      "title": "Cross-domain review",
+      "when": "reviewing a screen or flow across all domains and ranking by user impact; holds the escalation triggers",
+      "parts": [
+        {
+          "skill": "better-interface",
+          "source": "jakub-krehel",
+          "from": "Evidence, not taste",
+          "to": "Review output format",
+          "keepHeading": true,
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "(?<![\\w/-])review-format\\.md",
+              "INTERFACE-REVIEW.md"
+            ],
+            [
+              "`better-typography`",
+              "`TYPOGRAPHY.md`"
+            ],
+            [
+              "`better-colors`",
+              "`COLOUR.md`"
+            ],
+            [
+              "`better-layout`",
+              "`LAYOUT-AND-SPACING.md`"
+            ],
+            [
+              "`better-ui`",
+              "`INTERFACE-DETAILS.md`"
+            ],
+            [
+              "`better-accessibility`",
+              "`ACCESSIBILITY.md`"
+            ],
+            [
+              "`better-writing`",
+              "`UX-WRITING.md`"
+            ],
+            [
+              "`better-motion`",
+              "`MOTION-CRAFT.md`"
+            ],
+            [
+              "`interface-review`",
+              "the change review in `CHANGE-REVIEW.md`"
+            ],
+            [
+              "`better-\\*`",
+              "domain"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Review output format",
+      "when": "writing the report: scope and coverage, findings table, verification, verdict",
+      "parts": [
+        {
+          "skill": "better-interface",
+          "source": "jakub-krehel",
+          "path": "review-format.md",
+          "from": "Review output format",
+          "replace": [
+            [
+              "`better-interface`",
+              "the interface review in `INTERFACE-REVIEW.md`"
+            ],
+            [
+              "`interface-review`",
+              "the change review in `CHANGE-REVIEW.md`"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

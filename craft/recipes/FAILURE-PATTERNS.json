@@ -1,0 +1,113 @@
+{
+  "file": "FAILURE-PATTERNS.md",
+  "title": "Failure patterns",
+  "useAt": "step 5 and 6 (before presenting mockups), step 7 (final build), step 9 (verify)",
+  "siblings": "Siblings: `CRITIQUE-FIVE-DIMENSIONS.md` scores a design; `pipeline/ANTI-PATTERNS.md` holds the pipeline's own two tests.",
+  "sections": [
+    {
+      "title": "Craft floor",
+      "when": "the checks on a built result and the category defaults to refuse",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/craft-floor.md",
+          "from": "Craft floor",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^Load this after the direction is settled"
+          ]
+        }
+      ],
+      "note": "In Maverloom: the Refuse list is a set of saturated defaults to question, including the eyebrow; the project's concept and the owner's profile can earn any of them. Motion values follow `MOTION-CRAFT.md` and the project's Motion dial."
+    },
+    {
+      "title": "AI-style cliches, emoji and placeholders",
+      "when": "checking for default-looking output and deciding what to do when an asset is missing",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Avoid AI-Style Clichés (the WHY matters)",
+          "keepHeading": true,
+          "drop": [
+            "^These are baseline examples, not the whole taxonomy"
+          ],
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        },
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Emoji Rules",
+          "keepHeading": true,
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        },
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Placeholder Philosophy",
+          "keepHeading": true,
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ],
+            [
+              " \\(see Asset Protocol\\)",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Contextual failure patterns",
+      "when": "checking a marketing page, layout, typography, imagery, motion or dashboard against recurring failures and their repairs",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/failure-patterns.md",
+          "from": "Contextual Failure Patterns"
+        }
+      ]
+    }
+  ]
+}

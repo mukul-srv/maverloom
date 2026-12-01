@@ -1,0 +1,65 @@
+{
+  "file": "CRITIQUE-FIVE-DIMENSIONS.md",
+  "title": "Critique: five dimensions",
+  "useAt": "step 5 and 6 (self-check of mockups), step 9 (verify)",
+  "siblings": "Siblings: `CRITIQUE.md` is the UX critique; `FAILURE-PATTERNS.md` lists recurring failure modes.",
+  "sections": [
+    {
+      "title": "The five-dimension critique",
+      "when": "a quick scored visual-design review",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "from": "Step 7: Critique on Request (or as Self-Check Before Delivery)",
+          "drop": [
+            "^When the user asks \"review this\""
+          ],
+          "replace": [
+            [
+              "(?<![\\w/-])references/failure-patterns\\.md",
+              "FAILURE-PATTERNS.md"
+            ],
+            [
+              "(?<![\\w/-])references/design-calibration\\.md",
+              "DESIGN-CALIBRATION.md"
+            ],
+            [
+              "(?<![\\w/-])references/critique-guide\\.md",
+              "CRITIQUE-FIVE-DIMENSIONS.md"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Rubrics, weighting, common issues and output template",
+      "when": "the detailed scoring bands, per-output weighting, the top ten issues and the report template",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/critique-guide.md",
+          "from": "Critique Mode — Detailed Reference",
+          "drop": [
+            "^Read this when running Step 7"
+          ],
+          "replace": [
+            [
+              "⚠️(?! Critical)",
+              "Critical"
+            ],
+            [
+              "⚡(?! Important)",
+              "Important"
+            ],
+            [
+              "💡(?! Polish)",
+              "Polish"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "file": "AUDIT-AND-POLISH.md",
+  "title": "Audit and polish",
+  "useAt": "step 9 (verify and hand over)",
+  "siblings": "Siblings: `CRITIQUE.md` is the design critique; `HARDEN.md` covers edge cases; `INTERFACE-REVIEW.md` is the evidence-ranked cross-domain review.",
+  "sections": [
+    {
+      "title": "Technical audit",
+      "when": "scoring accessibility, performance, theming, responsive design and implementation integrity, and reporting by P0 to P3",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/audit.md",
+          "start": "^Run systematic \\*\\*technical\\*\\* quality checks",
+          "end": "^\\*\\*Web only\\.\\*\\*",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/audit.md",
+          "from": "Diagnostic Scan",
+          "to": "Recommended Actions",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^\\*\\*Desktop apps\\*\\*",
+            "Suggested command"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              "Run the bundled detector and verify each finding in context\\. Look for",
+              "Look for"
+            ],
+            [
+              " Keep deterministic findings separate from visual judgment and call out false positives\\.",
+              ""
+            ],
+            [
+              " Cite verified evidence and detector findings\\.",
+              " Cite verified evidence."
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/audit.md",
+          "start": "^Keep P3s few",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Polish pass",
+      "when": "the final refinement before shipping: triage order, what to polish, how to verify",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/polish.md",
+          "start": "^Polish is refinement, never concealed redesign",
+          "end": "^A detector result",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/polish.md",
+          "start": "^## 1\\. Establish the system",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^Follow the quality guidance supplied by"
+          ],
+          "dropBetween": [
+            [
+              "^If a prior critique exists",
+              "^Exit 0 returns JSON"
+            ],
+            [
+              "^When this pass clears every Priority Issue",
+              "^This closes only the snapshot"
+            ]
+          ],
+          "replace": [
+            [
+              "Read DESIGN\\.md and representative",
+              "Read the project's design documentation and representative"
+            ],
+            [
+              "agreement with DESIGN\\.md,",
+              "agreement with the design documentation,"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Executable browser acceptance",
+      "when": "verifying in a real browser: runtime, layout, interaction, motion, visual pass, repair loop, report",
+      "parts": [
+        {
+          "skill": "web-design-engineer",
+          "source": "web-design-engineer",
+          "path": "references/browser-acceptance.md",
+          "start": "^## 1\\. Trigger Gate"
+        }
+      ]
+    }
+  ]
+}

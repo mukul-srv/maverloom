@@ -1,0 +1,26 @@
+{
+  "file": "CRITIQUE-HEURISTICS.md",
+  "title": "Critique: heuristics scoring",
+  "useAt": "step 9 (verify)",
+  "siblings": "Siblings: `CRITIQUE.md` holds the review method and report; `CRITIQUE-PERSONAS.md` holds the persona walkthroughs.",
+  "sections": [
+    {
+      "title": "Heuristics scoring guide",
+      "when": "scoring the ten usability heuristics 0 to 4 and assigning P0 to P3 severity",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/critique-rubric.md",
+          "from": "Heuristics Scoring Guide",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}

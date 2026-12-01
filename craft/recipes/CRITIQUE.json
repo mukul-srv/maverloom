@@ -1,0 +1,113 @@
+{
+  "file": "CRITIQUE.md",
+  "title": "Critique",
+  "useAt": "step 5 and 6 (self-critique of mockups), step 9 (verify)",
+  "siblings": "Siblings: `CRITIQUE-HEURISTICS.md` holds the scoring guide for the ten heuristics and the P0 to P3 severities; `CRITIQUE-PERSONAS.md` holds the persona walkthroughs; `CRITIQUE-FIVE-DIMENSIONS.md` is the visual-design critique.",
+  "sections": [
+    {
+      "title": "Design review",
+      "when": "running a UX critique of a page or flow",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/critique.md",
+          "from": "Assessment A: Design Review",
+          "replace": [
+            [
+              " Make this judgment before seeing detector output\\.",
+              ""
+            ],
+            [
+              "\\[Cognitive Load Assessment\\]\\(#cognitive-load-assessment\\) section below",
+              "Cognitive load section below"
+            ],
+            [
+              "\\[Heuristics Scoring Guide\\]\\(#heuristics-scoring-guide\\) section below",
+              "Heuristics Scoring Guide in CRITIQUE-HEURISTICS.md"
+            ]
+          ],
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Critique report",
+      "when": "writing up the findings",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/critique.md",
+          "from": "Generate Combined Critique Report",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^Synthesize both assessments",
+            "^The chat response is the primary",
+            "^\\*\\*Deterministic scan\\*\\*",
+            "^\\*\\*Visual overlays\\*\\*",
+            "Suggested command"
+          ],
+          "dropBetween": [
+            [
+              "^#### Report header provenance",
+              "^- Native:"
+            ]
+          ],
+          "replace": [
+            [
+              "> \\*Consult the \\[Heuristics Scoring Guide\\]\\(#heuristics-scoring-guide\\) section below\\.\\*",
+              "Consult the Heuristics Scoring Guide in CRITIQUE-HEURISTICS.md."
+            ],
+            [
+              " The persisted snapshot must record the applicable maximum and which heuristics were scored n/a\\.",
+              ""
+            ],
+            [
+              "\\*\\*LLM assessment\\*\\*: ",
+              ""
+            ],
+            [
+              "> \\*Consult the \\[Personas reference\\]\\(#persona-based-design-testing\\) below\\.\\*",
+              "Consult CRITIQUE-PERSONAS.md."
+            ],
+            [
+              " If `CLAUDE\\.md` contains a `## Design Context` section from `impeccable init`, also generate 1-2 project-specific personas from the audience/brand info\\.",
+              ""
+            ],
+            [
+              "\\(see \\[Issue Severity below\\]\\(#issue-severity-p0p3\\) for definitions\\)",
+              "(definitions in CRITIQUE-HEURISTICS.md)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cognitive load",
+      "when": "checking for overload: the checklist, the working memory rule, common violations",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/critique-rubric.md",
+          "from": "Cognitive Load Assessment",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}
