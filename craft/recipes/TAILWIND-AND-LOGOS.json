@@ -1,0 +1,31 @@
+{
+  "file": "TAILWIND-AND-LOGOS.md",
+  "title": "Tailwind and company logos",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Siblings: `TYPOGRAPHY-REFERENCE.md` and `COLOUR-USAGE-AND-TOKENS.md` hold the Tailwind forms of type and colour tokens.",
+  "sections": [
+    {
+      "title": "Tailwind CSS",
+      "when": "styling with utilities: patterns, pitfalls, quick recipes",
+      "parts": [
+        {
+          "skill": "tailwindcss",
+          "source": "meng-to",
+          "from": "Tailwind CSS — Utility-first Styling Skill"
+        }
+      ]
+    },
+    {
+      "title": "Company logos",
+      "when": "building a logo row, integrations grid or customer proof",
+      "parts": [
+        {
+          "skill": "company-logos",
+          "source": "meng-to",
+          "from": "Company Logos Skill"
+        }
+      ],
+      "note": "In Maverloom: icon sets are vendored locally, not loaded from a CDN; only show logos of real, permitted relationships."
+    }
+  ]
+}

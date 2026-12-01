@@ -1,0 +1,71 @@
+{
+  "file": "PRODUCT-UI-AND-MODES.md",
+  "title": "Product UI and surface modes",
+  "useAt": "step 4 (concept), step 5 (mockups), step 7 (final build)",
+  "siblings": "Siblings: `FAILURE-PATTERNS.md` lists what goes wrong on marketing pages and dashboards; `DESIGN-CALIBRATION.md` holds the five dials.",
+  "sections": [
+    {
+      "title": "Modes",
+      "when": "deciding how much expression a surface can carry: marketing, product, reading or showcase",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "from": "Modes",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              " See new-work\\.md for new surfaces and operate\\.md for deeper Operate/Read guidance\\.",
+              ""
+            ],
+            [
+              ", and persist it only in that surface brief",
+              ""
+            ]
+          ],
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Product UI depth",
+      "when": "building app UI, dashboards, settings, tables or tools",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/operate.md",
+          "from": "Operate mode depth (and Read notes)",
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ],
+            [
+              " The essentials live in SKILL\\.md's modes and craft-floor\\.md; this file is extended depth, written for Operate surfaces\\.",
+              ""
+            ],
+            [
+              "take SKILL\\.md's Read mode plus this file's",
+              "take the Read mode plus these"
+            ]
+          ],
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    }
+  ]
+}

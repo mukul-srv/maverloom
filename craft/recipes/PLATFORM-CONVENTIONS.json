@@ -1,0 +1,61 @@
+{
+  "file": "PLATFORM-CONVENTIONS.md",
+  "title": "Platform conventions",
+  "useAt": "step 5 (mockups), step 7 (final build) when the target is a native app or should feel like one",
+  "siblings": "Siblings: `RESPONSIVE-AND-COMPOSITION.md` covers the mobile web; `SURFACES-AND-MATERIALS.md` covers translucent materials.",
+  "sections": [
+    {
+      "title": "iOS platform",
+      "when": "designing for iPhone or iPad",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/ios.md",
+          "from": "iOS platform",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Android platform",
+      "when": "designing for Android",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/android.md",
+          "from": "Android platform",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Design foundations",
+      "when": "reasoning about purpose, agency, familiarity, simplicity, feedback and wayfinding",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "from": "16. Design foundations — the eight principles"
+        },
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "from": "17. Process",
+          "keepHeading": true
+        }
+      ]
+    }
+  ]
+}

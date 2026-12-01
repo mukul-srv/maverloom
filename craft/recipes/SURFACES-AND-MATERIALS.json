@@ -1,0 +1,31 @@
+{
+  "file": "SURFACES-AND-MATERIALS.md",
+  "title": "Surfaces and materials",
+  "useAt": "step 5 (mockups), step 7 (final build)",
+  "siblings": "Siblings: `INTERFACE-DETAILS.md` holds the everyday shadow ring, radius and icon values; `TAILWIND-AND-LOGOS.md` covers logo rows.",
+  "sections": [
+    {
+      "title": "Skeuomorphic surfaces",
+      "when": "the concept calls for raised, pressed or embossed physical controls",
+      "parts": [
+        {
+          "skill": "skeuomorphic-ui",
+          "source": "meng-to",
+          "from": "Skeuomorphic UI"
+        }
+      ],
+      "note": "In Maverloom: the token colours are an example of the layer structure; take the hues from the project palette."
+    },
+    {
+      "title": "Translucent materials and depth",
+      "when": "building floating bars, sheets or glass layers",
+      "parts": [
+        {
+          "skill": "apple-design",
+          "source": "emil-kowalski",
+          "from": "12. Materials & depth — translucency conveys hierarchy"
+        }
+      ]
+    }
+  ]
+}

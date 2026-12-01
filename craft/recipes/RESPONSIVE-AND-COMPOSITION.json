@@ -1,0 +1,195 @@
+{
+  "file": "RESPONSIVE-AND-COMPOSITION.md",
+  "title": "Responsive and composition",
+  "useAt": "step 5 (mockups), step 7 (final build and mobile recomposition), step 9 (verify)",
+  "siblings": "Siblings: `LAYOUT-AND-SPACING.md` holds the grouping, alignment and spacing rules; `PLATFORM-CONVENTIONS.md` covers native iOS and Android.",
+  "sections": [
+    {
+      "title": "Assessing and setting a layout",
+      "when": "diagnosing hierarchy, rhythm and density before moving boxes",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/layout.md",
+          "start": "^Layout turns product priority",
+          "end": "^---",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/layout.md",
+          "from": "Visitor mode",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "new-work\\.md"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/layout.md",
+          "from": "Two isolated assessments",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "^When a sub-agent tool"
+          ],
+          "dropBetween": [
+            [
+              "^2\\. \\*\\*Mechanical scan",
+              "A clean scan cannot prove"
+            ]
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/layout.md",
+          "from": "Set the spatial thesis",
+          "to": "Live-mode signature params",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable",
+            "mechanical scan",
+            "rerun the scan"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Adapting to another context",
+      "when": "taking a design to mobile, tablet, desktop or print",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/adapt.md",
+          "start": "^Adapt an existing design to a different context",
+          "end": "^\\*\\*Web only\\*\\*",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/adapt.md",
+          "from": "Assess Adaptation Challenge",
+          "to": "Implement Adaptations",
+          "keepHeading": true,
+          "dropBetween": [
+            [
+              "^### Email Adaptation",
+              "Deep links to web app"
+            ]
+          ],
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        },
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/adapt.md",
+          "from": "Implement Adaptations",
+          "to": "Reference Material",
+          "keepHeading": true,
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive reference",
+      "when": "mobile-first CSS, breakpoints, input-method queries, safe areas, responsive images, testing",
+      "parts": [
+        {
+          "skill": "impeccable",
+          "source": "impeccable",
+          "path": "reference/adapt.md",
+          "from": "Responsive Design",
+          "drop": [
+            "^> \\*\\*Additional context needed\\*\\*",
+            "hand off to `/impeccable",
+            "\\.claude/skills/impeccable",
+            "Re-run `/impeccable"
+          ],
+          "replace": [
+            [
+              "\\[([^\\]]+)\\]\\((?!https?:|#)[^)\\s]*?\\.md(#[^)]*)?\\)",
+              "$1"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
