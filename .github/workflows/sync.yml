@@ -1,0 +1,56 @@
+name: sync upstream
+# Every day: look for new commits in the upstream skill repositories, rebuild craft/ from the recipes, and ship the result.
+# A clean update is committed straight to main. An update that needs a human (a flagged line, a recipe that no longer resolves,
+# a new upstream skill no recipe uses) is pushed to a branch and opened as a pull request, with an issue as the fallback.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch upstream and rebuild craft
+        id: sync
+        run: node scripts/sync-upstream.mjs --work "$RUNNER_TEMP/upstream" --summary "$RUNNER_TEMP/summary.md"
+      - name: Summary
+        run: cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check the result still passes
+        if: steps.sync.outputs.result != 'none'
+        run: |
+          node --check bin/maverloom.mjs
+          node scripts/check-craft.mjs
+      - name: Commit a clean update to main
+        if: steps.sync.outputs.result == 'clean'
+        run: |
+          git config user.name "maverloom-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add craft library/sources.json
+          git commit -m "Sync upstream skills: ${{ steps.sync.outputs.sources }}"
+          git push
+      - name: Open a pull request for an update that needs review
+        if: steps.sync.outputs.result == 'review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="sync/upstream-$(date -u +%Y%m%d)"
+          git config user.name "maverloom-sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add craft library/sources.json
+          git commit -m "Sync upstream skills (needs review): ${{ steps.sync.outputs.sources }}" || echo "nothing to commit"
+          git push -f origin "$branch"
+          gh pr create --base main --head "$branch" --title "Upstream sync needs review" --body-file "$RUNNER_TEMP/summary.md" \
+            || gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md" \
+            || gh issue create --title "Upstream sync needs review ($branch)" --body-file "$RUNNER_TEMP/summary.md"
