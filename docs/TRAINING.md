@@ -21,7 +21,7 @@ maverloom train <folder> --name <name>
 
 This creates `~/.maverloom/profiles/<name>/` from the templates, writes `inspiration/INVENTORY.csv` and contact sheets, builds 16-frame grids for the videos (if ffmpeg is installed), and makes the profile active.
 
-Then, in Claude Code:
+Then, in your coding agent:
 
 > Use maverloom to train my profile.
 

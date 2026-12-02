@@ -4,7 +4,7 @@
 
 | Place | Holds | Who writes it |
 |---|---|---|
-| **Skill home** (this repository, linked into `~/.claude/skills/maverloom`) | the conductor `SKILL.md`, the pipeline documents, the craft reference, scripts, templates, the motion kit, agent definitions | maintainers and the upstream sync. Never a project or a profile |
+| **Skill home** (this repository, linked into your agent's skills folder, for example `~/.claude/skills/maverloom`) | the conductor `SKILL.md`, the pipeline documents, the craft reference, scripts, templates, the motion kit, agent definitions | maintainers and the upstream sync. Never a project or a profile |
 | **User home** (`~/.maverloom/`, or `MAVERLOOM_HOME`) | `config.json` (skill home path, active profile, default Brand level), `profiles/`, `vendor/` (GSAP, Lenis) | the CLI and training |
 | **Project dossier** (`<project>/.maverloom/`) | `STATE.md`, direction, research, concept, mockups, gate record, motion score | the conductor during a project |
 
@@ -30,7 +30,7 @@ State is a file, not memory: `.maverloom/STATE.md` records the phase, what is lo
 
 ## The craft reference and how it stays current
 
-Earlier versions installed about 230 third-party skills next to the conductor. Every installed skill adds its description to every Claude Code session, and loading one brings its whole text, so most of the token cost was spent on things a given step never used. Now nothing but Maverloom is installed. The same material lives in `craft/` and is read a section at a time, at the step that needs it.
+Earlier versions installed about 230 third-party skills next to the conductor. Every installed skill adds its description to every agent session, and loading one brings its whole text, so most of the token cost was spent on things a given step never used. Now nothing but Maverloom is installed. The same material lives in `craft/` and is read a section at a time, at the step that needs it.
 
 The text is not rewritten. Those skills were tuned by use, so their wording, numbers and code are carried over as written. Each craft document is defined by a **recipe** (`craft/recipes/<NAME>.json`): which sections of which upstream files it is made of (selected by heading, not line number), which lines are left out (frontmatter, a source's own kit names, instructions to act without asking), and which short "In Maverloom:" notes are added where a source and the pipeline disagree. `scripts/build-craft.mjs` builds every document, and `craft/INDEX.md`, from the recipes.
 

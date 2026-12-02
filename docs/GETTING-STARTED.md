@@ -18,11 +18,11 @@ or `git clone https://github.com/mukul-srv/maverloom.git`, then `node bin/maverl
 | ffmpeg | video references are skipped in training |
 | A trained profile | Brand levels low, medium and high; without one every design is built at `none` |
 
-Restart Claude Code after installing so it picks up the skill.
+Restart your agent after installing so it picks up the skill. On an agent other than Claude Code, link the skill into that agent's skills folder first (README, "Use it with your agent").
 
 ## 2. Start a project
 
-In the project's folder, in Claude Code:
+In the project's folder, in your agent (where an agent has no `/` skill commands, say "use maverloom:" and the same text):
 
 ```
 /maverloom  a landing page for my friend's bike repair shop

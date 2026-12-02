@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  A trainable design system for <a href="https://claude.com/claude-code">Claude Code</a>. One skill runs a full design pipeline, carries its own craft reference for every discipline it needs, and learns your taste from your own references.
+  A trainable design skill for coding agents. One skill runs a full design pipeline, carries its own craft reference for every discipline it needs, and learns your taste from your own references.
+</p>
+
+<p align="center">
+  Written in the open <a href="https://agentskills.io">Agent Skills</a> format: Claude Code, Codex, Cursor, Gemini CLI, OpenCode and any other agent that reads a <code>SKILL.md</code>.
 </p>
 
 <p align="center">
@@ -39,7 +43,7 @@ node bin/maverloom.mjs install
   <img src="media/installer.gif" width="632" alt="The installer weaving its tapestry in a terminal, then listing the linked skill, the eleven copied agents, the craft reference and the next step.">
 </p>
 
-The installer weaves a Jacquard tapestry in your terminal while it links one skill and copies eleven worker agents into `~/.claude`. Every install gets its own colourway, border and cloth number.
+The installer weaves a Jacquard tapestry in your terminal while it sets up the skill and, for Claude Code, links it and copies eleven worker agents into `~/.claude` (other agents: one more line, [below](#use-it-with-your-agent)). Every install gets its own colourway, border and cloth number.
 
 <p align="center">
   <img src="media/colourways.png" width="662" alt="Seven woven cloths with the word MAVERLOOM, one for each colourway: indigo and madder, moss and saffron, charcoal and bone, plum and brass, teal and copper, oxblood and oat, woad and ochre.">
@@ -65,7 +69,48 @@ pip install pillow vtracer            # training, brand kit, vectoriser
 npm i -g playwright axe-core && npx playwright install chromium     # browser QA and reference capture
 ```
 
-(`maverloom` is `node bin/maverloom.mjs` until you add `bin/` to your PATH or run `npm link`.) Restart Claude Code after installing.
+(`maverloom` is `node bin/maverloom.mjs` until you add `bin/` to your PATH or run `npm link`.) Restart your agent after installing.
+
+## Use it with your agent
+
+Maverloom is one folder with a `SKILL.md` at its root, in the open Agent Skills format. The pipeline documents, the craft reference and every script (Node and Python) are the same whichever agent reads them.
+
+**Claude Code:** `maverloom install` does everything. Start with `/maverloom`.
+
+**Any other agent:** run `maverloom install` once (it puts the skill in `~/.maverloom/app` and writes the config the scripts read), then link that folder into the folder your agent reads skills from. Most agents read the shared `~/.agents/skills`:
+
+```
+# macOS, Linux
+mkdir -p ~/.agents/skills && ln -s ~/.maverloom/app ~/.agents/skills/maverloom
+
+# Windows (PowerShell)
+New-Item -ItemType Directory -Force "$HOME\.agents\skills"
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\maverloom" -Target "$HOME\.maverloom\app"
+```
+
+From a git checkout, link the checkout instead of `~/.maverloom/app`.
+
+| Agent | Reads skills from | Start it with |
+|---|---|---|
+| Claude Code | `~/.claude/skills` (linked by the installer) | `/maverloom ...` |
+| Codex | `~/.agents/skills` | `$maverloom ...`, or pick it under `/skills` |
+| Gemini CLI | `~/.agents/skills` or `~/.gemini/skills` | ask for it by name: "use maverloom to ..." |
+| Cursor | `~/.agents/skills` or `~/.cursor/skills` | `/` in Agent chat, then pick maverloom |
+| GitHub Copilot | `~/.agents/skills` or `~/.copilot/skills` | `/maverloom ...` |
+| OpenCode | `~/.agents/skills` or `~/.config/opencode/skills` | `@maverloom ...` |
+| Amp, Goose | `~/.agents/skills` | ask for it by name |
+| Anything else | wherever it reads a `SKILL.md` folder | ask for it by name |
+
+Paths are from each agent's documentation in December 2026; check yours if the skill does not show up. Flags work the same everywhere, because the skill reads them from your request: `use maverloom --ambition 3 --lean: a site for a climbing gym`.
+
+What differs outside Claude Code today:
+
+| | Claude Code | Other agents |
+|---|---|---|
+| The nine-step pipeline, flags, craft reference, scripts, profiles | yes | yes |
+| Eleven workers running in parallel with their own context | installed as subagents | not installed. Tell the agent to do each worker's job itself, using `agents/<name>.md` as the brief; it runs in one session, slower and with more context used |
+| Model tiers (`maverloom models`) | applied to the workers | your agent's own model choice applies |
+| A connector attached to one worker only (`maverloom mcp`) | yes | register the connector the way your agent does |
 
 ## The pipeline
 
@@ -116,7 +161,7 @@ Point it at a folder of things you like (saved pins, screenshots, past work, scr
 maverloom train ~/Pictures/inspiration --name me
 ```
 
-then tell Claude Code: *"Use maverloom to train my profile."* It inventories every reference, studies each one (videos frame by frame), clusters what recurs, asks you what it got wrong and what you dislike, and writes a profile: a one-page taste summary, principles, colour, type and motion notes, and a token file. The profile lives in `~/.maverloom/profiles/` on your machine and is never written into this repository.
+then tell your agent: *"Use maverloom to train my profile."* It inventories every reference, studies each one (videos frame by frame), clusters what recurs, asks you what it got wrong and what you dislike, and writes a profile: a one-page taste summary, principles, colour, type and motion notes, and a token file. The profile lives in `~/.maverloom/profiles/` on your machine and is never written into this repository.
 
 ## How much of you goes into a design: `--brand`
 
@@ -239,7 +284,7 @@ Every file is checked before use (no external references, no heavy embedded imag
 
 ## Connectors without the cost
 
-A connector (MCP server) registered for all of Claude Code takes up room in every session. Maverloom attaches one to its research worker only, so it is connected while that worker runs and absent everywhere else:
+A connector (MCP server) registered for a whole agent takes up room in every session. On Claude Code, Maverloom attaches one to its research worker only, so it is connected while that worker runs and absent everywhere else:
 
 ```
 maverloom mcp add refero <the URL from your account>     # then: maverloom mcp list | maverloom mcp remove refero
@@ -311,7 +356,7 @@ To get the latest: `maverloom update` in a git checkout, or run the `npx` line a
 
 ## Status
 
-Version 0.3.1. Built and tested on Windows with Claude Code; CI runs the installer and checks on Linux, macOS and Windows. See [CHANGELOG.md](CHANGELOG.md).
+Version 0.3.3. Built and tested on Windows with Claude Code; on other agents the skill is readable as written but a full run has not been tested there yet. CI runs the installer and checks on Linux, macOS and Windows. See [CHANGELOG.md](CHANGELOG.md).
 
 Tested: the lean command and gate check in a sandbox; every step 9 command on a fixture build; the full craft build and its check; scroll-craft's preflight script.
 

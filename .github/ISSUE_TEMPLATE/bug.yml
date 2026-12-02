@@ -10,4 +10,4 @@ body:
   - type: textarea
     attributes: { label: maverloom doctor, description: "Paste the output of `maverloom doctor`. Remove anything private (profile names, paths) first.", render: text }
   - type: input
-    attributes: { label: System, description: "Operating system, Node version, Claude Code version" }
+    attributes: { label: System, description: "Operating system, Node version, and which coding agent and version (Claude Code, Codex, Cursor, Gemini CLI, other)" }

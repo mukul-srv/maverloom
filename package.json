@@ -1,7 +1,7 @@
 {
   "name": "maverloom",
   "version": "0.3.3",
-  "description": "A trainable design system for Claude Code: direction questions, references, web research, five mockups, feedback rounds, final build and site-wide motion. Learns your taste from your own references.",
+  "description": "A trainable design skill for coding agents (Claude Code, Codex, Cursor, Gemini CLI and others that read Agent Skills): direction questions, references, web research, five mockups, feedback rounds, final build and site-wide motion. Learns your taste from your own references.",
   "type": "module",
   "repository": { "type": "git", "url": "git+https://github.com/mukul-srv/maverloom.git" },
   "bin": { "maverloom": "bin/maverloom.mjs" },
@@ -10,7 +10,7 @@
     "check": "node --check bin/maverloom.mjs && node --check scripts/qa-browser.mjs && node --check scripts/ref-shot.mjs && node --check scripts/lib/browser.mjs && node --check scripts/copy-lint.mjs && node --check scripts/device-check.mjs && node --check scripts/build-craft.mjs && node --check scripts/sync-upstream.mjs && node --check scripts/lottie-find.mjs && node scripts/check-craft.mjs && node --check runtime/motion/maverloom-motion.js && node --check runtime/motion/maverloom-lottie.js && python scripts/validate-tokens.py templates/profile/tokens/design-tokens.json && python scripts/check-contrast.py templates/profile/tokens/design-tokens.json"
   },
   "engines": { "node": ">=18" },
-  "keywords": ["claude-code", "claude-skill", "agent-skills", "design-system", "design", "gsap", "threejs", "scroll-animation", "motion", "mockups", "installer"],
+  "keywords": ["agent-skills", "skills", "coding-agent", "ai-agents", "claude-code", "claude-skill", "codex", "cursor", "gemini-cli", "opencode", "design-system", "design", "gsap", "threejs", "scroll-animation", "motion", "mockups", "installer"],
   "homepage": "https://github.com/mukul-srv/maverloom#readme",
   "bugs": { "url": "https://github.com/mukul-srv/maverloom/issues" },
   "license": "MIT",
