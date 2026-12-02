@@ -22,7 +22,9 @@ Evaluate:
 
 - **Persona red flags**: select personas with the Selecting Personas table in CRITIQUE-PERSONAS.md, plus 1-2 project-specific ones from PRODUCT.md's `## Users` when it has one, and walk each through the primary action.
 
-Return: design-specificity verdict, heuristic scores, cognitive load, emotional journey, 2-3 strengths, 3-5 priority issues, persona red flags, minor observations, and provocative questions.
+Report every defect as its own finding (`F1`, `F2`, ...) with P0-P3 severity, heuristic, location, what is wrong, and the fix. Do **not** cap or bundle them: the next run checks each one. For each heuristic below 4, name the findings whose fixes earn its next point (`F3, F7 -> 3`), its P0 and P1 findings first.
+
+Return: design-specificity verdict, heuristic scores with their next point, cognitive load, emotional journey, 2-3 strengths, every finding, persona red flags, and provocative questions.
 
 > In Maverloom: PRODUCT.md is the source's project brief; here use `.maverloom/FACTS.md` and `DIRECTION.md`. Heuristic scores are for one finished design; mockup directions are never scored or ranked against each other.
 
@@ -39,7 +41,7 @@ Present the Nielsen's 10 heuristics scores as a table:
 
 | # | Heuristic | Score | Key Issue |
 |---|-----------|-------|-----------|
-| 1 | Visibility of System Status | ? | [specific finding or "n/a" if solid] |
+| 1 | Visibility of System Status | ? | [specific finding and its next point, or "n/a" if solid] |
 | 2 | Match System / Real World | ? | |
 | 3 | User Control and Freedom | ? | |
 | 4 | Consistency and Standards | ? | |
@@ -73,7 +75,7 @@ Highlight 2-3 things done well. Be specific about why they work.
 The 3-5 most impactful design problems, ordered by importance.
 
 For each issue, tag with **P0-P3 severity** (definitions in CRITIQUE-HEURISTICS.md):
-- **[P?] What**: Name the problem clearly
+- **[F? · P?] What**: Name the problem clearly
 - **Why it matters**: How this hurts users or undermines goals
 - **Fix**: What to do about it (be concrete)
 
@@ -98,6 +100,9 @@ Provocative questions that might unlock better solutions:
 - "What if the primary action were more prominent?"
 - "Does this need to feel this complex?"
 - "What would a confident version of this look like?"
+
+### All Findings
+In chat, give its count in one line, or the whole table when this run saves no snapshot. Every finding that survived synthesis, one row each: `| ID | P | H | Where | What | Fix |`.
 
 **Remember**:
 - Be direct. Vague feedback wastes everyone's time.
