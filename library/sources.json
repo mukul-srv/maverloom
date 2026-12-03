@@ -22,13 +22,13 @@
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "commit": "b5394650b94dbf5e6d03baa8765070bff6aa8d86",
       "license": "Apache-2.0"
     },
     {
       "id": "meng-to",
       "repo": "MengTo/Skills",
-      "commit": "ed2b99cf64df306e24bd718c5e213450cc41a586",
+      "commit": "a207db3baf42c07aa13323ee6830da1081da4a24",
       "license": "MIT"
     },
     {
@@ -52,7 +52,7 @@
     {
       "id": "algorithmic-art",
       "repo": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "license": "Apache-2.0"
     },
     {
