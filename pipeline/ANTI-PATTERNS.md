@@ -1,6 +1,10 @@
+---
+tags: [maverloom, pipeline]
+summary: "Tests to run before presenting; what never ships"
+---
 # Anti-patterns: what Maverloom never ships
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `SLOP-AUDIT.md`, `SLOP-PATTERN-LIBRARY.md` (the full list of tells), `FAILURE-PATTERNS.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `SLOP-AUDIT.md`, `SLOP-PATTERN-LIBRARY.md` (the full list of tells), `FAILURE-PATTERNS.md`.
 
 Checked before anything is shown to the owner, at every Brand level. Above Brand none, the active profile's own "What they refuse" list (`<profile>/TASTE-PROFILE.md`) is added on top and outranks this page.
 
@@ -55,3 +59,5 @@ Complexity is welcome. Complexity the eye has to fight is not.
 Low-contrast or tiny labels; text clipped at 320 px; tap targets under 44 px; mobile treated as a scaled-down desktop; hover-only affordances; focus rings removed; stock photography used as filler; blur shadows and gradients applied by reflex; remote script tags and fonts in shipped pages.
 
 A flagged item may stay when it is a deliberate, successful decision recorded with its reason. The accessibility floor is the exception: it does not bend.
+
+Related: [[pipeline/MOCKUP-GATE]], [[pipeline/FINAL-BUILD]]. Up: [[00-Index]]

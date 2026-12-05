@@ -1,6 +1,10 @@
+---
+tags: [maverloom, pipeline]
+summary: "Self-correction before showing: blind critique"
+---
 # The critique loop
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `ITERATION-AND-CRITIQUE.md` (fresh-context critics, shot presets, the rounds ledger), `CRITIQUE.md` and `CRITIQUE-FIVE-DIMENSIONS.md` (what a reader should look for), `VERIFY-AND-ITERATE.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `ITERATION-AND-CRITIQUE.md` (fresh-context critics, shot presets, the rounds ledger), `CRITIQUE.md` and `CRITIQUE-FIVE-DIMENSIONS.md` (what a reader should look for), `VERIFY-AND-ITERATE.md`.
 
 A short, bounded round of self-correction that runs after something is built and before the owner sees it. It finds gaps; it never chooses a direction. Used at step 5 (each mockup), step 6 (each new mockup), step 7 (the final, per screen) and step 8 (motion).
 
@@ -70,3 +74,5 @@ When the owner gave references, pair each with the build at the gate: `python sc
 ## Record
 
 In `STATE.md`, per round: passes run, gaps kept and fixed, gaps refused and why, known gaps left open. Every number in a report carries the command that produced it, or the word "judged".
+
+Related: [[pipeline/MOCKUP-GATE]], [[pipeline/FINAL-BUILD]]. Up: [[00-Index]]

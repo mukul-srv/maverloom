@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 8: Motion dial, score, stack, effects, hard rules"
+---
 # Step 8. Motion direction: site-wide choreography and effects
 
 
@@ -77,7 +81,7 @@ Vendor libraries locally: `maverloom kit` copies GSAP and Lenis into `.maverloom
 
 ## 5. Effects catalogue and which craft file to read
 
-Read the one craft file the effect needs, when you need it, and only the section for the job (`craft/INDEX.md` lists every file; each file opens with its contents). The craft files carry the tested upstream text; do not write these techniques from memory.
+Read the one craft file the effect needs, when you need it, and only the section for the job (`craft/INDEX.md` lists every file; a large file is a map to one note per section). The craft files carry the tested upstream text; do not write these techniques from memory.
 
 | Effect | Layer | Tool | Read in `craft/` |
 |---|---|---|---|
@@ -143,3 +147,5 @@ Read the one craft file the effect needs, when you need it, and only the section
 5. Review: `craft/MOTION-REVIEW.md` on the whole page; capture a scroll strip of each page at both widths (`node scripts/ref-shot.mjs <page.html> --out .maverloom/final/screenshots/strips --name <page> [--mobile]`) and give the strips to one blind critic (`pipeline/CRITIQUE-LOOP.md`); for a scroll-driven page also do the feel check (`craft/SCROLLCRAFT-FEEL.md`): one word per section for what was felt, compared with the score's feeling curve. Then cut what earned no beat. A strip shows order and state, not easing or timing: say so in the handover.
 6. QA: `node scripts/qa-browser.mjs` (desktop, mobile, reduced motion, no JavaScript, no WebGL, stuck reveals, focus, overflow, axe), `node scripts/device-check.mjs <folder> --emulate`, then the real phone: `node scripts/device-check.mjs <folder>` prints a QR code; the owner scrolls each page and sends the report.
 7. Show the owner the result. Motion feedback is recorded in `STATE.md` like any other reaction; "calmer" or "more" moves the dial one step and the score is re-derived, not patched.
+
+Related: [[pipeline/FINAL-BUILD]]. Up: [[00-Index]]

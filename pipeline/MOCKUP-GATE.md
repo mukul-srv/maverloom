@@ -1,6 +1,10 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 5: five mockups, round size, GATE.md"
+---
 # Step 5. The five-mockup gate
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `TYPOGRAPHY.md`, `COLOUR.md`, `LAYOUT-AND-SPACING.md`, `RESPONSIVE-AND-COMPOSITION.md`, `COPY.md`, `ILLUSTRATION-STYLES.md`, `FAILURE-PATTERNS.md` and `SLOP-GATES.md` (before presenting), and the motion files named in `pipeline/MOTION-DIRECTION.md` section 5.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `TYPOGRAPHY.md`, `COLOUR.md`, `LAYOUT-AND-SPACING.md`, `RESPONSIVE-AND-COMPOSITION.md`, `COPY.md`, `ILLUSTRATION-STYLES.md`, `FAILURE-PATTERNS.md` and `SLOP-GATES.md` (before presenting), and the motion files named in `pipeline/MOTION-DIRECTION.md` section 5.
 
 
 **No new website or project is implemented until the owner has seen five distinct, fully visual mockup directions and approved one.** The agent never chooses the final direction.
@@ -26,7 +30,7 @@ Set by `--lean` or `--full`, then `size:` in `STATE.md`, then `defaultSize` in t
 
 What lean never changes: five distinct directions are shown before anything is implemented; the owner chooses; nothing is ranked; the accessibility floor; the honesty rules. A first screen is judged as a first screen: say at the gate that the rest of each page does not exist yet.
 
-For the smallest spend, lean combines with `maverloom models think=sonnet` (`SKILL.md`, "Models").
+For the smallest spend, lean combines with `maverloom models think=sonnet` (`pipeline/ref/WORKERS.md`).
 
 ## Steps
 
@@ -64,8 +68,10 @@ notes / open questions: ...
 
 ## Models
 
-The think tier writes the five briefs and checks distinctness, and never builds. The build tier implements the mockups and reads them as blind critics. The small tier runs the checks and file chores. Tiers and how to change them: `SKILL.md`, "Models". No agent judges, scores or ranks directions; the blind critic reads one mockup at a time and only lists gaps.
+The think tier writes the five briefs and checks distinctness, and never builds. The build tier implements the mockups and reads them as blind critics. The small tier runs the checks and file chores. Tiers and how to change them: `pipeline/ref/WORKERS.md`. No agent judges, scores or ranks directions; the blind critic reads one mockup at a time and only lists gaps.
 
 ## What counts as failure
 
 Five variations of one layout; mockups that are only static boards; a rejected idea returning in a later round; hiding a weak direction by omitting it from the compare page; starting implementation on an implied approval.
+
+Related: [[pipeline/CRITIQUE-LOOP]], [[pipeline/FEEDBACK-LOOP]], [[pipeline/ANTI-PATTERNS]]. Up: [[00-Index]]

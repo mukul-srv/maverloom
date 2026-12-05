@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- **The skill is an Obsidian vault.** `00-Index.md` maps it; a wikilink is a file path. Open the skill folder in Obsidian to browse it.
+- **Craft reference in atomic notes.** 164 large documents are now short maps (same file names) over 1159 section notes in `craft/notes/`, so a lookup reads one section instead of a whole file. `craft/INDEX.md` is a small hub over per-group maps in `craft/moc/`. The generator and the daily sync produce this layout; the section text is unchanged.
+- **Lighter `SKILL.md`.** Worker, script and connector details moved to `pipeline/ref/`, read on demand.
+- Pipeline documents carry frontmatter and related links.
+
+Tested: section text compared against the previous documents (no differences); a rebuild from the pinned upstream commits changes nothing; `npm run check`. Not tested: a full design run on the new layout.
+
 ## 0.3.3
 
 - **Animations for micro-interactions, LottieFiles first.** `scripts/lottie-find.mjs` (`maverloom lottie ...`) searches LottieFiles' public library, downloads a file into its own folder with its source record and the Lottie Simple License text, inspects it (size, duration, palette, expressions, embedded images, external references) and recolours it to the project's tokens. `runtime/motion/maverloom-lottie.js` plays it by attribute: once on its trigger, resting under reduced motion, with a static fallback. `maverloom vendor` now also fetches the light Lottie player. The assets step says when to use a found animation, when to look elsewhere, and when to build it in CSS or SVG instead.

@@ -1,6 +1,10 @@
+---
+tags: [maverloom, pipeline]
+summary: "Recomposing for phones"
+---
 # Mobile recomposition
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `RESPONSIVE-AND-COMPOSITION.md`, `PLATFORM-CONVENTIONS.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `RESPONSIVE-AND-COMPOSITION.md`, `PLATFORM-CONVENTIONS.md`.
 
 
 Mobile is **recomposed, not scaled or cropped**. Applies to every mockup and build.
@@ -56,3 +60,5 @@ scroll:     <any section taller than 1.5 x viewport, and why>
 - Absolutely positioned art that collides with text at narrow widths.
 - Hover-only reveals with no tap equivalent.
 - Fixed `100vh` heroes (use `svh`/`dvh`).
+
+Related: [[pipeline/FINAL-BUILD]], [[pipeline/MOCKUP-GATE]]. Up: [[00-Index]]

@@ -292,7 +292,7 @@ maverloom mcp add refero <the URL from your account>     # then: maverloom mcp l
 
 ## What is in the box
 
-About 220 craft documents, opened one section at a time, built from twelve upstream skills. `craft/INDEX.md` is the map; `craft/recipes/` says which upstream text each document is built from.
+About 220 craft documents, opened one section at a time, built from twelve upstream skills. `craft/INDEX.md` is the map, large documents are split into one note per section; `craft/recipes/` says which upstream text each document is built from.
 
 <p align="center">
   <img src="media/craft.svg" width="760" alt="Bar chart of craft documents per group, led by three.js reference with 31, page and layout with 27, and three.js scenes and worlds with 23, and a strip of the twelve upstream skill repositories the documents are built from.">

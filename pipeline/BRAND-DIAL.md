@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Brand none/low/medium/high: what each reads and does"
+---
 # The Brand dial
 
 How much of the active profile goes into a design. Four levels, set explicitly. It is never guessed from the wording of a request.
@@ -106,3 +110,5 @@ It is a change of direction, not a tweak. Record the request in `STATE.md`, say 
 ## Record
 
 `STATE.md`: `brand: none | low | medium | high` and `brand_source: flag | project | default | asked`. `DIRECTION.md`: the same level, what was recommended and why, the principles fitted, the signature chosen. `CONCEPT.md`: the fitting table.
+
+Related: [[pipeline/INTAKE]], [[pipeline/TASTE-TRAINING]]. Up: [[00-Index]]
