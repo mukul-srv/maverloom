@@ -4,7 +4,7 @@ summary: "Step 4: concept before aesthetics"
 ---
 # Step 4. Creative engine: concept before aesthetics
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `DESIGN-DIRECTIONS.md` (directions from different schools), `ORIGINALITY-AND-SLOP.md` (the originality audit), `BRAND-WORLDS.md`, `LAYOUT-ARCHETYPES.md` and `PAGE-PATTERNS.md` (skeletons and section order), `ILLUSTRATION-CONCEPT.md`, `MOTION-SYSTEM.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `DESIGN-DIRECTIONS.md` (directions from different schools), `ORIGINALITY-AND-SLOP.md` (the originality audit), `BRAND-WORLDS.md`, `LAYOUT-ARCHETYPES.md` and `PAGE-PATTERNS.md` (skeletons and section order), `ILLUSTRATION-CONCEPT.md`, `MOTION-SYSTEM.md`.
 
 Runs before every five-mockup gate. Output: `.maverloom/CONCEPT.md` (template `templates/project/CONCEPT.md`) and five briefs in `.maverloom/DIRECTIONS.md`.
 

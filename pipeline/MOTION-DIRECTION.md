@@ -81,7 +81,7 @@ Vendor libraries locally: `maverloom kit` copies GSAP and Lenis into `.maverloom
 
 ## 5. Effects catalogue and which craft file to read
 
-Read the one craft file the effect needs, when you need it, and only the section for the job (`craft/INDEX.md` lists every file; each file opens with its contents). The craft files carry the tested upstream text; do not write these techniques from memory.
+Read the one craft file the effect needs, when you need it, and only the section for the job (`craft/INDEX.md` lists every file; a large file is a map to one note per section). The craft files carry the tested upstream text; do not write these techniques from memory.
 
 | Effect | Layer | Tool | Read in `craft/` |
 |---|---|---|---|

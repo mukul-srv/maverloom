@@ -4,7 +4,7 @@ summary: "Steps 2 and 3: references and research"
 ---
 # Steps 2 and 3. References and inspiration research
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `REFERENCE-STUDY.md` (reading a site or video for structure and intent), `REFERENCE-CAPTURE.md` (stills and recordings), `REFERENCE-TASTE.md` (the design read and the reference board), `MOTION-VOCABULARY.md` (naming an effect you saw), `SCROLLCRAFT-STANDARD.md` (what an approved premium site was held to).
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `REFERENCE-STUDY.md` (reading a site or video for structure and intent), `REFERENCE-CAPTURE.md` (stills and recordings), `REFERENCE-TASTE.md` (the design read and the reference board), `MOTION-VOCABULARY.md` (naming an effect you saw), `SCROLLCRAFT-STANDARD.md` (what an approved premium site was held to).
 
 **Why it exists:** you cannot judge what you have not seen. A trained profile describes the owner's taste; it does not describe this project's category, its competitors, or how good the best current work is. A team that has looked at ten sites is impressed by a tidy page; a team that has looked at sixty knows the tidy page is the ordinary one. So research does two jobs, in this order:
 
@@ -54,7 +54,7 @@ Open primary pages. Many galleries block automated fetches: when a page does not
 
 ## R3. Three passes: sweep, open, study
 
-Wide and cheap first, then narrow and careful. Each pass has its own worker tier (`SKILL.md`, "Models").
+Wide and cheap first, then narrow and careful. Each pass has its own worker tier (`pipeline/ref/WORKERS.md`).
 
 | Pass | Who | Does | Output |
 |---|---|---|---|

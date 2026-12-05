@@ -4,12 +4,12 @@ summary: "Steps 7 and 9: build, verify, hand over"
 ---
 # Steps 7 and 9. Final build and verification
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): for a scroll-driven page `SCROLLCRAFT.md` (the method) and `SCROLLCRAFT-VERIFY.md`; `COPY.md` and `COPY-INTERFACE.md`, `SECTIONS-AND-CARDS.md`, `INTERFACE-DETAILS.md`, `ONBOARDING-AND-EMPTY-STATES.md`, `ACCESSIBILITY.md`, `BREAK-AND-EDGE-CASES.md`, `HARDEN.md`, `IMAGERY-ICONS-PERF.md` (weight budgets), `AUDIT-AND-POLISH.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): for a scroll-driven page `SCROLLCRAFT.md` (the method) and `SCROLLCRAFT-VERIFY.md`; `COPY.md` and `COPY-INTERFACE.md`, `SECTIONS-AND-CARDS.md`, `INTERFACE-DETAILS.md`, `ONBOARDING-AND-EMPTY-STATES.md`, `ACCESSIBILITY.md`, `BREAK-AND-EDGE-CASES.md`, `HARDEN.md`, `IMAGERY-ICONS-PERF.md` (weight budgets), `AUDIT-AND-POLISH.md`.
 
 ## Before step 7
 
 - `python scripts/gate-check.py .maverloom --implementing` passes: `GATE.md` says `status: approved` with the owner's words on the `decision:` line. On a lean project the approved direction is a developed mockup, not a first screen.
-- **Who does what** (`SKILL.md`, "Models"). The conductor writes `.maverloom/FINAL-BRIEF.md`: the composition statement (item 2), the screen and state list, the fact sheet (item 3), every Locked and Rejected item from `STATE.md`, the bar references for this direction, and the craft files to read. Build-tier workers (`visual-systems-designer`) build from that brief, one worker per group of screens, at most three at once; a worker never widens its own scope. Small-tier workers run the checks and return the failing lines. The conductor reads the screenshots and decides; it does not write page code when the session is on the think-tier model.
+- **Who does what** (`pipeline/ref/WORKERS.md`). The conductor writes `.maverloom/FINAL-BRIEF.md`: the composition statement (item 2), the screen and state list, the fact sheet (item 3), every Locked and Rejected item from `STATE.md`, the bar references for this direction, and the craft files to read. Build-tier workers (`visual-systems-designer`) build from that brief, one worker per group of screens, at most three at once; a worker never widens its own scope. Small-tier workers run the checks and return the failing lines. The conductor reads the screenshots and decides; it does not write page code when the session is on the think-tier model.
 - Steps 7, 8 and 9 each end with a line in `STATE.md` (`phase:` and what was done), so a session that runs out of room resumes at the right step.
 
 ## 7. Build the approved direction, static first

@@ -4,7 +4,7 @@ summary: "Tests to run before presenting; what never ships"
 ---
 # Anti-patterns: what Maverloom never ships
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `SLOP-AUDIT.md`, `SLOP-PATTERN-LIBRARY.md` (the full list of tells), `FAILURE-PATTERNS.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `SLOP-AUDIT.md`, `SLOP-PATTERN-LIBRARY.md` (the full list of tells), `FAILURE-PATTERNS.md`.
 
 Checked before anything is shown to the owner, at every Brand level. Above Brand none, the active profile's own "What they refuse" list (`<profile>/TASTE-PROFILE.md`) is added on top and outranks this page.
 

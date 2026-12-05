@@ -4,7 +4,7 @@ summary: "Asset discovery, licences, ledger"
 ---
 # Assets: discovery, licences, ledger
 
-**Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `ASSET-SOURCING.md`, `ILLUSTRATION-STYLES.md`, `GENERATIVE-ART.md`, `IMAGERY-ICONS-PERF.md`.
+**Craft for this step** (in `craft/`; open the one the job needs, then only the section note it links): `ASSET-SOURCING.md`, `ILLUSTRATION-STYLES.md`, `GENERATIVE-ART.md`, `IMAGERY-ICONS-PERF.md`.
 
 The default is autonomous discovery: the owner's own art and references are welcome but never required.
 
