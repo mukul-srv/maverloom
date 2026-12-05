@@ -88,65 +88,15 @@ Rules of the pipeline:
 
 `craft/` holds the working knowledge for each discipline: typography, colour, layout, interface detail, copy, GSAP, scroll recipes, motion craft and review, three.js, effects, illustration, reference study, critique. It is consolidated from tried and tested open-source skills (credits and licences: `craft/NOTICE.md`), so nothing else needs to be installed or loaded.
 
-**How to use it:** open `craft/INDEX.md`, find the row for the job in hand, read that one file's relevant section. Do not read craft files ahead of need, and do not write GSAP, three.js, shader or accessibility-pattern code from memory when a craft section covers it. Where a craft section and this pipeline disagree, the "In Maverloom:" note in the section says which applies; if there is none, the pipeline wins. Where two craft documents disagree with each other (their authors do not always agree), `craft/CONFLICTS.md` has the ruling. The look always comes from the concept and, as far as the Brand level admits, the profile: a palette or font shown in a craft document is an example, never a default.
+**How to use it:** open `craft/INDEX.md`, then the one group map for the job, then the one document, then only the section note its Contents links (`[[craft/notes/X/y]]` is `craft/notes/X/y.md`). Do not read craft files ahead of need, and do not write GSAP, three.js, shader or accessibility-pattern code from memory when a craft section covers it. Where a craft section and this pipeline disagree, the "In Maverloom:" note in the section says which applies; if there is none, the pipeline wins. Where two craft documents disagree with each other (their authors do not always agree), `craft/CONFLICTS.md` has the ruling. The look always comes from the concept and, as far as the Brand level admits, the profile: a palette or font shown in a craft document is an example, never a default.
 
-## Models: who thinks, who builds, who fetches
+## Models and workers
 
-Three tiers, so the largest model is spent only where it changes the outcome. This is a rule, not a preference.
+Three tiers: **think** (concept, briefs, triage, rulings), **build** (all page code), **small** (chores). Workers are spawned by their own agent type, never as a general agent, at most three at once, and each is given the path of the one note it needs. Even on a think-tier session the conductor writes no page code. **Before the first spawn, read `pipeline/ref/WORKERS.md`** (tier rules and which worker does what).
 
-| Tier | Default | Does | Never does |
-|---|---|---|---|
-| **think** | opus | the concept, the five briefs, principle selection, triage of critique, rulings on conflicts, deciding the round size | writing or editing HTML, CSS, JavaScript, shaders, tokens or any page code; running checks; fixing QA findings |
-| **build** | sonnet | mockups, the final build, motion, tokens and components, research lanes, reference study, blind critique | choosing the direction; rewriting a brief it was given |
-| **small** | haiku | running a script and reporting it, screenshots, file moves and renames, checking paths and links, licence and version lookups, deduplicating findings, summaries | anything that needs design judgement or page code |
+## Scripts, workers, connectors
 
-- **Every implementation task goes to a build worker.** If this session itself is running on the think-tier model, you (the conductor) do not write page code either: you write the brief and hand it to `visual-systems-designer` or `motion-specialist`. A one-line fix is still a build task; batch small fixes into one hand-off.
-- **Every chore goes to a small worker** (`task-runner`, `reference-researcher`, `qa-synthesizer`): do not spend a build or think turn on running `qa-browser.mjs` and reading its output when a small worker can run it and return the failing lines.
-- **Use the think tier once per phase, not per file:** one `brand-strategist` call writes the concept and all five briefs; one call triages a round's critiques. Give it documents to read, not screenshots to describe.
-- Workers are spawned with their own agent type, never as a general agent that inherits this session's model.
-- The owner can change the tiers: `maverloom models think=<model> build=<model> small=<model>` (stored in `~/.maverloom/config.json`, applied to the installed agents), or `maverloom models reset`. On a small plan, `maverloom models think=sonnet` runs the whole pipeline without the largest model. Follow whatever is configured; do not upgrade a worker's model on your own.
-
-## Connectors (MCP), only while a worker needs them
-
-A connector registered for the whole session costs context in every session, design work or not. So Maverloom never asks for one to be installed globally. `maverloom mcp add <name> <url> [--header "Key: value"]` attaches a remote connector to the research scout alone (`inspiration-scout`): it connects when the scout starts and disconnects when it finishes, and its tools never appear in the main session. `maverloom mcp list`, `maverloom mcp remove <name>`. If the owner asks to use a connector for research, set it up this way; do not add it to the session.
-
-## Workers
-
-`agents/`, installed by `maverloom install`; at most three at once. Give each worker the path of the one craft file it needs.
-
-| Agent | Tier | Use |
-|---|---|---|
-| brand-strategist | think | step 4: principle cards, concept, the five briefs, distinctness check; triage of a round's critique |
-| inspiration-scout | build | step 3: one or two research lanes each: opens the live pages, captures, writes board rows and teardowns |
-| visual-systems-designer | build | steps 5 to 7: builds a mockup or screen to its brief |
-| blind-critic | build | steps 5 to 8: reads the shots of one design with no context and lists gaps |
-| motion-specialist | build | step 8: builds and reviews motion against `MOTION-SCORE.md` |
-| asset-scout | build | assets with licences, `.maverloom/ASSETS.md` |
-| design-systems-engineer | build | tokens, components, validation scripts |
-| reference-curator | build | taste training: deep pass and motion pass over references |
-| reference-researcher | small | step 3: the candidate sweep (winners lists, GitHub and shot searches); repo, licence and version metadata |
-| qa-synthesizer | small | dedupe and triage review findings |
-| task-runner | small | run a script and report it, capture shots, move files, check links |
-
-## Scripts (run from the project, by absolute path into the skill home)
-
-```
-node   scripts/ref-shot.mjs <url or local .html> --out .maverloom/research --name R-01 [--mobile] [--text]   # --text also saves the page's rendered text; top shot, scroll strip, fonts and libraries: a reference, or your own build for the motion critique
-node   scripts/qa-browser.mjs --dir .maverloom/mockups --out .maverloom/screenshots [--shots f.json --label r1-c1] [--waivers f.json]   # or --url
-node   scripts/copy-lint.mjs <file or folder>                               # placeholder residue, vague actions, invented proof, filler budgets
-node   scripts/device-check.mjs <folder> [--emulate]                        # real phone by QR code; --emulate is a throttled proxy
-node   scripts/lottie-find.mjs search "success check" | get <url> --out assets/third-party/lottiefiles | inspect | recolor | preview     # animations for micro-interactions, LottieFiles first
-python scripts/pair-shots.py --out pair.png ref.png build.png               # reference beside build, or two rounds beside each other (--dirs)
-python scripts/gate-check.py .maverloom [--round N] [--implementing]        # reads size: lean from GATE.md
-python scripts/build-compare.py .maverloom [--round N]
-python scripts/validate-tokens.py <profile>/tokens/design-tokens.json --write
-python scripts/check-contrast.py  <profile>/tokens/design-tokens.json
-python scripts/build_brand_kit.py <profile>
-python scripts/build_inventory.py <references folder> <profile>/inspiration    # training
-python scripts/make_dense_frames.py <profile>/inspiration                      # training: 16-frame grids for videos
-python scripts/vectorize.py <png folder> <out folder>                          # trace flat artwork or a character to SVG
-node   bin/maverloom.mjs kit .maverloom        # motion kit, vendored GSAP and Lenis, and tokens (profile tokens only at Brand medium or high)
-```
+Read only when needed: `pipeline/ref/SCRIPTS.md` (every command, before running one), `pipeline/ref/CONNECTORS.md` (the owner asks to use an MCP connector). The whole skill is also an Obsidian vault; its map is `00-Index.md`.
 
 ## Honesty
 
