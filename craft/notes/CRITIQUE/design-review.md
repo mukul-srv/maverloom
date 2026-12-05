@@ -17,7 +17,9 @@ Evaluate:
 
 - **Persona red flags**: select personas with the Selecting Personas table in CRITIQUE-PERSONAS.md, plus 1-2 project-specific ones from PRODUCT.md's `## Users` when it has one, and walk each through the primary action.
 
-Return: design-specificity verdict, heuristic scores, cognitive load, emotional journey, 2-3 strengths, 3-5 priority issues, persona red flags, minor observations, and provocative questions.
+Report every defect as its own finding (`F1`, `F2`, ...) with P0-P3 severity, heuristic, location, what is wrong, and the fix. Do **not** cap or bundle them: the next run checks each one. For each heuristic below 4, name the findings whose fixes earn its next point (`F3, F7 -> 3`), its P0 and P1 findings first.
+
+Return: design-specificity verdict, heuristic scores with their next point, cognitive load, emotional journey, 2-3 strengths, every finding, persona red flags, and provocative questions.
 
 > In Maverloom: PRODUCT.md is the source's project brief; here use `.maverloom/FACTS.md` and `DIRECTION.md`. Heuristic scores are for one finished design; mockup directions are never scored or ranked against each other.
 

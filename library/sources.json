@@ -16,19 +16,19 @@
     {
       "id": "emil-kowalski",
       "repo": "emilkowalski/skill",
-      "commit": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "license": "MIT"
     },
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "commit": "e1e768c1d6bf8f6397f31a143bcb560e44b24a12",
       "license": "Apache-2.0"
     },
     {
       "id": "meng-to",
       "repo": "MengTo/Skills",
-      "commit": "ed2b99cf64df306e24bd718c5e213450cc41a586",
+      "commit": "01f34ac1041b4a528c9128e99d4daf31133fb646",
       "license": "MIT"
     },
     {
@@ -52,7 +52,7 @@
     {
       "id": "algorithmic-art",
       "repo": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "license": "Apache-2.0"
     },
     {
