@@ -17,6 +17,7 @@
 //   maverloom update                        get the latest Maverloom (and with it the latest craft reference built from upstream)
 //   maverloom doctor                        check what is installed and what is missing
 //   maverloom uninstall                     remove the links and agents this tool created (profiles are kept)
+import { listDocs } from '../scripts/lib/vault.mjs';
 import { execFileSync, execSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, unlinkSync, writeFileSync, rmdirSync } from 'node:fs';
 import { homedir, platform, tmpdir } from 'node:os';
@@ -99,7 +100,7 @@ function settle() {
 async function install() {
   if (transient && !has('project')) return settle();
   const dirs = claudeDirs();
-  const craftDocs = () => { try { return readdirSync(join(HOME, 'craft'), { recursive: true }).filter(f => String(f).endsWith('.md')).length; } catch { return 0; } };
+  const craftDocs = () => { try { return listDocs(join(HOME, 'craft')).length; } catch { return 0; } };
   const loom = await ui.loom(dirs.length * 2 + 2, { intro: true, woven: !!readConfig().woven, last: readConfig().lastCloth, settled: process.env.MAVERLOOM_SETTLED });
   writeConfig({});
   for (const c of dirs) {
@@ -326,7 +327,7 @@ function doctor() {
   ok(pw, 'playwright and a browser (QA and reference capture)', 'no usable Playwright browser: npm i -g playwright && npx playwright install chromium');
   ok(existsSync(join(USER, 'vendor', 'gsap', 'gsap.min.js')), 'vendored GSAP and Lenis', 'no vendored libraries: run `maverloom vendor`');
   const craft = join(HOME, 'craft');
-  ok(existsSync(join(craft, 'INDEX.md')), 'craft reference: ' + (existsSync(craft) ? readdirSync(craft, { recursive: true }).filter(f => String(f).endsWith('.md')).length : 0) + ' documents', 'craft/ is missing: re-clone the repository');
+  ok(existsSync(join(craft, 'INDEX.md')), 'craft reference: ' + (existsSync(craft) ? listDocs(craft).length : 0) + ' documents', 'craft/ is missing: re-clone the repository');
   ok(!!c.activeProfile, 'active profile: ' + c.activeProfile, 'no trained profile: every design is built at Brand none. Train one: maverloom train <folder> --name <name>');
   if (c.activeProfile) ui.detail('default Brand level: ' + (c.defaultBrand || 'ask'));
   ui.detail('default round size: ' + (c.defaultSize || 'full') + '   default Ambition: ' + (c.defaultAmbition || 'ask') + '   scout connectors: ' + (Object.keys(c.scoutMcp || {}).join(', ') || 'none'));
