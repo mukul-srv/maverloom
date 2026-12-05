@@ -52,7 +52,7 @@ if (existsSync(filesList)) {
   }
 }
 // vault links: every [[path]] in the entry points and the pipeline is a file
-for (const f of ['00-Index.md', 'SKILL.md', ...readdirSync(join(ROOT, 'pipeline'), { recursive: true }).map(p => 'pipeline/' + String(p).replace(/\/g, '/'))].filter(p => p.endsWith('.md'))) {
+for (const f of ['00-Index.md', 'SKILL.md', ...readdirSync(join(ROOT, 'pipeline'), { recursive: true }).map(p => 'pipeline/' + String(p).replaceAll('\\', '/'))].filter(p => p.endsWith('.md'))) {
   for (const m of readFileSync(join(ROOT, f), 'utf8').matchAll(/\[\[((?:SKILL|README|CHANGELOG|CONTRIBUTING|00-Index|pipeline|craft|library|docs)[^\]|#]*)/g)) if (!m[1].includes('X/') && !existsSync(join(ROOT, m[1] + '.md'))) errs.push(`${f}: broken link [[${m[1]}]]`);
 }
 if (errs.length) { console.error(errs.map(e => ' - ' + e).join('\n')); console.error(`\n${errs.length} problems in craft/`); process.exit(1); }
