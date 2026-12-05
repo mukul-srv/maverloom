@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 4: concept before aesthetics"
+---
 # Step 4. Creative engine: concept before aesthetics
 
 **Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `DESIGN-DIRECTIONS.md` (directions from different schools), `ORIGINALITY-AND-SLOP.md` (the originality audit), `BRAND-WORLDS.md`, `LAYOUT-ARCHETYPES.md` and `PAGE-PATTERNS.md` (skeletons and section order), `ILLUSTRATION-CONCEPT.md`, `MOTION-SYSTEM.md`.
@@ -163,3 +167,5 @@ When depth is used it must be real: three or more planes at distinct depths, eac
 | Familiarity counts, field checks, path checks | small tier |
 
 After the owner's decision, update the taste model (section C) and the familiarity ledger.
+
+Related: [[pipeline/RESEARCH]], [[pipeline/MOCKUP-GATE]]. Up: [[00-Index]]

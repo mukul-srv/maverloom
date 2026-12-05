@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Training a profile from references"
+---
 # Taste training: learning an identity from a body of references
 
 
@@ -50,3 +54,5 @@ The aim is understanding, not imitation. A trained profile lets the skill answer
 - Trends found by web research are never written into a profile. Only the owner's references and reactions are.
 - A character the owner supplies is theirs to extend: study its construction, redraw it in new poses by the same recipe, keep new poses flagged until the owner has seen them. If a character is inspired by an existing property, new art follows the owner's sheets, never the source property.
 - Say what was not seen. A profile that hides its thin spots produces confident wrong work.
+
+Related: [[pipeline/BRAND-DIAL]]. Up: [[00-Index]]

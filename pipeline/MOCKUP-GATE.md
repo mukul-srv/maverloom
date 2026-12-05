@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 5: five mockups, round size, GATE.md"
+---
 # Step 5. The five-mockup gate
 
 **Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `TYPOGRAPHY.md`, `COLOUR.md`, `LAYOUT-AND-SPACING.md`, `RESPONSIVE-AND-COMPOSITION.md`, `COPY.md`, `ILLUSTRATION-STYLES.md`, `FAILURE-PATTERNS.md` and `SLOP-GATES.md` (before presenting), and the motion files named in `pipeline/MOTION-DIRECTION.md` section 5.
@@ -69,3 +73,5 @@ The think tier writes the five briefs and checks distinctness, and never builds.
 ## What counts as failure
 
 Five variations of one layout; mockups that are only static boards; a rejected idea returning in a later round; hiding a weak direction by omitting it from the compare page; starting implementation on an implied approval.
+
+Related: [[pipeline/CRITIQUE-LOOP]], [[pipeline/FEEDBACK-LOOP]], [[pipeline/ANTI-PATTERNS]]. Up: [[00-Index]]

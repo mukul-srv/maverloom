@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 1: interview and direction questions"
+---
 # Step 1. Intake: the project interview and the direction questionnaire
 
 Runs first, every time Maverloom starts on a project, unless `.maverloom/DIRECTION.md` already exists or the owner says "skip intake". Outputs: `.maverloom/FACTS.md` (what the project already says) and `.maverloom/DIRECTION.md` (template at the end). Same answers always produce the same dials.
@@ -132,3 +136,5 @@ A <B1> <mode> for <A2> that gets them to <A3>. <B2>, <B3>, motion <C2>. Not <D2>
 ## Next
 References (R0), research board with the bar, CONCEPT.md, then the five-mockup gate (lean: five first screens).
 ```
+
+Related: [[pipeline/BRAND-DIAL]], [[pipeline/RESEARCH]]. Up: [[00-Index]]

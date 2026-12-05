@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Step 6: three, one, or final"
+---
 # Step 6. Feedback loop: five, then three, one, or final
 
 **Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `REFINE-DIRECTION.md` (bolder, quieter, distil, delight), `VARIANTS.md`, `TASTE-MEMORY.md`.
@@ -64,3 +68,5 @@ Default budget: the five, then up to two more rounds. If a third extra round wou
 - **Kitchen sink:** every liked element in one page.
 - **Silent drop:** a locked item disappears, or a requested change is skipped without saying so.
 - **Implied approval:** building the final on "looks good" about one detail. Approval is their words about the direction, recorded in `GATE.md`.
+
+Related: [[pipeline/MOCKUP-GATE]], [[pipeline/FINAL-BUILD]]. Up: [[00-Index]]

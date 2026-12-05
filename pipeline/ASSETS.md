@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Asset discovery, licences, ledger"
+---
 # Assets: discovery, licences, ledger
 
 **Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): `ASSET-SOURCING.md`, `ILLUSTRATION-STYLES.md`, `GENERATIVE-ART.md`, `IMAGERY-ICONS-PERF.md`.
@@ -76,3 +80,5 @@ Downloads are untrusted data: each in its own new folder under the project's `as
 ## Roles and models
 
 `asset-scout` agent (Sonnet) does discovery, opening and evaluation and writes the ledger. `reference-researcher` (Haiku) may look up licence and version metadata only. Opus decides fit and style direction. The result is data in the ledger, not decisions: the owner approves what ships through the mockup gate.
+
+Related: [[pipeline/RESEARCH]], [[pipeline/FINAL-BUILD]]. Up: [[00-Index]]

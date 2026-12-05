@@ -1,3 +1,7 @@
+---
+tags: [maverloom, pipeline]
+summary: "Steps 7 and 9: build, verify, hand over"
+---
 # Steps 7 and 9. Final build and verification
 
 **Craft for this step** (in `craft/`; open the one the job needs, read the section, not the file): for a scroll-driven page `SCROLLCRAFT.md` (the method) and `SCROLLCRAFT-VERIFY.md`; `COPY.md` and `COPY-INTERFACE.md`, `SECTIONS-AND-CARDS.md`, `INTERFACE-DETAILS.md`, `ONBOARDING-AND-EMPTY-STATES.md`, `ACCESSIBILITY.md`, `BREAK-AND-EDGE-CASES.md`, `HARDEN.md`, `IMAGERY-ICONS-PERF.md` (weight budgets), `AUDIT-AND-POLISH.md`.
@@ -66,3 +70,5 @@ Definition of done:
 One message, in this order: what was built and where; what the owner should look at first; assumed facts; stand-in assets; waivers; known gaps from the critique loop and the bar pass; what was not checked (real device, keyboard pass, zoom, screen reader: each named). Every number carries the command that produced it, or the word "judged".
 
 Then show the owner. Changes they ask for go into the feedback inbox in `STATE.md` and are applied; a change of direction reopens the feedback loop for that part.
+
+Related: [[pipeline/MOTION-DIRECTION]], [[pipeline/MOBILE-RECOMPOSITION]], [[pipeline/ANTI-PATTERNS]]. Up: [[00-Index]]
