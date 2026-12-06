@@ -45,7 +45,7 @@ Order of precedence: the flag, then `brand:` in the project's `STATE.md`, then `
 
 **Ambition** precedence: the flag, then `ambition:` in the project's `STATE.md`, then `defaultAmbition` in `~/.maverloom/config.json` (`maverloom ambition 3`), then ask at intake (B4) with the recommended level first. Like Brand, it is **never inferred from wording**: "make it impressive" is a reason to recommend 3 in the question, not a setting.
 
-**Round size** precedence: the flag, then `size:` in the project's `STATE.md`, then `defaultSize` in `~/.maverloom/config.json` (`maverloom lean on`), then full. It is not asked; say in one line at intake which size is running and that `--lean` exists. Lean changes how much is built before the owner chooses. It never changes that five directions are seen, that the owner chooses, or the floor.
+**Round size** precedence: the flag, then `size:` in the project's `STATE.md`, then `defaultSize` in `~/.maverloom/config.json` (`maverloom lean on`), then **lean when the repo already ships a UI** (an existing app: say so in the one-line size note and write `existing: yes` in `GATE.md`; screenshots of the current app go to `screenshots/floor*.png` and every critic gets them as the floor), then full. It is not asked; say in one line at intake which size is running and that `--lean` exists. Lean changes how much is built before the owner chooses. It never changes that five directions are seen, that the owner chooses, or the floor.
 
 **Training:** "train on this folder", new references, or a new brand: `pipeline/TASTE-TRAINING.md`.
 

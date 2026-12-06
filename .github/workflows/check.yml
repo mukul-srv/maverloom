@@ -85,3 +85,17 @@ jobs:
         run: |
           # No images, video or fonts anywhere in the repository, except the README's own generated art in media/ (a fixed list).
           ! git ls-files | grep -Ei '\.(png|jpe?g|webp|gif|mp4|mov|woff2?|ttf|otf)$' | grep -vxE 'media/(banner\.gif|banner\.png|installer\.gif|colourways\.png)'
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser for the QA script
+        run: npm i -g playwright && npx playwright install --with-deps chromium
+      - name: Golden run (gate-check, evidence rules, guard, qa-browser on a fixture)
+        run: node scripts/golden-run.mjs

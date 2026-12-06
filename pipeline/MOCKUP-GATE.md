@@ -15,7 +15,7 @@ Any new website, app or experiment, at any Brand level. Not for fixing or extend
 
 ## Round size: full or lean
 
-Set by `--lean` or `--full`, then `size:` in `STATE.md`, then `defaultSize` in the config; full when nothing sets it. Write it into `STATE.md` and `GATE.md`. Lean exists so that a small plan can reach a decision; it spends the build where the owner's choice has already narrowed the field.
+Set by `--lean` or `--full`, then `size:` in `STATE.md`, then `defaultSize` in the config; then lean when the repo already ships a UI (write `existing: yes` in `GATE.md`, and put current-app screenshots in `screenshots/floor*.png`); full otherwise. Write it into `STATE.md` and `GATE.md`. Lean exists so that a small plan can reach a decision; it spends the build where the owner's choice has already narrowed the field.
 
 | Part | Full | Lean |
 |---|---|---|

@@ -65,6 +65,8 @@ A blind critic judges clarity, hierarchy and finish from stills. It does not fee
 
 ## Calibration
 
+Leniency rules (North's "S3 reset"): on an existing app every critic gets the current-app shots (`screenshots/floor*.png`) beside the design; a design that reads below the floor is a regression and is listed as one. A critic that returns no gap for an image is not accepted: rerun once with "the owner has rejected designs like this before; list the three weakest regions". A critic pass that finds nothing twice is recorded in `STATE.md` as unreliable for that project, and the owner's reaction replaces it.
+
 The owner's reaction is the truth. When the owner calls something worse than the critics did, write one line in `STATE.md` under Calibration ("critics passed the hero three times; the owner found it empty"), and put that line into every later critic prompt on the project as "earlier readers were too lenient about ...".
 
 ## References beside the build

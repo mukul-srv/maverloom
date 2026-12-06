@@ -29,6 +29,10 @@ Brand gate: lessons tagged `P` and `C` apply at every level, including `none`. L
 - `T` lessons never replace the profile rules: Brand `none` writes none; otherwise only the owner's own reactions update the profile (`pipeline/TASTE-TRAINING.md`), and the lesson links there.
 - A lesson with no owner name, taste or asset in it, useful to anyone, may also go to the skill's own generic notes.
 
+## Close
+
+Every run ends with `maverloom close --project <Name> --score <0-10> --outcome "..."` (`pipeline/ref/WORKERS.md`, "Closing a run"): one `close:` line with the score, outcome, workers, replacements, violations and tokens. Distill lessons into `Learnings.md` after it.
+
 ## Check before handover
 
 - [ ] Run journal is current to the last gate.

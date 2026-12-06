@@ -85,6 +85,11 @@ function selftest() {
   assert.equal(out.status, 1);
   const run = (...a) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...a]);
   assert.equal(run('audit', 'typo-agent', tmp).status, 2);
+  const call = i => JSON.stringify({ message: { id: 'm' + i, role: 'assistant', usage: { input_tokens: 5, output_tokens: 7 }, content: [{ type: 'tool_use', id: 'c' + i, name: 'Read', input: { file_path: 'a' } }] } });
+  writeFileSync(tmp, [1, 2, 3].map(call).join('\n') + '\n');
+  const lp = run('audit', 'blind-critic', tmp);
+  assert.equal(lp.status, 1);
+  assert.match(String(lp.stdout), /LOOP[\s\S]*NO-REPORT[\s\S]*tokens in 15 out 21/);
   rmSync(tmp);
   run('snapshot');
   writeFileSync('stray.txt', 'x'); // simulates a Bash write outside scope
@@ -161,8 +166,23 @@ function audit(agent, file) {
     if (reason) { bad++; console.log(`VIOLATION ${reason}`); }
     trace(policy, cwd, { phase: 'audit', ts_call: r.timestamp, agent, tool: b.name, id: b.id, args: clip(b.input), decision: reason ? 'violation' : 'ok', reason: reason || undefined, error: res?.is_error || undefined });
   }
-  console.log(`agent-guard audit: ${agent}, ${n} calls, ${bad} violations → ${policy.trace}`);
-  process.exit(bad ? 1 : 0);
+  // Worker health: a loop = the same call 3+ times; no report = the last assistant message has no text. Both mean: replace with a fresh worker.
+  const seen = new Map();
+  for (const r of rows) for (const b of r.message?.content || []) if (b.type === 'tool_use') { const k = b.name + JSON.stringify(b.input); seen.set(k, (seen.get(k) || 0) + 1); }
+  const loops = [...seen].filter(([, c]) => c >= 3).map(([k, c]) => `${k.slice(0, 80)} x${c}`);
+  const last = [...rows].reverse().find(r => r.message?.role === 'assistant');
+  const noReport = !last || !(last.message.content || []).some(b => b.type === 'text' && b.text?.trim());
+  const byMsg = new Map();
+  for (const r of rows) if (r.message?.role === 'assistant' && r.message.usage) byMsg.set(r.message.id || r.uuid, r.message.usage);
+  const tok = { in: 0, out: 0, cacheRead: 0, cacheWrite: 0 };
+  for (const u of byMsg.values()) { tok.in += u.input_tokens || 0; tok.out += u.output_tokens || 0; tok.cacheRead += u.cache_read_input_tokens || 0; tok.cacheWrite += u.cache_creation_input_tokens || 0; }
+  for (const l of loops) console.log(`LOOP ${l}`);
+  if (noReport) console.log('NO-REPORT worker ended without a final text message');
+  const replace = loops.length > 0 || noReport;
+  if (replace) console.log('REPLACE spawn a fresh worker with the same brief plus the changed-file list; do not nudge this one');
+  trace(policy, cwd, { phase: 'summary', agent, calls: n, violations: bad, loops, noReport, tokens: tok });
+  console.log(`agent-guard audit: ${agent}, ${n} calls, ${bad} violations, tokens in ${tok.in} out ${tok.out} cache-read ${tok.cacheRead} cache-write ${tok.cacheWrite} → ${policy.trace}`);
+  process.exit(bad || replace ? 1 : 0);
 }
 
 if (process.argv[2] === '--selftest') selftest();
