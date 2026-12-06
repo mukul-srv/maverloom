@@ -1,0 +1,26 @@
+{
+  "trace": ".maverloom/trace/tool-calls.jsonl",
+  "tools": {
+    "Read":      { "type": "object", "required": ["file_path"], "properties": { "file_path": { "type": "string", "minLength": 1 }, "offset": { "type": "number" }, "limit": { "type": "number" } } },
+    "Write":     { "type": "object", "required": ["file_path", "content"], "properties": { "file_path": { "type": "string", "minLength": 1 }, "content": { "type": "string" } } },
+    "Edit":      { "type": "object", "required": ["file_path", "old_string", "new_string"], "properties": { "file_path": { "type": "string", "minLength": 1 }, "old_string": { "type": "string" }, "new_string": { "type": "string" }, "replace_all": { "type": "boolean" } } },
+    "Bash":      { "type": "object", "required": ["command"], "properties": { "command": { "type": "string", "minLength": 1 }, "timeout": { "type": "number" } } },
+    "Glob":      { "type": "object", "required": ["pattern"], "properties": { "pattern": { "type": "string", "minLength": 1 }, "path": { "type": "string" } } },
+    "Grep":      { "type": "object", "required": ["pattern"], "properties": { "pattern": { "type": "string", "minLength": 1 }, "path": { "type": "string" } } },
+    "WebFetch":  { "type": "object", "required": ["url"], "properties": { "url": { "type": "string", "pattern": "^https?://" }, "prompt": { "type": "string" } } },
+    "WebSearch": { "type": "object", "required": ["query"], "properties": { "query": { "type": "string", "minLength": 2 } } }
+  },
+  "agents": {
+    "asset-scout":              { "write": [".maverloom/assets/**", ".maverloom/ledger/**", "public/assets/**"] },
+    "blind-critic":             { "write": [] },
+    "brand-strategist":         { "write": [".maverloom/**"] },
+    "design-systems-engineer":  { "write": [".maverloom/**", "src/**", "tokens/**", "styles/**"] },
+    "inspiration-scout":        { "write": [".maverloom/research/**"] },
+    "motion-specialist":        { "write": [".maverloom/**", "src/**", "public/**"] },
+    "qa-synthesizer":           { "write": [".maverloom/qa/**"] },
+    "reference-curator":        { "write": [".maverloom/**"] },
+    "reference-researcher":     { "write": [] },
+    "task-runner":              { "write": [".maverloom/**"] },
+    "visual-systems-designer":  { "write": [".maverloom/**", "mockups/**", "src/**"] }
+  }
+}

@@ -37,3 +37,7 @@ Three tiers, so the largest model is spent only where it changes the outcome. Th
 | reference-researcher | small | step 3: the candidate sweep (winners lists, GitHub and shot searches); repo, licence and version metadata |
 | qa-synthesizer | small | dedupe and triage review findings |
 | task-runner | small | run a script and report it, capture shots, move files, check links |
+
+## Audit after each worker
+
+When a worker returns, the conductor runs `node scripts/agent-guard.mjs audit <agent> <worker transcript.jsonl>` (one shell call, nothing added to the worker's prompt). It checks every tool call against `agents/policy.json` (argument schema, write scope) and appends the calls to `.maverloom/trace/tool-calls.jsonl`. Exit 1 = violation: revert the file it names and tell the owner. Details: `docs/AGENT-GUARD.md`.

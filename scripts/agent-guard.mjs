@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Claude Code hook: validates tool args, enforces per-agent write scope, traces every call.
+// Usage: agent-guard.mjs audit <agent> <transcript.jsonl>  (after a worker returns; costs the worker no tokens)
+//        agent-guard.mjs pre|post  (optional live Claude Code hook, JSON on stdin) · --selftest
+import { readFileSync, appendFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { dirname, resolve, relative, isAbsolute, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const policyPath = process.env.MAVERLOOM_POLICY || join(here, '..', 'agents', 'policy.json');
+
+// shortcut: JSON Schema subset (type, required, properties, enum, min/maxLength, pattern, items, minimum); upgrade to ajv if schemas grow.
+export function validate(v, s, at = 'args') {
+  const t = s.type;
+  const kind = Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v;
+  if (t && kind !== t) return `${at}: expected ${t}, got ${kind}`;
+  if (s.enum && !s.enum.includes(v)) return `${at}: not in enum`;
+  if (kind === 'string') {
+    if (s.minLength != null && v.length < s.minLength) return `${at}: shorter than ${s.minLength}`;
+    if (s.maxLength != null && v.length > s.maxLength) return `${at}: longer than ${s.maxLength}`;
+    if (s.pattern && !new RegExp(s.pattern).test(v)) return `${at}: does not match ${s.pattern}`;
+  }
+  if (kind === 'number' && s.minimum != null && v < s.minimum) return `${at}: below ${s.minimum}`;
+  if (kind === 'array' && s.items) for (let i = 0; i < v.length; i++) { const e = validate(v[i], s.items, `${at}[${i}]`); if (e) return e; }
+  if (kind === 'object') {
+    for (const r of s.required || []) if (!(r in v)) return `${at}: missing ${r}`;
+    for (const [k, sub] of Object.entries(s.properties || {})) if (k in v) { const e = validate(v[k], sub, `${at}.${k}`); if (e) return e; }
+    if (s.additionalProperties === false) for (const k of Object.keys(v)) if (!(k in (s.properties || {}))) return `${at}: unexpected ${k}`;
+  }
+  return null;
+}
+
+const globRe = g => new RegExp('^' + g.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*\//g, '\0').replace(/\*\*/g, '\x01').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\0/g, '(?:.*/)?').replace(/\x01/g, '.*') + '$');
+
+export function inScope(file, cwd, globs) {
+  const rel = relative(cwd, resolve(cwd, file)).replace(/\\/g, '/');
+  if (rel.startsWith('..') || isAbsolute(rel)) return false;
+  return globs.some(g => globRe(g).test(rel));
+}
+
+export function check(input, policy, cwd) {
+  const { tool_name: tool, tool_input: args = {}, agent_type: agent } = input;
+  const schema = policy.tools[tool];
+  const err = schema && validate(args, schema);
+  if (err) return `schema: ${tool} ${err}`;
+  const scope = agent && policy.agents[agent];
+  if (scope && (tool === 'Write' || tool === 'Edit' || tool === 'NotebookEdit')) {
+    const f = args.file_path || args.notebook_path;
+    if (!f || !inScope(f, cwd, scope.write)) return `scope: ${agent} may not write ${f} (allowed: ${scope.write.join(', ') || 'none'})`;
+  }
+  return null;
+}
+
+const clip = (o, n = 500) => JSON.parse(JSON.stringify(o ?? null, (_, x) => typeof x === 'string' && x.length > n ? x.slice(0, n) + `…[${x.length}]` : x));
+
+function trace(policy, cwd, rec) {
+  const p = resolve(cwd, policy.trace);
+  mkdirSync(dirname(p), { recursive: true });
+  appendFileSync(p, JSON.stringify({ ts: new Date().toISOString(), ...rec }) + '\n');
+}
+
+function selftest() {
+  const pol = JSON.parse(readFileSync(policyPath, 'utf8'));
+  const cwd = resolve('/proj');
+  const c = (tool_name, tool_input, agent_type) => check({ tool_name, tool_input, agent_type }, pol, cwd);
+  assert.match(c('Read', {}, 'blind-critic'), /missing file_path/);
+  assert.match(c('Bash', { command: 5 }), /expected string/);
+  assert.equal(c('Read', { file_path: 'a' }, 'blind-critic'), null);
+  assert.equal(c('Write', { file_path: '.maverloom/research/a.md', content: 'x' }, 'inspiration-scout'), null);
+  assert.match(c('Write', { file_path: 'src/a.js', content: 'x' }, 'inspiration-scout'), /scope/);
+  assert.match(c('Write', { file_path: '.maverloom/../src/a.js', content: 'x' }, 'inspiration-scout'), /scope/);
+  assert.match(c('Edit', { file_path: '/etc/x', old_string: 'a', new_string: 'b' }, 'task-runner'), /scope/);
+  assert.match(c('Write', { file_path: 'a', content: 'x' }, 'reference-researcher'), /scope/);
+  assert.equal(c('Write', { file_path: 'a', content: 'x' }), null); // main session unscoped
+  const tmp = join(process.env.TMPDIR || process.env.TEMP || '.', `ag-${process.pid}.jsonl`);
+  writeFileSync(tmp, JSON.stringify({ message: { content: [{ type: 'tool_use', id: 't1', name: 'Write', input: { file_path: 'src/a.js', content: 'x' } }] } }) + '\n');
+  const out = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'audit', 'blind-critic', tmp], { env: { ...process.env } });
+  rmSync(tmp); rmSync('.maverloom', { recursive: true, force: true });
+  assert.equal(out.status, 1);
+  console.log('agent-guard selftest ok');
+}
+
+function audit(agent, file) {
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
+  const rows = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const results = new Map();
+  for (const r of rows) for (const b of r.message?.content || []) if (b.type === 'tool_result') results.set(b.tool_use_id, b);
+  let bad = 0, n = 0;
+  for (const r of rows) for (const b of r.message?.content || []) {
+    if (b.type !== 'tool_use') continue;
+    n++;
+    const reason = check({ tool_name: b.name, tool_input: b.input, agent_type: agent }, policy, cwd), res = results.get(b.id);
+    if (reason) { bad++; console.log(`VIOLATION ${reason}`); }
+    trace(policy, cwd, { phase: 'audit', ts_call: r.timestamp, agent, tool: b.name, id: b.id, args: clip(b.input), decision: reason ? 'violation' : 'ok', reason: reason || undefined, error: res?.is_error || undefined });
+  }
+  console.log(`agent-guard audit: ${agent}, ${n} calls, ${bad} violations → ${policy.trace}`);
+  process.exit(bad ? 1 : 0);
+}
+
+if (process.argv[2] === '--selftest') selftest();
+else if (process.argv[2] === 'audit') audit(process.argv[3], process.argv[4]);
+else if (['pre', 'post'].includes(process.argv[2])) {
+  const phase = process.argv[2];
+  let input = {}, policy;
+  try { input = JSON.parse(readFileSync(0, 'utf8')); policy = JSON.parse(readFileSync(policyPath, 'utf8')); }
+  catch (e) { console.error(`agent-guard: cannot read input/policy: ${e.message}`); process.exit(2); } // fail closed
+  const cwd = input.cwd || process.cwd();
+  const base = { phase, session: input.session_id, agent: input.agent_type, agent_id: input.agent_id, tool: input.tool_name, id: input.tool_use_id, args: clip(input.tool_input) };
+  if (phase === 'pre') {
+    const deny = check(input, policy, cwd);
+    trace(policy, cwd, { ...base, decision: deny ? 'deny' : 'allow', reason: deny || undefined });
+    if (deny) { console.error(`agent-guard: ${deny}`); process.exit(2); }
+  } else {
+    const r = input.tool_response;
+    trace(policy, cwd, { ...base, result: clip(r, 300), error: r && typeof r === 'object' ? (r.is_error || r.error || undefined) : undefined });
+  }
+}
