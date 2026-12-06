@@ -15,10 +15,12 @@
 //   maverloom library [--link]              maintainers: fetch the upstream skills craft/ was consolidated from (--link also installs them)
 //   maverloom weave [--seed n]              replay the installer's tapestry show; installs nothing
 //   maverloom update                        get the latest Maverloom (and with it the latest craft reference built from upstream)
+//   maverloom serve <command...>             start a dev server the run owns (so close can stop it)
+//   maverloom close --project <Name> --score <0-10> --outcome "<text>"   end a run: stops its servers, totals tokens, writes the journal line (scripts/run.mjs)
 //   maverloom doctor                        check what is installed and what is missing
 //   maverloom uninstall                     remove the links and agents this tool created (profiles are kept)
 import { listDocs } from '../scripts/lib/vault.mjs';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, unlinkSync, writeFileSync, rmdirSync } from 'node:fs';
 import { homedir, platform, tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -366,6 +368,7 @@ async function update() {
 
 async function weave() { await ui.weave(opt('seed'), readConfig().lastCloth); if (ui.cloth() && !opt('seed')) writeConfig({ lastCloth: ui.cloth() }); }
 
-const commands = { weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, lottie, doctor, uninstall };
+const runScript = () => { const r = spawnSync(process.execPath, [join(HOME, 'scripts', 'run.mjs'), ...argv], { stdio: 'inherit' }); process.exit(r.status ?? 1); };
+const commands = { close: runScript, serve: runScript, weave, ambition, mcp, lean, models, update, install, vendor, library, train, profile, brand, kit, phone, lottie, doctor, uninstall };
 if (!commands[cmd]) { log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1).filter((l, i, all) => all.slice(0, i + 1).every(x => x.startsWith('//'))).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(cmd ? 2 : 0); }
 try { await commands[cmd](); } catch (e) { console.error('maverloom:', e.message); process.exit(1); }

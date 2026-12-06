@@ -45,7 +45,7 @@ Order of precedence: the flag, then `brand:` in the project's `STATE.md`, then `
 
 **Ambition** precedence: the flag, then `ambition:` in the project's `STATE.md`, then `defaultAmbition` in `~/.maverloom/config.json` (`maverloom ambition 3`), then ask at intake (B4) with the recommended level first. Like Brand, it is **never inferred from wording**: "make it impressive" is a reason to recommend 3 in the question, not a setting.
 
-**Round size** precedence: the flag, then `size:` in the project's `STATE.md`, then `defaultSize` in `~/.maverloom/config.json` (`maverloom lean on`), then full. It is not asked; say in one line at intake which size is running and that `--lean` exists. Lean changes how much is built before the owner chooses. It never changes that five directions are seen, that the owner chooses, or the floor.
+**Round size** precedence: the flag, then `size:` in the project's `STATE.md`, then `defaultSize` in `~/.maverloom/config.json` (`maverloom lean on`), then **lean when the repo already ships a UI** (an existing app: say so in the one-line size note and write `existing: yes` in `GATE.md`; screenshots of the current app go to `screenshots/floor*.png` and every critic gets them as the floor), then full. It is not asked; say in one line at intake which size is running and that `--lean` exists. Lean changes how much is built before the owner chooses. It never changes that five directions are seen, that the owner chooses, or the floor.
 
 **Training:** "train on this folder", new references, or a new brand: `pipeline/TASTE-TRAINING.md`.
 
@@ -75,6 +75,7 @@ Rules of the pipeline:
 
 - **The owner decides direction; you decide round size.** Present trade-offs, never a ranking or a pick. From their reaction choose three more, one more, or final. They can say "go to final" at any point.
 - **Record their words before interpreting them.** Locked items appear in every later round. Rejected items never return, renamed or not. Requests go in the feedback inbox and are closed only with a screenshot that proves them.
+- **Keep a design journal and learn from it.** From intake to the approved design, record steps, each choice with its reason, the owner's words, rejected items, and agents, skills and tools used, in the owner's private journal folder (`journalDir` in `~/.maverloom/config.json`), never in this repo. Read its `Learnings.md` at intake; distill new lessons into it at close, at every Brand level (`pipeline/JOURNAL.md`).
 - **Know the bar before judging anything.** Research is sized by the Ambition dial and ends with a written bar: what the best current work does, and what the ordinary version of this project looks like. A build is set beside a bar reference before it is called strong; "clean" is the ordinary version, not the goal.
 - **Concept first.** No palette, font, technique or effect is named before premise, tension and metaphor. References, theirs and found, are evidence of a principle; nothing is copied.
 - **Combine by composition.** One governing world or material, one accent, one type system; each liked idea gets one role at the beat where it belongs; drop what fights. One focal point per viewport.

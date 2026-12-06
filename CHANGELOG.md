@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Agent guard** (`scripts/agent-guard.mjs`, `agents/policy.json`): after-the-fact audit of each worker: argument schemas, write scope, file diff with `--revert`, trace log, token totals, loop and no-report detection.
+- **`maverloom serve` / `maverloom close`** (`scripts/run.mjs`): the run owns its dev servers; close stops them, totals tokens and writes the score and outcome to the journal.
+- **`gate-check.py --implementing`** now requires evidence (axe, 390 px, contrast, real-device report) or a written waiver; existing apps also need floor screenshots.
+- **Lean by default for existing apps**; critics get the current app as the floor and empty critiques are rejected.
+- CI: a golden run builds a fixture dossier and drives gate-check, the guard and `qa-browser`. `docs/ORCHESTRA.md` explains how to use the whole orchestra.
+
+Tested: `scripts/golden-run.mjs`, guard selftest. Not tested: a full design run, the live hook, transcript auto-discovery.
+
 ## 0.4.0
 
 - **The skill is an Obsidian vault.** `00-Index.md` maps it; a wikilink is a file path. Open the skill folder in Obsidian to browse it.

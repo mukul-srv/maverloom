@@ -37,3 +37,13 @@ Three tiers, so the largest model is spent only where it changes the outcome. Th
 | reference-researcher | small | step 3: the candidate sweep (winners lists, GitHub and shot searches); repo, licence and version metadata |
 | qa-synthesizer | small | dedupe and triage review findings |
 | task-runner | small | run a script and report it, capture shots, move files, check links |
+
+## Audit after each worker
+
+Before spawning a worker the conductor runs `node scripts/agent-guard.mjs snapshot`; when it returns, `diff <agent> --revert` and `audit <agent> [worker transcript.jsonl]` (shell calls only, nothing added to the worker's prompt). `diff` compares project files before and after, so it also catches Bash writes. `audit` checks every tool call against `agents/policy.json` (argument schema, write scope), appends the calls to `.maverloom/trace/tool-calls.jsonl`, and totals the worker's tokens. Exit 1 = violation (`--revert` already undid file damage): tell the owner.
+
+`audit` also prints `LOOP` (the same call three or more times) or `NO-REPORT` (the worker ended without a final message) followed by `REPLACE`: spawn a fresh worker with the same brief and the changed-file list; never nudge the old one. Dev servers are started with `maverloom serve <command>` so the run owns them; a server started any other way is the conductor's to stop. Details: `docs/AGENT-GUARD.md`.
+
+## Closing a run
+
+`maverloom close --project <Name> --score <0-10> --outcome "<what shipped, what is open>"` (owner's score, in their words if given): stops the servers `serve` started, totals tokens, worker replacements and violations since the last close from the trace, and appends one `close:` line to `<journalDir>/<Name>-Journal.md`. Run it at every run end and section end; a run without it is not closed.

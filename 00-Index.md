@@ -14,6 +14,7 @@ Open only what the task needs. A wikilink is a path from the skill home plus `.m
 - [[pipeline/CREATIVE-ENGINE]]: Step 4: concept before aesthetics
 - [[pipeline/CRITIQUE-LOOP]]: Self-correction before showing: blind critique
 - [[pipeline/FEEDBACK-LOOP]]: Step 6: three, one, or final
+- [[pipeline/JOURNAL]]: Design journal and learnings loop across runs
 - [[pipeline/FINAL-BUILD]]: Steps 7 and 9: build, verify, hand over
 - [[pipeline/INTAKE]]: Step 1: interview and direction questions
 - [[pipeline/MOBILE-RECOMPOSITION]]: Recomposing for phones

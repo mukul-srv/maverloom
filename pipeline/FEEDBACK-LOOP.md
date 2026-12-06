@@ -52,7 +52,15 @@ Round 1 lives in `mockups/m1..m5-<slug>/` with `compare.html`. Later rounds live
 node scripts/qa-browser.mjs --dir .maverloom/mockups --out .maverloom/screenshots
 python scripts/gate-check.py .maverloom --round <N>          # 1 or 3 mockups for rounds after the first (1, 2 or 3 when GATE.md says size: lean)
 python scripts/build-compare.py .maverloom --round <N>
-python scripts/gate-check.py .maverloom --implementing       # only passes when GATE.md says approved
+node scripts/qa-browser.mjs --dir .maverloom/mockups/<approved> --out .maverloom/evidence     # axe + 390 px + reduced motion + reflow
+python scripts/check-contrast.py <tokens.json> > .maverloom/evidence/contrast.txt
+node scripts/device-check.mjs .maverloom/mockups/<approved> --out .maverloom/evidence/device     # a real phone; --emulate does not count
+python scripts/gate-check.py .maverloom --implementing       # only passes when GATE.md says approved AND the three evidence items exist
+```
+
+A skipped item needs a line in `GATE.md`: `waive: <qa|contrast|device> - <reason, 12+ characters>`; the owner's reason is printed in every later check. An existing app (`existing: yes`) also needs `screenshots/floor*.png`.
+
+```
 ```
 
 Present the compare page with trade-offs, unranked. Then stop and wait.
