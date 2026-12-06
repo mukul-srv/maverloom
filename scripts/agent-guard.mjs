@@ -5,6 +5,8 @@
 //        agent-guard.mjs pre|post  (optional live Claude Code hook, JSON on stdin) · --selftest
 import { readFileSync, appendFileSync, mkdirSync, writeFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { homedir } from 'node:os';
 import { dirname, resolve, relative, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
@@ -54,7 +56,9 @@ export function check(input, policy, cwd) {
   return null;
 }
 
-const clip = (o, n = 500) => JSON.parse(JSON.stringify(o ?? null, (_, x) => typeof x === 'string' && x.length > n ? x.slice(0, n) + `…[${x.length}]` : x));
+// shortcut: regex redaction catches common key/token shapes only; unknown secret formats still reach the trace.
+const SECRET = /(sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer\s+[A-Za-z0-9._~+/-]{12,}|(?:api[_-]?key|token|secret|passw(?:or)?d)\s*[=:]\s*\S+)/gi;
+const clip = (o, n = 500) => JSON.parse(JSON.stringify(o ?? null, (_, x) => typeof x === 'string' ? (x.length > n ? x.slice(0, n) + `…[${x.length}]` : x).replace(SECRET, '[redacted]') : x));
 
 function trace(policy, cwd, rec) {
   const p = resolve(cwd, policy.trace);
@@ -87,24 +91,32 @@ function selftest() {
   const d = run('diff', 'inspiration-scout');
   rmSync('stray.txt'); rmSync('.maverloom', { recursive: true, force: true });
   assert.equal(d.status, 1);
+  writeFileSync('s2.txt', 'x'); run('snapshot'); writeFileSync('s2.txt', 'y'); // same size, new content
+  assert.equal(run('diff', 'inspiration-scout').status, 1);
+  writeFileSync('s3.txt', 'x'); run('snapshot'); writeFileSync('s4.txt', 'x');
+  run('diff', 'inspiration-scout', '--revert');
+  assert.equal(spawnSync(process.execPath, ['-e', "process.exit(require('fs').existsSync('s4.txt')?1:0)"]).status, 0); // created file removed
+  rmSync('s2.txt'); rmSync('s3.txt', { force: true });
+  assert.equal(clip({ c: 'curl -H "Bearer abcdefghijklmnop1234"' }).c, 'curl -H "[redacted]"');
+  rmSync('.maverloom', { recursive: true, force: true });
   assert.match(String(d.stdout), /changed stray\.txt \(created\)/);
   console.log('agent-guard selftest ok');
 }
 
 const SKIP = new Set(['.git', 'node_modules', '.maverloom/trace']);
-// shortcut: stat-based (path, size, mtime) snapshot; a same-size same-mtime rewrite is missed. Hash contents if that matters.
+// shortcut: files over 5 MB compare by size+mtime only; hash them too if big assets matter.
 function snap(cwd, dir = '', out = {}) {
   for (const e of readdirSync(join(cwd, dir), { withFileTypes: true })) {
     const rel = dir ? `${dir}/${e.name}` : e.name;
     if (SKIP.has(rel) || SKIP.has(e.name)) continue;
     if (e.isDirectory()) snap(cwd, rel, out);
-    else { const st = statSync(join(cwd, rel)); out[rel] = `${st.size}:${st.mtimeMs}`; }
+    else { const st = statSync(join(cwd, rel)); out[rel] = st.size > 5e6 ? `${st.size}:${st.mtimeMs}` : createHash('sha1').update(readFileSync(join(cwd, rel))).digest('hex'); }
   }
   return out;
 }
 const snapFile = (policy, cwd) => resolve(cwd, dirname(policy.trace), '.snapshot.json');
 
-function diff(agent) {
+function diff(agent, revert) {
   const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
   const scope = policy.agents[agent];
   if (!scope) { console.error(`agent-guard: unknown agent ${agent}`); process.exit(2); }
@@ -112,14 +124,32 @@ function diff(agent) {
   const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(f => before[f] !== after[f]);
   const bad = changed.filter(f => !inScope(f, cwd, scope.write));
   for (const f of bad) console.log(`VIOLATION scope: ${agent} changed ${f} (${f in after ? (f in before ? 'modified' : 'created') : 'deleted'})`);
-  trace(policy, cwd, { phase: 'diff', agent, changed, violations: bad });
+  const reverted = [];
+  if (revert) for (const f of bad) {
+    const r = f in before && !spawnSync('git', ['checkout', '--', f], { cwd }).status; // tracked: restore
+    if (r) reverted.push(f);
+    else if (!(f in before)) { rmSync(join(cwd, f), { force: true }); reverted.push(f); } // created: delete
+    else console.log(`NOT REVERTED ${f} (untracked, no copy)`);
+  }
+  trace(policy, cwd, { phase: 'diff', agent, changed, violations: bad, reverted });
   console.log(`agent-guard diff: ${agent}, ${changed.length} files changed, ${bad.length} violations`);
   process.exit(bad.length ? 1 : 0);
+}
+
+// Claude Code keeps subagent transcripts under ~/.claude/projects/<cwd, non-alphanumerics → '-'>/**/agent-*.jsonl (layout not verified here).
+function latestTranscript(cwd) {
+  const root = join(process.env.CLAUDE_CONFIG_DIR || join(homedir(), '.claude'), 'projects', cwd.replace(/[^A-Za-z0-9]/g, '-'));
+  let best;
+  const walk = d => { for (const e of readdirSync(d, { withFileTypes: true })) { const f = join(d, e.name); if (e.isDirectory()) walk(f); else if (/^agent-.*\.jsonl$/.test(e.name) && (!best || statSync(f).mtimeMs > best.t)) best = { f, t: statSync(f).mtimeMs }; } };
+  try { walk(root); } catch {}
+  return best?.f;
 }
 
 function audit(agent, file) {
   const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
   if (!policy.agents[agent]) { console.error(`agent-guard: unknown agent ${agent}`); process.exit(2); } // a typo would otherwise pass as unscoped
+  file ||= latestTranscript(cwd);
+  if (!file) { console.error('agent-guard: no transcript given and none found; pass the path'); process.exit(2); }
   const rows = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
   const results = new Map();
   for (const r of rows) for (const b of r.message?.content || []) if (b.type === 'tool_result') results.set(b.tool_use_id, b);
@@ -140,7 +170,7 @@ else if (process.argv[2] === 'snapshot') {
   const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
   mkdirSync(dirname(snapFile(policy, cwd)), { recursive: true });
   writeFileSync(snapFile(policy, cwd), JSON.stringify(snap(cwd)));
-} else if (process.argv[2] === 'diff') diff(process.argv[3]);
+} else if (process.argv[2] === 'diff') diff(process.argv[3], process.argv.includes('--revert'));
 else if (process.argv[2] === 'audit') audit(process.argv[3], process.argv[4]);
 else if (['pre', 'post'].includes(process.argv[2])) {
   const phase = process.argv[2];

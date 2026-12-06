@@ -11,16 +11,16 @@
     "WebSearch": { "type": "object", "required": ["query"], "properties": { "query": { "type": "string", "minLength": 2 } } }
   },
   "agents": {
-    "asset-scout":              { "write": [".maverloom/assets/**", ".maverloom/ledger/**", "public/assets/**"] },
+    "asset-scout":              { "write": [".maverloom/ASSETS.md", ".maverloom/assets/**", "public/assets/**"] },
     "blind-critic":             { "write": [] },
-    "brand-strategist":         { "write": [".maverloom/**"] },
+    "brand-strategist":         { "write": [".maverloom/DIRECTION.md", ".maverloom/DIRECTIONS.md", ".maverloom/FACTS.md", ".maverloom/concept/**", ".maverloom/briefs/**"] },
     "design-systems-engineer":  { "write": [".maverloom/**", "src/**", "tokens/**", "styles/**"] },
     "inspiration-scout":        { "write": [".maverloom/research/**"] },
-    "motion-specialist":        { "write": [".maverloom/**", "src/**", "public/**"] },
+    "motion-specialist":        { "write": [".maverloom/MOTION-SCORE.md", ".maverloom/motion/**", "src/**", "public/**"] },
     "qa-synthesizer":           { "write": [".maverloom/qa/**"] },
     "reference-curator":        { "write": [".maverloom/**"] },
     "reference-researcher":     { "write": [] },
     "task-runner":              { "write": [".maverloom/**"] },
-    "visual-systems-designer":  { "write": [".maverloom/**", "mockups/**", "src/**"] }
+    "visual-systems-designer":  { "write": [".maverloom/mockups/**", ".maverloom/screenshots/**", ".maverloom/DIRECTIONS.md", "src/**", "public/**"] }
   }
 }

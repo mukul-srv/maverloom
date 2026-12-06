@@ -7,10 +7,11 @@
 - Trace: every call is appended to `.maverloom/trace/tool-calls.jsonl` (agent, tool, clipped args, ok/violation, error flag).
 
 Run from the project root, exit 1 = violation:
-- `snapshot` before the worker starts, `diff <agent>` after it returns: compares files, so Bash writes are caught too.
-- `audit <agent> <transcript.jsonl>`: checks each tool call (schema, scope) and traces it.
+- `snapshot` before the worker starts, `diff <agent> [--revert]` after it returns: compares file contents (SHA-1; files over 5 MB by size+time), so Bash writes are caught too. `--revert` deletes created files and restores tracked ones with `git checkout`; untracked files it cannot restore are listed as NOT REVERTED.
+- `audit <agent> [transcript.jsonl]`: checks each tool call (schema, scope) and traces it. Without a path it takes the newest `agent-*.jsonl` under `~/.claude/projects/<project>/`.
 - An agent missing from the policy exits 2 (a typo must not pass as unscoped).
+- Trace args are clipped at 500 chars and common key/token shapes are redacted.
 
-Limits: detects after the fact, does not block; the conductor reverts. `diff` sees file changes only, not what a Bash command did elsewhere (network, outside the project). `diff` is stat-based and skips `.git`, `node_modules`, `.maverloom/trace`. Trace args may hold secrets typed into commands (clipped at 500 chars). The transcript path is unverified. Scope globs are defaults; edit per project.
+Limits: detects after the fact, does not block; `--revert` undoes file damage. `diff` sees project file changes only, not what a Bash command did elsewhere (network, outside the project). Transcript auto-discovery assumes Claude Code's layout and is unverified; pass the path if it finds nothing. Scope globs come from each agent file's stated outputs; edit per project.
 
 Optional, outside the Maverloom workflow: `agent-guard.mjs pre|post` can run as Claude Code PreToolUse/PostToolUse hooks (reads `agent_type` from the payload) to block live. It runs on every tool call, so use it only if blocking matters more than the small per-call cost.
