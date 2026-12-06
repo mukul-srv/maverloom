@@ -12,6 +12,7 @@ The journal is for the model, not the owner: write it dense, as `key: value` lin
 
 - `00-Index.md`: one line per run and per note below.
 - `Learnings.md`: the distilled lessons, under 2.5 KB, one per line as `id|tag|scope|rule|src` (tag P process, C craft, T taste; scope all, existing, mascot, motion, landing, app; src = run ids, `xN` = confirmed in N runs). The only file read at intake.
+- Scale rule: when `Learnings.md` passes 2.5 KB after merging, split it: `learnings/<scope>.md` per scope, and `Learnings.md` becomes a lookup `scope|file|apply-when` plus the `all` lessons. Intake then reads the lookup and only the scope files the project type needs. Other notes (path maps, choice ledgers) use the same shape: lookup table first, detail files behind it.
 - `<Project>-Journal.md`: one per run. Steps, each choice with its reason, owner words verbatim, rejected items, agents, skills and tools used, cost (rounds lost and why), final outcome.
 
 ## Read (intake, step 1)
