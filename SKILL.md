@@ -75,6 +75,7 @@ Rules of the pipeline:
 
 - **The owner decides direction; you decide round size.** Present trade-offs, never a ranking or a pick. From their reaction choose three more, one more, or final. They can say "go to final" at any point.
 - **Record their words before interpreting them.** Locked items appear in every later round. Rejected items never return, renamed or not. Requests go in the feedback inbox and are closed only with a screenshot that proves them.
+- **Keep a design journal.** From intake to the approved design, record the steps taken, each choice with its reason, the owner's reactions, rejected items, and the agents, skills and tools used, in the owner's private notes (the location their global instructions name), never in this repo. Generic lessons only may go to the skill's own notes.
 - **Know the bar before judging anything.** Research is sized by the Ambition dial and ends with a written bar: what the best current work does, and what the ordinary version of this project looks like. A build is set beside a bar reference before it is called strong; "clean" is the ordinary version, not the goal.
 - **Concept first.** No palette, font, technique or effect is named before premise, tension and metaphor. References, theirs and found, are evidence of a principle; nothing is copied.
 - **Combine by composition.** One governing world or material, one accent, one type system; each liked idea gets one role at the beat where it belongs; drop what fights. One focal point per viewport.
