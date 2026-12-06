@@ -40,4 +40,4 @@ Three tiers, so the largest model is spent only where it changes the outcome. Th
 
 ## Audit after each worker
 
-When a worker returns, the conductor runs `node scripts/agent-guard.mjs audit <agent> <worker transcript.jsonl>` (one shell call, nothing added to the worker's prompt). It checks every tool call against `agents/policy.json` (argument schema, write scope) and appends the calls to `.maverloom/trace/tool-calls.jsonl`. Exit 1 = violation: revert the file it names and tell the owner. Details: `docs/AGENT-GUARD.md`.
+Before spawning a worker the conductor runs `node scripts/agent-guard.mjs snapshot`; when it returns, `diff <agent>` and `audit <agent> <worker transcript.jsonl>` (shell calls only, nothing added to the worker's prompt). `diff` compares project files before and after, so it also catches Bash writes. `audit` checks every tool call against `agents/policy.json` (argument schema, write scope) and appends the calls to `.maverloom/trace/tool-calls.jsonl`. Exit 1 = violation: revert the file it names and tell the owner. Details: `docs/AGENT-GUARD.md`.

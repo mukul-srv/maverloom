@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Claude Code hook: validates tool args, enforces per-agent write scope, traces every call.
-// Usage: agent-guard.mjs audit <agent> <transcript.jsonl>  (after a worker returns; costs the worker no tokens)
+// Usage: agent-guard.mjs snapshot  (before spawning a worker) then diff <agent>  (after it returns; catches Bash writes)
+//        agent-guard.mjs audit <agent> <transcript.jsonl>  (after a worker returns; costs the worker no tokens)
 //        agent-guard.mjs pre|post  (optional live Claude Code hook, JSON on stdin) · --selftest
-import { readFileSync, appendFileSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, appendFileSync, mkdirSync, writeFileSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve, relative, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -77,13 +78,48 @@ function selftest() {
   const tmp = join(process.env.TMPDIR || process.env.TEMP || '.', `ag-${process.pid}.jsonl`);
   writeFileSync(tmp, JSON.stringify({ message: { content: [{ type: 'tool_use', id: 't1', name: 'Write', input: { file_path: 'src/a.js', content: 'x' } }] } }) + '\n');
   const out = spawnSync(process.execPath, [fileURLToPath(import.meta.url), 'audit', 'blind-critic', tmp], { env: { ...process.env } });
-  rmSync(tmp); rmSync('.maverloom', { recursive: true, force: true });
   assert.equal(out.status, 1);
+  const run = (...a) => spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...a]);
+  assert.equal(run('audit', 'typo-agent', tmp).status, 2);
+  rmSync(tmp);
+  run('snapshot');
+  writeFileSync('stray.txt', 'x'); // simulates a Bash write outside scope
+  const d = run('diff', 'inspiration-scout');
+  rmSync('stray.txt'); rmSync('.maverloom', { recursive: true, force: true });
+  assert.equal(d.status, 1);
+  assert.match(String(d.stdout), /changed stray\.txt \(created\)/);
   console.log('agent-guard selftest ok');
+}
+
+const SKIP = new Set(['.git', 'node_modules', '.maverloom/trace']);
+// shortcut: stat-based (path, size, mtime) snapshot; a same-size same-mtime rewrite is missed. Hash contents if that matters.
+function snap(cwd, dir = '', out = {}) {
+  for (const e of readdirSync(join(cwd, dir), { withFileTypes: true })) {
+    const rel = dir ? `${dir}/${e.name}` : e.name;
+    if (SKIP.has(rel) || SKIP.has(e.name)) continue;
+    if (e.isDirectory()) snap(cwd, rel, out);
+    else { const st = statSync(join(cwd, rel)); out[rel] = `${st.size}:${st.mtimeMs}`; }
+  }
+  return out;
+}
+const snapFile = (policy, cwd) => resolve(cwd, dirname(policy.trace), '.snapshot.json');
+
+function diff(agent) {
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
+  const scope = policy.agents[agent];
+  if (!scope) { console.error(`agent-guard: unknown agent ${agent}`); process.exit(2); }
+  const before = JSON.parse(readFileSync(snapFile(policy, cwd), 'utf8')), after = snap(cwd);
+  const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(f => before[f] !== after[f]);
+  const bad = changed.filter(f => !inScope(f, cwd, scope.write));
+  for (const f of bad) console.log(`VIOLATION scope: ${agent} changed ${f} (${f in after ? (f in before ? 'modified' : 'created') : 'deleted'})`);
+  trace(policy, cwd, { phase: 'diff', agent, changed, violations: bad });
+  console.log(`agent-guard diff: ${agent}, ${changed.length} files changed, ${bad.length} violations`);
+  process.exit(bad.length ? 1 : 0);
 }
 
 function audit(agent, file) {
   const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
+  if (!policy.agents[agent]) { console.error(`agent-guard: unknown agent ${agent}`); process.exit(2); } // a typo would otherwise pass as unscoped
   const rows = readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
   const results = new Map();
   for (const r of rows) for (const b of r.message?.content || []) if (b.type === 'tool_result') results.set(b.tool_use_id, b);
@@ -100,6 +136,11 @@ function audit(agent, file) {
 }
 
 if (process.argv[2] === '--selftest') selftest();
+else if (process.argv[2] === 'snapshot') {
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8')), cwd = process.cwd();
+  mkdirSync(dirname(snapFile(policy, cwd)), { recursive: true });
+  writeFileSync(snapFile(policy, cwd), JSON.stringify(snap(cwd)));
+} else if (process.argv[2] === 'diff') diff(process.argv[3]);
 else if (process.argv[2] === 'audit') audit(process.argv[3], process.argv[4]);
 else if (['pre', 'post'].includes(process.argv[2])) {
   const phase = process.argv[2];
