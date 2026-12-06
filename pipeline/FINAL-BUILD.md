@@ -63,6 +63,7 @@ Definition of done:
 - [ ] A real-device report exists, or its absence is stated.
 - [ ] Every item in the `STATE.md` feedback inbox is closed with a shot that proves it, or listed as open.
 - [ ] Adaptation record for every deviation from the profile (`<profile>/PRINCIPLES.md`, Brand medium or high only), project-local by default.
+- [ ] Journal closed and `Learnings.md` updated (`pipeline/JOURNAL.md`).
 - [ ] `STATE.md` updated: phase, files, critique passes, "Not checked".
 
 ## The handover
