@@ -32,6 +32,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+process.stdout.on('error', e => { if (e.code !== 'EPIPE') throw e; process.exit(0); }); // a reader like grep -q closes the pipe early
 
 const ENDPOINT = 'https://graphql.lottiefiles.com/2022-08';
 const UA = 'maverloom-lottie-find';
