@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 872" width="1200" height="872" role="img" aria-labelledby="t d">
 <title id="t">The daily upstream sync</title>
-<desc id="d">Every day at 03:17 UTC a scheduled job: Fetch heads (the newest commit of each of the 12 sources); Rebuild craft (every document, from its recipe); Scan the additions (added lines only, for risky text; changed runtime code); Check the result (the craft check passes). Then one of three outcomes: Nothing changed: nothing is written; Clean: committed to main; Needs a person: a pull request, never a merge; if Actions may not open one, a branch and an issue (a flagged line, a recipe that broke, a new upstream skill, or any change to runtime code).</desc>
+<desc id="d">Every day at 03:17 UTC a scheduled job: Fetch heads (the newest commit of each of the 13 sources); Rebuild craft (every document, from its recipe); Scan the additions (added lines only, for risky text; changed runtime code); Check the result (the craft check passes). Then one of three outcomes: Nothing changed: nothing is written; Clean: committed to main; Needs a person: a pull request, never a merge; if Actions may not open one, a branch and an issue (a flagged line, a recipe that broke, a new upstream skill, or any change to runtime code).</desc>
 <rect x="1" y="1" width="1198" height="870" rx="28" fill="#1c2038" stroke="#454d82" stroke-width="2"/>
 <g font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">
 <text x="56.0" y="84.0" font-size="40" fill="#f1e3c4" font-weight="700">The upstream sync, every day</text>
@@ -13,7 +13,7 @@
 <text x="74.0" y="284.0" font-size="32" fill="#f1e3c4" font-weight="700">1</text>
 <text x="106.0" y="284.0" font-size="22" fill="#f1e3c4" font-weight="700">Fetch heads</text>
 <text x="74.0" y="324.0" font-size="20" fill="#b9bdda">the newest commit of</text>
-<text x="74.0" y="349.0" font-size="20" fill="#b9bdda">each of the 12 sources</text>
+<text x="74.0" y="349.0" font-size="20" fill="#b9bdda">each of the 13 sources</text>
 <line x1="305.0" y1="272.0" x2="326.4" y2="272.0" stroke="#f0b98a" stroke-width="3" stroke-linecap="round"/>
 <path d="M333.0,272.0 L322.0,278.1 L322.0,265.9Z" fill="#f0b98a"/>
 <rect x="337.0" y="232.0" width="245.0" height="176.0" rx="10" fill="#272c50"/>

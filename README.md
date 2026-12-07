@@ -292,7 +292,7 @@ maverloom mcp add refero <the URL from your account>     # then: maverloom mcp l
 
 ## What is in the box
 
-About 220 craft documents, opened one section at a time, built from twelve upstream skills. `craft/INDEX.md` is the map, large documents are split into one note per section; `craft/recipes/` says which upstream text each document is built from.
+About 220 craft documents, opened one section at a time, built from thirteen upstream skills. `craft/INDEX.md` is the map, large documents are split into one note per section; `craft/recipes/` says which upstream text each document is built from.
 
 <p align="center">
   <img src="media/craft.svg" width="760" alt="Bar chart of craft documents per group, led by three.js reference with 31, page and layout with 27, and three.js scenes and worlds with 23, and a strip of the twelve upstream skill repositories the documents are built from.">
@@ -307,6 +307,7 @@ About 220 craft documents, opened one section at a time, built from twelve upstr
 | `pipeline/` | one document per step: intake, research, creative engine, mockup gate, critique loop, feedback loop, final build, motion direction; plus the Brand dial, mobile recomposition, assets, anti-patterns and taste training |
 | `craft/` | the working reference: typography, colour, layout skeletons, page patterns, copy, interface detail, accessibility, illustration styles, motion craft and review, GSAP, scroll and type recipes, effects, three.js |
 | `runtime/scroll-craft/` | the scroll engine, page template, diagnostic page and scripts of the scroll-craft skill, carried unchanged for scroll-driven pages (`craft/SCROLLCRAFT*.md`) |
+| `runtime/hero-effects/` | the kit and scripts of the charles-hero-effects skill, carried unchanged: the stackable hero effects ladder every hero gets at Motion 1-3 (`craft/HERO-EFFECTS.md`) |
 | `agents/` | eleven workers: inspiration scout, brand strategist, visual systems designer, blind critic, motion specialist, asset scout, design systems engineer, reference curator, reference researcher, QA synthesizer, task runner |
 | `scripts/` | browser QA, copy lint, real-device check, shot pairing, reference capture, gate check, compare page, token validator, contrast checker, brand kit builder, reference inventory, video frame grids, vectoriser, and the craft builder and upstream sync |
 | `runtime/motion/` | an attribute-driven GSAP motion kit |
@@ -320,7 +321,7 @@ About 220 craft documents, opened one section at a time, built from twelve upstr
 The craft reference carries the text of its upstream skills as written. A scheduled job checks those repositories every day. When one changes, it rebuilds the affected craft files from recipes and commits the result here. An update that adds something a person should read first (a new upstream skill, a restructured file, a line that tells an agent to act without asking) is opened as a pull request instead of being merged.
 
 <p align="center">
-  <img src="media/sync.svg" width="760" alt="The daily upstream sync: fetch the newest commit of each of the twelve sources, rebuild craft from the recipes, scan the added lines, check the result. Then one of three outcomes: nothing changed, so nothing is written; clean, so it is committed to main; or flagged or runtime code changed, so a pull request is opened for a person.">
+  <img src="media/sync.svg" width="760" alt="The daily upstream sync: fetch the newest commit of each of the thirteen sources, rebuild craft from the recipes, scan the added lines, check the result. Then one of three outcomes: nothing changed, so nothing is written; clean, so it is committed to main; or flagged or runtime code changed, so a pull request is opened for a person.">
 </p>
 
 <details>
