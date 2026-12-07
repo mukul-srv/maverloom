@@ -1,15 +1,20 @@
 # Changelog
 
+## 0.4.2
+
+- **Hero effects ladder, required.** `charles-hero-effects` (MIT, pinned in `library/sources.json`) is carried as `craft/HERO-EFFECTS.md`, with its kit and scripts unchanged in `runtime/hero-effects/`. Every hero now gets three stacked effects, smallest first, at Motion 1-3 (`pipeline/MOTION-DIRECTION.md` section 7); Motion 0 plays none, reduced motion opens on the final state, and a hero that cannot pass the document's rule 2 records the shortfall in the score. Mockups keep the short version.
+
+Tested: `scripts/check-craft.mjs`. Not tested: a hero built with the hero-effects kit.
+
 ## 0.4.1
 
 - **Agent guard** (`scripts/agent-guard.mjs`, `agents/policy.json`): after-the-fact audit of each worker: argument schemas, write scope, file diff with `--revert`, trace log, token totals, loop and no-report detection.
 - **`maverloom serve` / `maverloom close`** (`scripts/run.mjs`): the run owns its dev servers; close stops them, totals tokens and writes the score and outcome to the journal.
 - **`gate-check.py --implementing`** now requires evidence (axe, 390 px, contrast, real-device report) or a written waiver; existing apps also need floor screenshots.
 - **Lean by default for existing apps**; critics get the current app as the floor and empty critiques are rejected.
-- **Hero effects ladder, required.** `charles-hero-effects` (MIT, pinned in `library/sources.json`) is carried as `craft/HERO-EFFECTS.md`, with its kit and scripts unchanged in `runtime/hero-effects/`. Every hero now gets three stacked effects, smallest first, at Motion 1-3 (`pipeline/MOTION-DIRECTION.md` section 7); Motion 0 plays none, reduced motion opens on the final state, and a hero that cannot pass the document's rule 2 records the shortfall in the score. Mockups keep the short version.
 - CI: a golden run builds a fixture dossier and drives gate-check, the guard and `qa-browser`. `docs/ORCHESTRA.md` explains how to use the whole orchestra.
 
-Tested: `scripts/golden-run.mjs`, guard selftest, `scripts/check-craft.mjs`. Not tested: a full design run, a hero built with the hero-effects kit, the live hook, transcript auto-discovery.
+Tested: `scripts/golden-run.mjs`, guard selftest, `scripts/check-craft.mjs`. Not tested: a full design run, the live hook, transcript auto-discovery.
 
 ## 0.4.0
 
