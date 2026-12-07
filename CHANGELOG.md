@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
 - **Agent guard** (`scripts/agent-guard.mjs`, `agents/policy.json`): after-the-fact audit of each worker: argument schemas, write scope, file diff with `--revert`, trace log, token totals, loop and no-report detection.
 - **`maverloom serve` / `maverloom close`** (`scripts/run.mjs`): the run owns its dev servers; close stops them, totals tokens and writes the score and outcome to the journal.
