@@ -72,6 +72,12 @@
       "repo": "nateherkai/scroll-craft",
       "commit": "75d81f74e83692add18cd7a8a8e078b8a887a579",
       "license": "MIT"
+    },
+    {
+      "id": "charles-skills",
+      "repo": "LemonFace0309/charles-skills",
+      "commit": "83b5195d44eb88b58c3633989a5047b16054b631",
+      "license": "MIT"
     }
   ]
 }

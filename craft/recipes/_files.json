@@ -76,5 +76,401 @@
     "skill": "scroll-craft",
     "from": "scripts/worldflight-assert.mjs",
     "to": "runtime/scroll-craft/scripts/worldflight-assert.mjs"
+  },
+  {
+    "source": "charles-skills",
+    "repo": true,
+    "from": "LICENSE",
+    "to": "runtime/hero-effects/LICENSE"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/bend.js",
+    "to": "runtime/hero-effects/kit/bend.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/depth.js",
+    "to": "runtime/hero-effects/kit/depth.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/glass.js",
+    "to": "runtime/hero-effects/kit/glass.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/grain.js",
+    "to": "runtime/hero-effects/kit/grain.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/hero.css",
+    "to": "runtime/hero-effects/kit/hero.css"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/hero.js",
+    "to": "runtime/hero-effects/kit/hero.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/page.html",
+    "to": "runtime/hero-effects/kit/page.html"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/paper.js",
+    "to": "runtime/hero-effects/kit/paper.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/roll.js",
+    "to": "runtime/hero-effects/kit/roll.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/stroke.js",
+    "to": "runtime/hero-effects/kit/stroke.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/empty-pixel.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/empty-pixel.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/get-shader-color-from-string.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/get-shader-color-from-string.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/get-shader-noise-texture.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/get-shader-noise-texture.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/index.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/index.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shader-color-spaces.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shader-color-spaces.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shader-mount.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shader-mount.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shader-sizing.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shader-sizing.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shader-utils.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shader-utils.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/color-panels.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/color-panels.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/dithering.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/dithering.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/dot-grid.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/dot-grid.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/dot-orbit.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/dot-orbit.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/fluted-glass.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/fluted-glass.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/gem-smoke.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/gem-smoke.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/god-rays.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/god-rays.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/grain-gradient.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/grain-gradient.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/halftone-cmyk.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/halftone-cmyk.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/halftone-dots.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/halftone-dots.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/heatmap.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/heatmap.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/image-dithering.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/image-dithering.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/lens-distortion.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/lens-distortion.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/liquid-metal.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/liquid-metal.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/mesh-gradient.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/mesh-gradient.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/metaballs.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/metaballs.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/neuro-noise.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/neuro-noise.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/paper-texture.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/paper-texture.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/perlin-noise.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/perlin-noise.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/pulsing-border.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/pulsing-border.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/simplex-noise.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/simplex-noise.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/smoke-ring.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/smoke-ring.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/spiral.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/spiral.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/static-mesh-gradient.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/static-mesh-gradient.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/static-radial-gradient.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/static-radial-gradient.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/swirl.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/swirl.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/voronoi.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/voronoi.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/warp.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/warp.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/water.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/water.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/shaders/waves.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/shaders/waves.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/types.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/types.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/dist/vertex-shader.js",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/dist/vertex-shader.js"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/LICENSE",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/LICENSE"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/NOTICE",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/NOTICE"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/package.json",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/package.json"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/presets.json",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/presets.json"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "kit/vendor/paper-shaders/README.md",
+    "to": "runtime/hero-effects/kit/vendor/paper-shaders/README.md"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/cutout.swift",
+    "to": "runtime/hero-effects/scripts/cutout.swift"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/darken.py",
+    "to": "runtime/hero-effects/scripts/darken.py"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/depth-web.mjs",
+    "to": "runtime/hero-effects/scripts/depth-web.mjs"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/depth.py",
+    "to": "runtime/hero-effects/scripts/depth.py"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/depth_prep.py",
+    "to": "runtime/hero-effects/scripts/depth_prep.py"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/install-canvas-ui.sh",
+    "to": "runtime/hero-effects/scripts/install-canvas-ui.sh"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/prep.py",
+    "to": "runtime/hero-effects/scripts/prep.py"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/serve.mjs",
+    "to": "runtime/hero-effects/scripts/serve.mjs"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/shots.mjs",
+    "to": "runtime/hero-effects/scripts/shots.mjs"
+  },
+  {
+    "source": "charles-skills",
+    "skill": "charles-hero-effects",
+    "from": "scripts/stroke_prep.py",
+    "to": "runtime/hero-effects/scripts/stroke_prep.py"
   }
 ]

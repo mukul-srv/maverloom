@@ -18,6 +18,7 @@ The commit each source was built at is recorded in `library/sources.json`.
 | taste-skill | https://github.com/Leonxlnx/taste-skill | MIT | Copyright (c) 2026 Leonxlnx |
 | cook | https://github.com/Leonxlnx/cook | MIT | Copyright (c) 2026 Leon Lin |
 | scroll-craft | https://github.com/nateherkai/scroll-craft | MIT | Copyright (c) 2026 Nate Herk |
+| charles-skills | https://github.com/LemonFace0309/charles-skills | MIT | Copyright (c) 2026 Charles Liu |
 | algorithmic-art | https://github.com/anthropics/skills | Apache-2.0 | Copyright 2026 Anthropic, PBC |
 
 ## Changes made to the carried text

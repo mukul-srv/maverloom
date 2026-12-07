@@ -17,3 +17,4 @@ Find the row for the job in hand, open that one file, and read the section its C
 - [[craft/moc/effects|Effects]] (steps 5, 7, 8)
 - [[craft/moc/three-js-scenes-materials|three.js scenes: materials, light, sky, water, worlds]] (steps 8 (Motion 3))
 - [[craft/moc/three-js|three.js]] (steps 8 (Motion 3))
+- [[craft/moc/other|Other]]

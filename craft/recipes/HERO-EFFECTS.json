@@ -1,0 +1,71 @@
+{
+  "file": "HERO-EFFECTS.md",
+  "title": "Hero effects: live coded effects that stack on a hero",
+  "useAt": "steps 5 and 7 (planning and building any page with a hero), step 8 (motion): required for every hero",
+  "siblings": "Layered-plane heroes: SCROLLCRAFT-HERO-DEPTH.md. Scroll-driven pages: SCROLLCRAFT.md. The kit and scripts this document names are carried unchanged in runtime/hero-effects/ (`<skill>` below means that folder; the sample pages, the two stroke images and the Canvas UI install are not carried: Canvas UI's licence forbids redistributing it).",
+  "sections": [
+    {
+      "title": "Goal and the rules",
+      "when": "before choosing any hero effect",
+      "parts": [
+        {
+          "skill": "charles-hero-effects",
+          "source": "charles-skills",
+          "path": "SKILL.md",
+          "from": "Goal",
+          "to": "Steps"
+        }
+      ]
+    },
+    {
+      "title": "Steps: read, choose, make assets, build, check",
+      "when": "running the ladder",
+      "parts": [
+        {
+          "skill": "charles-hero-effects",
+          "source": "charles-skills",
+          "path": "SKILL.md",
+          "from": "Steps",
+          "to": "Deliver"
+        }
+      ],
+      "note": "In Maverloom: the ladder is the hero's required effects pass, run inside the motion score (pipeline/MOTION-DIRECTION.md), never beside it. `--motion 0` plays no ladder: the page opens on its final state. Reduced motion and the no-JavaScript floor still hold."
+    },
+    {
+      "title": "Deliver",
+      "when": "closing the pass",
+      "parts": [
+        {
+          "skill": "charles-hero-effects",
+          "source": "charles-skills",
+          "path": "SKILL.md",
+          "from": "Deliver"
+        }
+      ]
+    },
+    {
+      "title": "Effect recipes",
+      "when": "building each effect",
+      "parts": [
+        {
+          "skill": "charles-hero-effects",
+          "source": "charles-skills",
+          "path": "references/effects.md",
+          "whole": true
+        }
+      ]
+    },
+    {
+      "title": "Making the assets",
+      "when": "cut-outs, depth maps, strokes",
+      "parts": [
+        {
+          "skill": "charles-hero-effects",
+          "source": "charles-skills",
+          "path": "references/assets.md",
+          "whole": true
+        }
+      ]
+    }
+  ]
+}
