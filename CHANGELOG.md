@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+- **Lenis rules.** `craft/GSAP-SMOOTH-SCROLL.md` adds five usage rules (one frame-loop driver, `data-lenis-prevent`, `overflow: clip` for sticky, no layout reads in scroll callbacks, `lenis.reset()` in page transitions), restated from the Lenis skill by Darkroom Engineering and credited in `craft/NOTICE.md`.
+
+Tested: `scripts/check-craft.mjs`. Not tested: the rules in a real build.
+
 ## 0.4.2
 
 - **Hero effects ladder, required.** `charles-hero-effects` (MIT, pinned in `library/sources.json`) is carried as `craft/HERO-EFFECTS.md`, with its kit and scripts unchanged in `runtime/hero-effects/`. Every hero now gets three stacked effects, smallest first, at Motion 1-3 (`pipeline/MOTION-DIRECTION.md` section 7); Motion 0 plays none, reduced motion opens on the final state, and a hero that cannot pass the document's rule 2 records the shortfall in the score. Mockups keep the short version.
