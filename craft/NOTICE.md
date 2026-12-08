@@ -35,6 +35,10 @@ For the Apache-2.0 sources (impeccable, algorithmic-art), and as a courtesy for 
 
 scroll-craft's documents rely on its engine, page template, diagnostic page and scripts. Those files are carried byte for byte, with the source's licence file, in `runtime/scroll-craft/` (the list is `craft/recipes/_files.json`). They are not edited; an upstream change to any of them reaches this repository only through a reviewed pull request. Its twelve documents are carried in the `SCROLLCRAFT*.md` craft files, changed only as described above.
 
+## Rules restated from a source
+
+The Lenis rules in the "In Maverloom:" note of `GSAP-SMOOTH-SCROLL.md` are restated, not copied, from the `lenis` skill by Darkroom Engineering (https://github.com/darkroomengineering/lenis, MIT).
+
 ## Third-party material inside a source
 
 impeccable's own NOTICE states that its `reference/ios.md` and `reference/android.md` are distilled from ehmo's `platform-design-skills` (https://github.com/ehmo/platform-design-skills, MIT). Text from those two files is carried in `PLATFORM-CONVENTIONS.md`.

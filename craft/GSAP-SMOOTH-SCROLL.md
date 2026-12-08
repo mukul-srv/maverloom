@@ -54,6 +54,13 @@ window.addEventListener("load", () => {
 ```
 
 > In Maverloom: GSAP and Lenis are vendored locally (no `npm i` step, no CDN script tags), smooth scroll is an M3 feature, and project defaults for ease and duration come from the project's motion tokens rather than the values above.
+>
+> Lenis rules:
+> - Run one frame-loop driver only: with the GSAP ticker calling `lenis.raf`, do not also set `autoRaf: true`, or the scroll jumps.
+> - Put `data-lenis-prevent` on modals, menus and other inner scrollers, or the wheel will not scroll them.
+> - A `position: sticky` element needs `overflow: clip`, not `hidden` or `auto`, on its ancestors.
+> - Do not read layout (`getBoundingClientRect`, `offsetHeight`) inside scroll or ticker callbacks: measure on resize and cache.
+> - In page transitions, call `lenis.reset()` (1.3.30 or later) right before the new scroll position is set, or the glide drags the page back.
 
 *Source: cinematic-gsap-lenis-motion-system (MengTo/Skills)*
 
