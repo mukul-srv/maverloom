@@ -8,7 +8,7 @@ Up: [[craft/BREAK-AND-EDGE-CASES]]
 
 This stress test takes one component and renders it on a harness page under every scenario that can actually reach it. That page is the deliverable: a visual report the user scrolls through, every scenario on one page, with the breaks marked.
 
-It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain document that owns the fix. Reviewing code against a standard is `INTERFACE-REVIEW.md`; exploring design alternatives is `VARIANTS.md`.
+It observes rather than judges. A finding here is something that visibly broke on the page, named in the vocabulary of the domain document that owns the fix. Reviewing code against a standard is `INTERFACE-REVIEW.md`; exploring design alternatives is `VARIANTS.md`. Sweeping a whole app across its widths is `viewport-audit`.
 
 Where `VARIANTS.md` insists on the real page, this stress test isolates on purpose. You are not judging how the component looks in context. You are checking whether it defends itself when the content is worst-case.
 
