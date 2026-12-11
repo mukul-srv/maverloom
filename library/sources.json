@@ -16,43 +16,43 @@
     {
       "id": "emil-kowalski",
       "repo": "emilkowalski/skill",
-      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "commit": "8191efe18fc813cc77854c0b7dc10960d18130fa",
       "license": "MIT"
     },
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "e1e768c1d6bf8f6397f31a143bcb560e44b24a12",
+      "commit": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
       "license": "Apache-2.0"
     },
     {
       "id": "meng-to",
       "repo": "MengTo/Skills",
-      "commit": "01f34ac1041b4a528c9128e99d4daf31133fb646",
+      "commit": "ff2e339f75fcfcf4f331e0d87a674feebdf66c3b",
       "license": "MIT"
     },
     {
       "id": "jakub-krehel",
       "repo": "jakubkrehel/skills",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "commit": "db4bc36c5ad3689c880b638a9d97aefee2ce25d4",
       "license": "MIT"
     },
     {
       "id": "web-design-engineer",
       "repo": "ConardLi/garden-skills",
-      "commit": "f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a",
+      "commit": "9830193567905aa7102716c6b38c0702949c974d",
       "license": "MIT"
     },
     {
       "id": "tastemaker",
       "repo": "codeswithroh/tastemaker",
-      "commit": "792a28a820ec4e9159ef8621c21a6c88528bbf2e",
+      "commit": "e94338dcfcbec66e27e3db913fd52264bfada882",
       "license": "MIT"
     },
     {
       "id": "algorithmic-art",
       "repo": "anthropics/skills",
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "license": "Apache-2.0"
     },
     {
@@ -76,7 +76,7 @@
     {
       "id": "charles-skills",
       "repo": "LemonFace0309/charles-skills",
-      "commit": "83b5195d44eb88b58c3633989a5047b16054b631",
+      "commit": "4852e8fbbebb1402d5b36ff1015c11918c47085e",
       "license": "MIT"
     }
   ]
