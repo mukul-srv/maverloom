@@ -71,7 +71,7 @@ Also: avoid full-viewport moving backgrounds, slow looping oscillations (near 0.
 
 ### Gate motion behind the reduced-motion preference
 
-ACCESSIBILITY.md owns the requirement. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Run movement, blur and entrance or exit scale only under `prefers-reduced-motion: no-preference`. The press scale stays, because it is brief feedback and not travel. Under reduced motion, replace them with an opacity cross-fade rather than removing the element instantly. Recipes for CSS, Tailwind and Motion are in MOTION-TRANSITIONS.md.
+Gate what ACCESSIBILITY.md requires. Where a recipe in the reference files shows only the full-motion form, add this gate when you use it. A global reduced-motion reset in the project's stylesheet counts as the gate for CSS transitions and animations. It never reaches a Motion component, which needs `MotionConfig` or `useReducedMotion()`. Under reduced motion, replace the gated motion with an opacity cross-fade rather than removing the element instantly. Recipes for CSS, Tailwind and Motion are in MOTION-TRANSITIONS.md.
 
 ### Accessibility and control
 
