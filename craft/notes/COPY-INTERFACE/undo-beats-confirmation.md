@@ -10,7 +10,7 @@ Prefer undo when the action can be reversed and people perform it often, such as
 
 Confirm before acting when the action cannot be reversed, affects other people or destroys many items at once. The confirmation repeats the consequence, so the dialog is answerable without reading the body:
 
-- The title names the action and the object, "Delete 'Q3 report'?", never "Are you sure?".
+- The title names the action and the object, never "Are you sure?".
 - The body says what is lost and what cannot be recovered, with counts where they apply.
 - The buttons are verb plus object, `Delete project` and `Cancel`, never `Yes` and `No`.
 - For an account, a workspace or a repository, ask the person to type the object's name.
