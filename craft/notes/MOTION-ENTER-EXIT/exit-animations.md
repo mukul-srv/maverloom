@@ -25,8 +25,6 @@ Exit with opacity, `4px` of blur and a fixed `-12px` `translateY` over `150ms` w
 
 ### Full exit
 
-Slide fully out only where the destination carries meaning, such as a card returning to a list or a drawer closing:
-
 ```tsx
 <motion.div
   exit={{

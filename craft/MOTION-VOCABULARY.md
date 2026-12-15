@@ -124,4 +124,8 @@ Use at: any step where an effect is described loosely and needs its proper name 
 - **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
 - **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
 
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/animation-vocabulary
+
 *Source: animation-vocabulary (emilkowalski/skill)*
