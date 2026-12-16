@@ -6,7 +6,7 @@ Up: [[craft/BREAK-AND-EDGE-CASES]]
 
 ## Scenario axes
 
-The menu **Infer the scenarios from the component** selects from. Each axis carries a cue: the property of the component that makes the axis worth running. Cue matches, axis stays; cue fails, axis is dropped and the drop is named in the plan.
+The menu **Infer the scenarios from the component** selects from. Each axis carries a cue, the property of the component that makes the axis worth running. Cue matches, axis stays; cue fails, axis is dropped and the drop is named in the plan.
 
 An axis that stays contributes its scenarios as written here. Add any value the component's own props make obviously worse, such as the longest option in a real dataset, copied into a fixture.
 
@@ -79,7 +79,7 @@ Breaks land in `ACCESSIBILITY.md`; purely visual state polish lands in `INTERFAC
 
 ### Environment
 
-**Cue: the project supports the mode.** These are viewing modes, not page content, so the page renders nothing for them. Name them in the report for the user to toggle while viewing: OS dark mode where a dark theme exists, browser zoom, reduced motion. Simulating one on the page, such as re-declaring dark tokens under a class, observes a different component.
+**Cue: the project supports the mode.** These are viewing modes, not page content, so the page renders nothing for them. Name them in the report for the user to toggle while viewing: OS dark mode where a dark theme exists, browser zoom, reduced motion.
 
 Dark-mode breaks land in `COLOUR.md`; zoom and motion land in `ACCESSIBILITY.md`.
 

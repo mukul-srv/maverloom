@@ -6,9 +6,7 @@ Up: [[craft/MOTION-TRANSITIONS]]
 
 ## Skip animation on page load
 
-The icon recipe in MOTION-ENTER-EXIT.md shows `initial={false}` used correctly. It suits icon swaps, toggles, tabs and segmented controls, anything with a default state on page load.
-
-Setting it around a first-time entrance skips that entrance entirely. Check the component on a full page refresh before adding it.
+The icon recipe in MOTION-ENTER-EXIT.md shows `initial={false}` used correctly. Check the component on a full page refresh before adding it.
 
 ```tsx
 // Bad: initial={false} skips the staggered page enter
