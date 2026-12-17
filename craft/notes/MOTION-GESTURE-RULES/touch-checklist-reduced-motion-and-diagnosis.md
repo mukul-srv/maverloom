@@ -23,6 +23,10 @@ Tracking is direct manipulation — the user is producing the motion — so it s
 
 A "weird" spring is usually fixed by increasing `damping`. A gesture that stutters is a performance problem — check the track-phase rules above first, then use MOTION-PERFORMANCE.md. To diagnose a feeling you can't name, record the gesture and scrub it frame by frame.
 
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/gestures
+
 > In Maverloom: every gesture keeps a keyboard and non-pointer path, and touch targets stay at 44px or more.
 
 *Source: gestures (emilkowalski/skill)*
