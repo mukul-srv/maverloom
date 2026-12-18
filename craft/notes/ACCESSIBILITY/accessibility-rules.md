@@ -26,7 +26,7 @@ Style `:focus-visible`, not bare `:focus`. Keyboard users get a ring and mouse u
 
 A custom ring needs a project focus token or another explicit color. It must reach 3:1 against every adjacent color it crosses under 1.4.11, and a ring drawn in `currentColor` gets the same check. A `2px` solid perimeter with a 3:1 change of contrast is the 2.4.13 AAA target. Never use `outline: none` without a verified replacement, and preserve system colors in forced-colors mode.
 
-A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height, a fix `LAYOUT-AND-SPACING.md` owns. Recipes are in ACCESSIBILITY-FOCUS-FORMS-AND-SCREEN-READERS.md.
+A focused element must never sit fully hidden behind a sticky header, footer or banner (2.4.11). Pad the scroller by the sticky chrome's height, a fix `LAYOUT-AND-SPACING.md` owns.
 
 ### Full keyboard support
 
@@ -78,7 +78,7 @@ Inactive controls and logos are exempt. Use `COLOUR.md` to measure the rendered 
 
 ### Honor prefers-reduced-motion
 
-Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, replace slides and scales with opacity cross-fades, and kill parallax and autoplay entirely. See ACCESSIBILITY.md.
+Wrap movement, scale and blur in `@media (prefers-reduced-motion: no-preference)` so they are opt-in. Opacity fades, loading spinners, instant state changes and a brief press scale stay outside it. Under reduced motion, kill parallax and autoplay entirely. The fallback recipe is `MOTION-CRAFT.md`'s. See ACCESSIBILITY.md.
 
 ### Nothing the user needs runs on a timer
 
@@ -100,16 +100,17 @@ Use headings that describe their sections and form a coherent outline. Expose on
 
 ### Survive zoom and text resize
 
-Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). Text containers take `min-height`, not `height`, and `LAYOUT-AND-SPACING.md` owns the rest of that fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `TYPOGRAPHY.md`'s `16px` rule instead.
+Text must survive 200% resize (1.4.4), and the page must reflow at 320px width without horizontal scrolling (1.4.10). `LAYOUT-AND-SPACING.md` owns the clipping fix. Never set `maximum-scale=1` or `user-scalable=no` in the viewport meta. iOS input zoom is fixed with `TYPOGRAPHY.md`'s `16px` rule instead.
 
 ### Before you finish
 
 | Pattern | Fix |
 | --- | --- |
-| `outline: none` or `outline-none` with no `focus-visible` replacement nearby | Restore the browser ring or add a verified custom one |
+| `outline: none`, `outline-none` or `outline-hidden` with no `focus-visible` replacement nearby | Restore the browser ring or add a verified custom one |
 | `<div onClick` or `<span onClick` | Use `<button>`, or `<a href>` when it navigates |
 | `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
 | `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
+| `overflow: auto` or `overflow-x: auto` on a container with no focusable child | `tabindex="0"`, `role="region"` and an accessible name |
 | `disabled={!isValid}` on a submit button | Keep it enabled and validate on submit |
 | `{msg && <div role="status">`, region mounted with its text | Render the empty region first and update its text |
 | `aria-live="assertive"` on a success toast | `role="status"` |
