@@ -6,7 +6,7 @@ Up: [[craft/COPY-INTERFACE]]
 
 ## One voice, one vocabulary
 
-The product has one voice and its existing copy establishes it. A local edit does not get to invent a new one. If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
+If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
 
 A multi-step flow uses one vocabulary throughout: "Get started" to enter, either "Continue" or "Next" to advance, "Done" to finish. Tone flexes with the stakes:
 
