@@ -21,7 +21,7 @@ between the cards.
 your receipts" / "Drop in PDFs or phone photos."; "Check the matches" / "You confirm the few it is
 unsure about."
 
-**Motion.** Tech: the first card loops; the others hold still. Never chained or staggered.
+**Motion.** Tech: the first card loops; the others hold still, and loops never chain. The cards reveal with a stagger like every section's content (house rule 5).
 
 **Mistakes.** Arrows or stair-stepped cards; huge display numerals; panels of different heights.
 
