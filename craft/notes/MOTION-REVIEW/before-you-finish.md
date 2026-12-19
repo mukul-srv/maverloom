@@ -14,7 +14,7 @@ Up: [[craft/MOTION-REVIEW]]
 | `:active` scale with no `:disabled` exclusion | `:not(:disabled):active`, or `enabled:active:` on an element that is never a link |
 | `bounce:` set to anything but `0` | `bounce: 0` |
 | A spring on a transition that changes only color or opacity | `ease-out` with a duration |
-| A modal or panel entering from a `scale` below `0.98` | `0.98` |
+| A modal or panel entering from a `scale` of `0.95` or below | Raise it toward `0.98` |
 | A popup anchored to a trigger with no `transform-origin`, or `origin-center` | The library's origin variable |
 | An exit with the same duration and distance as its enter | `150ms` and a fixed `12px` |
 | `opacity: 0` in a base rule that only an `animation` reveals | Hidden state in the `from` keyframe, `animation-fill-mode: both` |
