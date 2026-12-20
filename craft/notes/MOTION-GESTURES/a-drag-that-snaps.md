@@ -112,6 +112,4 @@ A status dot that appears after the action completes scales from its own corner:
 
 Keep a `whileFocus` animation small. It supports the focus indicator ACCESSIBILITY.md requires and never replaces it.
 
-A slider thumb, or anything else that follows the pointer and then settles, takes a spring.
-
 *Source: better-motion (jakubkrehel/skills)*
