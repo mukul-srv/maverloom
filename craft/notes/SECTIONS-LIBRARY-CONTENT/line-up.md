@@ -6,6 +6,8 @@ Up: [[craft/SECTIONS-LIBRARY-CONTENT]]
 
 ## line-up
 
+[Collection shelf with names and prices](../assets/own/coffee-service.html)
+
 **Job and use.** The models or sizes of a product, picture first, each with a price from, so the
 buyer can choose (8 of 15 good product sites show the range early).
 
