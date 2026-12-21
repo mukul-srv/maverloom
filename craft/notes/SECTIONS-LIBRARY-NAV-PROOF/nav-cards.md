@@ -15,7 +15,7 @@ photograph cards).
 `a.menu-card.span-4` (410 wide): a `.panel` (page CSS `.menu-card .panel { --p-h: 200px }`) with
 that product's fragment `.at-corner` in a `.stage.stage--fade-br`, or its photograph filling the
 panel; the title in `.t-card`, one grey line of at most 52 characters, inside the card. A place:
-three span-4 cards at 384x288 (4:3), each the client's photograph, the name at 16/500 and the price
+three span-4 cards at 411x308 (4:3), each the client's photograph, the name at 16/500 and the price
 from, no fragment, ground or shadow.
 
 **At 390.** The sheet shows each menu card as a row, its title over its line, the picture hidden.
