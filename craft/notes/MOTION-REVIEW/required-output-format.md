@@ -8,7 +8,7 @@ Up: [[craft/MOTION-REVIEW]]
 
 Two parts, in this order.
 
-### Part 1 — Findings table (REQUIRED)
+### Part 1 — Findings table
 
 A single markdown table. One row per issue. Never a "Before:/After:" list.
 
@@ -19,7 +19,7 @@ A single markdown table. One row per issue. Never a "Before:/After:" list.
 | `ease-in` on dropdown | `ease-out` + custom curve | `ease-in` delays the moment the user watches most; feels sluggish |
 | `transform-origin: center` on popover | `var(--transform-origin)` (Base UI) | Popovers scale from their trigger, not center (modals are exempt) |
 
-### Part 2 — Verdict (REQUIRED)
+### Part 2 — Verdict
 
 Group remaining commentary by impact tier, highest first. Omit empty tiers.
 
@@ -36,5 +36,9 @@ Close with an explicit decision:
 - **Approve** — no feel-breaking regressions, no obvious motion that should be deleted, durations and easing within bounds, interruptibility handled where needed, reduced-motion respected.
 
 Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from MOTION-CRAFT.md rather than approximating.
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/review-animations
 
 *Source: review-animations (emilkowalski/skill)*

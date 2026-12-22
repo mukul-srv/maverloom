@@ -97,4 +97,6 @@ Read the flow in context and test:
 
 The final copy is as short as it can be without removing meaning or recovery.
 
+When the language reads cleanly, hand off to `/skill:impeccable polish` for the final pass.
+
 *Source: impeccable (pbakaus/impeccable)*

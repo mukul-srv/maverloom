@@ -10,61 +10,61 @@
     {
       "id": "threejs-skills",
       "repo": "CloudAI-X/threejs-skills",
-      "commit": "0e181866f095b5f06d005133876e926515390d95",
+      "commit": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
       "license": "MIT"
     },
     {
       "id": "emil-kowalski",
       "repo": "emilkowalski/skill",
-      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "license": "MIT"
     },
     {
       "id": "impeccable",
       "repo": "pbakaus/impeccable",
-      "commit": "e1e768c1d6bf8f6397f31a143bcb560e44b24a12",
+      "commit": "863e10a921be9122f24ed11539c09cc093e3e1b6",
       "license": "Apache-2.0"
     },
     {
       "id": "meng-to",
       "repo": "MengTo/Skills",
-      "commit": "01f34ac1041b4a528c9128e99d4daf31133fb646",
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
       "license": "MIT"
     },
     {
       "id": "jakub-krehel",
       "repo": "jakubkrehel/skills",
-      "commit": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578",
+      "commit": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
       "license": "MIT"
     },
     {
       "id": "web-design-engineer",
       "repo": "ConardLi/garden-skills",
-      "commit": "f2d7adeaf53dcce3d0eb19cbffe8c04f4c636c2a",
+      "commit": "bd5d426380cf7cded41104f271a819be55c6068b",
       "license": "MIT"
     },
     {
       "id": "tastemaker",
       "repo": "codeswithroh/tastemaker",
-      "commit": "792a28a820ec4e9159ef8621c21a6c88528bbf2e",
+      "commit": "e94338dcfcbec66e27e3db913fd52264bfada882",
       "license": "MIT"
     },
     {
       "id": "algorithmic-art",
       "repo": "anthropics/skills",
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "license": "Apache-2.0"
     },
     {
       "id": "taste-skill",
       "repo": "Leonxlnx/taste-skill",
-      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
       "license": "MIT"
     },
     {
       "id": "cook",
       "repo": "Leonxlnx/cook",
-      "commit": "b23cac6fd9439dfddcab61b14808e7bf72549b46",
+      "commit": "5e321f1b03a1154ea7a09576ee654ed05514bbe2",
       "license": "MIT"
     },
     {
@@ -76,7 +76,7 @@
     {
       "id": "charles-skills",
       "repo": "LemonFace0309/charles-skills",
-      "commit": "83b5195d44eb88b58c3633989a5047b16054b631",
+      "commit": "d204a3529b50df59976db48dfa0001f54c71da83",
       "license": "MIT"
     }
   ]

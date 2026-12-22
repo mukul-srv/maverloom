@@ -21,17 +21,16 @@ const material = new THREE.MeshStandardMaterial({
   roughnessMap: ormMap,
   metalnessMap: ormMap,
   normalMap: null, // surface detail; scale with normalScale (a Vector2)
-  aoMap: ormMap, // ambient occlusion (red); intensity with aoMapIntensity
+  aoMap: ormMap, // ambient occlusion (red); aoMapIntensity fades it, from 0 to 1
   displacementMap: null, // vertex displacement; scale with displacementScale, offset with displacementBias
   emissive: 0x000000,
   emissiveIntensity: 1,
   emissiveMap: null, // sRGB
   envMap: null, // or rely on scene.environment (see below)
-  fog: true,
 });
 ```
 
-`lightMap` (with `lightMapIntensity`) bakes indirect light the same way aoMap bakes occlusion; an HDR or EXR lightMap is `LinearSRGBColorSpace`, which the loaders set.
+`lightMap` (with `lightMapIntensity`) bakes indirect light the same way aoMap bakes occlusion; an HDR or EXR lightMap is `LinearSRGBColorSpace`, which the loaders set. MeshStandardMaterial and MeshPhysicalMaterial account for light bouncing inside occluded areas, so an aoMap darkens bright and metallic surfaces less than its raw values suggest; if it looks weak, darken the map, because an `aoMapIntensity` above 1 produces artifacts.
 
 ### UV channels: aoMap and lightMap read the channel you pick
 

@@ -40,7 +40,7 @@ await Promise.all([
 ]);
 ```
 
-`manager.abort()` cancels in-flight requests for loaders that load through FileLoader (models, HDR, EXR, KTX2). Loaders that load through an HTML image element, such as TextureLoader, ignore it.
+`manager.abort()` cancels in-flight requests for loaders that load through FileLoader or ImageBitmapLoader (models and the textures inside a glTF, HDR, EXR, KTX2). Loaders that load through an HTML image element, such as TextureLoader, ignore it.
 
 ```javascript
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";

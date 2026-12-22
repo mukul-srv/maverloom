@@ -9,7 +9,6 @@ Up: [[craft/THREE-MATERIALS]]
 ```javascript
 const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
 
-material.visible = true;
 material.transparent = false; // true for opacity below 1; toggling it after the first render needs needsUpdate
 material.opacity = 1.0;
 material.alphaTest = 0; // discard fragments with alpha below the value
@@ -17,11 +16,10 @@ material.side = THREE.FrontSide; // FrontSide, BackSide, DoubleSide
 material.depthTest = true;
 material.depthWrite = true;
 material.blending = THREE.NormalBlending; // or AdditiveBlending, CustomBlending
-material.polygonOffset = false; // with the two values below, fixes z-fighting
-material.polygonOffsetFactor = 0;
-material.polygonOffsetUnits = 0;
+material.polygonOffset = false; // true, with the two values below, fixes z-fighting
+material.polygonOffsetFactor = 0; material.polygonOffsetUnits = 0;
 material.toneMapped = true; // false keeps exact colors (UI overlays)
-material.dithering = false; // true reduces banding in gradients
+material.dithering = false; // true reduces banding in gradients (WebGLRenderer; under WebGPURenderer set renderer.dithering = true)
 material.vertexColors = false;
 ```
 
