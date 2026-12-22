@@ -82,7 +82,7 @@ geometry.setAttribute("offset", new THREE.InstancedBufferAttribute(offsets, 3));
 
 ## BatchedMesh
 
-Many different geometries sharing one material, each instance with its own transform. WebGLRenderer draws them with one multi-draw call where WEBGL_multi_draw is available; the WebGPU backend issues one draw per instance.
+Many different geometries sharing one material, each instance with its own transform. WebGLRenderer draws them with one multi-draw call where WEBGL_multi_draw is available. The WebGPU backend merges consecutive instances of the same geometry into one instanced draw, so with several geometries add the instances grouped by geometry and set `batchedMesh.sortObjects = false`; distance sorting interleaves them and splits the draws.
 
 ```javascript
 const material = new THREE.MeshNormalMaterial();
@@ -116,6 +116,6 @@ mesh.geometry.dispose(); // frees the GPU buffers at once, even while another me
 mesh.material.dispose(); // its textures need their own texture.dispose()
 ```
 
-To free a whole subtree, traverse it as in the Common Mistakes of THREE-GEOMETRY.md. InstancedMesh.dispose() additionally frees its morph texture.
+To free a whole subtree, traverse it as in the Common Mistakes of THREE-GEOMETRY.md. InstancedMesh.dispose() additionally frees its instance buffers and morph texture.
 
 *Source: threejs-geometry (CloudAI-X/threejs-skills)*

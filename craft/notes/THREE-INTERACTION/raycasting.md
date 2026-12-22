@@ -18,7 +18,7 @@ const hits = raycaster.intersectObjects(clickables, false); // sorted, closest f
 // {
 //   distance: number,                          // from the ray origin, world units
 //   point: THREE.Vector3,                      // hit point in world space
-//   face: { a, b, c, normal, materialIndex },  // plain object; a, b, c are vertex indices; normal in object space
+//   face: { a, b, c, normal, materialIndex },  // vertex indices, normal in object space; null on Points, Line and Sprite hits
 //   faceIndex: number,
 //   object: THREE.Object3D,
 //   uv: THREE.Vector2,                         // undefined when the geometry has no uv

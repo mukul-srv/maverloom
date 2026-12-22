@@ -58,7 +58,7 @@ amplitude.value = 1.0;
 
 ### Textures and discard
 
-`texture(map, uvNode)` samples a texture (`texture(map)` uses the mesh UVs); `.discard()` on a condition drops the fragment, as `discard` does in GLSL. The Dissolve shader in THREE-SHADER-PATTERNS.md as TSL:
+`texture(map, uvNode)` samples a texture (`texture(map)` uses the mesh UVs and the texture's own repeat, offset and rotation, which an explicit `uvNode` ignores); `.discard()` on a condition drops the fragment, as `discard` does in GLSL. The Dissolve shader in THREE-SHADER-PATTERNS.md as TSL:
 
 ```javascript
 import * as THREE from "three/webgpu";

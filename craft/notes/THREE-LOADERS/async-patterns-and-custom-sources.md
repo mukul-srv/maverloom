@@ -63,7 +63,7 @@ manager.setURLModifier((url) => url.replace("assets/", "https://cdn.example.com/
 const cdnGltf = await new GLTFLoader(manager).loadAsync("assets/models/model.glb"); // fetched from https://cdn.example.com/assets/models/model.glb
 ```
 
-Enable the shared cache to serve repeated URLs from memory:
+Every loader also has `setPriority("high")`, a request-priority hint for the browser, and `setCache("no-cache")`, the HTTP cache mode of its fetch requests (image-element loaders ignore that one). Separately, a shared in-memory cache serves repeated URLs:
 
 ```javascript
 THREE.Cache.enabled = true;
