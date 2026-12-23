@@ -59,7 +59,8 @@ for (let i = 0; i < 4; i++) {
   cameras.push(subCamera);
 }
 const arrayCamera = new THREE.ArrayCamera(cameras);
-arrayCamera.position.set(0, 1.5, 6); // WebGLRenderer culls every viewport with this camera's frustum (fov 50, aspect 1 by default); WebGPURenderer uses each sub-camera's frustum
+// both renderers draw an object in every viewport once any sub-camera sees it; under WebGPURenderer,
+// arrayCamera.perCameraFrustumCulled = true skips it in the viewports whose camera does not
 renderer.render(scene, arrayCamera);
 ```
 

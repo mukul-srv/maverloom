@@ -5,6 +5,6 @@ Use at: step 5 (mockup palettes), step 7 (final build), step 9 (verify contrast)
 
 ## Contents
 
-- [[craft/notes/COLOUR/colour-system-rules|Colour system rules]] (2k): the working rules for any colour decision: ramps, roles, token tiers, one filled action, measuring pairs, and the pattern-to-fix table to finish on
+- [[craft/notes/COLOUR/colour-system-rules|Colour system rules]] (3k): the working rules for any colour decision: ramps, roles, token tiers, one filled action, measuring pairs, and the pattern-to-fix table to finish on
 - [[craft/notes/COLOUR/contrast|Contrast]] (1k): measuring a rendered pair, the WCAG 2 and APCA thresholds, fixing a failing pair, choosing black or white text, what to check
 - [[craft/notes/COLOUR/colour-strategy|Colour strategy]] (1k): introducing or rebalancing colour on a surface: naming the strategy, building roles, applying at system scale, and the checks to finish on

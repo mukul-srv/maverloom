@@ -6,7 +6,7 @@ Up: [[craft/THREE-MATERIALS]]
 
 ## MeshPhysicalMaterial (Advanced PBR)
 
-Extends MeshStandardMaterial with layer and volume features. Texture variants exist for most of them: `clearcoatMap`, `clearcoatRoughnessMap`, `clearcoatNormalMap`, `transmissionMap`, `thicknessMap`, `iridescenceMap`, `iridescenceThicknessMap`, `sheenColorMap`, `sheenRoughnessMap`, `anisotropyMap`, `specularIntensityMap`, `specularColorMap`.
+Extends MeshStandardMaterial with layer and volume features. Texture variants exist for most of them: `clearcoatMap`, `clearcoatRoughnessMap`, `clearcoatNormalMap`, `transmissionMap`, `thicknessMap`, `iridescenceMap`, `iridescenceThicknessMap`, `diffuseRoughnessMap`, `sheenColorMap`, `sheenRoughnessMap`, `anisotropyMap`, `specularIntensityMap`, `specularColorMap`.
 
 ```javascript
 const material = new THREE.MeshPhysicalMaterial({
@@ -26,12 +26,14 @@ const material = new THREE.MeshPhysicalMaterial({
   // Iridescence (soap bubbles, oil slicks)
   iridescence: 1.0,
   iridescenceIOR: 1.3,
-  iridescenceThicknessRange: [100, 400], // nanometers
+  iridescenceThicknessMinimum: 100, // nanometers; used only with an iridescenceThicknessMap
+  iridescenceThicknessMaximum: 400, // the film thickness when there is no map
   // Anisotropy (brushed metal); direction with anisotropyRotation
   anisotropy: 1.0,
   // Dispersion (prismatic glass); retroreflectivity (road signs, safety gear)
   dispersion: 0.0,
   retroreflectivity: 0.0,
+  diffuseRoughness: 0.0, // 0 = Lambert; above 0 = the flatter falloff of clay, concrete and other unpolished materials
   // Specular overrides: specularIntensity, specularColor (plus their maps)
 });
 ```
