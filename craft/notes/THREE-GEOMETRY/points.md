@@ -17,6 +17,6 @@ const points = new THREE.Points(geometry, material);
 scene.add(points);
 ```
 
-Under WebGPURenderer the WebGPU backend draws points at one pixel whatever the material size; see Geometry under WebGPU in THREE-WEBGPU-TSL.md for the instanced Sprite that restores sizes.
+WebGPURenderer draws points at one pixel on both of its backends, whatever the material size; see Geometry under WebGPU in THREE-WEBGPU-TSL.md for the instanced Sprite that restores sizes.
 
 *Source: threejs-geometry (CloudAI-X/threejs-skills)*

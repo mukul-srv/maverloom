@@ -38,7 +38,7 @@ function animate() {
 }
 ```
 
-TSL sampling: `texture(map)` uses `uv()` plus the texture's own offset/repeat/rotation; an explicit node takes over the coordinates entirely. The classic slots (`map`, `normalMap`, `roughnessMap`, `aoMap`) work unchanged on node materials; `colorNode` is for custom sampling.
+TSL sampling: `texture(map)` uses `uv()` plus the texture's own offset/repeat/rotation; an explicit node takes over the coordinates entirely, unless you apply the transform yourself with `texture(map, textureMatrix(map).mul(vec3(uv(), 1)).xy)`. The classic slots (`map`, `normalMap`, `roughnessMap`, `aoMap`) work unchanged on node materials; `colorNode` is for custom sampling.
 
 ```javascript
 import * as THREE from "three/webgpu";

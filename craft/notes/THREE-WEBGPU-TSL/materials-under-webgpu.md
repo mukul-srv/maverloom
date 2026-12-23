@@ -53,7 +53,7 @@ shell.positionNode = positionLocal.add(normalLocal.mul(sin(positionLocal.y.mul(6
 import * as THREE from "three/webgpu";
 import { instancedBufferAttribute } from "three/tsl";
 
-// The WebGPU backend draws Points at 1 px whatever the size; draw larger points as quads
+// WebGPURenderer draws Points at 1 px on both backends, whatever the size; draw larger points as quads
 const positions = new THREE.InstancedBufferAttribute(new Float32Array(1500), 3); // fill with x, y, z per point
 const points = new THREE.Sprite(
   new THREE.PointsNodeMaterial({ positionNode: instancedBufferAttribute(positions), size: 4, sizeAttenuation: false }) // 4 px squares

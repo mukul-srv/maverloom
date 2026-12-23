@@ -6,7 +6,7 @@ Up: [[craft/THREE-WEBGPU-TSL]]
 
 ## Geometry under WebGPU
 
-The geometry classes, InstancedMesh and BatchedMesh keep the API shown in THREE-GEOMETRY.md and THREE-INSTANCING.md under WebGPURenderer. What differs: the WebGPU backend draws Points at one pixel and issues one draw per BatchedMesh instance, LineLoop is skipped with an error, and per-instance shader data is a TSL node.
+The geometry classes, InstancedMesh and BatchedMesh keep the API shown in THREE-GEOMETRY.md and THREE-INSTANCING.md under WebGPURenderer. What differs: Points draw at one pixel, the WebGPU backend has no multi-draw for BatchedMesh, LineLoop is skipped with an error, and per-instance shader data is a TSL node.
 
 ```javascript
 import * as THREE from "three/webgpu";
@@ -28,7 +28,7 @@ function animate() {
 }
 ```
 
-The WebGPU backend draws points at one pixel whatever the material size. Larger points render as a single Sprite drawn once per position:
+WebGPURenderer draws points at one pixel whatever the material size. Larger points render as a single Sprite drawn once per position:
 
 ```javascript
 import * as THREE from "three/webgpu";

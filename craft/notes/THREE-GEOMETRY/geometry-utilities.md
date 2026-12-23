@@ -23,7 +23,6 @@ const welded = BufferGeometryUtils.mergeVertices(geo2);
 welded.computeTangents();
 
 // MikkTSpace tangents (the convention glTF normal maps use) come from the addon; this makes merged non-indexed in place
-await MikkTSpace.ready;
 BufferGeometryUtils.computeMikkTSpaceTangents(merged, MikkTSpace);
 ```
 

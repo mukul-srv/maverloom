@@ -19,7 +19,7 @@ scene.add(dirLight);
 
 ### SunLight: automatic cascaded shadows
 
-`SunLight` (`three/addons/lights/SunLight.js`) is a parallel light with two cascaded shadow maps, suited to large scenes. It has no target: it shines from its position towards the origin, straight down by default. With WebGLRenderer it works out of the box; under WebGPURenderer register it first (see Lighting under WebGPU in THREE-WEBGPU-SCENE.md).
+`SunLight` (`three/addons/lights/SunLight.js`) is a parallel light with two cascaded shadow maps for large scenes. In a small, bounded scene (a room, a diorama, a model viewer) most content falls into the last, lowest-resolution cascade, so use a DirectionalLight there. It has no target: it shines from its position towards the origin, straight down by default. With WebGLRenderer it works out of the box; under WebGPURenderer register it first (see Lighting under WebGPU in THREE-WEBGPU-SCENE.md).
 
 ```javascript
 import { SunLight } from "three/addons/lights/SunLight.js";
