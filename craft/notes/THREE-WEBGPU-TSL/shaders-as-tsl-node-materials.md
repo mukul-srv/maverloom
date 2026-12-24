@@ -58,7 +58,7 @@ amplitude.value = 1.0;
 
 ### Textures and discard
 
-`texture(map, uvNode)` samples a texture (`texture(map)` uses the mesh UVs); `.discard()` on a condition drops the fragment, as `discard` does in GLSL. The Dissolve shader in THREE-SHADER-PATTERNS.md as TSL:
+`texture(map, uvNode)` samples a texture (`texture(map)` uses the mesh UVs and the texture's own repeat, offset and rotation, which an explicit `uvNode` ignores); `.discard()` on a condition drops the fragment, as `discard` does in GLSL. A noise dissolve:
 
 ```javascript
 import * as THREE from "three/webgpu";
@@ -77,38 +77,7 @@ material.colorNode = Fn(() => {
 
 ### Vertex displacement
 
-`positionNode` replaces the transformed local position. Build it on `positionLocal`, which already carries skinning, morph targets, displacement maps, batching and InstancedMesh transforms; `positionGeometry` is the raw attribute, for rest-pose input only. Displacement needs a subdivided mesh.
-
-```javascript
-import * as THREE from "three/webgpu";
-import { normalLocal, positionLocal, sin, time } from "three/tsl";
-
-const sun = new THREE.DirectionalLight(0xffffff, 2);
-sun.position.set(1, 2, 3);
-scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x223344, 1)); // lit material: black without lights or scene.environment
-
-const material = new THREE.MeshStandardNodeMaterial({ flatShading: true }); // normals from the displaced surface; vertex normals ignore positionNode
-material.positionNode = positionLocal.add(normalLocal.mul(sin(positionLocal.y.mul(4).add(time))).mul(0.2));
-
-const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2, 96, 96), material);
-mesh.rotation.x = -Math.PI / 3; // tilt so the displacement along the normal is visible
-scene.add(mesh);
-```
-
-### Reusable logic
-
-Write reusable logic as a TSL `Fn`; it compiles to both GLSL and WGSL. `varying(node, "name")` passes a value from the vertex stage to the fragment stage.
-
-```javascript
-import * as THREE from "three/webgpu";
-import { Fn, color, mix, positionWorld, sin, varying } from "three/tsl";
-
-const heightFade = Fn(([y]) => mix(color(0x003344), color(0x88eeff), sin(y.mul(3)).mul(0.5).add(0.5)));
-
-const material = new THREE.MeshBasicNodeMaterial();
-const vWorldY = varying(positionWorld.y, "vWorldY"); // interpolated from vertex to fragment stage
-material.colorNode = heightFade(vWorldY);
-```
+`positionNode` replaces the transformed local position. Build it on `positionLocal`, which already carries skinning, morph targets, displacement maps, batching and InstancedMesh transforms; `positionGeometry` is the raw attribute, for rest-pose input only. Displacement needs a subdivided mesh, and vertex normals ignore it: `flatShading: true` takes them from the displaced surface.
 
 ### Porting GLSL
 

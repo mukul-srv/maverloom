@@ -20,7 +20,7 @@ New copy uses the terms on that list. A synonym is a finding only where the same
 
 ### One voice, one vocabulary
 
-The product has one voice and its existing copy establishes it. A local edit does not get to invent a new one. If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
+If it's "Archive" in the menu, it isn't "Move to storage" in the toast.
 
 A multi-step flow uses one vocabulary throughout: "Get started" to enter, either "Continue" or "Next" to advance, "Done" to finish. Tone flexes with the stakes:
 
@@ -87,7 +87,7 @@ Prefer undo when the action can be reversed and people perform it often, such as
 
 Confirm before acting when the action cannot be reversed, affects other people or destroys many items at once. The confirmation repeats the consequence, so the dialog is answerable without reading the body:
 
-- The title names the action and the object, "Delete 'Q3 report'?", never "Are you sure?".
+- The title names the action and the object, never "Are you sure?".
 - The body says what is lost and what cannot be recovered, with counts where they apply.
 - The buttons are verb plus object, `Delete project` and `Cancel`, never `Yes` and `No`.
 - For an account, a workspace or a repository, ask the person to type the object's name.
