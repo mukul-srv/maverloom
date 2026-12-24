@@ -73,6 +73,8 @@ For authored motion, load MOTION-CRAFT.md. Respect screen readers, keyboard use,
 - Muted, keyboard, touch, and localized paths work.
 - The result feels like the selected world, not a generic “delight” treatment.
 
+When the personality feels earned, hand off to `/skill:impeccable polish` for the final pass.
+
 > In Maverloom: the visitor modes are the source's names for marketing and showpiece surfaces (Persuade, Experience) and tools and reading surfaces (Operate, Read); see `PRODUCT-UI-AND-MODES.md`.
 
 *Source: impeccable (pbakaus/impeccable)*

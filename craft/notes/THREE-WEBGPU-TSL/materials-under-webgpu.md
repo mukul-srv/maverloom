@@ -6,7 +6,7 @@ Up: [[craft/THREE-WEBGPU-TSL]]
 
 ## Materials under WebGPU
 
-MeshStandardMaterial and the other built-in classes run under WebGPURenderer unchanged - the renderer converts them to node materials automatically; ShaderMaterial, RawShaderMaterial, MeshDepthMaterial and MeshDistanceMaterial have no node equivalent and log `Material "..." is not compatible`. For custom shading use the node material classes from `three/webgpu` with TSL nodes from `three/tsl`; they target WebGPURenderer, and WebGLRenderer draws them only through the `WebGLNodesHandler` addon (`three/addons/tsl/WebGLNodesHandler.js`, passed to `renderer.setNodesHandler()`), a migration aid without VSM shadows, MRT, transmission or the WebGPU post-processing stack.
+MeshStandardMaterial and the other built-in classes run under WebGPURenderer unchanged - the renderer converts them to node materials automatically; ShaderMaterial, RawShaderMaterial, MeshDepthMaterial and MeshDistanceMaterial have no node equivalent and log `Material "..." is not compatible`. For custom shading use the node material classes from `three/webgpu` with TSL nodes from `three/tsl`; they target WebGPURenderer (`threejs-fundamentals` names the WebGLRenderer exception).
 
 ```javascript
 import * as THREE from "three/webgpu";
@@ -47,19 +47,6 @@ lit.roughnessNode = float(0.2);
 // Vertex displacement on positionLocal, which already carries skinning, morphs, instancing
 const shell = new THREE.MeshStandardNodeMaterial();
 shell.positionNode = positionLocal.add(normalLocal.mul(sin(positionLocal.y.mul(6))).mul(0.05));
-```
-
-```javascript
-import * as THREE from "three/webgpu";
-import { instancedBufferAttribute } from "three/tsl";
-
-// The WebGPU backend draws Points at 1 px whatever the size; draw larger points as quads
-const positions = new THREE.InstancedBufferAttribute(new Float32Array(1500), 3); // fill with x, y, z per point
-const points = new THREE.Sprite(
-  new THREE.PointsNodeMaterial({ positionNode: instancedBufferAttribute(positions), size: 4, sizeAttenuation: false }) // 4 px squares
-);
-points.count = 500; points.frustumCulled = false; // one quad per point; culling would test only a 0.7-unit sphere at the sprite origin
-scene.add(points);
 ```
 
 *Source: threejs-materials (CloudAI-X/threejs-skills)*

@@ -6,19 +6,12 @@ Up: [[craft/CARDS]]
 
 ## The card
 
-- Fill `--card`, one clear step off the page (light: white on `#f3f3f1`; dark: `#151517` on
-  `#070708`, as x.ai's dark cards read against their page), or no border at all when the photograph
-  or flat fill is the card.
-- Border 1px, ink at 8 to 14%; inner top highlight 1px (white 5-7%, dark only). No blurred shadow at
-  rest (a hard zero-blur offset is allowed as the rest style); a card with a link may show a soft
-  shadow on hover only. A card with a link lifts 2px on hover; a card without one
-  carries `.m-nolift`. Never tilted, never a carousel: rows show whole cards; press quotes stack.
+- Open repeats have no side padding, border or shadow. Box an actionable item with `.card--boxed` or `.plan`: a flat fill or ink edge for the box, never for what it holds. A plan shows what it includes as a picture or as measured bars, and the recommended one is the focal point (`craft.md`, Plans as objects; `assets/craft/pairs/pricing.html`). Hover changes colour or the title underline. Stack press quotes.
 - Rows on the grid: two-up 6+6, three-up 4+4+4, four-up 3+3+3+3, the first card on the left line,
   the last on the right, one height per row, every row full (`SECTIONS-LAYOUT.md` (Equal edges and the grid)).
-- Radius `--r-lg` (20 on `soft`; 18 on a phone). Padding 32 from 1024px, 28 below, 24 on a phone:
-  never under 24, and the text always inside it. A filled split panel pads 48.
+- A boxed item uses `--r-lg` (16px on soft) and 24px padding, 20px on phones. A filled split panel pads 48.
 - Title one line at the card-title token (20/18), weight 500. 8px, then at most two lines at 16/24
-  in the ink (`--c-text`, 84% ink: never small grey text), at most 46ch. All running text in a card
+  in secondary ink (`--c-text`), at most 46ch and 18 words. All running text in a card
   is 16/24 in that ink: points, the line under a stat, plan lines and lists, a quote's name and role, a
   result's bar labels. Muted small text is for labels only (a price's "/ month", a section tag).
   `.card--row` holds the lines at 2 from 1024px so titles and panels line up across a row.
