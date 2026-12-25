@@ -19,20 +19,20 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x101010); // the WebGPU canvas is transparent by default
-
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(4, 3, 8);
+camera.lookAt(0, 0, 0);
 
 renderer.shadowMap.enabled = true;
 const dirLight = new THREE.DirectionalLight(0xffffff, 3);
+dirLight.position.set(-5, 8, 3);
 dirLight.castShadow = true;
-scene.add(dirLight);
-
-function animate() {
-  renderer.render(scene, camera);
-}
-
-renderer.setAnimationLoop(animate);
+const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x3a76c4 }));
+box.position.y = 0.5; box.castShadow = true;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x808080 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+scene.add(dirLight, box, floor);
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
 ```
 
 ```javascript
@@ -45,8 +45,8 @@ import { ClusteredLighting } from "three/addons/lighting/ClusteredLighting.js";
 // RectAreaLight: register the LTC textures once (replaces RectAreaLightUniformsLib)
 THREE.RectAreaLightNode.setLTC(RectAreaLightTexturesLib.init());
 // SunLight: register its node implementation once
-renderer.library.addLight(SunLightNode, SunLight);
-// Many point lights: clustered Forward+ shading (DynamicLighting instead avoids recompiles when unshadowed lights come and go)
+SunLight.registerNode(SunLightNode);
+// Many point and spot lights: clustered Forward+ shading (DynamicLighting instead avoids recompiles when unshadowed lights come and go)
 renderer.lighting = new ClusteredLighting();
 ```
 

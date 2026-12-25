@@ -57,4 +57,6 @@ After Matthew Butterick's *Practical Typography*, paraphrased; where his numbers
 - Loading does not create disruptive reflow or invisible text.
 - Zoom, text scaling, focus, contrast, and reduced viewport paths remain usable.
 
+When the hierarchy holds, hand off to `/skill:impeccable polish`.
+
 *Source: impeccable (pbakaus/impeccable)*

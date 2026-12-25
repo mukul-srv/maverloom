@@ -104,6 +104,8 @@ Ensure refinement maintains quality:
 - **Better reading**: Is text easier to read for extended periods?
 - **Restrained, not absent**: Does the POV survive the cuts?
 
+When the result feels right, hand off to `/skill:impeccable polish` for the final pass.
+
 > In Maverloom: Persuade, Experience, Operate and Read are the source's visitor modes: marketing and showpiece surfaces, versus tools and reading surfaces (see `PRODUCT-UI-AND-MODES.md`).
 
 *Source: impeccable (pbakaus/impeccable)*
