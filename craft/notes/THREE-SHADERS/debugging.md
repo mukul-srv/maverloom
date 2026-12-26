@@ -18,6 +18,4 @@ renderer.debug.onShaderError = (gl, program, vertexShader, fragmentShader) => {
 };
 ```
 
-Debug visually by writing the value under test to the output: `gl_FragColor = vec4(vUv, 0.0, 1.0);` for UVs, `gl_FragColor = vec4(vNormal * 0.5 + 0.5, 1.0);` for normals.
-
 *Source: threejs-shaders (CloudAI-X/threejs-skills)*

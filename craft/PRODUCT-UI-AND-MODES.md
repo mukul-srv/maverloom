@@ -10,20 +10,18 @@ Use at: step 4 (concept), step 5 (mockups), step 7 (final build). Read the secti
 
 ## The four modes: Persuade, Operate, Read, Experience
 
-The mode names what the visitor's success looks like on this surface.
+Choose the mode from the requested surface, not the product, and store it in the surface brief. For deeper Operate and Read guidance, see `reference/operate.md`.
 
-- **Persuade:** the visitor decides and acts; design is the product. Landing pages, marketing, campaigns, pricing. Earn attention and action. Ship real imagery when the brief needs it; follow the committed world, not category habit.
-- **Operate:** the visitor completes a task. App UI, dashboards, editors, admin, settings, tools. Scanability, consistency, native expectations, and the real usage scene outrank expression. Brand lives in precise details.
-- **Read:** the visitor understands something. Docs, articles, guides, help, changelogs. Structure for comprehension, then make the reading experience worth staying in.
-- **Experience:** the visitor is inside the work itself. Portfolios, galleries, showcases. Let the artifact lead from the first viewport; the interface recedes.
-
-Choose the mode from the requested surface, not the product. A tool's landing page is still Persuade; a fashion house's documentation is still Read; a docs index is Read, not Persuade.
+- **Persuade:** the visitor decides and acts (landing pages, marketing, pricing); ship real imagery when the brief needs it.
+- **Operate:** the visitor completes a task (apps, dashboards, tools); scanability, consistency, and the real usage scene lead.
+- **Read:** the visitor understands something (docs, articles, docs index); structure for comprehension first.
+- **Experience:** the visitor is inside the work (portfolios, galleries, showcases); the artifact leads and chrome recedes.
 
 *Source: impeccable (pbakaus/impeccable)*
 
 ## Product UI depth (Operate mode)
 
-When design SERVES the product: app UIs, admin dashboards, settings panels, data tables, tools, authenticated surfaces, anything where the user is in a task. Read surfaces (docs, guides, long-form) take the Read mode plus these typography and consistency rules; their prose measure and navigation matter more than component density.
+When design SERVES the product: app UIs, admin dashboards, settings panels, data tables, tools, authenticated surfaces, anything where the user is in a task. Mode is per surface, not per project: a tool's landing page is still Persuade; a fashion house's documentation is still Read; a docs index is Read, not Persuade. Read surfaces (docs, guides, long-form) take the Read mode plus these typography and consistency rules; their prose measure and navigation matter more than component density.
 
 ### The product slop test
 

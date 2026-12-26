@@ -26,7 +26,7 @@ Ledgewick (bookkeeping for freelance designers): "Reads every receipt" / "Drop i
 photos. The date, amount and VAT are filled in."; small: "Matches bank payments", "Tracks VAT",
 "Sends invoices", "Exports for your accountant".
 
-**Visual.** As features-2x2. A product: photographs in every panel, one look.
+**Visual.** As features-2x2. For a product, use the actual parts in one picture style.
 
 **Motion.** Tech: the wide card loops; the four small ones hold still. Never two loops in one bento.
 
