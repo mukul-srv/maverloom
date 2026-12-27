@@ -12,7 +12,7 @@ This is a code-level audit, not a design critique. Check what's measurable and v
 
 ### Diagnostic Scan
 
-Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the criteria below.
+Run comprehensive checks across 5 dimensions and score each from 0 to 4 using the criteria below. When the app cannot run and committed visual-regression goldens or screenshot fixtures exist, inspect them and verify their freshness against current tokens, CSS, components, or assets.
 
 #### 1. Accessibility (A11y)
 

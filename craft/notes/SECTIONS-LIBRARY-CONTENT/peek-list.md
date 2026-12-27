@@ -18,7 +18,6 @@ fade on tech) and marks the row in view.
 
 **At 768 and 390.** The list first, the photograph 48px under it; a tap on a row changes it.
 
-**Mistakes.** A row without its own photograph; the same photograph twice; a caption on the
-photograph; more than six rows; the list on the right.
+**Mistakes.** Rows share a picture or focus and touch fail to select the corresponding view.
 
 *Source: taste-skill (Leonxlnx/taste-skill)*
