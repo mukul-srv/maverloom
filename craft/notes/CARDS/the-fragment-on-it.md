@@ -17,7 +17,8 @@ Up: [[craft/CARDS]]
   the product (in testing: about 3.5 points under Linear).
   A gaming page takes no fragment at all: it shows the game (`SECTIONS-PLANS.md`, Gaming). Its feature cards are open cards for what you do in it, one verb each (sail, salvage, rebuild), each holding an in-engine shot, else the still render of the object that verb uses (`data-product-place="card"`).
 - The product's real UI as live HTML at true size, complete and legible, never a flat picture:
-  13px text, 12px meta, never under 11px; weights 400 and 500. Real data (names, amounts, order
+  13px text, 12px meta, never under 12px at 1440 (as drawn: a window scaled to 0.8 takes 15px to show 12), every word
+  4.5:1 on its own panel, the quiet tier (`--u-soft`) the muted ink itself (the gate's `ui-text`); weights 400 and 500. Real data (names, amounts, order
   numbers, times) and real app marks (`IMAGERY-ICONS-PERF.md`). Each fragment keeps its minimum width (chat
   140, checklist 160, slider 215, toggles 230, search 240, terminal-run 280, calendar 280, stat 285,
   cursor 290, files 300, diff-review 280, pipeline-board 280, notify 340, code 365, doc 400, window 456).
@@ -29,11 +30,12 @@ Up: [[craft/CARDS]]
   (`.ui-agent`) is ink. **The accent appears once per fragment**: the row being worked on, the
   marked date, the marked line's bar, the last bar, the slider being dragged. A range, keywords,
   numbers, today's dot and status chips are ink tints. Never a row of green dots.
-- **Real icons in their own colours** (house rule: "more colour, more official"): a mark on a
+- **Real logos in their own colours, every other icon in one** (house rule 7): a known product's mark on a
   tile (`.ui-logo`, `.ui-file__icon`, `.ui-field__tile`) sits on a light tile on every surface, in
   its brand colours: a colour file (
   `IMAGERY-ICONS-PERF.md`) as `<img>`.
-  No page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink.
+  (`<img src="assets/ui/icons/slack.svg">`): after pasting, write each as the client's tool,
+  No page calls a CDN for an icon. One treatment per set: never colour marks beside ink marks. A small mark inline beside text (a breadcrumb, a source chip) stays in the ink. An interface glyph (a feature, a list row, a tab) is never a coloured tile: one colour for every glyph of the page, the ink or the accent [icon-rainbow].
   Glyph marks only; a wordmark (Zoom's) is illegible at tile size.
 - Placement (`.stage` holds them, absolute in the panel):
   - `.at-corner`: 28-40px from the top-left, cut by the right and bottom (19 of 41 sites).
@@ -43,7 +45,7 @@ Up: [[craft/CARDS]]
   - `.at-over`: a second fragment over the first one's lower-right edge. The `cursor` dialog only
     ever sits here, over a window: never alone on a ground, never centred.
   - `.at-center`: only a small control (at most about 250 x 130) on a focal tile: the compact
-    slider driving its ground (Figma's Texture tile). Never a window or a dialog. It never runs
+    slider driving its ground (a texture tile). Never a window or a dialog. It never runs
     past the panel (cards.css caps it at the panel less 24px a side, 16px on a phone).
   - `.fit` + `--fit-max: <true width>`: keeps its width on a wide panel, centred between the
     insets (even ground at both sides), and narrows on a small one, so 1024 never shows a 1-23px
