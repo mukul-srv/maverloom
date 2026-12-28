@@ -6,7 +6,7 @@ Up: [[craft/MOTION-ENTER-EXIT]]
 
 ## Menus opened all day
 
-A context menu or a command menu opens at once and animates only as it closes. With Base UI, style the ending state and leave the starting state alone:
+With Base UI, style the ending state and leave the starting state alone:
 
 ```css
 .popup {

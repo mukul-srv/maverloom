@@ -30,7 +30,7 @@ button, a, [role="button"], .tappable {
 }
 ```
 
-Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `animate` skill's tokens, use them; don't fork a new curve.
+Keep press feedback at 100–160ms and `ease-out`. If the codebase uses the `emil-design-eng` skill's tokens, use them; don't fork a new curve.
 
 > In Maverloom: "the `animate` skill's tokens" are the project's motion tokens (MOTION-SYSTEM.md). Press feedback does not replace the 44px target floor.
 
