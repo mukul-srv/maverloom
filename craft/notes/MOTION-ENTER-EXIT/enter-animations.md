@@ -8,10 +8,7 @@ Up: [[craft/MOTION-ENTER-EXIT]]
 
 Where sequence communicates hierarchy in a staged entrance, split the content into semantic chunks such as title, description and actions. Stagger them `100ms` apart, each entering with opacity, `4px` of blur and `12px` of `translateY` over `300ms` with `ease-out`. Never stagger routine interactions.
 
-1. **Split** into semantic groups such as title, description and actions.
-2. **Stagger** the groups `100ms` apart.
-3. **Split a short display headline** into words, staggered `80ms` apart, where it should read word by word.
-4. **Combine** `opacity`, `blur` and `translateY` for each group's enter.
+Split a short display headline into words, staggered `80ms` apart, where it should read word by word.
 
 ### Motion
 
@@ -43,7 +40,7 @@ function PageHeader() {
 }
 ```
 
-Recent Motion versions deprecate `staggerChildren` in favor of `delayChildren: stagger(0.1)`. Use the one the installed version documents.
+Where the installed Motion version marks `staggerChildren` as deprecated, use `delayChildren: stagger(0.1)` instead.
 
 ### CSS
 
@@ -118,6 +115,6 @@ A popover, dialog or element toggled from `display: none` has no previous style 
 }
 ```
 
-`@starting-style` and discrete `display` transitions are Baseline 2024. `overlay` is Chromium only, and browsers without support show and hide instantly.
+`@starting-style` and discrete `display` transitions are Baseline 2024. Browsers without `overlay` support show and hide instantly.
 
 *Source: better-motion (jakubkrehel/skills)*
