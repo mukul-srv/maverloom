@@ -6,8 +6,9 @@ Up: [[craft/SECTIONS-LIBRARY-FEATURES]]
 
 ## tabs-tour
 
-**Job and use.** Software only: three to six jobs, one at a time, in a frame that stays still.
-Click only, never timed.
+[Worked example](../assets/own/chapter-stage.html)
+
+**Job and use.** Three to six uses of one subject share a frame. Switch by click, tap or keyboard.
 
 **At 1440.** `.grid`, top-aligned: left `span-5`, the `.section-head` (h2, grey line), then
 `div.tabs[role=tablist]` with 3 to 6 `button.tab[role=tab]`, each with `aria-controls` naming its
@@ -23,7 +24,6 @@ session", "Move an appointment", "Pay by card", "Follow exercises".
 
 **Motion.** The indicator slides on a click; only the shown screen loops.
 
-**Mistakes.** Tabs built as divs; noun labels; a frame that changes size; the same fragment on two
-tabs; tabs on a product, service or place page.
+**Mistakes.** Tabs made from divs, a changing frame height or several tabs that show the same thing.
 
 *Source: taste-skill (Leonxlnx/taste-skill)*

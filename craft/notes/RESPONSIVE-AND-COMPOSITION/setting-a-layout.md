@@ -44,4 +44,6 @@ Variation is not a goal by itself. Repetition should support recognition; break 
 - Long text, empty states, localization, zoom, and dynamic content do not break the structure.
 - Keyboard, touch, and assistive-technology order agree with the visual order.
 
+When the structure holds, hand off to `/skill:impeccable polish`.
+
 *Source: impeccable (pbakaus/impeccable)*

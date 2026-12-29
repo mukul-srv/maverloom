@@ -64,6 +64,8 @@ When deriving OKLCH ramps, vary lightness and reduce chroma near white and black
 - Contrast and non-color cues pass in all relevant states.
 - The result is recognizably this product, not a generic “colorful” treatment.
 
+When the palette earns its place, hand off to `/skill:impeccable polish` for the final pass.
+
 > In Maverloom: the visitor modes named here (Persuade, Experience, Operate, Read, Native) are defined in `PRODUCT-UI-AND-MODES.md`.
 
 *Source: impeccable (pbakaus/impeccable)*
