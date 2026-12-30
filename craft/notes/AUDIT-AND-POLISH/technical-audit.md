@@ -12,7 +12,7 @@ This is a code-level audit, not a design critique. Check what's measurable and v
 
 ### Diagnostic Scan
 
-Run comprehensive checks across 5 dimensions. Score each dimension 0-4 using the criteria below.
+Run comprehensive checks across 5 dimensions and score each from 0 to 4 using the criteria below. When the app cannot run and committed visual-regression goldens or screenshot fixtures exist, inspect them and verify their freshness against current tokens, CSS, components, or assets.
 
 #### 1. Accessibility (A11y)
 
@@ -87,7 +87,7 @@ Look for repeated implementation shortcuts, design-system drift, misleading or d
 | 5 | Implementation Integrity | ? | |
 | **Total** | | **??/20** | **[Rating band]** |
 
-**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (address weak dimensions), 10-13 Acceptable (significant work needed), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues)
+**Rating bands**: 18-20 Excellent (minor polish), 14-17 Good (weak dimensions), 10-13 Acceptable (significant work), 6-9 Poor (major overhaul), 0-5 Critical (fundamental issues). A P0 or P1 issue caps the word at Acceptable; the score stays.
 
 #### Implementation Integrity Verdict
 **Start here.** Pass/fail: does the implementation express a coherent product-specific system? Cite verified evidence.
@@ -104,7 +104,7 @@ Tag every issue with **P0-P3 severity**:
 - **P0 Blocking**: Prevents task completion. Fix immediately
 - **P1 Major**: Significant difficulty or WCAG AA violation. Fix before release
 - **P2 Minor**: Annoyance, workaround exists. Fix in next pass
-- **P3 Polish**: Nice-to-fix, no real user impact. Fix if time permits
+- **P3 Polish**: Nice-to-fix, no user impact. Fix if time permits
 
 For each issue, document:
 - **[P?] Issue name**
