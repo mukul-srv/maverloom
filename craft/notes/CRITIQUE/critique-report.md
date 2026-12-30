@@ -6,85 +6,73 @@ Up: [[craft/CRITIQUE]]
 
 ## Critique report
 
-Structure your feedback as a design director would:
+### Write it for a person
 
-### Design Health Score
-> *Use Assessment A's scores; the bands are in CRITIQUE-HEURISTICS.md.*
+**Every surviving finding from both assessments appears**, none capped or dropped; one fix in several places is one item naming each place: P0 and P1 under **Fix first**, P2 under **Worth fixing**, P3 under **Polish**, so counts equal `p0_count + p1_count`, `p2_count`, `p3_count`. Say "the design review" and "the automated scan"; name people by role ("someone on a phone who gets interrupted"), never by the rubric's persona names, and findings by headline. Leave out target, viewport, method, slug and steps that went fine; mention a failed step only when it limits trust in a finding. Print this shape:
 
-Present the Nielsen's 10 heuristics scores as a table:
+```markdown
+## <Page or product name>: design critique
 
-| # | Heuristic | Score | Key Issue |
-|---|-----------|-------|-----------|
-| 1 | Visibility of System Status | ? | [specific finding and its next point, or "n/a" if solid] |
-| 2 | Match System / Real World | ? | |
-| 3 | User Control and Freedom | ? | |
-| 4 | Consistency and Standards | ? | |
-| 5 | Error Prevention | ? | |
-| 6 | Recognition Rather Than Recall | ? | |
-| 7 | Flexibility and Efficiency | ? | |
-| 8 | Aesthetic and Minimalist Design | ? | |
-| 9 | Error Recovery | ? | |
-| 10 | Help and Documentation | ? | |
-| **Total** | | **??/[applicable max]** | **[Rating band]** |
+*<Degraded line, only on a degraded run.>*
 
-The applicable maximum is 4 times the number of heuristics you actually scored: **/40** when all ten apply, **/32** when two are `n/a`. Never print `/40` over a partial set.
+### The short version
+<What works, what fails, the biggest opportunity: 3 to 5 sentences.>
 
-Be honest with scores. A 4 means genuinely excellent. Most real interfaces score 20-32 out of 40.
+### Does it feel made for <product>?
+<Does it belong to this product, or could another use it unchanged?>
 
-**Mode applicability**: heuristics 7 (Flexibility and Efficiency) and 10 (Help and Documentation) may be scored `n/a` on Persuade and Experience surfaces (landing pages, campaigns, portfolios, bodies of work), as may any other heuristic that genuinely cannot apply to the surface under review. Write `n/a` in the Score cell with a one-line reason, and renormalize the total to the applicable maximum (e.g. **24/32** when two heuristics are n/a) so the rating band stays proportional.
+<One paragraph on the automated scan: what it found, where it agreed with the design review, what only it caught, each false positive and why. On native, write `not applicable (native platform)` instead. Mention the overlay only if it worked or its failure matters.>
 
-### Design Specificity Verdict
+### What's working
+- **<Strength.>** <Why.> (2 to 3)
 
-**Start here.** Does the result feel authored for this product, or category-interchangeable?
+### Fix first (<count>)
+**<Headline: the problem as the visitor meets it.>**
+<Why it matters, one or two sentences.>
+Fix: <concrete change>.
+Where: <file:line, selector, or a tool's crop or measurement>.
 
-Your unanchored evaluation of design specificity. Cover overall coherence, structural sameness, category-interchangeable choices, and missed opportunities for product character.
+### Worth fixing (<count>)
+<Same shape.>
 
-### Overall Impression
-A brief gut reaction: what works, what doesn't, and the single biggest opportunity.
+### Polish (<count>)
+- **<Headline.>** <Fix, and where.>
 
-### What's Working
-Highlight 2-3 things done well. Be specific about why they work.
+### How different visitors fare
+- **<Role>** <the exact element or interaction that fails them on the primary action>.
 
-### Priority Issues
-The 3-5 most impactful design problems, ordered by importance.
+### Design health: <total> of <applicable max>, <rating>
+| | Score | What would raise it |
+|---|---|---|
+| <row name> | <0-4 or n/a> | <headlines of findings whose fixes earn the next point> |
 
-For each issue, tag with **P0-P3 severity** (definitions in CRITIQUE-HEURISTICS.md):
-- **[F? · P?] What**: Name the problem clearly
-- **Why it matters**: How this hurts users or undermines goals
-- **Fix**: What to do about it (be concrete)
+### Worth thinking about
+- <2 to 4 provocative questions, including any tonal mismatch.>
+```
 
-### Persona Red Flags
-> *Use Assessment A's persona red flags; it selected the personas from CRITIQUE-PERSONAS.md.*
+A group with no findings gets no heading. Every problem named anywhere is an item; other sections only point back to items. Visitors: Assessment A's personas. Health rows, heuristics 1 to 10 in order: You can tell what's happening; Speaks the visitor's language; Easy to undo and get out; Consistent; Prevents mistakes; Nothing to remember; Fast for people who come back; Nothing unnecessary; Helps recover from errors; Help when it's needed.
 
-Assessment A selected 2-3 personas most relevant to this interface type (the selection table in CRITIQUE-PERSONAS.md). If PRODUCT.md has a `## Users` section, also generate 1-2 project-specific personas from it and from `## Brand Commitments`.
+The applicable maximum is 4 per scored heuristic (never `of 40` over a partial set). Score honestly: 4 is excellent; most interfaces land at 20 to 32 of 40. On Persuade and Experience surfaces, heuristics 7, 10 or any genuinely inapplicable one may be `n/a` with a one-line reason, renormalizing total and band (**24 of 32**) and recording `max_score` and `na_heuristics`. The rating is the band word from [Scoring the report](#scoring-the-report), lowercase.
 
-For each selected persona, walk through the primary user action and list specific red flags found:
+Be direct and specific: exact elements, user impact, concrete fixes (never "consider exploring"), no softened criticism.
 
-**Alex (Power User)**: No keyboard shortcuts detected. Form requires 8 clicks for primary action. Forced modal onboarding. High abandonment risk.
+### Reference block
 
-**Jordan (First-Timer)**: Icon-only nav in sidebar. Technical jargon in error messages ("404 Not Found"). No visible help. Will abandon at step 2.
+Append to the saved report after the reply, never to chat (except delegated runs), so polish and the next critique match findings:
 
-Be specific. Name the exact elements and interactions that fail each persona. Don't write generic persona descriptions; write what broke for them.
+```markdown
+#### All Findings
+| ID | P | H | Where | What | Fix |
+#### Heuristic Scores
+<1: 3, 2: 4, ... with n/a where marked>
+#### Run Details
+<Method line, then each skipped or failed step with its reason and fallback>
+```
 
-### Minor Observations
-Quick notes on smaller issues worth addressing.
+All Findings: one row per reply finding, `F1` onward, same headline. The method line is `Method: dual-agent (A: <agent-id> · B: <agent-id>)`, `Method: single-context (<reason>)`, or for native:
+- Native: `Method: design review only (detector not applicable, native platform)`
 
-### Questions to Consider
-Provocative questions that might unlock better solutions:
-- "What if the primary action were more prominent?"
-- "Does this need to feel this complex?"
-- "What would a confident version of this look like?"
-
-### All Findings
-In chat, give its count in one line, or the whole table when this run saves no snapshot. Every finding that survived synthesis, one row each: `| ID | P | H | Where | What | Fix |`.
-
-**Remember**:
-- Be direct. Vague feedback wastes everyone's time.
-- Be specific. "The submit button," not "some elements."
-- Say what's wrong AND why it matters to users.
-- Give concrete suggestions. Cut "consider exploring..." entirely.
-- Prioritize ruthlessly. If everything is important, nothing is.
-- Don't soften criticism. Developers need honest feedback to ship great design.
+Run Details covers only steps before the report, so stale save status is never archived.
 
 > In Maverloom: Assessment A is the design review in the section above; PRODUCT.md is the source's project brief, here `.maverloom/FACTS.md` and `DIRECTION.md`.
 

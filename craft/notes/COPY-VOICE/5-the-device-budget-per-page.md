@@ -22,7 +22,6 @@ counts them: over the budget is a WARN, twice the budget plus one or more is a F
 | Virtue words about ourselves | 0 | the lint skips literal ones (a quiet room, calm water, genuine parts) and allows 2 |
 | Lists of three | when there are three things | never in consecutive sentences |
 | Step numbers on cards | only where the order is the content (a booking's steps) | none on features that read in any order |
-| Eyebrow labels | 1 or 2 a page | a heading that names the thing needs none |
 | Testimonials | the brief's only | name and role or town; none is fine |
 | Response-time promise | 1, from the brief | the same words wherever it repeats |
 | "Since [year]" | 1, from the brief | |

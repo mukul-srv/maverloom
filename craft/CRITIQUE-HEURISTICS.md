@@ -218,33 +218,10 @@ Even if the system is usable without docs, help should be easy to find, task-foc
 
 ## Score bands and issue severity
 
-### Score Summary
-
-**Total possible**: 40 points (10 heuristics × 4 max)
-
-| Score Range | Rating | What It Means |
-|-------------|--------|---------------|
-| 36–40 | Excellent | Minor polish only; ship it |
-| 28–35 | Good | Address weak areas, solid foundation |
-| 20–27 | Acceptable | Significant improvements needed before users are happy |
-| 12–19 | Poor | Major UX overhaul required; core experience broken |
-| 0–11 | Critical | Redesign needed; unusable in current state |
-
-When heuristics were scored `n/a`, the maximum is lower than 40; read the band off the percentage instead of the raw number (90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor, below that Critical). 24/32 is 75%, so Good.
-
----
+Rating bands by share of the applicable maximum: 90%+ Excellent (polish only), 70%+ Good (solid, weak areas), 50%+ Acceptable (significant work), 30%+ Poor (core experience broken), below 30% Critical (redesign). A P0 or P1 finding caps the word at Acceptable; the score stays.
 
 ### Issue Severity (P0–P3)
 
-Tag each individual issue found during scoring with a priority level:
-
-| Priority | Name | Description | Action |
-|----------|------|-------------|--------|
-| **P0** | Blocking | Prevents task completion entirely | Fix immediately; this is a showstopper |
-| **P1** | Major | Causes significant difficulty or confusion | Fix before release |
-| **P2** | Minor | Annoyance, but workaround exists | Fix in next pass |
-| **P3** | Polish | Nice-to-fix, no real user impact | Fix if time permits |
-
-**Tip**: If you're unsure between two levels, ask: "Would a user contact support about this?" If yes, it's at least P1.
+P0 blocks task completion; P1 causes significant difficulty or confusion (anything a user would contact support about); P2 is an annoyance with a workaround; P3 is polish with no real user impact.
 
 *Source: impeccable (pbakaus/impeccable)*
