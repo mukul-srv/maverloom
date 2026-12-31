@@ -14,6 +14,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 1. Facts only
 
+- **Learn from:** Paul Graham's one-line bio in the third person, Pinboard, Soho House stating its two-member nomination rule.
 - **Sounds like:** "Kessler Partners advises family firms on succession. Founded 1994, nine partners,
   offices in Basel and Freiburg."
 - **Moves:** plain declaratives with names, dates and counts; third person or a terse first person;
@@ -23,6 +24,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 2. Technical and dry, with proof
 
+- **Learn from:** Stripe (its API deploys "16x per day"), Linear ("Built for speed" over a figure), Tailwind naming a category as the enemy, Panic's Transmit.
 - **Sounds like:** "Every pull request gets its own database, seeded from last night's backup. Branch
   in 4 seconds; delete it on merge."
 - **Moves:** a label paired with a hard figure; the mechanism in verb-led steps; real commands, UI
@@ -34,6 +36,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 3. The founder's letter
 
+- **Learn from:** HEY (an essay that named Gmail and Outlook as the enemy), Basecamp ("We've been expecting you"; the reader's pain as "hair on fire").
 - **Sounds like:** "We ran a print shop for eleven years and lost a day a week to quotes. So we built
   the quoting tool we wanted, and now 300 shops use it."
 - **Moves:** first person; a named habit or a category as the enemy; the reader's pain in their own
@@ -45,6 +48,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 4. Self-aware and playful
 
+- **Learn from:** Oatly (its "computerized oatmilk locator"), innocent (the "bananaphone"), Ueno ("Much digital, very agency").
 - **Sounds like:** "Hot sauce from one farm in Kent. Medium is hot. Hot is a mistake you make once."
 - **Moves:** a straight face about a small product; the joke in the sub-line or a card, with the fact
   right under it; house words the brief gives; the microcopy in full voice; failures on display. Hype
@@ -55,6 +59,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 5. Literary and formal
 
+- **Learn from:** Aesop (exact botanical names, "clients", "Sincere thanks for subscribing").
 - **Sounds like:** "A balm for hands worn by cold water and rope. Citrus, cedar, a little smoke. 75 ml,
   34 euro."
 - **Moves:** an exact, slightly raised vocabulary; "clients", not "customers"; sensory notes in tight
@@ -64,6 +69,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 6. Proper nouns and restraint
 
+- **Learn from:** Aman ("Formerly the king's guest house"; the word luxury never in its body copy).
 - **Sounds like:** "The old customs house above the harbour, built 1871. Eight rooms face the strait;
   the ferry to the island leaves below the terrace at 7:40."
 - **Moves:** places, history, buildings and geography do the work; unhurried physical verbs (overlook,
@@ -74,6 +80,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 7. Sensory facts, second person, present tense
 
+- **Learn from:** Stumptown (the mug warming your hand), Barry's (the doors close, the lights dim), Y7 (studios with "no mirrors").
 - **Sounds like:** "You order at the counter beside the roaster. The cardamom buns come out at 8:00
   and again at 11:00."
 - **Moves:** what the reader will see, smell, hear or carry, each one a literal fact of the place (the
@@ -85,15 +92,16 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 8. Historical scene
 
+- **Learn from:** Blue Bottle (1683 Vienna, beans thought "camel feed"), Dishoom (a run of who sat where at breakfast).
 - **Sounds like:** "In 1958 the tram stopped outside, and the bakery opened at five for the drivers. It
   still does."
-- **Moves:** opens on a dated moment, not on the brand; streets, furniture and people named; old
-  photographs as evidence, never captioned on the page (`COPY.md`).
+- **Moves:** opens on a dated event. Names the street, furniture and people. Use old photographs as evidence (`COPY.md`, house rule 1).
 - **Fits:** restaurants, family firms, anything with a real lineage in the brief.
 - **Fails when:** the history is invented or generic ("rooted in tradition").
 
 ### 9. Plain-spoken activist
 
+- **Learn from:** Patagonia (a "Shop Used Gear" button), Tony's Chocolonely ("It won't be easy").
 - **Sounds like:** "Every jacket we sell, we take back. In 2025 that was 3,140 jackets, and 2,200 went
   back on sale."
 - **Moves:** a mission in one measurable sentence; the hard subject said plainly; admits its own harm;
@@ -103,6 +111,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 10. Refusal and narrowness
 
+- **Learn from:** Hiut Denim ("Do One Thing Well"; a weekly limit on pairs; its "No Wash Club").
 - **Sounds like:** "We repair bicycles. Not e-bikes, not scooters. Bicycles, in two days, at the bench
   you can see from the street."
 - **Moves:** positioned by what it will not do; scarcity stated as an honest limit; the makers named
@@ -112,6 +121,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 11. The product as the hero
 
+- **Learn from:** Apple's iPhone 11 page (a moment, then the water spec), AirPods Pro ("Arrival of the fittest" over the tip sizes).
 - **Sounds like:** "The X2 runs 140 minutes on a charge and climbs a 2 cm sill. It maps the flat on the
   first run."
 - **Moves:** almost no "we"; the product is the subject of every sentence; a turn of phrase is followed
@@ -121,6 +131,7 @@ the footer. Use it only when the client asks for it, and then within the device 
 
 ### 12. Hurried and conversational
 
+- **Learn from:** Ueno ("Tell us everything"; permission to leave), Warby Parker (asides in brackets), Frank Chimero's self-deprecating bio.
 - **Sounds like:** "Packaging for small food brands, by three people in one studio in Bristol (the one
   who answers the phone also draws the box)."
 - **Moves:** talks to one busy person; asides in brackets; self-deprecation; casual section labels that

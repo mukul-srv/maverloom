@@ -15,17 +15,13 @@ Up: [[craft/CARDS]]
   `mix-blend-mode: darken` on dark (black text, `lighten`, on light); the card fill must be exactly
   `--card`.
 - **A live object in the UI**: on a dark surface `voice` mounts `orb-sphere` as the call's orb, a
-  pale nebula with specks of light (x.ai's voice orb); on a light surface it is a pearl drawn in
+  pale nebula with specks of light (a voice assistant's orb); on a light surface it is a pearl drawn in
   CSS with clouds of the accent and the ink turning slowly inside it and a few specks of light, never
   a plain white disc. The accent is only the thin ring round it. Never a dark glass ball on a light card.
 - **A real object, no photograph** (tech only): an object from `assets/objects` is the whole
   picture of a `.panel--top` on one of the lit palettes above, centred because it is the subject.
   It turns, never tilts the card.
-- **A lit border** on the one featured object: `data-glow="edge-glow"` and
-  `data-glow-params='{"fill":1,"wash":0,"speed":400,...}'` on the featured plan (never `data-fx`).
-  It rests on a quiet accent hairline; on hover or keyboard focus one light runs round the edge
-  (about 4.6 s, mounted for that lap only), then fades. Never on scroll or on view. The hairline is
-  the plan's one accent, so its badge is quiet ink.
+- **Featured plans** use the ink border. Interactive controls within the plan respond with colour and a focus ring.
 
 > In Maverloom: each bullet is an idea to build, named by the source kit's part (`slider`, `stat`, `voice`, `edge-glow`) and its options.
 

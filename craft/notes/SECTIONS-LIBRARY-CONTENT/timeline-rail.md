@@ -6,6 +6,8 @@ Up: [[craft/SECTIONS-LIBRARY-CONTENT]]
 
 ## timeline-rail
 
+[Worked example](../assets/own/field-observations.html)
+
 **Job and use.** Four dated moments in order on one line, each with a small panel: releases, a
 history. Software and product only, never a place.
 
