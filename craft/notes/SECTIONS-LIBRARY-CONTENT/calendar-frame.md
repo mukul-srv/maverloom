@@ -6,6 +6,8 @@ Up: [[craft/SECTIONS-LIBRARY-CONTENT]]
 
 ## calendar-frame
 
+[Worked example](../assets/own/counter-calendar.html)
+
 **Job and use.** The dates the product deals with, on the client's real month, beside what they are
 for. Tech only, with real dates.
 

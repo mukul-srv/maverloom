@@ -38,30 +38,8 @@ function animate() {
 }
 ```
 
-TSL sampling: `texture(map)` uses `uv()` plus the texture's own offset/repeat/rotation; an explicit node takes over the coordinates entirely. The classic slots (`map`, `normalMap`, `roughnessMap`, `aoMap`) work unchanged on node materials; `colorNode` is for custom sampling.
-
-```javascript
-import * as THREE from "three/webgpu";
-import { texture, uv } from "three/tsl";
-const map = new THREE.TextureLoader().load("diffuse.jpg");
-map.colorSpace = THREE.SRGBColorSpace;
-mesh.material.colorNode = texture(map); // uv() plus the texture's offset/repeat/rotation
-mesh.material.colorNode = texture(map, uv(1)); // explicit node: samples the "uv1" attribute
-```
+TSL sampling: `texture(map)` uses `uv()` plus the texture's own offset/repeat/rotation; an explicit node takes over the coordinates entirely, unless you apply the transform yourself with `texture(map, textureMatrix(map).mul(vec3(uv(), 1)).xy)`. The classic slots (`map`, `normalMap`, `roughnessMap`, `aoMap`) work unchanged on node materials; `colorNode` is for custom sampling.
 
 `KTX2Loader.detectSupport(renderer)` queries device features, so call it after `await renderer.init()`. For dynamic reflections use `CubeRenderTarget` (not `WebGLCubeRenderTarget`) with the same hide-update-show CubeCamera pattern.
-
-```javascript
-import * as THREE from "three/webgpu";
-
-const cubeRenderTarget = new THREE.CubeRenderTarget(256); // replaces WebGLCubeRenderTarget
-const cubeCamera = new THREE.CubeCamera(0.1, 1000, cubeRenderTarget);
-scene.add(cubeCamera);
-mesh.material.envMap = cubeRenderTarget.texture;
-mesh.visible = false; // hide so the mesh does not reflect itself
-cubeCamera.position.copy(mesh.position);
-cubeCamera.update(renderer, scene);
-mesh.visible = true;
-```
 
 *Source: threejs-textures (CloudAI-X/threejs-skills)*
