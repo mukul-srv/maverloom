@@ -28,11 +28,14 @@ Touch users still need press feedback. Give it to them through `:active` (see §
 iOS Safari and Android Chrome paint a translucent highlight over any tapped element that has a click handler. It's the single loudest "this is a website" signal, and it fights whatever press feedback you designed.
 
 ```css
-html {
+.card {
   -webkit-tap-highlight-color: transparent;
+}
+.card:active {
+  background: var(--gray-4);
 }
 ```
 
-Set it once, globally. Then make sure every tappable element has its own `:active` state, because you've just removed the only feedback the browser was giving.
+The two belong together: the flash is the only feedback the browser gives, so only remove it from something that has its own `:active` state. The property is inherited, so on `html` it silences every link and button in the app. That's right for a new app where every control gets a pressed state, and wrong as a side effect of fixing one card.
 
 *Source: mobile-native (emilkowalski/skill)*

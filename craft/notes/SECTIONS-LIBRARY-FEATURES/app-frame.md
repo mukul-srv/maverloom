@@ -6,12 +6,7 @@ Up: [[craft/SECTIONS-LIBRARY-FEATURES]]
 
 ## app-frame
 
-**Job and use.** The product itself, big, the way Linear, Cursor and Vercel show it: one real app
-window across the `.wrap`, the list beside the open item, the app's own chrome. Every software page
-has one, in the hero or within the first three sections (in testing: a code-review page whose review
-was one small diff card centred on a sage panel scored about 3.5 points under Linear, whose review
-band puts the pull-request list beside a full-width diff in one app frame). Never on gaming,
-product, service or place.
+**Job and use.** Build the product's list and selected item in one window when that is its central view. A timeline, board, diff or map can use its own section instead (`compose.md`).
 
 **The two panes** (kit fragments, rewritten to the client's names; the list is always `window`):
 
@@ -29,12 +24,12 @@ and its detail ("Retry settle jobs · +4 −3"), the status chip the product's o
 the open item (24 or more for a diff) that both panes run past the frame's bottom: the frame cuts
 them under its fade, never an empty strip of pane under the last row.
 
-**At 1440.** One screen. `.grid`, top-aligned: the h2 on `span-5`, a grey paragraph (about 25
-words) with one `.link` on `span-6 start-7`. 48px below, the frame takes the rest of the screen as
-`.fill` (about 1280 x 550):
+**At 1440.** `.grid`, top-aligned: the h2 on `span-5`, a grey lead (22 words at most) with one
+`.link` on `span-6 start-7`. 48px below, the frame across the wrap, 560px tall (640 on a tablet,
+480 on a phone: the panes run past its foot and it cuts them):
 
 ```html
-<div class="ui app fill" role="img" aria-label="[what the window shows]" data-ui-pause-host>
+<div class="ui app" role="img" aria-label="[what the window shows]" data-ui-pause-host>
   <div class="app__pane app__pane--list"> [window fragment] </div>
   <div class="app__pane app__pane--open" data-ui-loop> [the open item's fragment] </div>
 </div>
@@ -44,14 +39,14 @@ Page
 CSS (the whole recipe):
 
 ```css
-.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 560px; margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
 .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
 .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
 .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
 @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
 @media (max-width: 1023px) {
-  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: 640px; }
   .app > .app__pane--list { max-height: 252px; }
   .app > .app__pane--list::after { display: none; }
   .app .ui-win__side { display: none; }
@@ -59,7 +54,7 @@ CSS (the whole recipe):
   .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
 }
 @media (max-width: 639px) {
-  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app.ui { grid-template-rows: minmax(0, 1fr); height: 480px; }
   .app > .app__pane--list { display: none; }
   .app > .app__pane + .app__pane { border-top: 0; }
 }
