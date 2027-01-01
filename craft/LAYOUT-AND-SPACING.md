@@ -7,4 +7,4 @@ Use at: step 5 (mockups), step 7 (final build), step 9 (verify). Read only the n
 
 - [[craft/notes/LAYOUT-AND-SPACING/layout-rules|Layout rules]] (2k): the working rules: grouping, control distinction, alignment, logical properties, order, primary actions, hidden content, clearance, insets, bleed and safe areas, breakpoints, growth, and the pattern-to-fix table to finish on
 - [[craft/notes/LAYOUT-AND-SPACING/grouping-and-alignment-recipes|Grouping and alignment recipes]] (1k): code for a Layout rule: grouping with space, marking controls, shared edges, the physical-to-logical property table and RTL, ordering by importance
-- [[craft/notes/LAYOUT-AND-SPACING/spacing-and-adaptivity-recipes|Spacing and adaptivity recipes]] (1k): code for a Layout rule: control clearance, inset action bars, peeking scrollers and disclosure, full-bleed and safe areas, container queries, growth, clipping and dvh
+- [[craft/notes/LAYOUT-AND-SPACING/spacing-and-adaptivity-recipes|Spacing and adaptivity recipes]] (2k): code for a Layout rule: control clearance, inset action bars, peeking scrollers and disclosure, full-bleed and safe areas, container queries, growth, clipping and dvh

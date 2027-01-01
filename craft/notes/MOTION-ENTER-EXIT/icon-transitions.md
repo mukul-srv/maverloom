@@ -6,7 +6,7 @@ Up: [[craft/MOTION-ENTER-EXIT]]
 
 ## Icon transitions
 
-Where an icon swaps on an infrequent state change, such as play to pause or copy to copied, cross-fade it. Scale runs `0.25` to `1`, opacity `0` to `1` and blur `4px` to `0px`. With a motion library, use the `0.3` spring. Without one, keep both icons in the DOM and cross-fade over `300ms` with `cubic-bezier(0.2, 0, 0, 1)`.
+Where an icon swaps on an infrequent state change, such as play to pause or copy to copied, cross-fade it. The same holds for icons in a toolbar that appears on selection and for loading and success indicators. Scale runs `0.25` to `1`, opacity `0` to `1` and blur `4px` to `0px`. With a motion library, use the `0.3` spring. Without one, keep both icons in the DOM and cross-fade over `300ms` with `cubic-bezier(0.2, 0, 0, 1)`.
 
 A tab's icon swap and the actions a row reveals on hover fall under **How often it is seen decides whether it moves** (MOTION-CRAFT.md). Both recipes are below.
 
@@ -44,8 +44,6 @@ function IconButton({ isActive, icon: Icon }) {
 
 The wrapper is `inline-flex` because a transform does nothing on an inline box. `initial={false}` keeps the default icon from animating in on mount. `useReducedMotion()` drops scale and blur under the preference, so only the opacity cross-fade runs.
 
-Where the icon jumps a pixel as the swap starts or settles, add `will-change: transform` to the icon and to its `motion` wrapper.
-
 ### CSS, both icons in the DOM
 
 Both icons stay mounted in one grid cell, so enter and exit both animate and the larger icon sets the size. The `motion-reduce:` classes leave only the opacity fade under reduced motion.
@@ -75,14 +73,6 @@ function IconButton({ isActive, ActiveIcon, InactiveIcon }) {
 }
 ```
 
-Tailwind 4's `scale-*` utilities write the `scale` property, so `transition-[...scale]` animates them. Tailwind 3's write `transform`, so name `transform` in the transition instead.
-
-### Which icons animate
-
-| Animate | Don't animate |
-| --- | --- |
-| Infrequent state swaps such as play to pause, like to liked or copy to copied | Hover-revealed actions in list rows |
-| Icons in a toolbar that appears on selection | Tab and navigation icon swaps |
-| Loading and success indicators | Decorative or always-visible icons |
+Tailwind's `scale-*` utilities write the `scale` property, so `transition-[...scale]` animates them.
 
 *Source: better-motion (jakubkrehel/skills)*

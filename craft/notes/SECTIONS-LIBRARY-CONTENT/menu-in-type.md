@@ -6,11 +6,10 @@ Up: [[craft/SECTIONS-LIBRARY-CONTENT]]
 
 ## menu-in-type
 
-**Job and use.** A menu or price list in readable type beside a photograph. On a place it is
-`SECTIONS-PLACE.md` (Menu or prices: open groups, no tabs). A product sold by weight or size
-reads the same way ("250 g · €14").
+[Worked example](../assets/own/meter-contents.html)
 
-**Mistakes.** Ragged prices or two currency formats; each dish in its own card; the menu only as a
-PDF or an image; tabs or an accordion.
+**Job and use.** Group a menu or price list in live text. Put item and price on the same row. A product sold by weight or size includes its unit. The list can stand alone.
+
+**Mistakes.** Ragged prices, mixed currency formats, a menu available only as a PDF or image, or a strip of unrelated details under the prices.
 
 *Source: taste-skill (Leonxlnx/taste-skill)*
