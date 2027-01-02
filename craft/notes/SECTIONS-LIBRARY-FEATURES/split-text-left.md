@@ -9,7 +9,7 @@ Up: [[craft/SECTIONS-LIBRARY-FEATURES]]
 **Job and use.** One thing the product does, in a few sentences and three facts, beside a picture
 that shows exactly that. The workhorse for software, products and studios.
 
-**At 1440.** `.grid`, top-aligned: the text on `span-5` (h2; 24px; two or three sentences at 20px;
+**At 1440.** `.grid`, top-aligned: the text on `span-5` (h2; 24px; one or two sentences at 20px, 22 words at most;
 24px; up to three short facts as plain lines; 24px; one `.link`) and
 `.frame.frame--split.span-6.start-7` (5:4, square on a phone) holding a `.stage.stage--fade-br`. The
 main piece is cut by the bottom, never floating with ground on all four sides:
@@ -19,7 +19,7 @@ main piece is cut by the bottom, never floating with ground on all four sides:
   `--w` and 56px down; a short one (`slider`, `toggles`) `.at-rise.fit` 40px down, cut below its
   second row.
 One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
-`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
+`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (a
 panel with a small card over the product UI).
 A product or service: the frame holds the photograph of the part or the work the text names
 (`.frame--photo`, 628x471), never UI.

@@ -6,6 +6,8 @@ Up: [[craft/SECTIONS-LIBRARY-CONTENT]]
 
 ## visit-map
 
+[Worked example](../assets/own/ridge-notebook.html)
+
 **Job and use.** Where the place is, when it opens and how to get there, with the practical facts
 (parking, dogs, step-free access, check-in) as two to six rows. Showrooms, studios, services with a
 door; on a place the visit section is `SECTIONS-PLACE.md` (Visit) and this recipe gives only

@@ -6,6 +6,8 @@ Up: [[craft/SECTIONS-LIBRARY-FEATURES]]
 
 ## product-statement
 
+[Worked example](../assets/own/meter-portrait.html)
+
 **Job and use.** One plain paragraph on what the product is and what makes it different, then the
 product in one wide picture with three facts. Products (never on a place). Never straight after a
 hero frame of the same width.
@@ -13,13 +15,10 @@ hero frame of the same width.
 **At 1440.** The statement on `span-8`: an h2 (48px, at most 4 lines), the first sentence in ink,
 the rest in `<span class="muted">`. 48px below, `.frame.frame--hero` on `span-12` (page CSS
 `aspect-ratio: 2 / 1`) holding the cut-out photograph, centred, at least 64px from every edge; 48px
-below, three facts on `span-4`: a 1px hairline, the value at 28px with its unit, a grey line. A
+below, three facts on `span-4`: the value at 28px with its unit, a grey line. A
 technical product may show the client's render or its object of its own kind instead (`.frame--lit`
 with `<div data-print="print-…">`, its `hero` preset large and right of centre, the facts in
-`div.frame__text` at the lower left). A product or hardware with no photograph shows a stand-in
-photograph of its kind in the frame (`SECTIONS-PLANS.md`, Product; `IMAGERY-ICONS-PERF.md`); its product render
-(`data-product`, place `stage`, on the page's flat ground, the lit ground on hardware) only when
-the brief asks for 3D.
+`div.frame__text` at the lower left). For a product without photographs, a stand-in photograph of the right kind of product (unbranded, listed under “Client must supply”) or its output built in HTML; a drawing only on a drawn page (house rule 6). A requested 3D view uses `data-product` (`effects-objects.md`).
 
 **At 390.** The h2 at 30px; the frame square, facts under it as a list.
 
