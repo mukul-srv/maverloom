@@ -8,7 +8,7 @@ Up: [[craft/PLATFORM-MOBILE-NATIVE]]
 
 ### 6. Pull-to-refresh hijacks scroll
 
-Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas.
+Scrolling past the top of the page triggers pull-to-refresh on Android Chrome and the whole-page rubber band on iOS. Fine on a document. Wrong in an app with its own scroll containers, a drawer the user drags down, or a canvas. Turn it off when that's the problem you're solving, not while adding a tab bar: people use pull-to-refresh.
 
 ```css
 html, body {
@@ -47,6 +47,6 @@ By default the browser letterboxes your page inside the safe area, leaving the n
 }
 ```
 
-`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
+`viewport-fit=cover` lets the page under the notch; `env(safe-area-inset-*)` gives you the insets to pad back out. Without the meta tag the `env()` values are all `0px`. The inset adds to the element's height, so don't count it twice: put the bar's own height on the row inside it, or use `box-sizing: border-box` with `height: calc(56px + env(safe-area-inset-bottom))`, and reserve that same total at the end of the page. Fixed headers, bottom tab bars, toasts, and sheets are the elements that need this; normal page content usually gets it for free through the header's padding. Give `env()` a fallback (`env(safe-area-inset-bottom, 0px)`) when the value is used in a calc.
 
 *Source: mobile-native (emilkowalski/skill)*

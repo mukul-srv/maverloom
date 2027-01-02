@@ -14,6 +14,7 @@ Self-check before you finish.
 | Ungated `:hover` | `@media (hover: hover) and (pointer: fine)` |
 | `100vh` for an app shell or bottom-pinned UI | `100dvh` |
 | `100dvh` on a marketing hero | `100svh` (no layout shift on scroll) |
+| Scrolling as soon as the field gets focus | Let the browser scroll, then check what the keyboard still covers |
 | Press feedback on `click` only | `:active` / `pointerdown` |
 | `touchmove` + `preventDefault()` to stop overscroll | `overscroll-behavior` |
 | `user-select: none` on `body` | Only on controls |
